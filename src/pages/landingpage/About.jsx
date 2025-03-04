@@ -1,0 +1,81 @@
+/* eslint-disable react/prop-types */
+import Layout from "./Layout";
+import aboutimage from "../../assets/aboutImage.svg";
+import usericon from "../../assets/Usersicon.svg";
+import shieldicon from "../../assets/Shieldicon.svg";
+import clockicon from "../../assets/Clockicon.svg";
+
+const TopAbout = () => (
+  <div className="flex h-auto w-full flex-col-reverse items-center justify-start gap-[4rem] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+    <div className="h-auto w-full lg:w-1/2">
+      <img
+        src={aboutimage}
+        className="h-[20.9375rem] w-full lg:h-[39.8125rem]"
+        alt=""
+      />
+    </div>
+
+    <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] pb-0 text-center lg:w-1/2 lg:gap-[1.5rem] lg:text-left">
+      <h2 className="text-center text-Bold-Display-Medium text-primary-10 lg:text-Bold-Headline-Large">
+        About <span className="text-accent-70">Us</span>
+      </h2>
+      <p className="text-center text-Regular-Body-Large text-neutral-40 lg:text-left">
+        At Uwa, we aim to simplify hiring and job seeking in the construction
+        industry by offering an innovative platform that brings skilled and
+        unskilled workers together with employers. Our mission is to streamline
+        the process of finding jobs and hiring talent to build a better future.
+      </p>
+    </div>
+  </div>
+);
+
+const AboutCard = ({ icon, title, className, subTitle }) => (
+  <div
+    className={`${className} || flex h-[13.375rem] w-full cursor-pointer flex-col items-start justify-center gap-[1rem] rounded-[1rem] p-[1.5rem] transition-all duration-700 lg:h-[13.375rem] lg:w-1/3 lg:hover:shadow-2xl lg:hover:shadow-primary-0/20`}
+  >
+    <img src={icon} alt="icon" />
+    <h3 className="text-[1.375rem] font-semibold leading-[1.75rem] text-black">
+      {title}
+    </h3>
+    <p className="text-[1rem] font-normal leading-[1.5rem] tracking-[0.03125rem] text-[#474545]">
+      {subTitle}
+    </p>
+  </div>
+);
+
+const DownAbout = () => (
+  <div className="flex h-auto w-full flex-col items-center justify-start gap-[3.5rem] self-stretch lg:flex-row lg:items-center lg:justify-center">
+    <AboutCard
+      icon={usericon}
+      className="bg-primary-90"
+      title="Skilled Matching"
+      subTitle="Connect with the right professionals for your specific needs"
+    />
+    <AboutCard
+      icon={clockicon}
+      className="bg-secondary-90"
+      title="Quick Hiring"
+      subTitle="Streamlined process to get workers on site faster"
+    />
+    <AboutCard
+      icon={shieldicon}
+      className="bg-accent-90"
+      title="Verified Profiles"
+      subTitle="All professionals are thoroughly vetted"
+    />
+  </div>
+);
+
+const About = () => {
+  return (
+    <Layout
+      id="about"
+      className="flex flex-col items-center gap-[4.75rem] bg-[#F3F3F3] py-[2rem] lg:my-[0rem] lg:py-[6.31rem]"
+    >
+      <TopAbout />
+      <DownAbout />
+    </Layout>
+  );
+};
+
+export default About;

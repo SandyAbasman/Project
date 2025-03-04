@@ -1,0 +1,29 @@
+hero image resizing
+contact us image fixing
+background image for login etc is too big. 
+active state for select fields
+100vh for onboarding screen
+back arrow for login page
+
+usePhone number instead for employers
+
+add a  5min countdown 
+
+
+remove arrow from carosel
+
+
+the user's role example:employee, employer, admin should be added to the local storage
+
+User cannot access other unauthehticated dashboard
+
+general app suspense
+
+fix route is exact, 
+
+if i am a employer and i type employee url, i should see an error
+
+Todo
+
+new
+-error page set up
