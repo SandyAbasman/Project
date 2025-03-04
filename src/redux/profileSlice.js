@@ -3,30 +3,41 @@ import axiosBaseQuery from "../services/api";
 
 const baseURL = import.meta.env.VITE_API_BASEURL;
 
-const pages = 1;
-
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["profile"],
+  tagTypes: ["User", "Jobs"],
 
   endpoints: (builder) => ({
-    getDashBoard: builder.mutation({
+    getDashboardData: builder.query({
       query: () => ({
         url: `/profile/get-dashboard/`,
         method: "GET",
       }),
-      //   invalidatesTags: ["Admin"],
+      providesTags: ["User"],
     }),
+
+    getProfile: builder.query({
+      query: () => ({
+        url: `/profile/get-profile/`,
+        method: "GET",
+      }),
+      providesTags: ["User"],
+    }),
+
     getUserJobs: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/get-user-jobs/${pages}/`,
+        url: `/jobs/get-user-jobs/${payload.text}/`,
         method: "POST",
         data: payload,
       }),
-      //   invalidatesTags: ["Admin"],
+      invalidatesTags: ["Jobs"],
     }),
   }),
 });
 
-export const { useGetDashBoardMutation, useGetUserJobsMutation } = profileSlice;
+export const {
+  useGetDashboardDataQuery,
+  useGetUserJobsMutation,
+  useGetProfileQuery,
+} = profileSlice;
