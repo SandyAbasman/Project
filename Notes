@@ -17,13 +17,20 @@ the user's role example:employee, employer, admin should be added to the local s
 
 User cannot access other unauthehticated dashboard
 
-general app suspense
 
-fix route is exact, 
 
-if i am a employer and i type employee url, i should see an error
+
+
+
 
 Todo
 
-new
--error page set up
+
+
+To Do: 
+ 1.  make the text appear when the text is inputed in the required skill field on the create job page 
+ 2.-error page set up
+ 3.if i am a employer and i type employee url, i should see an error\
+ 4.general app suspense
+ 5. signup completed route
+ 6. access the user data globally 

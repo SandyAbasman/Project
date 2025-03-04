@@ -73,7 +73,7 @@ export default function Index() {
         />
       </div>
 
-      <div className="h-auto w-full bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
+      <div className="relative h-auto w-full bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
         <Outlet />
       </div>
     </div>

@@ -1,6 +1,7 @@
 import AuthTitle from "./authTitle";
 import completed from "../../assets/completed.svg";
 import Button from "../../components/Button";
+import { NavLink } from "react-router";
 // import background from "../../assets/authBackground.svg";
 
 const Completed = () => {
@@ -20,19 +21,15 @@ const Completed = () => {
             </p>
 
             <div className="flex w-full flex-row items-center justify-center pt-[1rem]">
-              <Button>Continue to Dashboard</Button>
+              <NavLink to="/login">
+                <Button>Continue to Login</Button>
+              </NavLink>
             </div>
           </form>
         </div>
       </div>
     </div>
   );
-
-  //   const RightVerify = () => (
-  //     <div className="h-full w-1/2">
-  //       <img className="h-auto w-full" src={background} alt="background" />
-  //     </div>
-  //   );
 
   return (
     <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] px-[1rem] lg:px-0">
