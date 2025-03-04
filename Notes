@@ -15,17 +15,6 @@ remove arrow from carosel
 
 the user's role example:employee, employer, admin should be added to the local storage
 
-User cannot access other unauthehticated dashboard
-
-
-
-
-
-
-
-Todo
-
-
 
 To Do: 
  1.  make the text appear when the text is inputed in the required skill field on the create job page 
@@ -33,4 +22,8 @@ To Do:
  3.if i am a employer and i type employee url, i should see an error\
  4.general app suspense
  5. signup completed route
- 6. access the user data globally 
+ 6. access the user data globally  for sidebar 
+ 7.User cannot access other unauthehticated dashboard
+
+
+ sidebar
