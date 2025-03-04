@@ -30,32 +30,32 @@ export default function EmployerDashboard() {
   };
   console.log(currentPage);
 
-  const people = [
-    {
-      name: "Lindsay Walton",
-      applicants: "8",
-      status: "Approved",
-      datePosted: "2024-03-15",
-    },
-    {
-      name: "Lindsay Walton",
-      applicants: "15",
-      status: "Approved",
-      datePosted: "2024-03-15",
-    },
-    {
-      name: "Lindsay Walton",
-      applicants: "3",
-      status: "under Review",
-      datePosted: "2024-03-15",
-    },
-    {
-      name: "Lindsay Walton",
-      applicants: "3",
-      status: "under Review",
-      datePosted: "2024-03-15",
-    },
-  ];
+  // const people = [
+  //   {
+  //     name: "Lindsay Walton",
+  //     applicants: "8",
+  //     status: "Approved",
+  //     datePosted: "2024-03-15",
+  //   },
+  //   {
+  //     name: "Lindsay Walton",
+  //     applicants: "15",
+  //     status: "Approved",
+  //     datePosted: "2024-03-15",
+  //   },
+  //   {
+  //     name: "Lindsay Walton",
+  //     applicants: "3",
+  //     status: "under Review",
+  //     datePosted: "2024-03-15",
+  //   },
+  //   {
+  //     name: "Lindsay Walton",
+  //     applicants: "3",
+  //     status: "under Review",
+  //     datePosted: "2024-03-15",
+  //   },
+  // ];
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
@@ -158,7 +158,7 @@ export default function EmployerDashboard() {
                         <th className="w-1/4 text-center">Date posted</th>
                         <th className="w-1/4 pr-[2rem] text-right">Action</th>
                       </tr>
-                      {people.map((person, index) => (
+                      {userJobs.map((person, index) => (
                         <tr
                           className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
                           key={index}
