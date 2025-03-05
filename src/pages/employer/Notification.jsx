@@ -1,8 +1,12 @@
 import { Bell } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import Upperlayout from "../../components/Upperlayout";
+import { useGetNotificationQuery } from "../../redux/profileSlice";
 
 const Notification = () => {
+  const { data: notificationData } = useGetNotificationQuery();
+
+  console.log(notificationData);
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
