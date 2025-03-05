@@ -24,6 +24,13 @@ export const profileSlice = createApi({
       }),
       providesTags: ["User"],
     }),
+    getNotification: builder.query({
+      query: () => ({
+        url: `/profile/get-profile/`,
+        method: "GET",
+      }),
+      providesTags: ["User"],
+    }),
 
     getUserJobs: builder.mutation({
       query: (payload) => ({
@@ -40,4 +47,5 @@ export const {
   useGetDashboardDataQuery,
   useGetUserJobsMutation,
   useGetProfileQuery,
+  useGetNotificationQuery,
 } = profileSlice;
