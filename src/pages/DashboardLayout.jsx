@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import Sidebar from "./Sidebar";
+import Sidebar from "../components/Sidebar";
 import { useLocation } from "react-router";
 
 export default function Index() {
@@ -66,14 +66,12 @@ export default function Index() {
   ];
 
   return (
-    <div className="relative flex h-full w-full">
-      <div className="h-screen">
-        <Sidebar
-          Navcontent={currentroute === "employee" ? employeeNav : employerNav}
-        />
-      </div>
+    <div className="relative flex h-[64rem] w-full">
+      <Sidebar
+        Navcontent={currentroute === "employee" ? employeeNav : employerNav}
+      />
 
-      <div className="relative h-auto w-full bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
+      <div className="relative h-[64rem] w-full bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
         <Outlet />
       </div>
     </div>

@@ -17,7 +17,7 @@ import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
-import DashboardLayout from "./components/DashboardLayout";
+import DashboardLayout from "./pages/DashboardLayout";
 import EmployeeDashboard from "./pages/employee/index";
 import EmployerJobs from "./pages/employer/Jobs";
 import EmployeeResume from "./pages/employee/Resume";
