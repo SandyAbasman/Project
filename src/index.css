@@ -12,12 +12,6 @@
   box-sizing: border-box;
 }
 
-/* .main {
-  width: 100vw;
-  height: 100vh;
-  overflow-x: hidden;
-} */
-
 .active {
   display: flex;
   padding: 0.65rem 1rem;

@@ -26,7 +26,7 @@ export const profileSlice = createApi({
     }),
     getNotification: builder.query({
       query: () => ({
-        url: `/profile/get-profile/`,
+        url: `/profile/get-notifications/`,
         method: "GET",
       }),
       providesTags: ["User"],

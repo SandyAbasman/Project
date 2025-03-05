@@ -7,6 +7,7 @@ import {
 } from "../../redux/profileSlice";
 import Search from "../../components/Search";
 import emptyJobIcon from "../../assets/emptyJobIcon.svg";
+import Loading from "../../components/Loading";
 
 export default function EmployerDashboard() {
   // data, isLoading, error
@@ -30,7 +31,7 @@ export default function EmployerDashboard() {
   };
   console.log(currentPage);
 
-  // const people = [
+  //  const people = [
   //   {
   //     name: "Lindsay Walton",
   //     applicants: "8",
@@ -93,7 +94,7 @@ export default function EmployerDashboard() {
       <>
         {isLoading ? (
           <div className="flex h-96 w-full flex-row items-center justify-center">
-            loading...
+            <Loading />
           </div>
         ) : (
           <>
