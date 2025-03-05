@@ -1,4 +1,10 @@
+import {
+  useGetProfileQuery
+} from "../redux/profileSlice";
+
 export default function Profile() {
+  const { data: profileData } = useGetProfileQuery();
+
   return (
     <div className="flex w-full flex-row items-center justify-start gap-[0.75rem] self-start text-white">
       <div className="h-auto w-fit">
@@ -9,8 +15,8 @@ export default function Profile() {
       </div>
 
       <div className="flex flex-1 flex-col items-start justify-start">
-        <p className="text-Regular-Body-Medium text-[#B3B3B3]">Employer</p>
-        <p className="text-Regular-Title-Medium text-white">BuildPro Ltd</p>
+        <p className="text-Regular-Body-Medium text-[#B3B3B3]">{profileData?.user_class}</p>
+        <p className="text-Regular-Title-Medium text-white">{profileData?.name}</p>
       </div>
     </div>
   );

@@ -19,20 +19,9 @@ import FacebookLogin from "../../components/FacebookLoginButton";
 // import FacebookLoginButton from "../../components/FacebookLoginButton";
 // import { localStorageResponse } from "../../utils/token";
 
-const loginSchema = Yup.object().shape({
-  email_or_phone: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required")
-    .lowercase()
-    .trim()
-    .label("Email"),
-  password: Yup.string()
-    .required("Password is required")
-    .trim()
-    .label("Password"),
-});
-
 export default function Login() {
+  const navigate = useNavigate();
+  const [showpassword, setShowpassword] = useState(false);
   const [login, { isLoading }] = useLoginUserMutation();
   const [sendVerifyOtp] = useResendOtpMutation(); // OTP mutation hook
   const [responseDetails, setResponseDetails] = useState({
@@ -40,15 +29,33 @@ export default function Login() {
     message: "",
   });
 
-  const navigate = useNavigate();
+  const loginSchema = Yup.object().shape({
+    email_or_phone: Yup.string()
+      .email("Invalid email format")
+      .required("Email is required")
+      .lowercase()
+      .trim()
+      .label("Email"),
+    password: Yup.string()
+      .required("Password is required")
+      .trim()
+      .label("Password"),
+  });
 
   const handleSubmit = async (values) => {
-    // console.log("Form submitted:", values);
     try {
       const response = await login(values).unwrap();
-      console.log(response.status);
 
-      if (response.role == "employee") {
+      //save to  local storage
+      const { user_class, id } = response.user;
+      const { access_token } = response;
+
+      localStorage.setItem(
+        "userData",
+        JSON.stringify({ user_class, userId: id, access_token }),
+      );
+
+      if (user_class == "employee") {
         navigate("/employee/dashboard");
       } else {
         navigate("/employer/dashboard");
@@ -77,11 +84,8 @@ export default function Login() {
     }
   };
 
-  const LeftLogin = () => {
-    const navigate = useNavigate();
-    const [showpassword, setShowpassword] = useState(false);
-
-    return (
+  return (
+    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[1rem]">
       <Formik
         initialValues={{
           email_or_phone: "",
@@ -188,12 +192,6 @@ export default function Login() {
           </div>
         )}
       </Formik>
-    );
-  };
-
-  return (
-    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[1rem]">
-      <LeftLogin />
     </div>
   );
 }

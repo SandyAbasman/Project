@@ -20,72 +20,15 @@ import FacebookLogin from "../../components/FacebookLoginButton";
 // import FacebookLoginButton from "../../components/FacebookLoginButton";
 // import FacebookLoginButton from "../../components/FacebookLoginButton";
 
-// Stepper component to show progress in multi-step form
-const Stepper = ({ currentStep, totalSteps }) => {
-  return (
-    <div className="mt-2 flex justify-between gap-x-8">
-      {/* Create array of steps and map through them */}
-      {[...Array(totalSteps)].map((_, index) => (
-        <div key={index} className="relative">
-          {/* Step circle with dynamic styling based on current step */}
-          <div
-            className={`flex h-8 w-8 items-center justify-center rounded-full ${
-              index < currentStep ? "bg-primary-40 text-white" : "bg-gray-300"
-            }`}
-          >
-            {index + 1}
-          </div>
-          {/* Connector line between steps */}
-          {index < totalSteps - 1 && (
-            <div
-              className={`absolute left-8 top-[0.9rem] h-1 w-full ${
-                index < currentStep - 1 ? "bg-primary-40" : "bg-gray-300"
-              }`}
-            ></div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-};
-
-// Define validation schema using Yup
-const signupSchema = Yup.object().shape({
-  // Email validation rules
-  email: Yup.string()
-    .email()
-    .required("Email is required")
-    .lowercase()
-    .trim()
-    .label("Email"),
-  // Name validation rules
-  name: Yup.string().required().trim().label("Full name"),
-  // Phone validation rules
-  // In Yup validation schema
-  phone: Yup.string()
-    .required("Phone number is required")
-    .matches(/^0\d{10}$/, "Phone number must start with 0 and be 11 digits")
-    .label("Phone Number"),
-  //  phone: Yup.string()
-  // .required("Phone number is required")
-  // .matches(/^0\d{10}$/, "Phone number must start with 0 and be 11 digits")
-  // .label("Phone Number"),
-  // Password validation rules
-  password: Yup.string()
-    .required("Password is required")
-    .trim()
-    .label("Password")
-    .min(8, "Password must be up to 8 characters"),
-  // Role validation rules
-  user_class: Yup.string().required().trim().label("select role"),
-  // Skill category validation rules
-  employee_skill_category: Yup.string().required().trim().label("select skill"),
-  // Job validation rules
-  job: Yup.string().required().trim().label("select job"),
-});
-
 // Main Signup component
 export default function Signup() {
+  // State for managing form steps
+  const [currentStep, setCurrentStep] = useState(1);
+  // State for password visibility
+  const [showpassword, setShowpassword] = useState(false);
+  const navigate = useNavigate();
+
+  const totalSteps = 2;
   // Initialize mutation hook for user creation
   const [signUp, { isLoading }] = useCreateUserMutation();
   // State for handling response messages
@@ -93,29 +36,68 @@ export default function Signup() {
     status: "",
     message: "",
   });
-  const navigate = useNavigate();
 
-  // Handle form submission
-  // const handleSubmit = async (values) => {
-  //   // Convert phone to string
-  //   const updatedValues = { ...values, phone: String(values.phone) };
-  //   try {
-  //     // Call signup mutation
-  //     const response = await signUp(updatedValues).unwrap();
-  //     // Navigate based on email verification status
-  //     console.log(response);
-  //     if (!response.email_verified) {
-  //       navigate("/verifyemail ", { state: { email: updatedValues.email } });
-  //     } else {
-  //       navigate("/login");
-  //     }
-  //     // console.log(response);
-  //   } catch (error) {
-  //     // Handle error response
-  //     setResponseDetails({ status: "error", message: error.detail });
-  //     // console.log(error);
-  //   }
-  // };
+  // Stepper component to show progress in multi-step form
+  // Define validation schema using Yup
+  const signupSchema = Yup.object().shape({
+    // Email validation rules
+    email: Yup.string()
+      .email()
+      .required("Email is required")
+      .lowercase()
+      .trim()
+      .label("Email"),
+    // Name validation rules
+    name: Yup.string().required().trim().label("Full name"),
+    // Phone validation rules
+    // In Yup validation schema
+    phone: Yup.string()
+      .required("Phone number is required")
+      .matches(/^0\d{10}$/, "Phone number must start with 0 and be 11 digits")
+      .label("Phone Number"),
+    password: Yup.string()
+      .required("Password is required")
+      .trim()
+      .label("Password")
+      .min(8, "Password must be up to 8 characters"),
+    // Role validation rules
+    user_class: Yup.string().required().trim().label("select role"),
+    // Skill category validation rules
+    employee_skill_category: Yup.string()
+      .required()
+      .trim()
+      .label("select skill"),
+    // Job validation rules
+    job: Yup.string().required().trim().label("select job"),
+  });
+
+  const Stepper = ({ currentStep, totalSteps }) => {
+    return (
+      <div className="mt-2 flex justify-between gap-x-8">
+        {/* Create array of steps and map through them */}
+        {[...Array(totalSteps)].map((_, index) => (
+          <div key={index} className="relative">
+            {/* Step circle with dynamic styling based on current step */}
+            <div
+              className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                index < currentStep ? "bg-primary-40 text-white" : "bg-gray-300"
+              }`}
+            >
+              {index + 1}
+            </div>
+            {/* Connector line between steps */}
+            {index < totalSteps - 1 && (
+              <div
+                className={`absolute left-8 top-[0.9rem] h-1 w-full ${
+                  index < currentStep - 1 ? "bg-primary-40" : "bg-gray-300"
+                }`}
+              ></div>
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   const handleSubmit = async (values) => {
     const updatedValues = { ...values, phone: String(values.phone) };
@@ -136,23 +118,14 @@ export default function Signup() {
     }
   };
 
-  // Left side of signup form component
-  const LeftSignUp = () => {
-    // State for managing form steps
-    const [currentStep, setCurrentStep] = useState(1);
-    // State for password visibility
-    const [showpassword, setShowpassword] = useState(false);
-    const navigate = useNavigate();
+  // Handle next step button click
+  const handleClick = () => {
+    setCurrentStep((prevStep) => prevStep + 1);
+  };
 
-    const totalSteps = 2;
-
-    // Handle next step button click
-    const handleClick = () => {
-      setCurrentStep((prevStep) => prevStep + 1);
-    };
-
-    return (
-      // Formik form wrapper with initial values and validation
+  return (
+    <div className="flex h-auto w-full flex-row items-center justify-center bg-[#F3F3F3] lg:w-screen lg:items-start lg:overflow-x-hidden lg:py-[1rem]">
+      {/* // Formik form wrapper with initial values and validation */}
       <Formik
         initialValues={{
           name: "",
@@ -378,13 +351,6 @@ export default function Signup() {
           </div>
         )}
       </Formik>
-    );
-  };
-
-  // Main component render
-  return (
-    <div className="flex h-auto w-full flex-row items-center justify-center bg-[#F3F3F3] lg:w-screen lg:items-start lg:overflow-x-hidden lg:py-[1rem]">
-      <LeftSignUp />
     </div>
   );
 }
