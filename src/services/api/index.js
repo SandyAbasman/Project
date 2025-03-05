@@ -1,11 +1,9 @@
 import axios from "axios";
 import { getToken } from "../../utils/token";
 
-const userData = getToken();
+const token = getToken();
 
-const { access_token: token } = JSON.parse(userData);
 
-console.log(token);
 if (token) {
   axios.defaults.headers.common.Authorization = `Bearer ${token}`;
 }
