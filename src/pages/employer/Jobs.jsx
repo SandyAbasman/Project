@@ -1,34 +1,280 @@
 /* eslint-disable react/prop-types */
-import { File, Plus, SendHorizonal } from "lucide-react";
+import { Plus } from "lucide-react";
 import Button from "../../components/Button";
-
-import { TextInput } from "../../components/InputField";
-import { Formik, Form } from "formik";
-import { useState } from "react";
+import { useGetUserJobsMutation } from "../../redux/profileSlice";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
+import { Link } from "react-router";
+import EmptyState from "../../components/EmptyState";
+import { useEffect, useState } from "react";
 
-{
-  /* required strings from backend */
-}
-{
-  /* "title": "string",
-  "location": "string",
-  "type": "full_time",
-  "status": "draft",
-  "salary_range_min": 0,
-  "salary_range_max": 0,
-  "description": "string",
-  "responsibilities": "string",
-  "requirements": "string",
-  "qualifications": "string",
-  "compensation": "string",
-  "skills": "string" */
-}
+// const userJobs = [
+//   {
+//     title: "string",
+//     location: "string",
+//     type: "full_time",
+//     status: "draft",
+//     salary_range_min: 0,
+//     salary_range_max: 0,
+//     description: "string",
+//     responsibilities: "string",
+//     requirements: "string",
+//     qualifications: "string",
+//     compensation: "string",
+//     skills: "string",
+//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//     reference: "string",
+//     created_at: "2024-03-15",
+//     updated_at: "2025-03-06T13:21:38.920Z",
+//     user: {
+//       name: "string",
+//       email: "user@example.com",
+//       phone: "string",
+//       employee_skill_category: "string",
+//       job: "string",
+//       industry: "string",
+//       company_name: "string",
+//       company_description: "string",
+//       website: "string",
+//       company_size: "string",
+//       location: "string",
+//       linkedin: "string",
+//       twitter: "string",
+//       facebook: "string",
+//       get_interview_reminders: true,
+//       get_job_alerts: true,
+//       get_application_updates: true,
+//       visible_profile: true,
+//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//       reference: "string",
+//       created_at: "2025-03-06T13:21:38.921Z",
+//       updated_at: "2025-03-06T13:21:38.921Z",
+//       email_verified: true,
+//       phone_verified: true,
+//       user_class: "string",
+//     },
+//     applicants_count: 0,
+//     shortlisted_count: 0,
+//   },
+//   {
+//     title: "string",
+//     location: "string",
+//     type: "full_time",
+//     status: "review",
+//     salary_range_min: 0,
+//     salary_range_max: 0,
+//     description: "string",
+//     responsibilities: "string",
+//     requirements: "string",
+//     qualifications: "string",
+//     compensation: "string",
+//     skills: "string",
+//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//     reference: "string",
+//     created_at: "2024-03-15",
+//     updated_at: "2025-03-06T13:21:38.920Z",
+//     user: {
+//       name: "string",
+//       email: "user@example.com",
+//       phone: "string",
+//       employee_skill_category: "string",
+//       job: "string",
+//       industry: "string",
+//       company_name: "string",
+//       company_description: "string",
+//       website: "string",
+//       company_size: "string",
+//       location: "string",
+//       linkedin: "string",
+//       twitter: "string",
+//       facebook: "string",
+//       get_interview_reminders: true,
+//       get_job_alerts: true,
+//       get_application_updates: true,
+//       visible_profile: true,
+//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//       reference: "string",
+//       created_at: "2025-03-06T13:21:38.921Z",
+//       updated_at: "2025-03-06T13:21:38.921Z",
+//       email_verified: true,
+//       phone_verified: true,
+//       user_class: "string",
+//     },
+//     applicants_count: 0,
+//     shortlisted_count: 0,
+//   },
+//   {
+//     title: "string",
+//     location: "string",
+//     type: "full_time",
+//     status: "closed",
+//     salary_range_min: 0,
+//     salary_range_max: 0,
+//     description: "string",
+//     responsibilities: "string",
+//     requirements: "string",
+//     qualifications: "string",
+//     compensation: "string",
+//     skills: "string",
+//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//     reference: "string",
+//     created_at: "2024-03-15",
+//     updated_at: "2025-03-06T13:21:38.920Z",
+//     user: {
+//       name: "string",
+//       email: "user@example.com",
+//       phone: "string",
+//       employee_skill_category: "string",
+//       job: "string",
+//       industry: "string",
+//       company_name: "string",
+//       company_description: "string",
+//       website: "string",
+//       company_size: "string",
+//       location: "string",
+//       linkedin: "string",
+//       twitter: "string",
+//       facebook: "string",
+//       get_interview_reminders: true,
+//       get_job_alerts: true,
+//       get_application_updates: true,
+//       visible_profile: true,
+//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//       reference: "string",
+//       created_at: "2025-03-06T13:21:38.921Z",
+//       updated_at: "2025-03-06T13:21:38.921Z",
+//       email_verified: true,
+//       phone_verified: true,
+//       user_class: "string",
+//     },
+//     applicants_count: 0,
+//     shortlisted_count: 0,
+//   },
+//   {
+//     title: "string",
+//     location: "string",
+//     type: "full_time",
+//     status: "completed",
+//     salary_range_min: 0,
+//     salary_range_max: 0,
+//     description: "string",
+//     responsibilities: "string",
+//     requirements: "string",
+//     qualifications: "string",
+//     compensation: "string",
+//     skills: "string",
+//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//     reference: "string",
+//     created_at: "2024-03-15",
+//     updated_at: "2025-03-06T13:21:38.920Z",
+//     user: {
+//       name: "string",
+//       email: "user@example.com",
+//       phone: "string",
+//       employee_skill_category: "string",
+//       job: "string",
+//       industry: "string",
+//       company_name: "string",
+//       company_description: "string",
+//       website: "string",
+//       company_size: "string",
+//       location: "string",
+//       linkedin: "string",
+//       twitter: "string",
+//       facebook: "string",
+//       get_interview_reminders: true,
+//       get_job_alerts: true,
+//       get_application_updates: true,
+//       visible_profile: true,
+//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//       reference: "string",
+//       created_at: "2025-03-06T13:21:38.921Z",
+//       updated_at: "2025-03-06T13:21:38.921Z",
+//       email_verified: true,
+//       phone_verified: true,
+//       user_class: "string",
+//     },
+//     applicants_count: 0,
+//     shortlisted_count: 0,
+//   },
+//   {
+//     title: "string",
+//     location: "string",
+//     type: "full_time",
+//     status: "active",
+//     salary_range_min: 0,
+//     salary_range_max: 0,
+//     description: "string",
+//     responsibilities: "string",
+//     requirements: "string",
+//     qualifications: "string",
+//     compensation: "string",
+//     skills: "string",
+//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//     reference: "string",
+//     created_at: "2024-03-15",
+//     updated_at: "2025-03-06T13:21:38.920Z",
+//     user: {
+//       name: "string",
+//       email: "user@example.com",
+//       phone: "string",
+//       employee_skill_category: "string",
+//       job: "string",
+//       industry: "string",
+//       company_name: "string",
+//       company_description: "string",
+//       website: "string",
+//       company_size: "string",
+//       location: "string",
+//       linkedin: "string",
+//       twitter: "string",
+//       facebook: "string",
+//       get_interview_reminders: true,
+//       get_job_alerts: true,
+//       get_application_updates: true,
+//       visible_profile: true,
+//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+//       reference: "string",
+//       created_at: "2025-03-06T13:21:38.921Z",
+//       updated_at: "2025-03-06T13:21:38.921Z",
+//       email_verified: true,
+//       phone_verified: true,
+//       user_class: "string",
+//     },
+//     applicants_count: 0,
+//     shortlisted_count: 0,
+//   },
+// ];
 
 export default function Jobs() {
-  const [isOverlay, setIsOverlay] = useState(false);
-  return (
+  const [page, setPages] = useState("1");
+  const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
+
+  useEffect(() => {
+    const getUserJobs = async () => {
+      try {
+        await getUserJobsData({ text: page }).unwrap();
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getUserJobs();
+  }, [getUserJobsData, page]);
+
+  const currentPage = (page) => {
+    setPages(page);
+  };
+  console.log(currentPage);
+
+  const statusStyles = {
+    active: "bg-[#F5FCF7] text-[#00571B] ",
+    review: "bg-[#FFF8F3] text-[#842900]",
+    draft: "bg-[#FBFBFB] text-[#484848]",
+    closed: "bg-[#FBFBFB] text-[#484848]",
+    completed: "bg-[#FBFBFB] text-[#484848]",
+  };
+
+  return userJobs?.length > 0 ? (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       {/* upper level */}
       <Upperlayout />
@@ -37,146 +283,99 @@ export default function Jobs() {
         tittle="My Jobs"
       >
         <div>
+          <Link to={"/employer/createjobs"}>
+            <Button className="flex">
+              <span>
+                <Plus />
+              </span>
+              Create New Job
+            </Button>
+          </Link>
+        </div>
+      </PageTitle>
+
+      {/* job table */}
+      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
+        {/* <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
+          <h2 className="text-Medium-Title-Medium text-neutral-20">
+            Recent Job Posts
+          </h2>
+          <p className="text-center text-Regular-Body-Large text-primary-40">
+            View All
+          </p>
+        </div> */}
+
+        <div className="w-full border-gray-200">
+          <table className="h-auto w-full">
+            <tbody>
+              <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
+                <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                  Job Title
+                </th>
+                <th className="w-1/5 text-center">Applicant</th>
+                <th className="w-1/5 text-center">Shortlisted</th>
+                <th className="w-1/5 text-center">Status</th>
+                <th className="w-1/5 text-nowrap text-center">Date posted</th>
+                <th className="w-1/5 pr-[1rem] text-center">Action</th>
+              </tr>
+              {userJobs.map((person, index) => {
+                const colorStatus = statusStyles[person.status];
+                return (
+                  <tr
+                    className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
+                    key={index}
+                  >
+                    <td className="w-1/5 py-[1.5rem] pl-[1rem] text-start">
+                      {person.title}
+                    </td>
+                    <td className="w-1/5 text-center">
+                      {person.applicants_count}
+                    </td>
+                    <td className="w-1/5 text-center">
+                      {person.shortlisted_count}
+                    </td>
+                    <td className={`w-1/5 text-center`}>
+                      <span
+                        className={`rounded-[6.25rem] ${colorStatus} px-[1rem] py-[0.625rem] text-[0.875rem] font-semibold`}
+                      >
+                        {person.status}
+                      </span>
+                    </td>
+                    <td className="w-1/3 text-nowrap pr-4 text-center">
+                      {person.created_at}
+                    </td>
+                    <td className="w-1/3 cursor-pointer text-nowrap pr-[1rem] text-center text-success-40">
+                      <a href="#">View Candaidates</a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <>
+      <Upperlayout />
+      <EmptyState
+        title="My Jobs"
+        subTitle="Manage your job postings here"
+        img={"/images/emptyJob.svg"}
+        description={"Your Job List Is Empty"}
+        subDescription={`Looks like you have not created a job yet. 
+Click on the ‘Create New Job’ button below to create your first job 
+.`}
+      >
+        <Link to={"/employer/createjobs"}>
           <Button className="flex">
             <span>
               <Plus />
             </span>
             Create New Job
           </Button>
-        </div>
-      </PageTitle>
-
-      <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border border-neutral-80 p-[2rem]">
-        {/* form label */}
-        <h2 className="text-Semi-bold-Title-Large text-primary-10">
-          Create New Job Posting
-        </h2>
-
-        {/* form  */}
-        <Formik
-          initialValues={{ identifier: "" }}
-          // validationSchema={}
-          validateOnChange={false}
-          validateOnBlur={false}
-          // onSubmit={handleSubmit}
-        >
-          {() => (
-            <Form className="flex h-auto w-full flex-col gap-[1rem]">
-              {/* Job title  */}
-              <TextInput label="Job Title" name="title" type="text" />
-              {/* Job description */}
-              <TextInput
-                label="Job Description"
-                name="description"
-                type="text-area"
-                className="flex h-[7.25rem] flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] px-[1rem] py-[0rem]"
-              />
-
-              {/* required skills */}
-
-              {/* to DO:  make the text appear when the text is inputed */}
-              <div className="flex h-auto w-full flex-col gap-[0.5rem]">
-                <TextInput label="Required Skills" name="skills" type="text" />
-
-                <div className="flex h-auto w-full gap-[0.5rem]">
-                  <Button className="flex bg-secondary-40">
-                    AutoCad <Plus />
-                  </Button>
-                  <Button className="flex bg-secondary-40">
-                    Plumbing <Plus />
-                  </Button>
-                  <Button className="flex bg-secondary-40">
-                    Carpentry <Plus />
-                  </Button>
-                </div>
-              </div>
-
-              {/* location and job type */}
-              <div className="flex h-auto w-full items-center justify-between gap-[2rem]">
-                <TextInput label="Location" name="location" as="select">
-                  <option>Select Location</option>
-                  <option value="location1">location1</option>
-                  <option value="location2">location2</option>
-                </TextInput>
-
-                {/* job type */}
-                <TextInput label="Job Type" name="type" as="select">
-                  <option>Select Job Type</option>
-                  <option value="Full time">Full time</option>
-                  <option value="Part time">Part time</option>
-                </TextInput>
-              </div>
-
-              {/* salary range */}
-              <TextInput
-                label="Salary Range"
-                name="salary_range_min"
-                as="select"
-              >
-                <option>Select Location</option>
-                <option value="Range1">Range1</option>
-                <option value="Range2">Range2</option>
-              </TextInput>
-
-              <div className="flex h-auto w-full items-center justify-between py-[0.5rem]">
-                <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-                  Save As Draft
-                  <File className="h-[1.25rem] w-[1.25rem]" />
-                </Button>
-                <Button
-                  onClick={() => setIsOverlay(true)}
-                  className="flex gap-[0.62rem]"
-                >
-                  Submit For Apporval
-                  <SendHorizonal className="h-[1.25rem] w-[1.25rem]" />
-                </Button>
-              </div>
-            </Form>
-          )}
-        </Formik>
-      </div>
-
-      {isOverlay && <SubmitForApprovalOverlay setIsOverlay={setIsOverlay} />}
-    </div>
+        </Link>
+      </EmptyState>
+    </>
   );
 }
-
-const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-  <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
-    <div className="flex h-auto w-[40rem] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
-      <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
-        <img src="/images/warning-circle.svg" />
-        <h2 className="text-center text-Medium-Headline-Medium text-primary-10">
-          Important Notice Before Posting Your Job
-        </h2>
-      </div>
-
-      <div className="flex h-auto w-full flex-col items-center justify-start gap-[2rem]">
-        <div className="text- flex h-auto w-full flex-col gap-[1.5rem] self-stretch">
-          <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-accent-95 p-[1rem]">
-            <p className="text-Regular-Title-Medium text-accent-20">
-              Once a job is posted, you cannot edit or modify it. Ensure all
-              details are correct before submission.
-            </p>
-          </div>
-          <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-secondary-95 p-[1rem]">
-            <p className="text-Regular-Title-Medium text-secondary-20">
-              Payment is required before your job goes live. Your funded account
-              will be used to pay employees after they complete their tasks.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex h-auto w-full flex-col gap-[1rem]">
-          <Button>Proceed to Payment</Button>
-          <Button
-            onClick={() => setIsOverlay(false)}
-            className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
-          >
-            Go Back & Edit Job Details
-          </Button>
-        </div>
-      </div>
-    </div>
-  </div>
-);

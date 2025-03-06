@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import Button from "./Button";
 import Search from "./Search";
+import { Link } from "react-router";
 
 const Upperlayout = () => {
   return (
@@ -11,10 +12,12 @@ const Upperlayout = () => {
       </div>
 
       <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
-        <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-          <Plus />
-          Post a Job
-        </Button>
+        <Link to={"/employer/createjobs"}>
+          <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
+            <Plus />
+            Post a Job
+          </Button>
+        </Link>
 
         <div>
           <p className="text-Medium-Body-Large text-primary-10">Blog</p>

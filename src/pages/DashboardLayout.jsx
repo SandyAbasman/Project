@@ -13,6 +13,11 @@ export default function Index() {
       icon: "/images/dashboard.svg",
     },
     {
+      name: "Create Jobs",
+      link: "/employer/createjobs",
+      icon: "/images/dashboardplus.svg",
+    },
+    {
       name: "My Jobs",
       link: "/employer/jobs",
       icon: "/images/suitcase.svg",

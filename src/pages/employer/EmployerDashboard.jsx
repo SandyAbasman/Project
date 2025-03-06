@@ -1,95 +1,285 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import {
   useGetDashboardDataQuery,
-  useGetUserJobsMutation,
+  // useGetUserJobsMutation,
 } from "../../redux/profileSlice";
-import Search from "../../components/Search";
-import emptyJobIcon from "../../assets/emptyJobIcon.svg";
+import EmptyState from "../../components/EmptyState";
+import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
-
+import { Link } from "react-router";
+import Upperlayout from "../../components/Upperlayout";
 export default function EmployerDashboard() {
-  // data, isLoading, error
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
-  const [page, setPages] = useState("1");
-  const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
+  // const [page, setPages] = useState("1");
+  // const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 
-  useEffect(() => {
-    const getUserJobs = async () => {
-      try {
-        await getUserJobsData({ text: page }).unwrap();
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    getUserJobs();
-  }, [getUserJobsData, page]);
+  // useEffect(() => {
+  //   const getUserJobs = async () => {
+  //     try {
+  //       await getUserJobsData({ text: page }).unwrap();
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   };
+  //   getUserJobs();
+  // }, [getUserJobsData, page]);
 
-  const currentPage = (page) => {
-    setPages(page);
+  // const currentPage = (page) => {
+  //   setPages(page);
+  // };
+  // console.log(currentPage);
+
+  const userJobs = [
+    {
+      title: "string",
+      location: "string",
+      type: "full_time",
+      status: "draft",
+      salary_range_min: 0,
+      salary_range_max: 0,
+      description: "string",
+      responsibilities: "string",
+      requirements: "string",
+      qualifications: "string",
+      compensation: "string",
+      skills: "string",
+      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      reference: "string",
+      created_at: "2024-03-15",
+      updated_at: "2025-03-06T13:21:38.920Z",
+      user: {
+        name: "string",
+        email: "user@example.com",
+        phone: "string",
+        employee_skill_category: "string",
+        job: "string",
+        industry: "string",
+        company_name: "string",
+        company_description: "string",
+        website: "string",
+        company_size: "string",
+        location: "string",
+        linkedin: "string",
+        twitter: "string",
+        facebook: "string",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        reference: "string",
+        created_at: "2025-03-06T13:21:38.921Z",
+        updated_at: "2025-03-06T13:21:38.921Z",
+        email_verified: true,
+        phone_verified: true,
+        user_class: "string",
+      },
+      applicants_count: 0,
+      shortlisted_count: 0,
+    },
+    {
+      title: "string",
+      location: "string",
+      type: "full_time",
+      status: "review",
+      salary_range_min: 0,
+      salary_range_max: 0,
+      description: "string",
+      responsibilities: "string",
+      requirements: "string",
+      qualifications: "string",
+      compensation: "string",
+      skills: "string",
+      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      reference: "string",
+      created_at: "2024-03-15",
+      updated_at: "2025-03-06T13:21:38.920Z",
+      user: {
+        name: "string",
+        email: "user@example.com",
+        phone: "string",
+        employee_skill_category: "string",
+        job: "string",
+        industry: "string",
+        company_name: "string",
+        company_description: "string",
+        website: "string",
+        company_size: "string",
+        location: "string",
+        linkedin: "string",
+        twitter: "string",
+        facebook: "string",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        reference: "string",
+        created_at: "2025-03-06T13:21:38.921Z",
+        updated_at: "2025-03-06T13:21:38.921Z",
+        email_verified: true,
+        phone_verified: true,
+        user_class: "string",
+      },
+      applicants_count: 0,
+      shortlisted_count: 0,
+    },
+    {
+      title: "string",
+      location: "string",
+      type: "full_time",
+      status: "closed",
+      salary_range_min: 0,
+      salary_range_max: 0,
+      description: "string",
+      responsibilities: "string",
+      requirements: "string",
+      qualifications: "string",
+      compensation: "string",
+      skills: "string",
+      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      reference: "string",
+      created_at: "2024-03-15",
+      updated_at: "2025-03-06T13:21:38.920Z",
+      user: {
+        name: "string",
+        email: "user@example.com",
+        phone: "string",
+        employee_skill_category: "string",
+        job: "string",
+        industry: "string",
+        company_name: "string",
+        company_description: "string",
+        website: "string",
+        company_size: "string",
+        location: "string",
+        linkedin: "string",
+        twitter: "string",
+        facebook: "string",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        reference: "string",
+        created_at: "2025-03-06T13:21:38.921Z",
+        updated_at: "2025-03-06T13:21:38.921Z",
+        email_verified: true,
+        phone_verified: true,
+        user_class: "string",
+      },
+      applicants_count: 0,
+      shortlisted_count: 0,
+    },
+    {
+      title: "string",
+      location: "string",
+      type: "full_time",
+      status: "completed",
+      salary_range_min: 0,
+      salary_range_max: 0,
+      description: "string",
+      responsibilities: "string",
+      requirements: "string",
+      qualifications: "string",
+      compensation: "string",
+      skills: "string",
+      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      reference: "string",
+      created_at: "2024-03-15",
+      updated_at: "2025-03-06T13:21:38.920Z",
+      user: {
+        name: "string",
+        email: "user@example.com",
+        phone: "string",
+        employee_skill_category: "string",
+        job: "string",
+        industry: "string",
+        company_name: "string",
+        company_description: "string",
+        website: "string",
+        company_size: "string",
+        location: "string",
+        linkedin: "string",
+        twitter: "string",
+        facebook: "string",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        reference: "string",
+        created_at: "2025-03-06T13:21:38.921Z",
+        updated_at: "2025-03-06T13:21:38.921Z",
+        email_verified: true,
+        phone_verified: true,
+        user_class: "string",
+      },
+      applicants_count: 0,
+      shortlisted_count: 0,
+    },
+    {
+      title: "string",
+      location: "string",
+      type: "full_time",
+      status: "active",
+      salary_range_min: 0,
+      salary_range_max: 0,
+      description: "string",
+      responsibilities: "string",
+      requirements: "string",
+      qualifications: "string",
+      compensation: "string",
+      skills: "string",
+      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      reference: "string",
+      created_at: "2024-03-15",
+      updated_at: "2025-03-06T13:21:38.920Z",
+      user: {
+        name: "string",
+        email: "user@example.com",
+        phone: "string",
+        employee_skill_category: "string",
+        job: "string",
+        industry: "string",
+        company_name: "string",
+        company_description: "string",
+        website: "string",
+        company_size: "string",
+        location: "string",
+        linkedin: "string",
+        twitter: "string",
+        facebook: "string",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        reference: "string",
+        created_at: "2025-03-06T13:21:38.921Z",
+        updated_at: "2025-03-06T13:21:38.921Z",
+        email_verified: true,
+        phone_verified: true,
+        user_class: "string",
+      },
+      applicants_count: 0,
+      shortlisted_count: 0,
+    },
+  ];
+
+  const statusStyles = {
+    active: "bg-[#F5FCF7] text-[#00571B] ",
+    review: "bg-[#FFF8F3] text-[#842900]",
+    draft: "bg-[#FBFBFB] text-[#484848]",
+    closed: "bg-[#FBFBFB] text-[#484848]",
+    completed: "bg-[#FBFBFB] text-[#484848]",
   };
-  console.log(currentPage);
-
-  //  const people = [
-  //   {
-  //     name: "Lindsay Walton",
-  //     applicants: "8",
-  //     status: "Approved",
-  //     datePosted: "2024-03-15",
-  //   },
-  //   {
-  //     name: "Lindsay Walton",
-  //     applicants: "15",
-  //     status: "Approved",
-  //     datePosted: "2024-03-15",
-  //   },
-  //   {
-  //     name: "Lindsay Walton",
-  //     applicants: "3",
-  //     status: "under Review",
-  //     datePosted: "2024-03-15",
-  //   },
-  //   {
-  //     name: "Lindsay Walton",
-  //     applicants: "3",
-  //     status: "under Review",
-  //     datePosted: "2024-03-15",
-  //   },
-  // ];
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      {/* Upper level */}
-      <div className="flex h-auto w-full flex-row items-start justify-between self-stretch bg-white p-[1rem]">
-        {/* Search bar */}
-        <div className="w-2/3">
-          <Search />
-        </div>
-
-        <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
-          <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-            <img src="/images/plus.svg" alt="Plus icon" />
-            Post a Job
-          </Button>
-
-          <div>
-            <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          </div>
-
-          <div className="relative h-fit w-fit">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-[1.5rem] w-[1.55563rem]"
-            />
-            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-              0
-            </span>
-          </div>
-        </div>
-      </div>
-
+      <Upperlayout />
       {/* Dashboard cards */}
       <>
         {isLoading ? (
@@ -159,43 +349,54 @@ export default function EmployerDashboard() {
                         <th className="w-1/4 text-center">Date posted</th>
                         <th className="w-1/4 pr-[2rem] text-right">Action</th>
                       </tr>
-                      {userJobs.map((person, index) => (
-                        <tr
-                          className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
-                          key={index}
-                        >
-                          <td className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
-                            {person.name}
-                          </td>
-                          <td className="w-1/4 text-center">
-                            {person.applicants}
-                          </td>
-                          <td className="w-1/4 text-center">
-                            <span className="rounded-[6.25rem] bg-[#F5FCF7] p-[0.625rem] text-[0.875rem] font-[500] text-success-30">
-                              {person.status}
-                            </span>
-                          </td>
-                          <td className="w-1/4 text-center">
-                            {person.datePosted}
-                          </td>
-                          <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40">
-                            <a href="#"> View</a>
-                          </td>
-                        </tr>
-                      ))}
+                      {userJobs.map((person, index) => {
+                        const colorStatus = statusStyles[person.status];
+                        return (
+                          <tr
+                            className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
+                            key={index}
+                          >
+                            <td className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                              {person.title}
+                            </td>
+                            <td className="w-1/4 text-center">
+                              {person.applicants_count}
+                            </td>
+                            <td className="w-1/4 text-center">
+                              <span
+                                className={`rounded-[6.25rem] px-[1rem] py-[0.625rem] text-[0.875rem] ${colorStatus} font-semibold`}
+                              >
+                                {person.status}
+                              </span>
+                            </td>
+                            <td className="w-1/4 text-center">
+                              {person.created_at}
+                            </td>
+                            <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40">
+                              <a href="#"> View</a>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               </div>
             ) : (
-              <div className="flex w-full flex-row items-center justify-center">
-                {/* no job post yet */}
-                <img
-                  src={emptyJobIcon}
-                  alt="Empty Job post Icon"
-                  className="w-96"
-                />
-              </div>
+              <EmptyState
+                img={"/images/emptyJob.svg"}
+                description={"Your Job List Is Empty"}
+                subDescription={`Looks like you have not created a job yet. 
+Click on the ‘Create New Job’ button below to create your first job 
+.`}
+              >
+                <Link to={"/employer/createjobs"}>
+                  <Button className="flex">
+                    <Plus />
+                    Create New Jobs
+                  </Button>
+                </Link>
+              </EmptyState>
             )}
           </>
         )}
