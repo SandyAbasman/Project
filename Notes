@@ -27,3 +27,41 @@ To Do:
 
 
 employer page :
+employer pages:
+
+sidebar:
+-the profile component should tigger and fetch on mount 
+-the side bar should collapse and expand 
+
+employer_dashboard:
+- Make the nagetive value form the backrnd have a negetive sign 
+
+
+search bar:
+- search should search for jobs from back end 
+
+notification:
+-the notification bell should display the number of unread notifications
+-the bell icon should route to the notification tab
+
+create Job page:
+- all field  should send the required fields to the backend 
+- the form values should be validated 
+- the required skills field should be sent as a string and not array 
+-when a skill is added the a chip of the skill should appear beneat the button 
+-salary range should be in form of a min and max 
+-save as draft should be sent to the save as draft endpoint 
+
+job page :
+- a loading state should be implemented 
+- view candidtae text link should open a candidate page with the candidates for the job 
+-the date  data form the backend  should be converted to a day/month/year format
+
+
+notification page :
+-the empty state should display when no notification, the page should not flash first 
+-the date data from the backend should be converted to a day/month/year format
+-the view details should make expand the notication with more details, and maybe delete the notification 
+
+
+
