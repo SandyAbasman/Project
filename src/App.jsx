@@ -29,6 +29,7 @@ import Notification from "./pages/employer/Notification";
 import Projects from "./pages/employer/Projects";
 import Payment from "./pages/employer/Payment";
 import Support from "./pages/employer/Support";
+import CreateJobs from "./pages/employer/CreateJobs";
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -67,6 +68,7 @@ function App() {
         <Route path="/" element={<DashboardLayout />}>
           <Route path="/employer/dashboard" element={<EmployerDashboard />} />
           <Route path="/employer/jobs" element={<EmployerJobs />} />
+          <Route path="/employer/createjobs" element={<CreateJobs />} />
           <Route path="/employer/candidates" element={<Candidates />} />
           <Route path="/employer/notifications" element={<Notification />} />
           <Route path="/employer/projects" element={<Projects />} />
