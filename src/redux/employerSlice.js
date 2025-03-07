@@ -22,10 +22,12 @@ export const employerSlice = createApi({
         url: `/jobs/create-job/`,
         method: "POST",
         data: payload,
+        body: payload,
       }),
       // invalidatesTags: ["User"],
     }),
   }),
 });
 
-export const { useGetEmployerJobsMutation, useCreateJobsMutation } = employerSlice;
+export const { useGetEmployerJobsMutation, useCreateJobMutation } =
+  employerSlice;
