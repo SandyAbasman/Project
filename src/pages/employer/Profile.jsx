@@ -1,0 +1,144 @@
+// import Button from "../../components/Button";
+
+import { Link } from "react-router";
+
+import Upperlayout from "../../components/Upperlayout";
+import Button from "../../components/Button";
+import { Edit } from "lucide-react";
+
+const Profile = () => {
+  return (
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+      <Upperlayout />
+
+      {/* edit profile */}
+      <div className="flex h-auto w-full items-center justify-between">
+        <h2 className="text-Semi-bold-Title-Large text-primary-10">
+          My Profile
+        </h2>
+
+        <Link to={"#"}>
+          <Button className="flex bg-transparent text-primary-40">
+            <span>
+              <Edit />
+            </span>
+            Edit Profile
+          </Button>
+        </Link>
+      </div>
+
+      <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#ECF1DF] p-[1.5rem]">
+        <div className="flex items-center gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
+          <div className="h-fit w-fit rounded-[6.25rem]">
+            <img src="/images/profileImage.svg" />
+          </div>
+
+          <div className="flex flex-col items-start justify-center gap-[0.25rem]">
+            <h2 className="text-Semi-bold-Title-Large text-primary-10">
+              Buildpro Ltd
+            </h2>
+            <p className="text-Regular-Body-Medium text-neutral-60">
+              Leading construction company specializing in commercial and
+              residential projects
+            </p>
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
+          <h2 className="self-stretch text-Semi-bold-Label-Large text-primary-10">
+            Personal Information
+          </h2>
+
+          <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
+            <div className="flex w-full items-center gap-[1.5rem] self-stretch">
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Email
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  info@buildpro.com
+                </p>
+              </div>
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Phone Number
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  (234) 708 000 0000
+                </p>
+              </div>
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Industry
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  Construction
+                </p>
+              </div>
+            </div>
+            <div className="flex w-full items-center gap-[1.5rem] self-stretch">
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Website
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  https://www.buildpro.com
+                </p>
+              </div>
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Company Size
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  21-50 employees
+                </p>
+              </div>
+              <div className="h-auto w-1/3 gap-[0.25rem]">
+                <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                  Location
+                </h3>
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  25 Skyline, Lagos, Nigeria
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
+          <h2 className="text-Semi-bold-Title-Large text-primary-10">
+            Social Media Information
+          </h2>
+          <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
+            <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
+              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                Linkedin
+              </h3>
+              <p className="text-Regular-Body-Medium text-neutral-60">
+                https://www.linkedin.com/buildpro
+              </p>
+            </div>
+            <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
+              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                Twitter
+              </h3>
+              <p className="text-Regular-Body-Medium text-neutral-60">
+                https://www.twitter.com/buildpro
+              </p>
+            </div>
+            <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
+              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                Facebook
+              </h3>
+              <p className="text-Regular-Body-Medium text-neutral-60">
+                https://www.facebook.com/buildpro
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Profile;

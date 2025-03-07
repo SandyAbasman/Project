@@ -1,0 +1,86 @@
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider,
+} from "react-router";
+import RootLayout from "./pages/RootLayout";
+import LandingPage from "./pages/landingpage/LandingPage";
+import Signup from "./pages/auth/signup";
+import Login from "./pages/auth/Login";
+import CheckEmail from "./pages/auth/CheckEmail";
+// import SentEmail from "./pages/auth/SentEmail";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import ChangePassword from "./pages/auth/ChangePassword";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import Completed from "./pages/auth/Completed";
+import VerifyEmail from "./pages/auth/verifyEmail";
+import PasswordCompleted from "./pages/auth/PasswordCompleted";
+import VerifyPhone from "./pages/auth/VerifyPhone";
+import DashboardLayout from "./pages/DashboardLayout";
+import EmployeeDashboard from "./pages/employee/index";
+import EmployerJobs from "./pages/employer/Jobs";
+import EmployeeResume from "./pages/employee/Resume";
+import EmployerDashboard from "./pages/employer/EmployerDashboard";
+
+import Profile from "./pages/employer/Profile";
+import Settings from "./pages/employer/Settings";
+import Notification from "./pages/employer/Notification";
+import Projects from "./pages/employer/Projects";
+import Payment from "./pages/employer/Payment";
+import Support from "./pages/employer/Support";
+import CreateJobs from "./pages/employer/CreateJobs";
+
+function App() {
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  const router = createBrowserRouter(
+    createRoutesFromElements(
+      <Route>
+        <Route
+          path="/"
+          element={
+            <GoogleOAuthProvider clientId={clientId}>
+              <RootLayout />
+            </GoogleOAuthProvider>
+          }
+        >
+          <Route path="/" index element={<LandingPage />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/checkemail" element={<CheckEmail />} />
+          {/* <Route path="/sentemail" element={<SentEmail />} /> */}
+          <Route path="/forgotpassword" element={<ForgotPassword />} />
+          <Route path="/changepassword" element={<ChangePassword />} />
+          <Route path="/completed" element={<Completed />} />
+          <Route path="/verifyemail" element={<VerifyEmail />} />
+          <Route path="/passwordcompleted" element={<PasswordCompleted />} />
+          <Route path="/verifyPhone" element={<VerifyPhone />} />
+        </Route>
+
+        {/* Employee */}
+        <Route path="/" element={<DashboardLayout />}>
+          <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
+          <Route path="/employee/resume" element={<EmployeeResume />} />
+        </Route>
+
+        {/* Employer */}
+        <Route path="/" element={<DashboardLayout />}>
+          <Route path="/employer/dashboard" element={<EmployerDashboard />} />
+          <Route path="/employer/jobs" element={<EmployerJobs />} />
+          <Route path="/employer/createjobs" element={<CreateJobs />} />
+          <Route path="/employer/notifications" element={<Notification />} />
+          <Route path="/employer/projects" element={<Projects />} />
+          <Route path="/employer/payments" element={<Payment />} />
+          <Route path="/employer/profile" element={<Profile />} />
+          <Route path="/employer/support" element={<Support />} />
+          <Route path="/employer/settings" element={<Settings />} />
+        </Route>
+      </Route>,
+    ),
+  );
+
+  return <RouterProvider router={router} />;
+}
+
+export default App;
