@@ -3,7 +3,7 @@ import axiosBaseQuery from "../services/api";
 
 const baseURL = import.meta.env.VITE_API_BASEURL;
 
-export const employerSlice = createApi({
+ export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
   tagTypes: ["employer"],

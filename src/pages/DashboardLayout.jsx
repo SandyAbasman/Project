@@ -23,11 +23,6 @@ export default function Index() {
       icon: "/images/suitcase.svg",
     },
     {
-      name: "Candidates",
-      link: "/employer/candidates",
-      icon: "/images/candidate.svg",
-    },
-    {
       name: "Notifications",
       link: "/employer/notifications",
       icon: "/images/notifications.svg",

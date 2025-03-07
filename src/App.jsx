@@ -22,7 +22,7 @@ import EmployeeDashboard from "./pages/employee/index";
 import EmployerJobs from "./pages/employer/Jobs";
 import EmployeeResume from "./pages/employee/Resume";
 import EmployerDashboard from "./pages/employer/EmployerDashboard";
-import Candidates from "./pages/employer/Candidates";
+
 import Profile from "./pages/employer/Profile";
 import Settings from "./pages/employer/Settings";
 import Notification from "./pages/employer/Notification";
@@ -69,7 +69,6 @@ function App() {
           <Route path="/employer/dashboard" element={<EmployerDashboard />} />
           <Route path="/employer/jobs" element={<EmployerJobs />} />
           <Route path="/employer/createjobs" element={<CreateJobs />} />
-          <Route path="/employer/candidates" element={<Candidates />} />
           <Route path="/employer/notifications" element={<Notification />} />
           <Route path="/employer/projects" element={<Projects />} />
           <Route path="/employer/payments" element={<Payment />} />
