@@ -88,3 +88,5 @@ const EditProfile = () => {
 };
 
 export default EditProfile;
+
+//new
