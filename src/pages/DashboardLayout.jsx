@@ -66,12 +66,14 @@ export default function Index() {
   ];
 
   return (
-    <div className="relative flex h-[64rem] w-full">
-      <Sidebar
-        Navcontent={currentroute === "employee" ? employeeNav : employerNav}
-      />
+    <div className="relative flex h-full w-full">
+      <div className="relative h-auto w-[17.9375rem] border">
+        <Sidebar
+          Navcontent={currentroute === "employee" ? employeeNav : employerNav}
+        />
+      </div>
 
-      <div className="relative h-[64rem] w-full bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
+      <div className="relative h-full w-3/4 bg-[#FAFAFA] px-[3rem] pt-[1.31rem]">
         <Outlet />
       </div>
     </div>

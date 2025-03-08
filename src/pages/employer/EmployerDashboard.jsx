@@ -278,9 +278,9 @@ export default function EmployerDashboard() {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      {/* Dashboard cards */}
+
       <>
         {isLoading ? (
           <div className="flex h-96 w-full flex-row items-center justify-center">
@@ -288,7 +288,7 @@ export default function EmployerDashboard() {
           </div>
         ) : (
           <>
-            <div className="flex w-full flex-row items-center justify-between self-stretch">
+            <div className="flex w-full flex-row items-center justify-between gap-[0.5rem] self-stretch">
               <DashboardCard
                 bg="bg-[#DDE7C7]"
                 title="Total Applicants"

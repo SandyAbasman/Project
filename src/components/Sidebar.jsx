@@ -5,8 +5,8 @@ import Logout from "./Logout";
 
 export default function Sidebar({ Navcontent }) {
   return (
-    <div className="flex h-[64rem] w-[17.9375rem] flex-shrink-0 flex-col items-start justify-between bg-primary-10 px-[1.5rem] py-[2rem]">
-      <div className="flex w-full flex-col items-start gap-[3rem] self-stretch">
+    <div className="fixed bottom-0 left-0 top-0 flex w-[17.9375rem] flex-col items-start gap-[1rem] bg-primary-10 px-[1.5rem] py-[2rem]">
+      <div className="flex w-full flex-col items-start gap-[1rem] self-stretch">
         <Profile />
         <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
           {Navcontent.map((item, index) => {
