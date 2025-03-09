@@ -8,7 +8,7 @@ import { useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
-import { useCreateJobMutation } from "../../redux/profileSlice";
+import { useCreateJobMutation } from "../../redux/employerSlice";
 
 const CreateJobs = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -120,6 +120,11 @@ const CreateJobs = () => {
                 name="compensation"
                 error={touched.compensation && errors.compensation}
               />
+              <TextInput
+                label="Requirements"
+                name="requirements"
+                error={touched.requirements && errors.requirements}
+              />
 
               {/* Location and Job Type */}
               <div className="flex gap-[2rem]">
@@ -140,10 +145,9 @@ const CreateJobs = () => {
                   as="select"
                   error={touched.type && errors.type}
                 >
-                  <option value="">Select Job Type</option>
-                  <option value="Full time">Full time</option>
-                  <option value="Part time">Part time</option>
-                  <option value="Contract">Contract</option>
+                  <option value="full_time">Full time</option>
+                  <option value="part_time">Part time</option>
+                  <option value="contract">Contract</option>
                 </TextInput>
               </div>
 
@@ -172,7 +176,7 @@ const CreateJobs = () => {
                   <File className="h-[1.25rem] w-[1.25rem]" />
                 </Button>
                 {/* Submit Button - Ensure type="submit" */}
-                <Button type="submit"  >
+                <Button type="submit">
                   Submit For Approval
                   <SendHorizonal className="h-[1.25rem] w-[1.25rem]" />
                 </Button>

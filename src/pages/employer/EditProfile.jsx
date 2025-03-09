@@ -8,7 +8,7 @@ import * as Yup from "yup";
 
 // Plus,
 
-const EditProfile = ({ setEditprofile, refetch, profileData }) => {
+const EditProfile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
 
   const validationSchema = Yup.object().shape({
@@ -47,7 +47,6 @@ const EditProfile = ({ setEditprofile, refetch, profileData }) => {
       };
 
       const response = await updateProfile(formattedData).unwrap();
-      refetch();
       //   alert("Profile saved successfully!");
       console.log(response);
     } catch (error) {

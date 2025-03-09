@@ -1,15 +1,14 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import Button from "../../components/Button";
-import {
-  useGetDashboardDataQuery,
-  useGetUserJobsMutation,
-} from "../../redux/profileSlice";
+import { useGetDashboardDataQuery } from "../../redux/profileSlice";
 import EmptyState from "../../components/EmptyState";
 import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
 import { Link } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
+import { useGetUserJobsMutation } from "../../redux/employerSlice";
+
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
   const [page, setPages] = useState("1");

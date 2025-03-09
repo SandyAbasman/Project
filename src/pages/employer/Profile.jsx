@@ -12,8 +12,7 @@ import { useGetProfileQuery } from "../../redux/profileSlice";
 
 const Profile = () => {
   const [editProfile, setEditprofile] = useState(false);
-  const { data: profileData, refetch } = useGetProfileQuery();
-  
+  const { data: profileData } = useGetProfileQuery();
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
@@ -37,7 +36,10 @@ const Profile = () => {
       </div>
 
       {editProfile ? (
-        <EditProfile profileData={profileData} setEditprofile={setEditprofile} refetch={refetch} />
+        <EditProfile
+          profileData={profileData}
+          setEditprofile={setEditprofile}
+        />
       ) : (
         <ProfileData profileData={profileData} />
       )}

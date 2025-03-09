@@ -1,12 +1,13 @@
 /* eslint-disable react/prop-types */
 import { Plus } from "lucide-react";
 import Button from "../../components/Button";
-import { useGetUserJobsMutation } from "../../redux/profileSlice";
+
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import EmptyState from "../../components/EmptyState";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { useGetUserJobsMutation } from "../../redux/employerSlice";
 
 // const userJobs = [
 //   {
@@ -265,6 +266,11 @@ export default function Jobs() {
     setPages(page);
   };
   console.log(currentPage);
+
+  console.log(userJobs);
+
+  // const response =  userJobs({ text: page }).unwrap();
+  // console.log("Response:", response);
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",

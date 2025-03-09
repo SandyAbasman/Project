@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["User", "Jobs"],
+  tagTypes: ["User", "Profile"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -22,40 +22,23 @@ export const profileSlice = createApi({
         url: `/profile/get-profile/`,
         method: "GET",
       }),
-      providesTags: ["User"],
+      providesTags: ["Profile"],
     }),
     getNotification: builder.query({
       query: () => ({
         url: `/profile/get-notifications/`,
         method: "GET",
       }),
-      providesTags: ["User"],
+      providesTags: ["Profile"],
     }),
 
-    getUserJobs: builder.mutation({
-      query: (payload) => ({
-        url: `/jobs/get-user-jobs/${payload.text}/`,
-        method: "POST",
-        data: payload,
-      }),
-      invalidatesTags: ["Jobs"],
-    }),
     updateProfile: builder.mutation({
       query: (payload) => ({
-        url: `/profile/update-profile/${payload.text}`,
+        url: `/profile/update-profile/`,
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["profile"],
-    }),
-
-    createJob: builder.mutation({
-      query: (payload) => ({
-        url: `/jobs/create-job/`,
-        method: "POST",
-        data: payload,
-      }),
-      invalidatesTags: ["jobs"],
+      invalidatesTags: ["Profile"],
     }),
 
     uploadProfilePhoto: builder.mutation({
@@ -64,17 +47,15 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["profile"],
+      invalidatesTags: ["Upload"],
     }),
   }),
 });
 
 export const {
   useGetDashboardDataQuery,
-  useGetUserJobsMutation,
   useGetProfileQuery,
   useGetNotificationQuery,
   useUpdateProfileMutation,
-  useCreateJobMutation,
   useUploadProfilePhotoMutation,
 } = profileSlice;
