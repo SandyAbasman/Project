@@ -1,17 +1,66 @@
 /* eslint-disable react/prop-types */
 
 import Button from "../../components/Button";
-import { TextInput } from "../../components/InputField";
+import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
+import { useUpdateProfileMutation } from "../../redux/profileSlice";
+import * as Yup from "yup";
 
 // Plus,
 
-const EditProfile = () => {
+const EditProfile = ({ setEditprofile, refetch, profileData }) => {
+  const [updateProfile] = useUpdateProfileMutation();
+
+  const validationSchema = Yup.object().shape({
+    companyName: Yup.string().required("Company name is required"), // Must fill this
+    email: Yup.string().email("Invalid email").required("Email is required"),
+    phoneNumber: Yup.string().required("Phone number is required"),
+    description: Yup.string().required("Description is required"),
+    website: Yup.string(),
+    size: Yup.string().required("Company size is required"),
+    location: Yup.string().required("Location is required"),
+    linkedin: Yup.string(),
+    facebook: Yup.string(),
+  });
+
+  const handleSubmit = async (values) => {
+    try {
+      const formattedData = {
+        company_name: values.companyName,
+        industry: values.industry,
+        email: values.email,
+        phone: values.phoneNumber,
+        company_description: values.description,
+        website: values.website,
+        company_size: values.size,
+        location: values.location,
+        linkedin: values.linkedin,
+        facebook: values.facebook,
+        // These are required by backend but not in our form - set default values
+        employee_skill_category: "",
+        job: "",
+        get_interview_reminders: true,
+        get_job_alerts: true,
+        get_application_updates: true,
+        visible_profile: true,
+        twitter: values.twitter,
+      };
+
+      const response = await updateProfile(formattedData).unwrap();
+      refetch();
+      //   alert("Profile saved successfully!");
+      console.log(response);
+    } catch (error) {
+      console.log(error);
+      //   alert("Oops! Something went wrong.");
+    }
+  };
+
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[2rem]">
       <div className="flex h-auto w-full items-center gap-[1rem] bg-white">
         <div className="h-fit w-fit">
-          <img src="/images/userImage.svg" />
+          <img src={profileData?.photo} />
         </div>
         <div className="flex flex-col items-start gap-[1rem]">
           <div className="flex flex-col items-start justify-center gap-[0.25rem] self-stretch">
@@ -22,39 +71,70 @@ const EditProfile = () => {
               Upload a high-resolution logo for your company profile
             </p>
           </div>
-          <button className="flex h-auto w-[8.875rem] items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white">
+          <label className="flex h-auto w-[8.875rem] items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white">
             Choose File
-          </button>
+            <input type="file" className="hidden" />
+          </label>
         </div>
       </div>
 
       <div className="flex h-auto w-full flex-col items-start gap-[1.5rem]">
         <Formik
-          initialValues={{ identifier: "" }}
-          // validationSchema={}
+          initialValues={{
+            companyName: profileData.company_name,
+            email: profileData.email,
+            industry: profileData.industry,
+            phoneNumber: profileData.phone,
+            description: profileData.company_description,
+            website: profileData.website,
+            size: profileData.company_size,
+            location: profileData.location,
+            linkedin: profileData.linkedin,
+            facebook: profileData.facebook,
+            twitter: profileData.twitter,
+          }}
+          validationSchema={validationSchema} // 🔐 Use our rule book
+          onSubmit={handleSubmit} // 🚀 Use our delivery method
           validateOnChange={false}
           validateOnBlur={false}
-          // onSubmit={handleSubmit}
         >
-          {() => (
+          {({ errors, touched }) => (
             <Form className="flex h-auto w-full flex-col gap-[1rem]">
               <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
                 <TextInput
                   label="Company Name"
                   name="companyName"
                   type="text"
+                  error={touched.companyName && errors.companyName}
                 />
-                <TextInput label="Email" name="Email" type="text" />
+                <TextInput
+                  label="Industry"
+                  name="industry"
+                  type="text"
+                  error={touched.industry && errors.industry}
+                />
               </div>
               <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
-                <TextInput label="Email" name="email" type="email" />
-                <TextInput label="Phone Number" name="phoneNumber" type="tel" />
+                <TextInput
+                  label="Email"
+                  name="email"
+                  type="email"
+                  error={touched.email && errors.email}
+                />
+                <TextInput
+                  label="Phone Number"
+                  name="phoneNumber"
+                  type="tel"
+                  error={touched.phoneNumber && errors.phoneNumber}
+                />
               </div>
-              <TextInput
+
+              <TextArea
                 label="Company Description"
                 name="description"
                 type="text-area"
-                className="flex h-[7.25rem] flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] px-[1rem] py-[0rem]"
+                error={touched.description && errors.description}
+                className="flex h-[7.25rem] flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] px-[1rem]"
               />
               <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
                 <TextInput label="Website" name="website" type="text" />
@@ -63,21 +143,49 @@ const EditProfile = () => {
                   name="size"
                   as="select"
                   type="text"
+                  error={touched.size && errors.size}
                 >
                   <option>Select size</option>
                   <option value="21-50">21-50 employees</option>
                   <option value="50-100">50-100 employees</option>
                 </TextInput>
               </div>
-              <TextInput label="Location" name="location" type="text" />
-              <TextInput label="Linkedin" name="linkedin" type="text" />
-              <TextInput label="Facebook" name="facebook" type="text" />
+              <TextInput
+                label="Location"
+                name="location"
+                type="text"
+                error={touched.location && errors.location}
+              />
+              <TextInput
+                label="Linkedin"
+                name="linkedin"
+                type="text"
+                error={touched.linkedin && errors.linkedin}
+              />
+              <TextInput
+                label="Twitter"
+                name="twitter"
+                type="text"
+                error={touched.twitter && errors.twitter}
+              />
+              <TextInput
+                label="Facebook"
+                name="facebook"
+                type="text"
+                error={touched.facebook && errors.facebook}
+              />
 
               <div className="flex h-auto w-full items-center justify-between py-[0.5rem]">
-                <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
+                <Button
+                  type="button"
+                  onClick={() => setEditprofile(false)}
+                  className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+                >
                   Cancel
                 </Button>
-                <Button className="flex gap-[0.62rem]">Save changes</Button>
+                <Button type="submit" className="flex gap-[0.62rem]">
+                  Save changes
+                </Button>
               </div>
             </Form>
           )}

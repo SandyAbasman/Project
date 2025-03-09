@@ -3,7 +3,7 @@ import axiosBaseQuery from "../services/api";
 
 const baseURL = import.meta.env.VITE_API_BASEURL;
 
- export const employerSlice = createApi({
+export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
   tagTypes: ["employer"],
@@ -22,12 +22,11 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
         url: `/jobs/create-job/`,
         method: "POST",
         data: payload,
-        body: payload,
       }),
-      // invalidatesTags: ["User"],
+      invalidatesTags: ["jobs"],
     }),
   }),
 });
 
-export const { useGetEmployerJobsMutation, useCreateJobMutation } =
+export const { useGetEmployerJobsMutation,  } =
   employerSlice;

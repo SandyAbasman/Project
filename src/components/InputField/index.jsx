@@ -49,30 +49,32 @@ export const TextInput = ({
   );
 };
 
-// export const TextArea = (props) => {
-//   const [field, meta] = useField(props);
+export const TextArea = (props) => {
+  const [field, meta] = useField(props);
 
-//   return (
-//     <div className="relative py-1">
-//       <label
-//         className="text-[15px] font-medium"
-//         htmlFor={props.id || props.name}
-//       >
-//         {props.label}
-//       </label>
-//       <textarea
-//         className="mt-2 h-24 w-full rounded-md px-4 py-2 text-sm outline-none placeholder:text-sm"
-//         placeholder={props.placeholder}
-//         {...field}
-//       />
-//       {meta.touched || meta.error ? (
-//         <div className="text-error/70 absolute -bottom-3 text-xs">
-//           {meta.error}
-//         </div>
-//       ) : null}
-//     </div>
-//   );
-// };
+  return (
+    <div className="flex w-full flex-col gap-[0.4rem]">
+      <label
+        className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+        htmlFor={props.id || props.name}
+      >
+        {props.label}
+      </label>
+      <textarea
+        className={`${
+          meta.touched && meta.error ? "border-accent-80" : "border-neutral-80"
+        } ${` ${props.className} py-[0.7rem]`} flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[1.5px] bg-primary-100 px-[1rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none`}
+        placeholder={props.placeholder}
+        {...field}
+      />
+      {meta.touched || meta.error ? (
+        <div className="pt-1 text-xs font-normal leading-[150%] text-accent-60">
+          {meta.error}
+        </div>
+      ) : null}
+    </div>
+  );
+};
 
 // export const SubtaskInput = ({ index, arrayHelpers, ...props }) => {
 //   const [field, meta] = useField(props);
