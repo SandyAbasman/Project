@@ -40,6 +40,32 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    updateProfile: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/update-profile/${payload.text}`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["profile"],
+    }),
+
+    createJob: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/create-job/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
+    }),
+
+    uploadProfilePhoto: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/upload-profile-photo/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["profile"],
+    }),
   }),
 });
 
@@ -48,4 +74,7 @@ export const {
   useGetUserJobsMutation,
   useGetProfileQuery,
   useGetNotificationQuery,
+  useUpdateProfileMutation,
+  useCreateJobMutation,
+  useUploadProfilePhotoMutation,
 } = profileSlice;
