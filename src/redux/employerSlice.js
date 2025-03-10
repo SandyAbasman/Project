@@ -28,7 +28,7 @@ export const employerSlice = createApi({
 
     getUserJobs: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/get-jobs-all/${payload.text}/`,
+        url: `/jobs/get-jobs-all/${payload}/`,
         method: "POST",
         data: payload,
       }),
@@ -37,5 +37,4 @@ export const employerSlice = createApi({
   }),
 });
 
-export const {  useCreateJobMutation, useGetUserJobsMutation } =
-  employerSlice;
+export const { useCreateJobMutation, useGetUserJobsMutation } = employerSlice;

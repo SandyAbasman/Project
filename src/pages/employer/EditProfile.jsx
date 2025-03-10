@@ -3,13 +3,19 @@
 import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
-import { useUpdateProfileMutation } from "../../redux/profileSlice";
+import {
+  useUpdateProfileMutation,
+  useUploadProfilePhotoMutation,
+} from "../../redux/profileSlice";
 import * as Yup from "yup";
+import { useState } from "react";
 
 // Plus,
 
 const EditProfile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
+  const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
+  const [selectedFile, setSelectedFile] = useState(null);
 
   const validationSchema = Yup.object().shape({
     companyName: Yup.string().required("Company name is required"), // Must fill this
@@ -48,6 +54,13 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
       const response = await updateProfile(formattedData).unwrap();
       //   alert("Profile saved successfully!");
+
+      if (selectedFile) {
+        const formData = new FormData();
+        formData.append("photo", selectedFile);
+        await uploadProfilePhoto(formData).unwrap();
+      }
+
       console.log(response);
     } catch (error) {
       console.log(error);
@@ -59,7 +72,10 @@ const EditProfile = ({ setEditprofile, profileData }) => {
     <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[2rem]">
       <div className="flex h-auto w-full items-center gap-[1rem] bg-white">
         <div className="h-fit w-fit">
-          <img src={profileData?.photo} />
+          <img
+            className="h-[6.875rem] w-[6.8125rem] rounded-[6.25rem]"
+            src={profileData.photo}
+          />
         </div>
         <div className="flex flex-col items-start gap-[1rem]">
           <div className="flex flex-col items-start justify-center gap-[0.25rem] self-stretch">
@@ -72,8 +88,18 @@ const EditProfile = ({ setEditprofile, profileData }) => {
           </div>
           <label className="flex h-auto w-[8.875rem] items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white">
             Choose File
-            <input type="file" className="hidden" />
+            <input
+              type="file"
+              className="hidden"
+              onChange={(e) => setSelectedFile(e.target.files[0])}
+              accept="image/*"
+            />
           </label>
+          {selectedFile && (
+            <p className="text-Regular-Body-Small text-neutral-60">
+              Selected file: {selectedFile.name}
+            </p>
+          )}
         </div>
       </div>
 
@@ -133,7 +159,6 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 name="description"
                 type="text-area"
                 error={touched.description && errors.description}
-                className="flex h-[7.25rem] flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] px-[1rem]"
               />
               <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
                 <TextInput label="Website" name="website" type="text" />

@@ -11,13 +11,14 @@ import { useGetUserJobsMutation } from "../../redux/employerSlice";
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
-  const [page, setPages] = useState("1");
+  const [page] = useState(0);
+  // const [page, setPages] = useState("1");
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getUserJobsData({ text: page }).unwrap();
+        await getUserJobsData(page).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -25,10 +26,10 @@ export default function EmployerDashboard() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-  const currentPage = (page) => {
-    setPages(page);
-  };
-  console.log(currentPage);
+  // const currentPage = (page) => {
+  //   setPages(page);
+  // };
+  // console.log(currentPage);
 
   // const userJobs = [
   //   {
@@ -268,6 +269,8 @@ export default function EmployerDashboard() {
   //   },
   // ];
 
+  console.log(userJobs);
+
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
     review: "bg-[#FFF8F3] text-[#842900]",
@@ -282,7 +285,7 @@ export default function EmployerDashboard() {
 
       <>
         {isLoading ? (
-          <div className="flex h-96 w-full flex-row items-center justify-center">
+          <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center">
             <Loading />
           </div>
         ) : (
@@ -331,8 +334,9 @@ export default function EmployerDashboard() {
                   <h2 className="text-Medium-Title-Medium text-neutral-20">
                     Recent Job Posts
                   </h2>
-                  <p className="text-center text-Regular-Body-Large text-primary-40">
-                    View All
+
+                  <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
+                    <Link to={"/employer/jobs"}> View All </Link>
                   </p>
                 </div>
 
@@ -350,6 +354,8 @@ export default function EmployerDashboard() {
                       </tr>
                       {userJobs.map((person, index) => {
                         const colorStatus = statusStyles[person.status];
+                        const date = new Date(person?.created_at);
+                        const formattedDate = date.toISOString().split("T")[0];
                         return (
                           <tr
                             className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
@@ -369,9 +375,9 @@ export default function EmployerDashboard() {
                               </span>
                             </td>
                             <td className="w-1/4 text-center">
-                              {person.created_at}
+                              {formattedDate}
                             </td>
-                            <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40">
+                            <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40 hover:underline hover:opacity-80">
                               <a href="#"> View</a>
                             </td>
                           </tr>

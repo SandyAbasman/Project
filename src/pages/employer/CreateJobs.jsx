@@ -45,6 +45,7 @@ const CreateJobs = () => {
 
       const response = await createJob(formattedData).unwrap();
       console.log("Response:", response);
+
       setIsOverlay(true);
     } catch (error) {
       console.log("Submission error:", error);
@@ -170,13 +171,13 @@ const CreateJobs = () => {
               <div className="flex justify-between py-[0.5rem]">
                 <Button
                   type="button"
-                  className="border border-primary-40 bg-white text-primary-40"
+                  className="flex border border-primary-40 bg-white text-primary-40"
                 >
                   Save As Draft
                   <File className="h-[1.25rem] w-[1.25rem]" />
                 </Button>
                 {/* Submit Button - Ensure type="submit" */}
-                <Button type="submit">
+                <Button className="flex" type="submit">
                   Submit For Approval
                   <SendHorizonal className="h-[1.25rem] w-[1.25rem]" />
                 </Button>

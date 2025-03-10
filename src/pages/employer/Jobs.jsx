@@ -248,13 +248,15 @@ import { useGetUserJobsMutation } from "../../redux/employerSlice";
 // ];
 
 export default function Jobs() {
-  const [page, setPages] = useState("1");
+  const [page] = useState(0);
+
+  // const [page, setPages] = useState("0");
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getUserJobsData({ text: page }).unwrap();
+        await getUserJobsData(page).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -262,10 +264,10 @@ export default function Jobs() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-  const currentPage = (page) => {
-    setPages(page);
-  };
-  console.log(currentPage);
+  // const currentPage = (page) => {
+  //   setPages(page);
+  // };
+  // // console.log(currentPage);
 
   console.log(userJobs);
 
@@ -281,7 +283,7 @@ export default function Jobs() {
   };
 
   return userJobs?.length > 0 ? (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       {/* upper level */}
       <Upperlayout />
       <PageTitle
@@ -326,6 +328,10 @@ export default function Jobs() {
               </tr>
               {userJobs.map((person, index) => {
                 const colorStatus = statusStyles[person.status];
+
+                const date = new Date(person?.created_at);
+                const formattedDate = date.toISOString().split("T")[0];
+
                 return (
                   <tr
                     className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
@@ -348,10 +354,12 @@ export default function Jobs() {
                       </span>
                     </td>
                     <td className="w-1/3 text-nowrap pr-4 text-center">
-                      {person.created_at}
+                      {formattedDate}
                     </td>
                     <td className="w-1/3 cursor-pointer text-nowrap pr-[1rem] text-center text-success-40">
-                      <a href="#">View Candaidates</a>
+                      <a className="text-Regular-Body-Medium" href="#">
+                        View Candaidates
+                      </a>
                     </td>
                   </tr>
                 );

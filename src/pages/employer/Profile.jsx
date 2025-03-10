@@ -54,7 +54,10 @@ const ProfileData = ({ profileData }) => {
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#ECF1DF] p-[1.5rem]">
       <div className="flex items-center gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
         <div className="h-fit w-fit rounded-[6.25rem]">
-          <img src="/images/profileImage.svg" />
+          <img
+            src={profileData?.photo}
+            className="h-[6.875rem] w-[6.8125rem] rounded-[6.25rem]"
+          />
         </div>
 
         <div className="flex flex-col items-start justify-center gap-[0.25rem]">

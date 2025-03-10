@@ -47,16 +47,7 @@ const Notification = () => {
   //   ],
   // };
 
-  return notificationData?.unread_count === 0 ? (
-    <EmptyState
-      title="Notifications"
-      subTitle="You have no unread notifications"
-      img={"/images/emptyNotification.svg"}
-      description={"You have no notifications yet!"}
-      subDescription="Looks like you have not received any notification yet
-Your notifications will appear here when you do "
-    />
-  ) : (
+  return notificationData?.unread_count > 0 ? (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
@@ -66,9 +57,9 @@ Your notifications will appear here when you do "
           subTitle={`You have ${notificationData?.unread_count || "0"} unread notifications`}
         />
         {/* 
-     
+   
 
-        {/* notification card */}
+      {/* notification card */}
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
           {notificationData?.notifications.map((notification) => (
@@ -80,6 +71,15 @@ Your notifications will appear here when you do "
         </div>
       </div>
     </div>
+  ) : (
+    <EmptyState
+      title="Notifications"
+      subTitle="You have no unread notifications"
+      img={"/images/emptyNotification.svg"}
+      description={"You have no notifications yet!"}
+      subDescription="Looks like you have not received any notification yet
+Your notifications will appear here when you do "
+    />
   );
 };
 
