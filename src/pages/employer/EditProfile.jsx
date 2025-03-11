@@ -9,6 +9,7 @@ import {
 } from "../../redux/profileSlice";
 import * as Yup from "yup";
 import { useState } from "react";
+import { Upload } from "lucide-react";
 
 // Plus,
 
@@ -16,6 +17,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
   const [selectedFile, setSelectedFile] = useState(null);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const validationSchema = Yup.object().shape({
     companyName: Yup.string().required("Company name is required"), // Must fill this
@@ -60,7 +62,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         formData.append("photo", selectedFile);
         await uploadProfilePhoto(formData).unwrap();
       }
-
+      setIsSuccess(true);
       console.log(response);
     } catch (error) {
       console.log(error);
@@ -70,12 +72,20 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[2rem]">
+      {isSuccess && (
+        <div className="flex h-auto w-full justify-center text-PrimaryColor">
+          Your profile has been updated successfully!
+        </div>
+      )}
       <div className="flex h-auto w-full items-center gap-[1rem] bg-white">
-        <div className="h-fit w-fit">
+        <div className="relative h-fit w-fit">
           <img
             className="h-[6.875rem] w-[6.8125rem] rounded-[6.25rem]"
             src={profileData.photo}
           />
+          <div className="absolute left-[20%] top-[30%] cursor-pointer rounded-full bg-white/20 p-4">
+            <Upload className="text-white/60" />
+          </div>
         </div>
         <div className="flex flex-col items-start gap-[1rem]">
           <div className="flex flex-col items-start justify-center gap-[0.25rem] self-stretch">
@@ -86,7 +96,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
               Upload a high-resolution logo for your company profile
             </p>
           </div>
-          <label className="flex h-auto w-[8.875rem] items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white">
+          <label className="flex h-auto w-[8.875rem] cursor-pointer items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white hover:opacity-80">
             Choose File
             <input
               type="file"
@@ -96,7 +106,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
             />
           </label>
           {selectedFile && (
-            <p className="text-Regular-Body-Small text-neutral-60">
+            <p className="text-Regular-Body-Small text-primary-40">
               Selected file: {selectedFile.name}
             </p>
           )}
