@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employer, Jobs"],
+  tagTypes: ["employer, Jobs, Password"],
 
   endpoints: (builder) => ({
     // getEmployeeJobs: builder.mutation({
@@ -34,7 +34,20 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+
+    changeEmployerPassword: builder.mutation({
+      query: (payload) => ({
+        url: `/auth/change-password/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Password"],
+    }),
   }),
 });
 
-export const { useCreateJobMutation, useGetUserJobsMutation } = employerSlice;
+export const {
+  useCreateJobMutation,
+  useGetUserJobsMutation,
+  useChangeEmployerPasswordMutation,
+} = employerSlice;

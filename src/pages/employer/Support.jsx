@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 import {
-  CircleAlert,
-  Clock,
-  Dot,
+  // CircleAlert,
+  // Clock,
+  // Dot,
   MessageSquare,
   SendHorizonal,
 } from "lucide-react";
@@ -29,9 +29,9 @@ const Support = () => {
         </div>
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1rem]">
+          {/* <SupportCard />
           <SupportCard />
-          <SupportCard />
-          <SupportCard />
+          <SupportCard /> */}
         </div>
       </div>
 
@@ -40,56 +40,56 @@ const Support = () => {
   );
 };
 
-const SupportCard = () => {
-  return (
-    <div className="flex h-auto w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
-      <div className="flex items-start justify-between self-stretch">
-        <div className="flex w-1/2 flex-col items-start justify-center gap-[1rem]">
-          <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-            Payment not received
-          </h3>
+// const SupportCard = () => {
+//   return (
+//     <div className="flex h-auto w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
+//       <div className="flex items-start justify-between self-stretch">
+//         <div className="flex w-1/2 flex-col items-start justify-center gap-[1rem]">
+//           <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+//             Payment not received
+//           </h3>
 
-          <div className="flex h-auto w-full flex-row items-center justify-start">
-            <div className="flex h-auto flex-row items-center">
-              <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
-                <span>
-                  <MessageSquare />
-                </span>
-                <span>1</span> message
-              </p>
-              <Dot className="text-[#B3B3B3]" />
-            </div>
-            <div className="flex h-auto flex-row items-center">
-              <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
-                <span>
-                  <CircleAlert />
-                </span>
-                Billing
-              </p>
-              <Dot className="text-[#B3B3B3]" />
-            </div>
-            <div className="flex h-auto flex-row items-center">
-              <p className="flex items-center gap-[0.12rem] text-nowrap text-Regular-Body-Medium text-neutral-30">
-                <span>
-                  <Clock />
-                </span>
-                About 2 hours ago
-              </p>
-            </div>
-          </div>
-        </div>
+//           <div className="flex h-auto w-full flex-row items-center justify-start">
+//             <div className="flex h-auto flex-row items-center">
+//               <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
+//                 <span>
+//                   <MessageSquare />
+//                 </span>
+//                 <span>1</span> message
+//               </p>
+//               <Dot className="text-[#B3B3B3]" />
+//             </div>
+//             <div className="flex h-auto flex-row items-center">
+//               <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
+//                 <span>
+//                   <CircleAlert />
+//                 </span>
+//                 Billing
+//               </p>
+//               <Dot className="text-[#B3B3B3]" />
+//             </div>
+//             <div className="flex h-auto flex-row items-center">
+//               <p className="flex items-center gap-[0.12rem] text-nowrap text-Regular-Body-Medium text-neutral-30">
+//                 <span>
+//                   <Clock />
+//                 </span>
+//                 About 2 hours ago
+//               </p>
+//             </div>
+//           </div>
+//         </div>
 
-        <div className="h-fit w-fit items-start justify-end">
-          <div className="flex h-fit w-fit shrink-0 items-center justify-center rounded-[6.25rem] bg-[#FFEE97] p-[0.625rem] text-center">
-            <p className="text-Medium-Body-Small text-secondary-10">
-              In-progress
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+//         <div className="h-fit w-fit items-start justify-end">
+//           <div className="flex h-fit w-fit shrink-0 items-center justify-center rounded-[6.25rem] bg-[#FFEE97] p-[0.625rem] text-center">
+//             <p className="text-Medium-Body-Small text-secondary-10">
+//               In-progress
+//             </p>
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
 
 const CreateNewSupport = ({ setIsOverlay }) => {
   const validationSchema = Yup.object().shape({

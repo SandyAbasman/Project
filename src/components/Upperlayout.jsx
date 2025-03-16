@@ -2,8 +2,11 @@ import { Plus } from "lucide-react";
 import Button from "./Button";
 import Search from "./Search";
 import { Link } from "react-router";
+import { useGetNotificationQuery } from "../redux/profileSlice";
 
 const Upperlayout = () => {
+  const { data: notificationData } = useGetNotificationQuery();
+
   return (
     <div className="flex h-auto w-full flex-row items-start justify-between self-stretch bg-white p-[1rem]">
       {/* search bar */}
@@ -28,7 +31,7 @@ const Upperlayout = () => {
         <div className="relative h-fit w-fit cursor-pointer">
           <img src="/images/bell.svg" className="h-[1.5rem] w-[1.55563rem]" />
           <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-            0
+            {notificationData?.unread_count}
           </span>
           {/* notification count */}
         </div>

@@ -358,7 +358,7 @@ export default function Jobs() {
                     </td>
                     <td className="w-1/3 cursor-pointer text-nowrap pr-[1rem] text-center text-success-40">
                       <a className="text-Regular-Body-Medium" href="#">
-                        View Candaidates
+                        View Candidates
                       </a>
                     </td>
                   </tr>

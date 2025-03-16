@@ -29,7 +29,10 @@ function ChangePassword() {
   const otp = searchParams.get("otp");
 
   const [changePassword] = useChangePasswordMutation();
-  const [showpassword, setShowpassword] = useState(false);
+  const [showpassword, setShowpassword] = useState({
+    new_password: false,
+    confirmPassword: false,
+  });
 
   const handleSubmit = async (values, { setSubmitting }) => {
     if (!otp) {
@@ -40,7 +43,11 @@ function ChangePassword() {
     try {
       // Update payload to match the backend's expected keys:
       // { otp: "string", new_password: "stringst" }
-      await changePassword({ otp, new_password: values.password }).unwrap();
+      const response = await changePassword({
+        otp,
+        new_password: values.password,
+      }).unwrap();
+      console.log(response);
       navigate("/passwordcompleted");
     } catch (error) {
       console.error("Failed to change password", error);
@@ -73,30 +80,40 @@ function ChangePassword() {
                   <TextInput
                     label="New Password"
                     name="password"
-                    type={showpassword ? "text" : "password"}
+                    type={showpassword.password ? "text" : "password"}
                     placeholder="Create your password"
                     icon={
-                      showpassword ? (
+                      showpassword.password ? (
                         <Eye className="opacity-30" />
                       ) : (
                         <EyeOff className="opacity-30" />
                       )
                     }
-                    toggleShowpassword={() => setShowpassword(!showpassword)}
+                    toggleShowpassword={() =>
+                      setShowpassword((prev) => ({
+                        ...prev,
+                        password: !prev.password,
+                      }))
+                    }
                   />
                   <TextInput
                     label="Confirm Password"
                     name="confirmPassword"
-                    type={showpassword ? "text" : "password"}
+                    type={showpassword.confirmPassword ? "text" : "password"}
                     placeholder="Confirm your password"
                     icon={
-                      showpassword ? (
+                      showpassword.confirmPassword ? (
                         <Eye className="opacity-30" />
                       ) : (
                         <EyeOff className="opacity-30" />
                       )
                     }
-                    toggleShowpassword={() => setShowpassword(!showpassword)}
+                    toggleShowpassword={() =>
+                      setShowpassword((prev) => ({
+                        ...prev,
+                        confirmPassword: !prev.confirmPassword,
+                      }))
+                    }
                   />
 
                   <div className="flex h-auto w-full flex-col items-center justify-center bg-white">
