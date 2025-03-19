@@ -58,10 +58,47 @@ export default function Index() {
     {
       name: "Dashboard",
       link: "/employee/dashboard",
+      icon: "/images/dashboard.svg",
     },
     {
       name: "Resume",
       link: "/employee/resume",
+      icon: "/images/fileText.svg",
+    },
+    {
+      name: "Notification",
+      link: "employee/notification",
+      icon: "/images/notifications.svg",
+    },
+    {
+      name: "Manage Jobs",
+      link: "/employee/managejobs",
+      icon: "/images/targetIcon.svg",
+    },
+    {
+      name: "UWA Portfolio",
+      link: "/employee/portfolio",
+      icon: "/images/briefcase.svg",
+    },
+    {
+      name: "Payment",
+      link: "/employee/payment",
+      icon: "/images/payments.svg",
+    },
+    {
+      name: "Profile",
+      link: "/employee/profile",
+      icon: "/images/profile.svg",
+    },
+    {
+      name: "Support",
+      link: "/employee/support",
+      icon: "/images/support.svg",
+    },
+    {
+      name: "Settings",
+      link: "/employee/settings",
+      icon: "/images/settings.svg",
     },
   ];
 

@@ -18,7 +18,7 @@ import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
 import DashboardLayout from "./pages/DashboardLayout";
-import EmployeeDashboard from "./pages/employee/index";
+
 import EmployerJobs from "./pages/employer/Jobs";
 import EmployeeResume from "./pages/employee/Resume";
 import EmployerDashboard from "./pages/employer/EmployerDashboard";
@@ -30,6 +30,13 @@ import Projects from "./pages/employer/Projects";
 import Payment from "./pages/employer/Payment";
 import Support from "./pages/employer/Support";
 import CreateJobs from "./pages/employer/CreateJobs";
+import EmployeeDashboard from "./pages/employee/EmployeeDashboard.jsx";
+import EmployeeNotification from "./pages/employee/EmployeeNotification.jsx";
+import ManageJobs from "./pages/employee/ManageJobs.jsx";
+import EmployeeSettings from "./pages/employee/EmployeeSettings.jsx";
+import EmployeeSupport from "./pages/employee/EmployeeSupport.jsx";
+import EmployerProject from "./pages/employee/EmployerProject.jsx";
+import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -62,6 +69,15 @@ function App() {
         <Route path="/" element={<DashboardLayout />}>
           <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
           <Route path="/employee/resume" element={<EmployeeResume />} />
+          <Route
+            path="/employee/notification"
+            element={<EmployeeNotification />}
+          />
+          <Route path="/employee/managejobs" element={<ManageJobs />} />
+          <Route path="/employee/portfolio" element={<EmployerProject />} />
+          <Route path="/employee/profile" element={<EmployeeProfile />} />
+          <Route path="/employee/support" element={<EmployeeSupport />} />
+          <Route path="/employee/settings" element={<EmployeeSettings />} />
         </Route>
 
         {/* Employer */}

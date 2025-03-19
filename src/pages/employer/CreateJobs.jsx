@@ -194,7 +194,7 @@ const CreateJobs = () => {
 
 export default CreateJobs;
 
-const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
+ const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
   <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
     <div className="flex h-auto w-[40rem] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
       <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
