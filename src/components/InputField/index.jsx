@@ -67,11 +67,36 @@ export const TextArea = (props) => {
         placeholder={props.placeholder}
         {...field}
       />
-      {meta.touched || meta.error ? (
+      {meta.touched && meta.error ? (
         <div className="pt-1 text-xs font-normal leading-[150%] text-accent-60">
           {meta.error}
         </div>
       ) : null}
+    </div>
+  );
+};
+
+export const SelectInput = ({ label, className, children, ...props }) => {
+  const [field, meta] = useField(props);
+  console.log(meta);
+  return (
+    <div className="flex w-full flex-col gap-[0.4rem]">
+      <label
+        className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+        htmlFor={name}
+      >
+        {label}
+      </label>
+
+      <div className={`${meta.error ? "" : null} ${className} w-full`}>
+        {children}
+        <Field {...field} {...props} className="hidden" />
+        {meta.touched && meta.error ? (
+          <div className="text-[0.875rem] font-normal leading-[150%] text-accent-60">
+            {meta.error}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 };
@@ -107,38 +132,3 @@ export const TextArea = (props) => {
 //     </div>
 //   );
 // };
-
-// export const SelectInput = ({label, subLabel, className})=>(
-//   const [field, meta] = useField(props);
-
-//   <div className="flex w-full flex-col gap-[0.5rem]">
-//   <label
-//     className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
-//     htmlFor={props.id || props.name}
-//   >
-//     {label} <span className="">{subLabel}</span>
-//   </label>
-//   <div className="relative">
-//     <Field
-//       {...field}
-//       {...props}
-
-//       className={`${
-//         meta.error ? "border border-accent-80" : null
-//       } ${className || `py-[0.81rem]`} flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-primary-100 px-[1rem] outline-none placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60`}
-//     />
-//     {icon ? (
-//       <div className="absolute right-4 top-4">
-//         <img src={icon} alt="icon" />
-//       </div>
-//     ) : null}
-
-//     {meta.error ? (
-//       <div className="text-[0.875rem] font-normal leading-[150%] text-accent-60">
-//         {meta.error}
-//       </div>
-//     ) : null}
-//   </div>
-// </div>
-
-// )

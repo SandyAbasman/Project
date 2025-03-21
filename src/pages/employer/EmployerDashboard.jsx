@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import { useGetDashboardDataQuery } from "../../redux/profileSlice";
@@ -8,6 +7,7 @@ import Loading from "../../components/Loading";
 import { Link } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
+
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
@@ -26,250 +26,33 @@ export default function EmployerDashboard() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-  // const currentPage = (page) => {
-  //   setPages(page);
-  // };
-  // console.log(currentPage);
+  const DashboardCard = ({
+    bg,
+    title,
+    number,
+    percent,
+    icon,
+    numberColor,
+    percentColor,
+  }) => (
+    <div
+      className={`flex h-[8.625rem] w-[15.0625rem] flex-row items-center justify-between rounded-[0.5rem] p-[1rem] ${bg}`}
+    >
+      <div className="flex w-2/3 flex-shrink-0 flex-col gap-[0.625rem]">
+        <p className="text-Medium-Body-Medium text-primary-10">{title}</p>
+        <p className={`${numberColor} text-[1.5rem] font-bold leading-normal`}>
+          {number}
+        </p>
+        <p className="text-[0.875rem] font-normal leading-normal text-[#474545]">
+          <span className={`${percentColor}`}>{percent} </span> vs last month
+        </p>
+      </div>
 
-  // const userJobs = [
-  //   {
-  //     title: "string",
-  //     location: "string",
-  //     type: "full_time",
-  //     status: "draft",
-  //     salary_range_min: 0,
-  //     salary_range_max: 0,
-  //     description: "string",
-  //     responsibilities: "string",
-  //     requirements: "string",
-  //     qualifications: "string",
-  //     compensation: "string",
-  //     skills: "string",
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2024-03-15",
-  //     updated_at: "2025-03-06T13:21:38.920Z",
-  //     user: {
-  //       name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       employee_skill_category: "string",
-  //       job: "string",
-  //       industry: "string",
-  //       company_name: "string",
-  //       company_description: "string",
-  //       website: "string",
-  //       company_size: "string",
-  //       location: "string",
-  //       linkedin: "string",
-  //       twitter: "string",
-  //       facebook: "string",
-  //       get_interview_reminders: true,
-  //       get_job_alerts: true,
-  //       get_application_updates: true,
-  //       visible_profile: true,
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-03-06T13:21:38.921Z",
-  //       updated_at: "2025-03-06T13:21:38.921Z",
-  //       email_verified: true,
-  //       phone_verified: true,
-  //       user_class: "string",
-  //     },
-  //     applicants_count: 0,
-  //     shortlisted_count: 0,
-  //   },
-  //   {
-  //     title: "string",
-  //     location: "string",
-  //     type: "full_time",
-  //     status: "review",
-  //     salary_range_min: 0,
-  //     salary_range_max: 0,
-  //     description: "string",
-  //     responsibilities: "string",
-  //     requirements: "string",
-  //     qualifications: "string",
-  //     compensation: "string",
-  //     skills: "string",
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2024-03-15",
-  //     updated_at: "2025-03-06T13:21:38.920Z",
-  //     user: {
-  //       name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       employee_skill_category: "string",
-  //       job: "string",
-  //       industry: "string",
-  //       company_name: "string",
-  //       company_description: "string",
-  //       website: "string",
-  //       company_size: "string",
-  //       location: "string",
-  //       linkedin: "string",
-  //       twitter: "string",
-  //       facebook: "string",
-  //       get_interview_reminders: true,
-  //       get_job_alerts: true,
-  //       get_application_updates: true,
-  //       visible_profile: true,
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-03-06T13:21:38.921Z",
-  //       updated_at: "2025-03-06T13:21:38.921Z",
-  //       email_verified: true,
-  //       phone_verified: true,
-  //       user_class: "string",
-  //     },
-  //     applicants_count: 0,
-  //     shortlisted_count: 0,
-  //   },
-  //   {
-  //     title: "string",
-  //     location: "string",
-  //     type: "full_time",
-  //     status: "closed",
-  //     salary_range_min: 0,
-  //     salary_range_max: 0,
-  //     description: "string",
-  //     responsibilities: "string",
-  //     requirements: "string",
-  //     qualifications: "string",
-  //     compensation: "string",
-  //     skills: "string",
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2024-03-15",
-  //     updated_at: "2025-03-06T13:21:38.920Z",
-  //     user: {
-  //       name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       employee_skill_category: "string",
-  //       job: "string",
-  //       industry: "string",
-  //       company_name: "string",
-  //       company_description: "string",
-  //       website: "string",
-  //       company_size: "string",
-  //       location: "string",
-  //       linkedin: "string",
-  //       twitter: "string",
-  //       facebook: "string",
-  //       get_interview_reminders: true,
-  //       get_job_alerts: true,
-  //       get_application_updates: true,
-  //       visible_profile: true,
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-03-06T13:21:38.921Z",
-  //       updated_at: "2025-03-06T13:21:38.921Z",
-  //       email_verified: true,
-  //       phone_verified: true,
-  //       user_class: "string",
-  //     },
-  //     applicants_count: 0,
-  //     shortlisted_count: 0,
-  //   },
-  //   {
-  //     title: "string",
-  //     location: "string",
-  //     type: "full_time",
-  //     status: "completed",
-  //     salary_range_min: 0,
-  //     salary_range_max: 0,
-  //     description: "string",
-  //     responsibilities: "string",
-  //     requirements: "string",
-  //     qualifications: "string",
-  //     compensation: "string",
-  //     skills: "string",
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2024-03-15",
-  //     updated_at: "2025-03-06T13:21:38.920Z",
-  //     user: {
-  //       name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       employee_skill_category: "string",
-  //       job: "string",
-  //       industry: "string",
-  //       company_name: "string",
-  //       company_description: "string",
-  //       website: "string",
-  //       company_size: "string",
-  //       location: "string",
-  //       linkedin: "string",
-  //       twitter: "string",
-  //       facebook: "string",
-  //       get_interview_reminders: true,
-  //       get_job_alerts: true,
-  //       get_application_updates: true,
-  //       visible_profile: true,
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-03-06T13:21:38.921Z",
-  //       updated_at: "2025-03-06T13:21:38.921Z",
-  //       email_verified: true,
-  //       phone_verified: true,
-  //       user_class: "string",
-  //     },
-  //     applicants_count: 0,
-  //     shortlisted_count: 0,
-  //   },
-  //   {
-  //     title: "string",
-  //     location: "string",
-  //     type: "full_time",
-  //     status: "active",
-  //     salary_range_min: 0,
-  //     salary_range_max: 0,
-  //     description: "string",
-  //     responsibilities: "string",
-  //     requirements: "string",
-  //     qualifications: "string",
-  //     compensation: "string",
-  //     skills: "string",
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2024-03-15",
-  //     updated_at: "2025-03-06T13:21:38.920Z",
-  //     user: {
-  //       name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       employee_skill_category: "string",
-  //       job: "string",
-  //       industry: "string",
-  //       company_name: "string",
-  //       company_description: "string",
-  //       website: "string",
-  //       company_size: "string",
-  //       location: "string",
-  //       linkedin: "string",
-  //       twitter: "string",
-  //       facebook: "string",
-  //       get_interview_reminders: true,
-  //       get_job_alerts: true,
-  //       get_application_updates: true,
-  //       visible_profile: true,
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-03-06T13:21:38.921Z",
-  //       updated_at: "2025-03-06T13:21:38.921Z",
-  //       email_verified: true,
-  //       phone_verified: true,
-  //       user_class: "string",
-  //     },
-  //     applicants_count: 0,
-  //     shortlisted_count: 0,
-  //   },
-  // ];
-
-  console.log(userJobs);
+      <div className="flex items-start justify-center">
+        <img src={icon} alt={`${title} icon`} />
+      </div>
+    </div>
+  );
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
@@ -280,7 +63,7 @@ export default function EmployerDashboard() {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="relative flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
       <>
@@ -352,7 +135,7 @@ export default function EmployerDashboard() {
                         <th className="w-1/4 text-center">Date posted</th>
                         <th className="w-1/4 pr-[2rem] text-right">Action</th>
                       </tr>
-                      {userJobs.map((person, index) => {
+                      {userJobs.slice(0, 6).map((person, index) => {
                         const colorStatus = statusStyles[person.status];
                         const date = new Date(person?.created_at);
                         const formattedDate = date.toISOString().split("T")[0];
@@ -383,11 +166,13 @@ export default function EmployerDashboard() {
                           </tr>
                         );
                       })}
-                    </tbody>
-                  </table>
+                      </tbody>
+         
+                    </table>
+                                
                 </div>
               </div>
-            ) : (
+            ) : userJobs?.length < 0 ? (
               <EmptyState
                 img={"/images/emptyJob.svg"}
                 description={"Your Job List Is Empty"}
@@ -402,6 +187,10 @@ Click on the ‘Create New Job’ button below to create your first job
                   </Button>
                 </Link>
               </EmptyState>
+            ) : (
+              <div className="absolute -bottom-full left-1/2">
+                <Loading />
+              </div>
             )}
           </>
         )}
@@ -409,31 +198,3 @@ Click on the ‘Create New Job’ button below to create your first job
     </div>
   );
 }
-
-const DashboardCard = ({
-  bg,
-  title,
-  number,
-  percent,
-  icon,
-  numberColor,
-  percentColor,
-}) => (
-  <div
-    className={`flex h-[8.625rem] w-[15.0625rem] flex-row items-center justify-between rounded-[0.5rem] p-[1rem] ${bg}`}
-  >
-    <div className="flex w-2/3 flex-shrink-0 flex-col gap-[0.625rem]">
-      <p className="text-Medium-Body-Medium text-primary-10">{title}</p>
-      <p className={`${numberColor} text-[1.5rem] font-bold leading-normal`}>
-        {number}
-      </p>
-      <p className="text-[0.875rem] font-normal leading-normal text-[#474545]">
-        <span className={`${percentColor}`}>{percent} </span> vs last month
-      </p>
-    </div>
-
-    <div className="flex items-start justify-center">
-      <img src={icon} alt={`${title} icon`} />
-    </div>
-  </div>
-);

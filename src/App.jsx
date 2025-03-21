@@ -91,6 +91,7 @@ function App() {
           <Route path="/employer/profile" element={<Profile />} />
           <Route path="/employer/support" element={<Support />} />
           <Route path="/employer/settings" element={<Settings />} />
+          <Route path="/employer/job_candidates/:Id" element={<Settings />} />
         </Route>
       </Route>,
     ),

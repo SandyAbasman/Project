@@ -1,18 +1,20 @@
-/* eslint-disable react/prop-types */
-/* eslint-disable react/prop-types */
 import { File, SendHorizonal } from "lucide-react";
+import { useNavigate } from "react-router";
 import Button from "../../components/Button";
-import { TextArea, TextInput } from "../../components/InputField";
+import { SelectInput, TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import { useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
 import { useCreateJobMutation } from "../../redux/employerSlice";
+import { Select } from "antd";
+import { jobsSkill } from "../../utils/constant";
 
 const CreateJobs = () => {
+  const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
-  const [createJob] = useCreateJobMutation();
+  const [createJob, { isLoading }] = useCreateJobMutation();
 
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Job title is required"),
@@ -28,25 +30,89 @@ const CreateJobs = () => {
     responsibilities: Yup.string().required("Required"),
     requirements: Yup.string().required("Required"),
     qualifications: Yup.string().required("Required"),
-    skills: Yup.string().required("Skills are needed"),
+    skills: Yup.array()
+      .of(Yup.string().required("Skills are needed"))
+      .min(1, "At least one skill is required"),
     compensation: Yup.string(),
   });
 
+  const requiredSkills = jobsSkill.map((item) => ({
+    label: item,
+    value: item.toLowerCase(), // or any transformation you need
+  }));
+
+  const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
+    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
+      <div className="flex h-auto w-[40rem] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
+        <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
+          <img src="/images/warning-circle.svg" />
+          <h2 className="text-center text-Medium-Headline-Medium text-primary-10">
+            Important Notice Before Posting Your Job
+          </h2>
+        </div>
+
+        <div className="flex h-auto w-full flex-col items-center justify-start gap-[2rem]">
+          <div className="text- flex h-auto w-full flex-col gap-[1.5rem] self-stretch">
+            <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-accent-95 p-[1rem]">
+              <p className="text-Regular-Title-Medium text-accent-20">
+                Once a job is posted, you cannot edit or modify it. Ensure all
+                details are correct before submission.
+              </p>
+            </div>
+            <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-secondary-95 p-[1rem]">
+              <p className="text-Regular-Title-Medium text-secondary-20">
+                Payment is required before your job goes live. Your funded
+                account will be used to pay employees after they complete their
+                tasks.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex h-auto w-full flex-col gap-[1rem]">
+            <Button type="submit">Proceed to Payment</Button>
+            <Button
+              onClick={() => setIsOverlay(false)}
+              className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+            >
+              Go Back & Edit Job Details
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
   const handleSubmit = async (values) => {
+    try {
+      // const formattedData = {
+      //   ...values,
+      //   salary_range_min: Number(values.salary_range_min),
+      //   salary_range_max: Number(values.salary_range_max),
+      //   status: "draft",
+      // };
+
+      console.log(values);
+
+      // const response = await createJob(formattedData).unwrap();
+      // console.log("Response:", response);
+      //
+      // setIsOverlay(true);
+    } catch (error) {
+      console.log("Submission error:", error);
+    }
+  };
+
+  const handleSubmitDraft = async (values) => {
     try {
       const formattedData = {
         ...values,
         salary_range_min: Number(values.salary_range_min),
         salary_range_max: Number(values.salary_range_max),
         status: "draft",
+        skills: values.skills.join(", "),
       };
 
-      console.log(values);
-
-      const response = await createJob(formattedData).unwrap();
-      console.log("Response:", response);
-
-      setIsOverlay(true);
+      await createJob(formattedData).unwrap();
+      navigate("/employer/dashboard");
     } catch (error) {
       console.log("Submission error:", error);
     }
@@ -70,7 +136,7 @@ const CreateJobs = () => {
             requirements: "",
             qualifications: "",
             compensation: "",
-            skills: "",
+            skills: [],
           }}
           validationSchema={validationSchema}
           onSubmit={(values) => {
@@ -78,54 +144,43 @@ const CreateJobs = () => {
             handleSubmit(values);
           }}
         >
-          {({ errors, touched }) => (
+          {({ errors, touched, setFieldValue, values }) => (
             <Form className="flex h-auto w-full flex-col gap-[1rem]">
               {/* Job Title */}
-              <TextInput
-                label="Job Title"
-                name="title"
-                error={touched.title && errors.title}
-              />
+
+              <TextInput label="Job Title" name="title" type="text" />
 
               {/* Job Description */}
-              <TextArea
-                label="Job Description"
-                name="description"
-                error={touched.description && errors.description}
-              />
+              <TextArea label="Job Description" name="description" />
 
               {/* Responsibilities */}
-              <TextArea
-                label="Responsibilities"
-                name="responsibilities"
-                error={touched.responsibilities && errors.responsibilities}
-              />
+              <TextArea label="Responsibilities" name="responsibilities" />
 
               {/* Skills */}
-              <TextInput
-                label="Required Skills"
-                name="skills"
-                error={touched.skills && errors.skills}
-              />
+              <SelectInput name="skills" label="Required Skillls">
+                <Select
+                  className="h-12"
+                  mode="multiple"
+                  allowClear
+                  style={{
+                    width: "100%",
+                  }}
+                  placeholder="Please select"
+                  // onChange={handleChange}
+                  onChange={(selectedOption) => {
+                    setFieldValue("skills", selectedOption);
+                    console.log(values);
+                  }}
+                  options={requiredSkills}
+                />
+              </SelectInput>
 
               {/* Qualifications */}
-              <TextInput
-                label="Qualifications"
-                name="qualifications"
-                error={touched.qualifications && errors.qualifications}
-              />
+              <TextInput label="Qualifications" name="qualifications" />
 
               {/* Compensation */}
-              <TextInput
-                label="Compensation"
-                name="compensation"
-                error={touched.compensation && errors.compensation}
-              />
-              <TextInput
-                label="Requirements"
-                name="requirements"
-                error={touched.requirements && errors.requirements}
-              />
+              <TextInput label="Compensation" name="compensation" />
+              <TextInput label="Requirements" name="requirements" />
 
               {/* Location and Job Type */}
               <div className="flex gap-[2rem]">
@@ -144,7 +199,7 @@ const CreateJobs = () => {
                   label="Job Type"
                   name="type"
                   as="select"
-                  error={touched.type && errors.type}
+                  // error={touched.type && errors.type}
                 >
                   <option value="full_time">Full time</option>
                   <option value="part_time">Part time</option>
@@ -158,22 +213,23 @@ const CreateJobs = () => {
                   label="Minimum Salary"
                   name="salary_range_min"
                   type="number"
-                  error={touched.salary_range_min && errors.salary_range_min}
+                  // error={touched.salary_range_min && errors.salary_range_min}
                 />
                 <TextInput
                   label="Maximum Salary"
                   name="salary_range_max"
                   type="number"
-                  error={touched.salary_range_max && errors.salary_range_max}
+                  // error={touched.salary_range_max && errors.salary_range_max}
                 />
               </div>
 
               <div className="flex justify-between py-[0.5rem]">
                 <Button
                   type="button"
+                  onClick={() => handleSubmitDraft(values)}
                   className="flex border border-primary-40 bg-white text-primary-40"
                 >
-                  Save As Draft
+                  {isLoading ? "..." : "Save As Draft"}
                   <File className="h-[1.25rem] w-[1.25rem]" />
                 </Button>
                 {/* Submit Button - Ensure type="submit" */}
@@ -193,43 +249,3 @@ const CreateJobs = () => {
 };
 
 export default CreateJobs;
-
- const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-  <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
-    <div className="flex h-auto w-[40rem] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
-      <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
-        <img src="/images/warning-circle.svg" />
-        <h2 className="text-center text-Medium-Headline-Medium text-primary-10">
-          Important Notice Before Posting Your Job
-        </h2>
-      </div>
-
-      <div className="flex h-auto w-full flex-col items-center justify-start gap-[2rem]">
-        <div className="text- flex h-auto w-full flex-col gap-[1.5rem] self-stretch">
-          <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-accent-95 p-[1rem]">
-            <p className="text-Regular-Title-Medium text-accent-20">
-              Once a job is posted, you cannot edit or modify it. Ensure all
-              details are correct before submission.
-            </p>
-          </div>
-          <div className="h-[7.1875rem] items-center justify-center gap-[0.625rem] self-stretch rounded-[1rem] bg-secondary-95 p-[1rem]">
-            <p className="text-Regular-Title-Medium text-secondary-20">
-              Payment is required before your job goes live. Your funded account
-              will be used to pay employees after they complete their tasks.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex h-auto w-full flex-col gap-[1rem]">
-          <Button type="submit">Proceed to Payment</Button>
-          <Button
-            onClick={() => setIsOverlay(false)}
-            className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
-          >
-            Go Back & Edit Job Details
-          </Button>
-        </div>
-      </div>
-    </div>
-  </div>
-);
