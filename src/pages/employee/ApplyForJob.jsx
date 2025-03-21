@@ -83,7 +83,11 @@ const ApplyForJob = ({ setIsApplyForJob }) => {
                         <option value="location2">Location 2</option>
                       </TextInput>
 
-                      <TextInput label="willing" name="#" as="select">
+                      <TextInput
+                        label="willing to relocate"
+                        name="#"
+                        as="select"
+                      >
                         <option value="Yes">Yes</option>
                         <option value="No">NO</option>
                       </TextInput>
