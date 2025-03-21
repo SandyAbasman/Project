@@ -131,7 +131,9 @@ const NoProject = () => {
           <h2 className="text-center text-Semi-bold-Title-Large text-primary-10">
             No projects
           </h2>
-          <p>Keep track of your ideas and unfinished work</p>
+          <p className="text-Medium-Body-Large text-neutral-40">
+            Keep track of your ideas and unfinished work
+          </p>
         </div>
         <Button className="flex">
           Create Projects

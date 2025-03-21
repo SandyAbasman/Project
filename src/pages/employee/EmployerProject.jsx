@@ -74,7 +74,7 @@ const EmployerProject = () => {
 
         {/* Drafts*/}
         <TabPanel>
-          < NoProject />
+          <NoProject />
         </TabPanel>
       </Tabs>
     </div>
@@ -201,7 +201,7 @@ const CreateProject = ({ setIsCreate }) => {
               label="Project Image"
               name="image"
               error={touched.image && errors.image}
-              className={"h-[10rem]"}
+              className={"h-[10rem] border-dashed"}
             />
 
             <div className="flex items-center justify-end gap-[1.5rem]">

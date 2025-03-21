@@ -129,8 +129,8 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             facebook: profileData.facebook,
             twitter: profileData.twitter,
           }}
-          validationSchema={validationSchema} // 🔐 Use our rule book
-          onSubmit={handleSubmit} // 🚀 Use our delivery method
+          validationSchema={validationSchema}
+          onSubmit={handleSubmit}
           validateOnChange={false}
           validateOnBlur={false}
         >
