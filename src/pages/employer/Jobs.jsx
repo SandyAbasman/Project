@@ -1,256 +1,19 @@
-/* eslint-disable react/prop-types */
 import { Plus } from "lucide-react";
 import Button from "../../components/Button";
-
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import EmptyState from "../../components/EmptyState";
 import { useState, useEffect } from "react";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
-
-// const userJobs = [
-//   {
-//     title: "string",
-//     location: "string",
-//     type: "full_time",
-//     status: "draft",
-//     salary_range_min: 0,
-//     salary_range_max: 0,
-//     description: "string",
-//     responsibilities: "string",
-//     requirements: "string",
-//     qualifications: "string",
-//     compensation: "string",
-//     skills: "string",
-//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//     reference: "string",
-//     created_at: "2024-03-15",
-//     updated_at: "2025-03-06T13:21:38.920Z",
-//     user: {
-//       name: "string",
-//       email: "user@example.com",
-//       phone: "string",
-//       employee_skill_category: "string",
-//       job: "string",
-//       industry: "string",
-//       company_name: "string",
-//       company_description: "string",
-//       website: "string",
-//       company_size: "string",
-//       location: "string",
-//       linkedin: "string",
-//       twitter: "string",
-//       facebook: "string",
-//       get_interview_reminders: true,
-//       get_job_alerts: true,
-//       get_application_updates: true,
-//       visible_profile: true,
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-03-06T13:21:38.921Z",
-//       updated_at: "2025-03-06T13:21:38.921Z",
-//       email_verified: true,
-//       phone_verified: true,
-//       user_class: "string",
-//     },
-//     applicants_count: 0,
-//     shortlisted_count: 0,
-//   },
-//   {
-//     title: "string",
-//     location: "string",
-//     type: "full_time",
-//     status: "review",
-//     salary_range_min: 0,
-//     salary_range_max: 0,
-//     description: "string",
-//     responsibilities: "string",
-//     requirements: "string",
-//     qualifications: "string",
-//     compensation: "string",
-//     skills: "string",
-//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//     reference: "string",
-//     created_at: "2024-03-15",
-//     updated_at: "2025-03-06T13:21:38.920Z",
-//     user: {
-//       name: "string",
-//       email: "user@example.com",
-//       phone: "string",
-//       employee_skill_category: "string",
-//       job: "string",
-//       industry: "string",
-//       company_name: "string",
-//       company_description: "string",
-//       website: "string",
-//       company_size: "string",
-//       location: "string",
-//       linkedin: "string",
-//       twitter: "string",
-//       facebook: "string",
-//       get_interview_reminders: true,
-//       get_job_alerts: true,
-//       get_application_updates: true,
-//       visible_profile: true,
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-03-06T13:21:38.921Z",
-//       updated_at: "2025-03-06T13:21:38.921Z",
-//       email_verified: true,
-//       phone_verified: true,
-//       user_class: "string",
-//     },
-//     applicants_count: 0,
-//     shortlisted_count: 0,
-//   },
-//   {
-//     title: "string",
-//     location: "string",
-//     type: "full_time",
-//     status: "closed",
-//     salary_range_min: 0,
-//     salary_range_max: 0,
-//     description: "string",
-//     responsibilities: "string",
-//     requirements: "string",
-//     qualifications: "string",
-//     compensation: "string",
-//     skills: "string",
-//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//     reference: "string",
-//     created_at: "2024-03-15",
-//     updated_at: "2025-03-06T13:21:38.920Z",
-//     user: {
-//       name: "string",
-//       email: "user@example.com",
-//       phone: "string",
-//       employee_skill_category: "string",
-//       job: "string",
-//       industry: "string",
-//       company_name: "string",
-//       company_description: "string",
-//       website: "string",
-//       company_size: "string",
-//       location: "string",
-//       linkedin: "string",
-//       twitter: "string",
-//       facebook: "string",
-//       get_interview_reminders: true,
-//       get_job_alerts: true,
-//       get_application_updates: true,
-//       visible_profile: true,
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-03-06T13:21:38.921Z",
-//       updated_at: "2025-03-06T13:21:38.921Z",
-//       email_verified: true,
-//       phone_verified: true,
-//       user_class: "string",
-//     },
-//     applicants_count: 0,
-//     shortlisted_count: 0,
-//   },
-//   {
-//     title: "string",
-//     location: "string",
-//     type: "full_time",
-//     status: "completed",
-//     salary_range_min: 0,
-//     salary_range_max: 0,
-//     description: "string",
-//     responsibilities: "string",
-//     requirements: "string",
-//     qualifications: "string",
-//     compensation: "string",
-//     skills: "string",
-//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//     reference: "string",
-//     created_at: "2024-03-15",
-//     updated_at: "2025-03-06T13:21:38.920Z",
-//     user: {
-//       name: "string",
-//       email: "user@example.com",
-//       phone: "string",
-//       employee_skill_category: "string",
-//       job: "string",
-//       industry: "string",
-//       company_name: "string",
-//       company_description: "string",
-//       website: "string",
-//       company_size: "string",
-//       location: "string",
-//       linkedin: "string",
-//       twitter: "string",
-//       facebook: "string",
-//       get_interview_reminders: true,
-//       get_job_alerts: true,
-//       get_application_updates: true,
-//       visible_profile: true,
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-03-06T13:21:38.921Z",
-//       updated_at: "2025-03-06T13:21:38.921Z",
-//       email_verified: true,
-//       phone_verified: true,
-//       user_class: "string",
-//     },
-//     applicants_count: 0,
-//     shortlisted_count: 0,
-//   },
-//   {
-//     title: "string",
-//     location: "string",
-//     type: "full_time",
-//     status: "active",
-//     salary_range_min: 0,
-//     salary_range_max: 0,
-//     description: "string",
-//     responsibilities: "string",
-//     requirements: "string",
-//     qualifications: "string",
-//     compensation: "string",
-//     skills: "string",
-//     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//     reference: "string",
-//     created_at: "2024-03-15",
-//     updated_at: "2025-03-06T13:21:38.920Z",
-//     user: {
-//       name: "string",
-//       email: "user@example.com",
-//       phone: "string",
-//       employee_skill_category: "string",
-//       job: "string",
-//       industry: "string",
-//       company_name: "string",
-//       company_description: "string",
-//       website: "string",
-//       company_size: "string",
-//       location: "string",
-//       linkedin: "string",
-//       twitter: "string",
-//       facebook: "string",
-//       get_interview_reminders: true,
-//       get_job_alerts: true,
-//       get_application_updates: true,
-//       visible_profile: true,
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-03-06T13:21:38.921Z",
-//       updated_at: "2025-03-06T13:21:38.921Z",
-//       email_verified: true,
-//       phone_verified: true,
-//       user_class: "string",
-//     },
-//     applicants_count: 0,
-//     shortlisted_count: 0,
-//   },
-// ];
+import Loading from "../../components/Loading";
+import { Table } from "antd";
+import { NavLink } from "react-router";
 
 export default function Jobs() {
   const [page] = useState(0);
 
-  // const [page, setPages] = useState("0");
+  const [currentPage, setCurrentPage] = useState(1);
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 
   useEffect(() => {
@@ -264,16 +27,6 @@ export default function Jobs() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-  // const currentPage = (page) => {
-  //   setPages(page);
-  // };
-  // // console.log(currentPage);
-
-  console.log(userJobs);
-
-  // const response =  userJobs({ text: page }).unwrap();
-  // console.log("Response:", response);
-
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
     review: "bg-[#FFF8F3] text-[#842900]",
@@ -281,6 +34,81 @@ export default function Jobs() {
     closed: "bg-[#FBFBFB] text-[#484848]",
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
+
+  const Jobtablecolumns = [
+    {
+      title: "Job Title",
+      dataIndex: "title",
+      className: "text-gray-700",
+    },
+    {
+      title: "Applicant",
+      dataIndex: "applicants_count",
+      className: "text-gray-700",
+    },
+    {
+      title: "Shortlisted",
+      dataIndex: "shortlisted_count",
+      className: "text-gray-700",
+    },
+    {
+      title: "Status",
+      dataIndex: "status",
+      render: (_, record) => {
+        const colorStatus = statusStyles[record.status];
+
+        return (
+          <span
+            className={`rounded-[6.25rem] ${colorStatus} px-[1rem] py-[0.625rem] text-[0.875rem] font-semibold`}
+          >
+            {" "}
+            {record.status}
+          </span>
+        );
+      },
+    },
+    {
+      title: "Date Posted",
+      dataIndex: "created_at",
+      render: (_, record) => {
+        const date = new Date(record?.created_at);
+        const formattedDate = date.toISOString().split("T")[0];
+        return (
+          <span className="w-1/3 text-nowrap pr-4 text-center">
+            {" "}
+            {formattedDate}
+          </span>
+        );
+      },
+    },
+
+    {
+      title: "Action",
+      render: (_, record) => (
+        <NavLink
+          to={`/employer/job_candidates/${record.id}`}
+          className="underline"
+        >
+          {" "}
+          View Candidates
+        </NavLink>
+      ),
+    },
+  ];
+
+  const tablecolumns = Jobtablecolumns.map((item) => ({
+    title: item.title,
+    dataIndex: item.dataIndex,
+    render: item.render,
+  }));
+  console.log(tablecolumns);
+  // const currentPage = (page) => {
+  //   setPages(page);
+  // };
+  // // console.log(currentPage);
+
+  // const response =  userJobs({ text: page }).unwrap();
+  // console.log("Response:", response);
 
   return userJobs?.length > 0 ? (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
@@ -314,7 +142,26 @@ export default function Jobs() {
         </div> */}
 
         <div className="w-full border-gray-200">
-          <table className="h-auto w-full">
+          <Table
+            className="h-auto w-full"
+            columns={tablecolumns}
+            dataSource={userJobs}
+            expandable={{
+              align: "center",
+              className: "w-60",
+            }}
+            pagination={{
+              align: "center",
+              current: currentPage,
+              pageSize: 4,
+              responsive: true,
+              total: userJobs?.length,
+              onChange: (page) => {
+                setCurrentPage(page);
+              },
+            }}
+          />
+          {/* <table className="h-auto w-full">
             <tbody>
               <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
                 <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
@@ -365,11 +212,11 @@ export default function Jobs() {
                 );
               })}
             </tbody>
-          </table>
+          </table> */}
         </div>
       </div>
     </div>
-  ) : (
+  ) : userJobs?.length < 0 ? (
     <>
       <Upperlayout />
       <EmptyState
@@ -391,5 +238,7 @@ Click on the ‘Create New Job’ button below to create your first job
         </Link>
       </EmptyState>
     </>
+  ) : (
+    <Loading />
   );
 }

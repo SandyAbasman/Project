@@ -7,7 +7,11 @@ export default function Profile() {
     <div className="flex w-full flex-row items-center justify-start gap-[0.75rem] self-start text-white">
       <div className="h-auto w-fit">
         <img
-          src={profileData?.photo}
+          src={
+            profileData?.photo
+              ? profileData?.photo
+              : "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
+          }
           className="h-[2.75rem] w-[2.75rem] rounded-[2.26381rem]"
         />
       </div>

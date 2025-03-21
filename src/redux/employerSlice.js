@@ -35,6 +35,16 @@ export const employerSlice = createApi({
       invalidatesTags: ["Jobs"],
     }),
 
+    ///get api
+    getJobCandidate: builder.query({
+      query: (payload) => ({
+        url: `/jobs/candidate/${payload.id}/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+
+
     changeEmployerPassword: builder.mutation({
       query: (payload) => ({
         url: `/auth/change-password/`,
