@@ -4,10 +4,9 @@ import { useGetDashboardDataQuery } from "../../redux/profileSlice";
 import EmptyState from "../../components/EmptyState";
 import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
-
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
@@ -62,139 +61,128 @@ export default function EmployerDashboard() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
-  return (
+  return isLoading ? (
+    <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
+      <Loading />
+    </div>
+  ) : (
     <div className="relative flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
+      <div className="flex w-full flex-row items-center justify-between gap-[0.5rem] self-stretch">
+        <DashboardCard
+          bg="bg-[#DDE7C7]"
+          title="Total Applicants"
+          number={dashboardData?.applicants}
+          percent={dashboardData?.applicants_change}
+          icon="/images/userIcon.svg"
+          numberColor="text-[#466804]"
+          percentColor="text-[#007128]"
+        />
+        <DashboardCard
+          bg="bg-[#D7E6E6]"
+          title="Profile Views"
+          number={dashboardData?.profile_views}
+          percent={dashboardData?.profile_views_change}
+          icon="/images/eyeIcon.svg"
+          numberColor="text-[#3B6768]"
+          percentColor="text-[#007128]"
+        />
+        <DashboardCard
+          bg="bg-[#FFD8B9]"
+          title="Jobs Posted"
+          number={dashboardData?.jobs_posted}
+          percent={dashboardData?.profile_views_change}
+          icon="/images/fileIcon.svg"
+          numberColor="text-[#CA5200]"
+          percentColor="text-[#007128]"
+        />
+        <DashboardCard
+          bg="bg-[#C6ECCF]"
+          title="Shortlisted"
+          number={dashboardData?.shortlisted}
+          percent={dashboardData?.shortlisted_change}
+          icon="/images/user-plus.svg"
+          numberColor="text-[#008C3C]"
+          percentColor="text-[#E52A25]"
+        />
+      </div>
+      {userJobs?.length > 0 && (
+        <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
+          <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
+            <h2 className="text-Medium-Title-Medium text-neutral-20">
+              Recent Job Posts
+            </h2>
 
-      <>
-        {isLoading ? (
-          <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center">
-            <Loading />
+            <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
+              <Link to={"/employer/jobs"}> View All </Link>
+            </p>
           </div>
-        ) : (
-          <>
-            <div className="flex w-full flex-row items-center justify-between gap-[0.5rem] self-stretch">
-              <DashboardCard
-                bg="bg-[#DDE7C7]"
-                title="Total Applicants"
-                number={dashboardData?.applicants}
-                percent={dashboardData?.applicants_change}
-                icon="/images/userIcon.svg"
-                numberColor="text-[#466804]"
-                percentColor="text-[#007128]"
-              />
-              <DashboardCard
-                bg="bg-[#D7E6E6]"
-                title="Profile Views"
-                number={dashboardData?.profile_views}
-                percent={dashboardData?.profile_views_change}
-                icon="/images/eyeIcon.svg"
-                numberColor="text-[#3B6768]"
-                percentColor="text-[#007128]"
-              />
-              <DashboardCard
-                bg="bg-[#FFD8B9]"
-                title="Jobs Posted"
-                number={dashboardData?.jobs_posted}
-                percent={dashboardData?.profile_views_change}
-                icon="/images/fileIcon.svg"
-                numberColor="text-[#CA5200]"
-                percentColor="text-[#007128]"
-              />
-              <DashboardCard
-                bg="bg-[#C6ECCF]"
-                title="Shortlisted"
-                number={dashboardData?.shortlisted}
-                percent={dashboardData?.shortlisted_change}
-                icon="/images/user-plus.svg"
-                numberColor="text-[#008C3C]"
-                percentColor="text-[#E52A25]"
-              />
-            </div>
-            {userJobs?.length > 0 ? (
-              <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
-                <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
-                  <h2 className="text-Medium-Title-Medium text-neutral-20">
-                    Recent Job Posts
-                  </h2>
 
-                  <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
-                    <Link to={"/employer/jobs"}> View All </Link>
-                  </p>
-                </div>
+          <div className="w-full border-gray-200">
+            <table className="h-auto w-full">
+              <tbody>
+                <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
+                  <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                    Job Title
+                  </th>
+                  <th className="w-1/4 text-center">Applicant</th>
+                  <th className="w-1/4 text-center">Status</th>
+                  <th className="w-1/4 text-center">Date posted</th>
+                  <th className="w-1/4 pr-[2rem] text-right">Action</th>
+                </tr>
+                {userJobs.slice(0, 6).map((person, index) => {
+                  const colorStatus = statusStyles[person.status];
+                  const date = new Date(person?.created_at);
+                  const formattedDate = date.toISOString().split("T")[0];
+                  return (
+                    <tr
+                      className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
+                      key={index}
+                    >
+                      <td className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                        {person.title}
+                      </td>
+                      <td className="w-1/4 text-center">
+                        {person.applicants_count}
+                      </td>
+                      <td className="w-1/4 text-center">
+                        <span
+                          className={`rounded-[6.25rem] px-[1rem] py-[0.625rem] text-[0.875rem] ${colorStatus} font-semibold`}
+                        >
+                          {person.status}
+                        </span>
+                      </td>
+                      <td className="w-1/4 text-center">{formattedDate}</td>
+                      <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40 hover:underline hover:opacity-80">
+                        <NavLink to={`/employer/job_candidates/${person.id}`}>
+                          View
+                        </NavLink>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
-                <div className="w-full border-gray-200">
-                  <table className="h-auto w-full">
-                    <tbody>
-                      <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
-                        <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
-                          Job Title
-                        </th>
-                        <th className="w-1/4 text-center">Applicant</th>
-                        <th className="w-1/4 text-center">Status</th>
-                        <th className="w-1/4 text-center">Date posted</th>
-                        <th className="w-1/4 pr-[2rem] text-right">Action</th>
-                      </tr>
-                      {userJobs.slice(0, 6).map((person, index) => {
-                        const colorStatus = statusStyles[person.status];
-                        const date = new Date(person?.created_at);
-                        const formattedDate = date.toISOString().split("T")[0];
-                        return (
-                          <tr
-                            className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
-                            key={index}
-                          >
-                            <td className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
-                              {person.title}
-                            </td>
-                            <td className="w-1/4 text-center">
-                              {person.applicants_count}
-                            </td>
-                            <td className="w-1/4 text-center">
-                              <span
-                                className={`rounded-[6.25rem] px-[1rem] py-[0.625rem] text-[0.875rem] ${colorStatus} font-semibold`}
-                              >
-                                {person.status}
-                              </span>
-                            </td>
-                            <td className="w-1/4 text-center">
-                              {formattedDate}
-                            </td>
-                            <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40 hover:underline hover:opacity-80">
-                              <a href="#"> View</a>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                      </tbody>
-         
-                    </table>
-                                
-                </div>
-              </div>
-            ) : userJobs?.length < 0 ? (
-              <EmptyState
-                img={"/images/emptyJob.svg"}
-                description={"Your Job List Is Empty"}
-                subDescription={`Looks like you have not created a job yet. 
+      {userJobs?.length === 0 && (
+        <EmptyState
+          img={"/images/emptyJob.svg"}
+          description={"Your Job List Is Empty"}
+          subDescription={`Looks like you have not created a job yet. 
 Click on the ‘Create New Job’ button below to create your first job 
 .`}
-              >
-                <Link to={"/employer/createjobs"}>
-                  <Button className="flex">
-                    <Plus />
-                    Create New Jobs
-                  </Button>
-                </Link>
-              </EmptyState>
-            ) : (
-              <div className="absolute -bottom-full left-1/2">
-                <Loading />
-              </div>
-            )}
-          </>
-        )}
-      </>
+        >
+          <Link to={"/employer/createjobs"}>
+            <Button className="flex">
+              <Plus />
+              Create New Jobs
+            </Button>
+          </Link>
+        </EmptyState>
+      )}
     </div>
   );
 }

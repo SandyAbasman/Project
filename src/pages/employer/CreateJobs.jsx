@@ -229,7 +229,7 @@ const CreateJobs = () => {
                   onClick={() => handleSubmitDraft(values)}
                   className="flex border border-primary-40 bg-white text-primary-40"
                 >
-                  {isLoading ? "..." : "Save As Draft"}
+                  {isLoading ? "Please wait" : "Save As Draft"}
                   <File className="h-[1.25rem] w-[1.25rem]" />
                 </Button>
                 {/* Submit Button - Ensure type="submit" */}

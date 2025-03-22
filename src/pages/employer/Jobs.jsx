@@ -3,18 +3,20 @@ import Button from "../../components/Button";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
-import EmptyState from "../../components/EmptyState";
+// import EmptyState from "../../components/EmptyState";
 import { useState, useEffect } from "react";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { Table } from "antd";
 import { NavLink } from "react-router";
+import EmptyState from "../../components/EmptyState";
 
 export default function Jobs() {
   const [page] = useState(0);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
+  const [getUserJobsData, { data: userJobs, isLoading }] =
+    useGetUserJobsMutation();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -39,17 +41,17 @@ export default function Jobs() {
     {
       title: "Job Title",
       dataIndex: "title",
-      className: "text-gray-700",
+      className: " text-Medium-Body-Large text-[#777] ",
     },
     {
       title: "Applicant",
       dataIndex: "applicants_count",
-      className: "text-gray-700",
+      className: "text-Medium-Body-Large text-[#777] ",
     },
     {
       title: "Shortlisted",
       dataIndex: "shortlisted_count",
-      className: "text-gray-700",
+      className: "text-Medium-Body-Large text-[#777] ",
     },
     {
       title: "Status",
@@ -101,7 +103,7 @@ export default function Jobs() {
     dataIndex: item.dataIndex,
     render: item.render,
   }));
-  console.log(tablecolumns);
+  // console.log(tablecolumns);
   // const currentPage = (page) => {
   //   setPages(page);
   // };
@@ -110,7 +112,7 @@ export default function Jobs() {
   // const response =  userJobs({ text: page }).unwrap();
   // console.log("Response:", response);
 
-  return userJobs?.length > 0 ? (
+  return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       {/* upper level */}
       <Upperlayout />
@@ -131,37 +133,51 @@ export default function Jobs() {
       </PageTitle>
 
       {/* job table */}
-      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
-        {/* <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
-          <h2 className="text-Medium-Title-Medium text-neutral-20">
-            Recent Job Posts
-          </h2>
-          <p className="text-center text-Regular-Body-Large text-primary-40">
-            View All
-          </p>
-        </div> */}
+      {!isLoading ? (
+        <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
+          <div className="w-full border-gray-200">
+            <Table
+              className="h-auto w-full text-Medium-Body-Large text-[#777]"
+              columns={tablecolumns}
+              dataSource={userJobs}
+              expandable={{
+                align: "center",
+                className: "w-60",
+              }}
+              pagination={{
+                align: "center",
+                current: currentPage,
+                pageSize: 4,
+                responsive: true,
+                total: userJobs?.length,
+                onChange: (page) => {
+                  setCurrentPage(page);
+                },
+              }}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="my-[5rem] flex h-auto w-full flex-row items-center justify-center">
+          <Loading />
+        </div>
+      )}
 
-        <div className="w-full border-gray-200">
-          <Table
-            className="h-auto w-full"
-            columns={tablecolumns}
-            dataSource={userJobs}
-            expandable={{
-              align: "center",
-              className: "w-60",
-            }}
-            pagination={{
-              align: "center",
-              current: currentPage,
-              pageSize: 4,
-              responsive: true,
-              total: userJobs?.length,
-              onChange: (page) => {
-                setCurrentPage(page);
-              },
-            }}
-          />
-          {/* <table className="h-auto w-full">
+      {userJobs?.length === 0 && (
+        <>
+          <EmptyState
+            img={"/images/emptyJob.svg"}
+            description={"Your Job List Is Empty"}
+            subDescription={`Looks like you have not created a job yet. 
+Click on the ‘Create New Job’ button below to create your first job 
+.`}
+          ></EmptyState>
+        </>
+      )}
+    </div>
+  );
+
+  /* <table className="h-auto w-full">
             <tbody>
               <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
                 <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
@@ -212,33 +228,5 @@ export default function Jobs() {
                 );
               })}
             </tbody>
-          </table> */}
-        </div>
-      </div>
-    </div>
-  ) : userJobs?.length < 0 ? (
-    <>
-      <Upperlayout />
-      <EmptyState
-        title="My Jobs"
-        subTitle="Manage your job postings here"
-        img={"/images/emptyJob.svg"}
-        description={"Your Job List Is Empty"}
-        subDescription={`Looks like you have not created a job yet. 
-Click on the ‘Create New Job’ button below to create your first job 
-.`}
-      >
-        <Link to={"/employer/createjobs"}>
-          <Button className="flex">
-            <span>
-              <Plus />
-            </span>
-            Create New Job
-          </Button>
-        </Link>
-      </EmptyState>
-    </>
-  ) : (
-    <Loading />
-  );
+          </table> */
 }
