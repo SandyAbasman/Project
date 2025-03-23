@@ -11,7 +11,7 @@ const Upperlayout = () => {
     <div className="flex h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem]">
       {/* search bar */}
       <div className="w-2/3">
-        <Search />
+        <Search placeholder={"Search"} />
       </div>
 
       <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
@@ -23,9 +23,12 @@ const Upperlayout = () => {
         </Link>
 
         <div>
-          <p className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline">
+          <Link
+            to={"/employer/blog"}
+            className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline"
+          >
             Blog
-          </p>
+          </Link>
         </div>
 
         <div className="relative h-fit w-fit cursor-pointer">

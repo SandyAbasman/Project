@@ -1,9 +1,9 @@
-export default function Search() {
+export default function Search({ placeholder }) {
   return (
     <div className="relative w-full">
       <input
         type="text"
-        placeholder="Search"
+        placeholder={placeholder}
         className="flex w-full items-center self-stretch rounded-[0.25rem] border border-neutral-90 bg-white px-[1rem] py-[0.9125rem]"
       />
       <img
