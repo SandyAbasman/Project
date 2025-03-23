@@ -38,6 +38,7 @@ import EmployeeSupport from "./pages/employee/EmployeeSupport.jsx";
 import EmployerProject from "./pages/employee/EmployerProject.jsx";
 import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
 import JobCandidates from "./pages/employer/JobCandidates.jsx";
+import Blog from "./pages/employer/Blog.jsx";
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -96,6 +97,7 @@ function App() {
             path="/employer/job_candidates/:id"
             element={<JobCandidates />}
           />
+          <Route path="/employer/blog" element={<Blog />} />
         </Route>
       </Route>,
     ),
