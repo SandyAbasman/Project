@@ -1,14 +1,14 @@
 import axios from "axios";
-import { getToken } from "../../utils/token";
+// import { getToken } from "../../utils/token";
 
-const userData = getToken();
+// const userData = getToken();
 
-const { access_token: token } = JSON.parse(userData);
+// const { access_token: token } = JSON.parse(userData);
 
-console.log(token);
-if (token) {
-  axios.defaults.headers.common.Authorization = `Bearer ${token}`;
-}
+// console.log(token);
+// if (token) {
+//   axios.defaults.headers.common.Authorization = `Bearer ${token}`;
+// }
 
 const axiosBaseQuery =
   ({ baseUrl } = { baseUrl: "" }) =>

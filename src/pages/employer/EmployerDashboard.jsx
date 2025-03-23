@@ -125,7 +125,7 @@ export default function EmployerDashboard() {
   );
 }
 
-const DashboardCard = ({
+export const DashboardCard = ({
   bg,
   title,
   number,
