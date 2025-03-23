@@ -1,8 +1,28 @@
 import Search from "../../components/Search";
 import Button from "../../components/Button";
 import { DashboardCard } from "./EmployerDashboard";
+import { Info, Check } from "lucide-react"
 
 const Payment = () => {
+  const payments = [
+    {
+      id: "1",
+      role: "Carpenter",
+      employee: "Kaye Henry",
+      jobTitle: "Residential Housing Development",
+      status: "Ongoing",
+      payment: "N300,000",
+    },
+    {
+      id: "2",
+      role: "Structural Engineer",
+      employee: "Adam Smith",
+      jobTitle: "Commercial Office Construction",
+      status: "Completed",
+      payment: "N500,000",
+    },
+  ]
+
   return (
     <div>
       <div className="flex h-auto w-full flex-row items-start justify-between self-stretch bg-white p-[1rem]">
@@ -33,7 +53,7 @@ const Payment = () => {
           </div>
         </div>
       </div>
-      <div className="w-full grid grid-cols-4 gap-20">
+      <div className="w-full grid grid-cols-4 mt-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"
@@ -71,6 +91,63 @@ const Payment = () => {
           percentColor="text-[#E52A25]"
         />
       </div>
+      <section className="bg-neutral-95 rounded-2xl mt-4 p-4 flex justify-center w-full flex-col">
+        <div className="mb-6">
+          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Manage Payments</h1>
+          <p className="text-neutral-40 mt-1 text-Regular-Body-Large">Approve payments for employees on completed projects</p>
+        </div>
+
+        <div className="flex flex-col md:flex-row gap-4 mb-8">
+          <button className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1">
+            Pending Payment Approvals
+          </button>
+          <button className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1">
+            Add Funds to your Escrow Wallet
+          </button>
+        </div>
+
+        <div className="space-y-4">
+          {payments.map((payment) => (
+            <div key={payment.id} className="bg-white p-6 rounded-xl shadow-lg">
+              <div className="flex justify-between items-start">
+                <div className="text-Regular-Body-Large">
+                  <h2 className="text-Medium-Title-Large text-primary-10 mb-2">{payment.role}</h2>
+                  <p className=" mb-1 text-Medium-Body-Large">
+                    <span className="text-neutral-20">Employee:</span> {payment.employee}
+                  </p>
+                  <p className="text-neutral-40 mb-1">
+                    <span className="text-neutral-10">Job Title:</span> {payment.jobTitle}
+                  </p>
+                  <p className="text-gray-700 mb-1">
+                    <span className="font-medium">Status:</span>{" "}
+                    <span className={`${payment.status === "Ongoing" ? "text-accent-70" : "text-success-50"} `}>
+                      {payment.status}
+                    </span>
+                  </p>
+                  <p className="text-neutral-40">
+                    <span className="text-neutral-10">Payment:</span> {payment.payment}
+                  </p>
+                </div>
+                <div className={`rounded-full p-3 ${payment.status === "Ongoing"? 'bg-accent-95': 'bg-success-90'} flex items-center justify-center`}>
+                  {payment.status === "Ongoing" ? (
+                    <Info className="h-5 w-5 text-[#343330]" />
+                  ) : (
+                    <Check className="h-5 w-5 text-[#343330]" />
+                  )}
+                </div>
+              </div>
+              <div className="flex justify-end mt-4">
+                <button
+                  className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : "bg-primary-40"
+                    }`}
+                >
+                  {payment.status === "Ongoing" ? "Request Payment" : "Review Payment"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
