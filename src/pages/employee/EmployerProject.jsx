@@ -8,6 +8,7 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import { useState } from "react";
+import ViewProject from "./ViewProject";
 
 const EmployerProject = () => {
   const [isCreate, setIsCreate] = useState(false);
@@ -56,11 +57,12 @@ const EmployerProject = () => {
 
         {/* Ongoing Projects */}
         <TabPanel>
-          {isCreate ? (
+          {/* {isCreate ? (
             <CreateProject setIsCreate={setIsCreate} />
           ) : (
             <OngoingProjects />
-          )}
+          )} */}
+          <ViewProject />
         </TabPanel>
 
         {/*  Completed Projects */}

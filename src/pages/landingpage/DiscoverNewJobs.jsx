@@ -76,37 +76,3 @@ const Jobcard = () => (
 
 export default DiscoverNewJobs;
 
-// with center padding
-//   <Layout
-// // Dynamically apply the background class based on current slide
-// className="hidden h-auto w-full items-center justify-center  lg:mb-[9rem] lg:block"
-// >
-// <div className="h-auto w-full gap-[1.5rem] rounded-[1.5rem] border-[0.5px] border-primary-40 bg-primary-40 px-[1.5rem] pb-[1rem] pt-[0.1rem]">
-//   <div className="flex h-auto w-full flex-row justify-center py-[0.5rem]">
-//     <h1 className="text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
-//       Discover New Jobs
-//     </h1>
-//   </div>
-
-//   <Slider className="flex w-full flex-row" {...settings}>
-//     <Jobcard />
-//     <Jobcard />
-//     <Jobcard />
-//     {/* <div className="flex h-auto w-full flex-col items-center justify-start px-[1.4rem] py-[1rem]">
-
-//   </div>
-//   <div className="flex h-auto w-full flex-col items-center justify-start px-[1.4rem] py-[1rem]"></div>
-//   <div className="flex h-auto w-full flex-col items-center justify-start px-[1.4rem] py-[1rem]"></div> */
-// }
-//    </Slider>
-
-//    <div className="flex h-auto w-full flex-row justify-center py-[1.5rem]">
-//      <p className="flex cursor-pointer items-center justify-center gap-[0.5rem] text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
-//        View More Jobs
-//        <span>
-//          <img src={ArrowRight} alt="arrow forward" />
-//        </span>
-//      </p>
-//    </div>
-//  </div>
-//  </Layout>
