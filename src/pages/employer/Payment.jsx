@@ -1,7 +1,7 @@
 
 import Search from "../../components/Search";
 import Button from "../../components/Button";
-import { DashboardCard } from "./EmployerDashboard";
+import { DashboardCard } from "./DashboardCard";
 import { Info, Check } from "lucide-react"
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
