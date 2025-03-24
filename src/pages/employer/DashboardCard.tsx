@@ -7,6 +7,7 @@ export const DashboardCard = ({
     icon,
     numberColor,
     percentColor,
+    iconColor
 }) => {
     return (
 
@@ -24,7 +25,7 @@ export const DashboardCard = ({
                 </p>
             </div>
 
-            <div className="flex items-start justify-center">
+            <div className={`flex items-start justify-center size-12 rounded-full ${iconColor}`}>
                 <img src={icon} alt={`${title} icon`} />
             </div>
         </div>
