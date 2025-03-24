@@ -68,7 +68,7 @@ const Payment = () => {
           </div>
         </div>
       </div>
-      <div className="flex w-full flex-row items-center justify-between gap-[1rem] self-stretch mt-4">
+      <div className="flex flex-col w-full md:flex-row items-center justify-between gap-[1rem] self-stretch mt-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"

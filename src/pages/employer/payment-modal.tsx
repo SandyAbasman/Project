@@ -9,8 +9,8 @@ const PaymentModal = ({ payment, onClose, onApprove }) => {
                 onClick={onClose}
             ></div>
 
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pl-[8rem]">
-                <div className="bg-primary-20 rounded-xl p-6 w-full max-w-4xl">
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 lg:pl-[12rem]">
+                <div className="bg-primary-20 rounded-xl p-6 w-full lg:w-[600px]">
                     <div className="flex items-start justify-between w-full border-b border-b-[#B3B3B3] mb-6">
                         <h1 className="text-Semi-bold-Title-Medium md:text-Semi-bold-Headline-Small text-primary-100 mb-4">Review Payment Request</h1>
                         <button onClick={onClose}>
