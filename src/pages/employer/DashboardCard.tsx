@@ -25,7 +25,7 @@ export const DashboardCard = ({
                 </p>
             </div>
 
-            <div className={`flex items-start justify-center size-12 rounded-full ${iconColor}`}>
+            <div className={`flex items-center justify-center size-12 rounded-full ${iconColor}`}>
                 <img src={icon} alt={`${title} icon`} />
             </div>
         </div>

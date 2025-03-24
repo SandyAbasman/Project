@@ -5,10 +5,12 @@ import { DashboardCard } from "./DashboardCard";
 import { Info, Check } from "lucide-react"
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
+import AddFundsModal from "./AddFundsModal";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const payments = [
     {
       id: "1",
@@ -120,7 +122,7 @@ const Payment = () => {
           <button className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1">
             Pending Payment Approvals
           </button>
-          <button className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1">
+          <button onClick={()=>setShowAddFundsModal(true)} className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1">
             Add Funds to your Escrow Wallet
           </button>
         </div>
@@ -147,7 +149,7 @@ const Payment = () => {
                     <span className="text-neutral-10">Payment:</span> {payment.payment}
                   </p>
                 </div>
-                <div className={`rounded-full p-3 ${payment.status === "Ongoing"? 'bg-accent-95': 'bg-success-90'} flex items-center justify-center`}>
+                <div className={`rounded-full p-3 ${payment.status === "Ongoing" ? 'bg-accent-95' : 'bg-success-90'} flex items-center justify-center`}>
                   {payment.status === "Ongoing" ? (
                     <Info className="h-5 w-5 text-[#343330]" />
                   ) : (
@@ -156,14 +158,13 @@ const Payment = () => {
                 </div>
               </div>
               <div className="flex justify-end mt-4">
-              <button
-                className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${
-                  payment.status === "Ongoing" ? "bg-neutral-80" : "bg-primary-40"
-                }`}
-                onClick={() => payment.status === "Completed" && handleReviewPayment(payment)}
-              >
-                {payment.status === "Ongoing" ? "Request Payment" : "Review Payment"}
-              </button>
+                <button
+                  className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : "bg-primary-40"
+                    }`}
+                  onClick={() => payment.status === "Completed" && handleReviewPayment(payment)}
+                >
+                  {payment.status === "Ongoing" ? "Request Payment" : "Review Payment"}
+                </button>
               </div>
             </div>
           ))}
@@ -174,6 +175,15 @@ const Payment = () => {
           payment={selectedPayment}
           onClose={() => setShowModal(false)}
           onApprove={handleApprovePayment}
+        />
+      )}
+      {showAddFundsModal && (
+        <AddFundsModal
+          onClose={() => setShowAddFundsModal(false)}
+          onAddFunds={() => {
+            // Handle adding funds
+            setShowAddFundsModal(false);
+          }}
         />
       )}
     </div>

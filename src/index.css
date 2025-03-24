@@ -120,3 +120,6 @@ background-color: #FFF;
   color: white;
   border-radius: 0.5rem;
 }
+.react-tabs__tab--selected svg {
+  transition: color 0.2s ease;
+}
