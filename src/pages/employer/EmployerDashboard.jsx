@@ -7,6 +7,7 @@ import Loading from "../../components/Loading";
 import { Link, NavLink } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
+import { DashboardCard } from "./DashboardCard";
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
@@ -25,33 +26,7 @@ export default function EmployerDashboard() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-  const DashboardCard = ({
-    bg,
-    title,
-    number,
-    percent,
-    icon,
-    numberColor,
-    percentColor,
-  }) => (
-    <div
-      className={`flex h-[8.625rem] w-[15.0625rem] flex-row items-center justify-between rounded-[0.5rem] p-[1rem] ${bg}`}
-    >
-      <div className="flex w-2/3 flex-shrink-0 flex-col gap-[0.625rem]">
-        <p className="text-Medium-Body-Medium text-primary-10">{title}</p>
-        <p className={`${numberColor} text-[1.5rem] font-bold leading-normal`}>
-          {number}
-        </p>
-        <p className="text-[0.875rem] font-normal leading-normal text-[#474545]">
-          <span className={`${percentColor}`}>{percent} </span> vs last month
-        </p>
-      </div>
 
-      <div className="flex items-start justify-center">
-        <img src={icon} alt={`${title} icon`} />
-      </div>
-    </div>
-  );
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
