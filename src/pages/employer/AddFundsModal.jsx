@@ -24,16 +24,16 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
                         </button>
                     </div>
                     <Tabs defaultIndex={0} className="w-full">
-                        <TabList className="flex w-3/5 mx-auto justify-between items-center gap-4 mb-6">
+                        <TabList className="flex lg:w-3/5 mx-auto justify-between items-center gap-4 mb-6">
                             <Tab
-                                className="flex items-center gap-2 py-2 px-4 rounded-full text-Medium-Body-Small cursor-pointer bg-transparent text-primary-100 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40"
+                                className="flex items-center gap-2 p-[0.33rem] md:py-2 md:px-4 rounded-full text-Medium-Body-Small cursor-pointer bg-transparent text-primary-100 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40"
                                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                             >
                                 <Wallet className="size-4 group-[.react-tabs__tab--selected]:text-white" />
                                 Credit Card
                             </Tab>
                             <Tab
-                                className="flex items-center gap-2 py-2 px-4 rounded-full text-Medium-Body-Small cursor-pointer border border-primary-40  text-primary-40 bg-primary-100 transition-all duration-200 hover:bg-primary-40 hover:text-white"
+                                className="flex items-center gap-2 p-[0.33rem] md:py-2 md:px-4 rounded-full text-Medium-Body-Small cursor-pointer border border-primary-40  text-primary-40 bg-primary-100 transition-all duration-200 hover:bg-primary-40 hover:text-white"
                                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                             >
                                 <Smartphone className="size-4 group-[.react-tabs__tab--selected]:text-white" />
