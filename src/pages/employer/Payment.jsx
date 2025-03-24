@@ -7,6 +7,7 @@ import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import AddFundsModal from "./AddFundsModal";
 
+
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -186,6 +187,7 @@ const Payment = () => {
           }}
         />
       )}
+     
     </div>
   );
 };
