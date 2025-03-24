@@ -11,7 +11,7 @@ const EmployeeUpperLayout = () => {
       </div>
 
       <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
-        <Link to={"/employer/createjobs"}>
+        <Link to={"/employee/findJobs"}>
           <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
             <img src="/images/search.svg" />
             Find Jobs
@@ -19,9 +19,12 @@ const EmployeeUpperLayout = () => {
         </Link>
 
         <div>
-          <p className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline">
+          <Link
+            to={"/employee/blog"}
+            className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline"
+          >
             Blog
-          </p>
+          </Link>
         </div>
 
         <div className="relative h-fit w-fit cursor-pointer">

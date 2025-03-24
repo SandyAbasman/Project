@@ -101,17 +101,70 @@ export default function Index() {
       icon: "/images/settings.svg",
     },
   ];
+  const adminNav = [
+    {
+      name: "Dashboard",
+      link: "/admin/dashboard",
+      icon: "/images/dashboard.svg",
+    },
+    {
+      name: "Job Management",
+      link: "/admin/jobmanagement",
+      icon: "/images/briefcase.svg",
+    },
+    {
+      name: "Notification",
+      link: "/admin/notification",
+      icon: "/images/notifications.svg",
+    },
+    {
+      name: "Employers",
+      link: "/admin/employers",
+      icon: "/images/notifications.svg",
+    },
+    {
+      name: "Employees",
+      link: "/admin/employees",
+      icon: "/images/notifications.svg",
+    },
+    {
+      name: "Blog",
+      link: "/admin/blog",
+      icon: "/images/projects.svg",
+    },
+    {
+      name: "Payment",
+      link: "/admin/payment",
+      icon: "/images/payments.svg",
+    },
+    {
+      name: "Support",
+      link: "/admin/support",
+      icon: "/images/support.svg",
+    },
+    {
+      name: "Settings",
+      link: "/admin/settings",
+      icon: "/images/settings.svg",
+    },
+  ];
 
   return (
     <div className="relative flex h-full w-full bg-[#FAFAFA]">
       <div className="relative h-auto w-[17.9375rem] border">
         <Sidebar
-          Navcontent={currentroute === "employee" ? employeeNav : employerNav}
+          Navcontent={
+            currentroute === "employee"
+              ? employeeNav
+              : currentroute === "employer"
+                ? employerNav
+                : adminNav
+          }
         />
       </div>
 
       <div className="relative h-auto w-[80%] bg-[#FAFAFA]">
-        <div className="px-[3rem] pt-[1.31rem]">
+        <div className="relative px-[3rem] pt-[1.31rem]">
           <Outlet />
         </div>
       </div>

@@ -1,6 +1,3 @@
-/* eslint-disable react/prop-types */
-// Disable ESLint prop-types validation for this file
-
 import { useCreateUserMutation } from "../../redux/authSlice"; // Import mutation hook for user creation
 import { Formik, Form } from "formik"; // Import form handling components
 import * as Yup from "yup"; // Import validation library
@@ -17,40 +14,32 @@ import { useNavigate } from "react-router"; // Import navigation hook
 import GoogleLogin from "../../components/GoogleLogin"; // Import Google login component
 import Toast from "../../components/Toast"; // Import toast notification component
 import FacebookLogin from "../../components/FacebookLoginButton";
-// import FacebookLoginButton from "../../components/FacebookLoginButton";
-// import FacebookLoginButton from "../../components/FacebookLoginButton";
 
-// Main Signup component
 export default function Signup() {
-  // State for managing form steps
   const [currentStep, setCurrentStep] = useState(1);
-  // State for password visibility
+
   const [showpassword, setShowpassword] = useState(false);
   const navigate = useNavigate();
 
   const totalSteps = 2;
-  // Initialize mutation hook for user creation
+
   const [signUp, { isLoading }] = useCreateUserMutation();
-  // State for handling response messages
+
   const [responseDetails, setResponseDetails] = useState({
     status: "",
     message: "",
   });
 
-  // Stepper component to show progress in multi-step form
-  // Define validation schema using Yup
   const signupSchema = Yup.object().shape({
-    // Email validation rules
     email: Yup.string()
       .email()
       .required("Email is required")
       .lowercase()
       .trim()
       .label("Email"),
-    // Name validation rules
+
     name: Yup.string().required().trim().label("Full name"),
-    // Phone validation rules
-    // In Yup validation schema
+
     phone: Yup.string()
       .required("Phone number is required")
       .matches(/^0\d{10}$/, "Phone number must start with 0 and be 11 digits")
@@ -60,14 +49,14 @@ export default function Signup() {
       .trim()
       .label("Password")
       .min(8, "Password must be up to 8 characters"),
-    // Role validation rules
+
     user_class: Yup.string().required().trim().label("select role"),
-    // Skill category validation rules
+
     employee_skill_category: Yup.string()
       .required()
       .trim()
       .label("select skill"),
-    // Job validation rules
+
     job: Yup.string().required().trim().label("select job"),
   });
 

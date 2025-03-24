@@ -210,115 +210,22 @@ const PassWordForm = () => {
   );
 };
 
-const Faq = () => {
-  return (
-    <div className="flex h-screen w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] px-[0rem] py-[0.5rem]">
-      <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
-        <h2 className="text-Medium-Title-Large text-primary-10">
-          Frequently Asked Questions
-        </h2>
-      </div>
-
-      {/* accordian */}
-      <div className="flex h-auto w-full flex-col gap-[1rem]">
-        <Accordion
-          title="How do I post a new job?"
-          answer={`Click the "Post a Job" button in the header to create a new job listing. Fill out the required information and submit the form`}
-        />
-        <Accordion
-          title="How can I manage applicants?"
-          answer="Navigate to the Candidates section in the sidebar to view and manage all applicants for your job postings."
-        />
-        <Accordion
-          title="What happens if I forget my password?"
-          answer={`If you forget your password, click "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password`}
-        />
-      </div>
-    </div>
-  );
-};
-
-const DeleteAccount = () => {
-  return (
-    <div className="flex h-auto w-full flex-col gap-[1.5rem] self-stretch bg-[#FAFAFA]">
-      {/* temporay delete */}
-      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
-        <div className="flex h-auto w-full flex-row items-end gap-[1rem]">
-          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
-          <h4 className="text-Semi-bold-Title-Large text-neutral-40">
-            Delete Account
-          </h4>
-        </div>
-        <div className="h-auto w-full">
-          <p className="text-Regular-Body-Medium text-neutral-40">
-            Once you delete your account, all of your data will be permanently
-            removed. This action cannot be undone.
-          </p>
-        </div>
-
-        <Button className={"bg-error-50 text-white"}>Delete Account</Button>
-      </div>
-
-      {/* permently delete */}
-      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
-        <div className="flex h-auto w-full flex-row items-end gap-[1rem]">
-          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
-          <h4 className="text-Semi-bold-Title-Large text-neutral-40">
-            Delete Profile
-          </h4>
-        </div>
-        <div className="h-auto w-full">
-          <p className="text-Regular-Body-Medium text-neutral-40">
-            Deleting your profile will permanently remove your account and all
-            associated data. This action cannot be undone.
-          </p>
-        </div>
-
-        <Button className={"bg-error-50 text-white"}>Delete Account</Button>
-      </div>
-    </div>
-  );
-};
-
-const Accordion = ({ title, answer }) => {
-  const [accordionOpen, setAccordionOpen] = useState(false);
-
-  return (
-    <div className="flex h-auto w-full flex-col gap-[0.5rem] bg-white p-[1.5rem]">
-      <button
-        onClick={() => setAccordionOpen(!accordionOpen)}
-        className="flex w-full items-center justify-between"
-      >
-        <span className="text-Medium-Title-Large text-primary-10">{title}</span>
-        {accordionOpen ? (
-          <span>
-            <ChevronUp className="h-[1.25rem] w-[1.25rem]" />
-          </span>
-        ) : (
-          <span>
-            <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
-          </span>
-        )}
-      </button>
-      <div
-        className={`grid overflow-hidden text-sm text-slate-600 transition-all duration-300 ease-in-out ${
-          accordionOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <p className="text-Regular-Body-Medium text-neutral-40"> {answer}</p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
     visible_profile: false,
   });
+
+  const [isOverlay, setIsOverlay] = useState(false);
+
+  useEffect(() => {
+    if (isOverlay) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isOverlay]);
 
   useEffect(() => {
     if (profileData) {
@@ -402,7 +309,91 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
 
       {/* form */}
       <PassWordForm />
-      <DeleteAccount />
+      <DeleteAccount setIsOverlay={setIsOverlay} />
+
+      {isOverlay && <DeleteOverLay setIsOverlay={setIsOverlay} />}
+    </div>
+  );
+};
+const DeleteAccount = ({ setIsOverlay }) => {
+  return (
+    <div className="flex h-auto w-full flex-col gap-[1.5rem] self-stretch bg-[#FAFAFA]">
+      {/* temporay delete */}
+      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
+        <div className="flex h-auto w-full flex-row items-end gap-[1rem]">
+          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
+          <h4 className="text-Semi-bold-Title-Large text-neutral-40">
+            Delete Account
+          </h4>
+        </div>
+        <div className="h-auto w-full">
+          <p className="text-Regular-Body-Medium text-neutral-40">
+            Once you delete your account, all of your data will be permanently
+            removed. This action cannot be undone.
+          </p>
+        </div>
+
+        <Button
+          onClick={() => setIsOverlay(true)}
+          className={"bg-error-50 text-white"}
+        >
+          Delete Account
+        </Button>
+      </div>
+
+      {/* permently delete */}
+      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
+        <div className="flex h-auto w-full flex-row items-end gap-[1rem]">
+          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
+          <h4 className="text-Semi-bold-Title-Large text-neutral-40">
+            Delete Profile
+          </h4>
+        </div>
+        <div className="h-auto w-full">
+          <p className="text-Regular-Body-Medium text-neutral-40">
+            Deleting your profile will permanently remove your account and all
+            associated data. This action cannot be undone.
+          </p>
+        </div>
+
+        <Button
+          onClick={() => setIsOverlay(true)}
+          className={"bg-error-50 text-white"}
+        >
+          Delete Account
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+const DeleteOverLay = ({ setIsOverlay }) => {
+  return (
+    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
+      <div className="flex w-[27rem] flex-col justify-center gap-[1rem] rounded-[1rem] bg-white p-[1.5rem]">
+        <div className="flex items-start gap-[1rem] self-stretch">
+          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
+          <div className="flex flex-col items-start gap-[0.5rem]">
+            <h3 className="text-Semi-bold-Title-Large text-neutral-40">
+              Delete Profile
+            </h3>
+            <p className="text-Regular-Body-Large text-neutral-40">
+              Are you sure you want to delete your profile?
+            </p>
+          </div>
+        </div>
+        <div className="flex w-full items-center justify-end gap-[1rem]">
+          <button
+            onClick={() => setIsOverlay(false)}
+            className="w-[10.1875rem] rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white"
+          >
+            Cancel
+          </button>
+          <button className="w-[10.1875rem] rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40">
+            Delete Profile
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
@@ -526,6 +517,68 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
             )}
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
+
+const Accordion = ({ title, answer }) => {
+  const [accordionOpen, setAccordionOpen] = useState(false);
+
+  return (
+    <div className="flex h-auto w-full flex-col gap-[0.5rem] bg-white p-[1.5rem]">
+      <button
+        onClick={() => setAccordionOpen(!accordionOpen)}
+        className="flex w-full items-center justify-between"
+      >
+        <span className="text-Medium-Title-Large text-primary-10">{title}</span>
+        {accordionOpen ? (
+          <span>
+            <ChevronUp className="h-[1.25rem] w-[1.25rem]" />
+          </span>
+        ) : (
+          <span>
+            <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
+          </span>
+        )}
+      </button>
+      <div
+        className={`grid overflow-hidden text-sm text-slate-600 transition-all duration-300 ease-in-out ${
+          accordionOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="text-Regular-Body-Medium text-neutral-40"> {answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+const Faq = () => {
+  return (
+    <div className="flex h-screen w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] px-[0rem] py-[0.5rem]">
+      <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+        <h2 className="text-Medium-Title-Large text-primary-10">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      {/* accordian */}
+      <div className="flex h-auto w-full flex-col gap-[1rem]">
+        <Accordion
+          title="How do I post a new job?"
+          answer={`Click the "Post a Job" button in the header to create a new job listing. Fill out the required information and submit the form`}
+        />
+        <Accordion
+          title="How can I manage applicants?"
+          answer="Navigate to the Candidates section in the sidebar to view and manage all applicants for your job postings."
+        />
+        <Accordion
+          title="What happens if I forget my password?"
+          answer={`If you forget your password, click "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password`}
+        />
       </div>
     </div>
   );

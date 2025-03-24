@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import Button from "../../components/Button";
 import { SelectInput, TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
@@ -15,6 +15,16 @@ const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
+
+  useEffect(() => {
+    if (isOverlay) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isOverlay]);
 
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Job title is required"),
@@ -42,8 +52,8 @@ const CreateJobs = () => {
   }));
 
   const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-    <div className="absolute bottom-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center !overflow-y-hidden bg-[#93939380]/40 py-[1rem]">
-      <div className="flex h-auto w-[60%] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
+    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
+      <div className="flex h-auto w-[50%] flex-col items-center gap-8 rounded-[3rem] bg-white p-[3rem]">
         <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
           <img src="/images/warning-circle.svg" />
           <h2 className="text-center text-Medium-Headline-Medium text-primary-10">

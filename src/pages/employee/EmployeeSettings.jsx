@@ -360,7 +360,7 @@ const DeleteAccount = ({ setIsOverlay }) => {
 
 const DeleteOverLay = ({ setIsOverlay }) => {
   return (
-    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-end justify-center bg-[#93939380]/40 py-[1rem] pb-[15rem]">
+    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
       <div className="flex w-[27rem] flex-col justify-center gap-[1rem] rounded-[1rem] bg-white p-[1.5rem]">
         <div className="flex items-start gap-[1rem] self-stretch">
           <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />

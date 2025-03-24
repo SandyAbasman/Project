@@ -56,8 +56,10 @@ export default function Login() {
 
       if (user_class == "employee") {
         navigate("/employee/dashboard");
-      } else {
+      } else if (user_class == "employer") {
         navigate("/employer/dashboard");
+      } else {
+        navigate("/admin/dashboard");
       }
 
       // Handle successful login as needed
