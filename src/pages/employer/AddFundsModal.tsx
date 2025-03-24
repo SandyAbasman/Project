@@ -1,6 +1,6 @@
 import React from "react"
 import { Tabs, Tab, TabList, TabPanel } from "react-tabs";
-import { X, Wallet, CheckCircle, PhoneIcon } from "lucide-react";
+import { X, Wallet, CheckCircle, PhoneIcon, CreditCard, Banknote } from "lucide-react";
 import 'react-tabs/style/react-tabs.css';
 
 const AddFundsModal = ({ onClose, onAddFunds }) => {
@@ -27,17 +27,17 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
                     <Tabs defaultIndex={0} className="w-full">
                         <TabList className="flex w-3/5 mx-auto justify-between items-center gap-4 mb-6">
                             <Tab
-                                className="bg-primary-40 text-white py-2 px-4 rounded-full text-Medium-Body-Small flex items-center gap-2 cursor-pointer transition-colors duration-200"
-                                selectedClassName="!bg-white !text-primary-40 border border-primary-40"
+                                className="flex items-center gap-2 py-2 px-4 rounded-full text-Medium-Body-Small cursor-pointer bg-transparent text-primary-100 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40"
+                                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                             >
-                                <Wallet className="size-4" />
+                                <CreditCard className="size-4 group-[.react-tabs__tab--selected]:text-white" />
                                 Credit Card
                             </Tab>
                             <Tab
-                                className="bg-white text-primary-40 py-2 px-4 rounded-full text-Medium-Body-Small border border-primary-40 flex items-center gap-2 cursor-pointer transition-colors duration-200"
-                                selectedClassName="!bg-primary-40 !text-white border-primary-40"
+                                className="flex items-center gap-2 py-2 px-4 rounded-full text-Medium-Body-Small cursor-pointer border border-primary-40  text-primary-40 bg-primary-100 transition-all duration-200 hover:bg-primary-40 hover:text-white"
+                                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                             >
-                                <PhoneIcon className="size-4" />
+                                <Banknote className="size-4 group-[.react-tabs__tab--selected]:text-white" />
                                 Bank Transfer
                             </Tab>
                         </TabList>
