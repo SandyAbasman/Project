@@ -116,7 +116,7 @@ const CreateNewSupport = ({ setIsOverlay }) => {
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
+    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center overflow-y-hidden bg-[#93939380]/40 py-[1rem]">
       <div className="my-auto flex h-fit w-[70%] shrink-0 flex-col items-start gap-[2rem] self-stretch rounded-[1.5rem] bg-white p-[1.5rem]">
         <div className="flex h-auto w-full items-center gap-[0.8125rem]">
           <MessageSquare className="h-[2rem] w-[2rem]" />

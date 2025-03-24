@@ -1,12 +1,7 @@
-/* eslint-disable react/prop-types */
-// import Button from "../../components/Button";
-
 import { Link } from "react-router";
-
 import Upperlayout from "../../components/Upperlayout";
 import Button from "../../components/Button";
 import { Check, Edit } from "lucide-react";
-
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployerprofile";

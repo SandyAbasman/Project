@@ -42,8 +42,8 @@ const CreateJobs = () => {
   }));
 
   const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
-      <div className="flex h-auto w-[40rem] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
+    <div className="absolute bottom-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center !overflow-y-hidden bg-[#93939380]/40 py-[1rem]">
+      <div className="flex h-auto w-[60%] flex-shrink-0 flex-col items-center gap-[2rem] rounded-[3rem] bg-white p-[3rem]">
         <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
           <img src="/images/warning-circle.svg" />
           <h2 className="text-center text-Medium-Headline-Medium text-primary-10">
@@ -83,19 +83,18 @@ const CreateJobs = () => {
   );
   const handleSubmit = async (values) => {
     try {
-      // const formattedData = {
-      //   ...values,
-      //   salary_range_min: Number(values.salary_range_min),
-      //   salary_range_max: Number(values.salary_range_max),
-      //   status: "draft",
-      // };
+      const formattedData = {
+        ...values,
+        salary_range_min: Number(values.salary_range_min),
+        salary_range_max: Number(values.salary_range_max),
+        status: "draft",
+        skills: values.skills.toString(),
+      };
+      console.log(formattedData);
+      const response = await createJob(formattedData).unwrap();
+      console.log("Response:", response);
 
-      console.log(values);
-
-      // const response = await createJob(formattedData).unwrap();
-      // console.log("Response:", response);
-      //
-      // setIsOverlay(true);
+      setIsOverlay(true);
     } catch (error) {
       console.log("Submission error:", error);
     }
@@ -108,10 +107,12 @@ const CreateJobs = () => {
         salary_range_min: Number(values.salary_range_min),
         salary_range_max: Number(values.salary_range_max),
         status: "draft",
-        skills: values.skills.join(", "),
+        skills: values.skills.toString(),
       };
+      // console.log(formattedData);
 
-      await createJob(formattedData).unwrap();
+      const response = await createJob(formattedData).unwrap();
+      console.log(response);
       navigate("/employer/dashboard");
     } catch (error) {
       console.log("Submission error:", error);
@@ -119,7 +120,7 @@ const CreateJobs = () => {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
       <PageTitle subTitle="Create a new job posting" tittle="Create New Job " />
 
@@ -140,7 +141,7 @@ const CreateJobs = () => {
           }}
           validationSchema={validationSchema}
           onSubmit={(values) => {
-            console.log(values);
+            // console.log(values);
             handleSubmit(values);
           }}
         >
@@ -169,7 +170,7 @@ const CreateJobs = () => {
                   // onChange={handleChange}
                   onChange={(selectedOption) => {
                     setFieldValue("skills", selectedOption);
-                    console.log(values);
+                    // console.log(values);
                   }}
                   options={requiredSkills}
                 />
