@@ -103,15 +103,15 @@ const Payment = () => {
             <section className="bg-neutral-95 rounded-2xl mt-4 p-4 flex justify-center w-full flex-col">
                 <div className="mb-6">
                     <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Manage Payments</h1>
-                    <p className="text-neutral-40 mt-1 text-Regular-Body-Large">Approve payments for employees on completed projects</p>
+                    <p className="text-neutral-40 mt-1 text-Regular-Body-Large">Request for payments on completed projects</p>
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-4 mb-8">
                     <button className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1">
-                        Pending Payment Approvals
+                        My jobs
                     </button>
                     <button className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1">
-                        Add Funds to your Escrow Wallet
+                        Funds Withdrawal Settings
                     </button>
                 </div>
 
