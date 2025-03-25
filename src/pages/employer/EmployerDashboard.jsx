@@ -43,7 +43,7 @@ export default function EmployerDashboard() {
   ) : (
     <div className="relative flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      <div className="flex w-full flex-row items-center justify-between gap-[0.5rem] self-stretch">
+      <div className="flex w-full flex-row items-center justify-between gap-[1.1rem] self-stretch">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Applicants"

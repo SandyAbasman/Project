@@ -18,10 +18,10 @@ export default function Profile() {
 
       <div className="flex flex-1 flex-col items-start justify-start">
         <p className="text-Regular-Body-Medium text-[#B3B3B3]">
-          {profileData?.user_class}
+          {profileData?.user_class ? profileData?.user_class : "admin"}
         </p>
         <p className="text-Regular-Title-Medium text-white">
-          {profileData?.name}
+          {profileData?.name ? profileData?.name : "admin"}
         </p>
       </div>
     </div>
