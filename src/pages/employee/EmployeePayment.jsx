@@ -22,6 +22,22 @@ const Payment = () => {
             role: "Structural Engineer",
             employee: "Adam Smith",
             jobTitle: "Commercial Office Construction",
+            status: "Paid",
+            payment: "N500,000",
+        },
+        {
+            id: "3",
+            role: "Structural Engineer",
+            employee: "Adam Smith",
+            jobTitle: "Commercial Office Construction",
+            status: "Completed",
+            payment: "N500,000",
+        },
+        {
+            id: "4",
+            role: "Structural Engineer",
+            employee: "Adam Smith",
+            jobTitle: "Commercial Office Construction",
             status: "Completed",
             payment: "N500,000",
         },
@@ -121,15 +137,15 @@ const Payment = () => {
                             <div className="flex justify-between items-start">
                                 <div className="text-Regular-Body-Large">
                                     <h2 className="text-Medium-Title-Large text-primary-10 mb-2">{payment.role}</h2>
-                                    <p className=" mb-1 text-Medium-Body-Large">
-                                        <span className="text-neutral-20">Employee:</span> {payment.employee}
+                                    <p className="mb-1 text-Regular-Body-Large text-neutral-20">
+                                       {payment.employee}
                                     </p>
                                     <p className="text-neutral-40 mb-1">
                                         <span className="text-neutral-10">Job Title:</span> {payment.jobTitle}
                                     </p>
-                                    <p className="text-gray-700 mb-1">
-                                        <span className="font-medium">Status:</span>{" "}
-                                        <span className={`${payment.status === "Ongoing" ? "text-accent-70" : "text-success-50"} `}>
+                                    <p className="mb-1">
+                                        <span className="text-neutral-10">Status:</span>{" "}
+                                        <span className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "Completed" ? 'text-accent-60':"text-success-40" } `}>
                                             {payment.status}
                                         </span>
                                     </p>
@@ -147,11 +163,11 @@ const Payment = () => {
                             </div>
                             <div className="flex justify-end mt-4">
                                 <button
-                                    className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Ongoing" ? 'bg-secondary-40' : "bg-primary-40"
+                                    className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? 'bg-secondary-40' : "bg-primary-40"
                                         }`}
 
                                 >
-                                    {payment.status === "Ongoing" ? "Request Payment" : payment.status === "completed" ? "Payment Approved" : "Review Payment"}
+                                    {payment.status === "Ongoing" ? "Request Payment" : payment.status === "Paid" ? "Payment Approved" : "Review Payment"}
                                 </button>
                             </div>
                         </div>
