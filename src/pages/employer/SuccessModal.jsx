@@ -5,7 +5,6 @@ import { X } from "lucide-react";
 const SuccessModal = ({ onClose }) => {
     return (
         <>
-
             <div
                 className="fixed inset-0 bg-black bg-opacity-50 z-40"
                 onClick={onClose}
