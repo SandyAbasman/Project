@@ -8,7 +8,7 @@ import { Info, Check } from "lucide-react"
 
 
 const Payment = () => {
-         const payments = [
+    const payments = [
         {
             id: "1",
             role: "Carpenter",
@@ -26,7 +26,7 @@ const Payment = () => {
             payment: "N500,000",
         },
     ]
- 
+
 
     return (
         <div className="w-full">
@@ -147,11 +147,11 @@ const Payment = () => {
                             </div>
                             <div className="flex justify-end mt-4">
                                 <button
-                                    className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : "bg-primary-40"
+                                    className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Ongoing" ? 'bg-secondary-40' : "bg-primary-40"
                                         }`}
-                                    
+
                                 >
-                                    {payment.status === "Ongoing" ? "Request Payment" : "Review Payment"}
+                                    {payment.status === "Ongoing" ? "Request Payment" : payment.status === "completed" ? "Payment Approved" : "Review Payment"}
                                 </button>
                             </div>
                         </div>
