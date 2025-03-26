@@ -1,8 +1,9 @@
-
+import { Tab, Tabs, TabList, TabPanel } from "react-tabs"
 import Search from "../../components/Search";
 import Button from "../../components/Button";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react"
+import WithdrawalSettings from "./withdrawal-settings";
 
 
 
@@ -122,58 +123,63 @@ const Payment = () => {
                     <p className="text-neutral-40 mt-1 text-Regular-Body-Large">Request for payments on completed projects</p>
                 </div>
 
-                <div className="flex flex-col md:flex-row gap-4 mb-8">
-                    <button className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1">
-                        My jobs
-                    </button>
-                    <button className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1">
-                        Funds Withdrawal Settings
-                    </button>
-                </div>
-
-                <div className="space-y-4 grid md:grid-cols-2 gap-[2rem]">
-                    {payments.map((payment) => (
-                        <div key={payment.id} className="bg-white p-6 rounded-xl shadow-lg">
-                            <div className="flex justify-between items-start">
-                                <div className="text-Regular-Body-Large">
-                                    <h2 className="text-Medium-Title-Large text-primary-10 mb-2">{payment.role}</h2>
-                                    <p className="mb-1 text-Regular-Body-Large text-neutral-20">
-                                       {payment.employee}
-                                    </p>
-                                    <p className="text-neutral-40 mb-1">
-                                        <span className="text-neutral-10">Job Title:</span> {payment.jobTitle}
-                                    </p>
-                                    <p className="mb-1">
-                                        <span className="text-neutral-10">Status:</span>{" "}
-                                        <span className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "Completed" ? 'text-accent-60':"text-success-40" } `}>
-                                            {payment.status}
-                                        </span>
-                                    </p>
-                                    <p className="text-neutral-40">
-                                        <span className="text-neutral-10">Payment:</span> {payment.payment}
-                                    </p>
-                                </div>
-                                <div className={`rounded-full p-3 ${payment.status === "Ongoing" ? 'bg-accent-95' : 'bg-success-90'} flex items-center justify-center`}>
-                                    {payment.status === "Ongoing" ? (
-                                        <Info className="h-5 w-5 text-[#343330]" />
-                                    ) : (
-                                        <Check className="h-5 w-5 text-[#343330]" />
-                                    )}
-                                </div>
+                <div>
+                    <Tabs defaultIndex={0}>
+                        <TabList className="flex flex-col md:flex-row gap-4 mb-8">
+                            <Tab className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1 cursor-pointer focus:outline-none">
+                                My Jobs
+                            </Tab>
+                            <Tab className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1 cursor-pointer focus:outline-none">
+                                Funds Withdrawal Settings
+                            </Tab>
+                        </TabList>
+                        <TabPanel>
+                            <div className="space-y-4 grid md:grid-cols-2 gap-[2rem]">
+                                {payments.map((payment) => (
+                                    <div key={payment.id} className="bg-white p-6 rounded-xl shadow-lg">
+                                        <div className="flex justify-between items-start">
+                                            <div className="text-Regular-Body-Large">
+                                                <h2 className="text-Medium-Title-Large text-primary-10 mb-2">{payment.role}</h2>
+                                                <p className="mb-1 text-Regular-Body-Large text-neutral-20">
+                                                    {payment.employee}
+                                                </p>
+                                                <p className="text-neutral-40 mb-1">
+                                                    <span className="text-neutral-10">Job Title:</span> {payment.jobTitle}
+                                                </p>
+                                                <p className="mb-1">
+                                                    <span className="text-neutral-10">Status:</span>{" "}
+                                                    <span className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "Completed" ? 'text-accent-60' : "text-success-40"} `}>
+                                                        {payment.status}
+                                                    </span>
+                                                </p>
+                                                <p className="text-neutral-40">
+                                                    <span className="text-neutral-10">Payment:</span> {payment.payment}
+                                                </p>
+                                            </div>
+                                            <div className={`rounded-full p-3 ${payment.status === "Ongoing" ? 'bg-accent-95' : 'bg-success-90'} flex items-center justify-center`}>
+                                                {payment.status === "Ongoing" ? (
+                                                    <Info className="h-5 w-5 text-[#343330]" />
+                                                ) : (
+                                                    <Check className="h-5 w-5 text-[#343330]" />
+                                                )}
+                                            </div>
+                                        </div>
+                                        <div className="flex justify-end mt-4">
+                                            <button
+                                                className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? 'bg-secondary-40' : "bg-primary-40"}`}
+                                            >
+                                                {payment.status === "Ongoing" ? "Request Payment" : payment.status === "Paid" ? "Payment Approved" : "Review Payment"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                            <div className="flex justify-end mt-4">
-                                <button
-                                    className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? 'bg-secondary-40' : "bg-primary-40"
-                                        }`}
-
-                                >
-                                    {payment.status === "Ongoing" ? "Request Payment" : payment.status === "Paid" ? "Payment Approved" : "Review Payment"}
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
+                        </TabPanel>
+                        <TabPanel>
+                            <WithdrawalSettings />
+                        </TabPanel>
+                    </Tabs>
+                </div>            </section>
         </div>
     );
 };
