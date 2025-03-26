@@ -126,11 +126,16 @@ const Payment = () => {
                 <div>
                     <Tabs defaultIndex={0}>
                         <TabList className="flex flex-col md:flex-row gap-4 mb-8">
-                            <Tab className="bg-primary-40 text-Medium-Body-Large text-white py-3 px-6 rounded-full flex-1 cursor-pointer focus:outline-none">
+                            <Tab className="cursor-pointer border-primary-40 border bg-primary-100 text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 text-Medium-Body-Large py-3 px-6 rounded-full flex-1 focus:outline-none"
+                                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
+                            >
                                 My Jobs
                             </Tab>
-                            <Tab className="bg-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1 cursor-pointer focus:outline-none">
+                            <Tab className="bg-primary-100 transition-all duration-200 hover:bg-primary-40 hover:text-white text-primary-40 py-3 px-6 rounded-full text-Medium-Body-Large border border-primary-40 flex-1 cursor-pointer focus:outline-none"
+                                selectedClassName="!bg-primary-40 !text-white"
+                            >
                                 Funds Withdrawal Settings
+
                             </Tab>
                         </TabList>
                         <TabPanel>
