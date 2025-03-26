@@ -37,6 +37,7 @@ import EmployeeSettings from "./pages/employee/EmployeeSettings.jsx";
 import EmployeeSupport from "./pages/employee/EmployeeSupport.jsx";
 import EmployerProject from "./pages/employee/EmployerProject.jsx";
 import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
+import EmployeePayment from "./pages/employee/EmployeePayment.jsx";
 import JobCandidates from "./pages/employer/JobCandidates.jsx";
 import Blog from "./pages/employer/Blog.jsx";
 import ViewProject from "./pages/employee/ViewProject.jsx";
@@ -80,6 +81,7 @@ function App() {
           <Route path="/employee/managejobs" element={<ManageJobs />} />
           <Route path="/employee/portfolio" element={<EmployerProject />} />
           <Route path="/employee/profile" element={<EmployeeProfile />} />
+          <Route path="/employee/payments" element={<EmployeePayment />} />
           <Route path="/employee/support" element={<EmployeeSupport />} />
           <Route path="/employee/settings" element={<EmployeeSettings />} />
           <Route path="/employee/viewproject" element={<ViewProject />} />

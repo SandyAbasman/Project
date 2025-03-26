@@ -1,0 +1,60 @@
+"use client"
+import { Tab, Tabs, TabList, TabPanel } from "react-tabs"
+import "react-tabs/style/react-tabs.css"
+import { Plus } from "lucide-react"
+
+export default function WithdrawalSettings() {
+    return (
+        <div className="max-w-4xl mx-auto p-6">
+
+
+            <Tabs defaultIndex={0}>
+                <div className="flex justify-between items-center">
+                    <h1 className="text-2xl text-gray-900">Withdrawal Settings</h1>
+                    <TabList className="flex gap-3">
+                        <Tab className="flex items-center gap-2 p-[0.33rem] md:py-2 md:px-4 rounded-full text-Medium-Body-Small cursor-pointer border-primary-40 border bg-primary-100 text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                            selectedClassName="!bg-primary-40 !text-white !border-primary-40">
+                            Withdraw Funds
+                        </Tab>
+                        <Tab className="flex items-center gap-2 p-[0.33rem] md:py-2 md:px-4 rounded-full text-Medium-Body-Small cursor-pointer border border-primary-40  text-primary-40 bg-primary-100 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                            selectedClassName="!bg-primary-40 !text-white">
+                            <Plus className="w-5 h-5" />
+                            Add Withdrawal Method
+                        </Tab>
+                    </TabList>
+                </div>
+                <div className="mt-8">
+
+                    <TabPanel className="pb-8 mb-8">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi sunt accusantium provident vitae eos fugiat at ipsum veritatis iusto iste.</p>
+                    </TabPanel>
+                    <TabPanel>
+                        <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-100">
+                            <div className="text-center max-w-2xl mx-auto">
+                                <h2 className="text-Medium-Headline-Large text-primary-10 mb-4">Withdrawal Bank</h2>
+                                <p className="text-neutral-40 mt-1 text-Regular-Body-Large mb-12">
+                                    This is where your funds that have been paid by your employer will be sent when you initiate a
+                                    withdrawal. Funds are sent instantly.
+                                </p>
+
+                                <div className="py-8">
+                                    <p className="text-Regular-Title-Large text-neutral-40 mb-8">No bank account added yet</p>
+                                    <a
+                                        href="#"
+                                        className="text-Medium-Title-Large text-primary-40"
+                                        onClick={(e) => {
+                                            e.preventDefault()
+                                            console.log("Add bank account clicked")
+                                        }}
+                                    >
+                                        Add your first withdrawal bank account
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </TabPanel>
+                </div>
+            </Tabs>
+        </div>
+    )
+}
