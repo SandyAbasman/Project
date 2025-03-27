@@ -83,7 +83,7 @@ function App() {
           <Route path="/employee/managejobs" element={<ManageJobs />} />
           <Route path="/employee/portfolio" element={<EmployerProject />} />
           <Route path="/employee/profile" element={<EmployeeProfile />} />
-          <Route path="/employee/payments" element={<EmployeePayment />} />
+          <Route path="/employee/payment" element={<EmployeePayment />} />
           <Route path="/employee/support" element={<EmployeeSupport />} />
           <Route path="/employee/settings" element={<EmployeeSettings />} />
           <Route path="/employee/viewproject" element={<ViewProject />} />
