@@ -140,8 +140,8 @@ const Payment = () => {
                   <p className="text-neutral-40 mb-1">
                     <span className="text-neutral-10">Job Title:</span> {payment.jobTitle}
                   </p>
-                  <p className="text-gray-700 mb-1">
-                    <span className="font-medium">Status:</span>{" "}
+                  <p className="mb-1">
+                    <span className="text-neutral-10">Status:</span>{" "}
                     <span className={`${payment.status === "Ongoing" ? "text-accent-70" : "text-success-50"} `}>
                       {payment.status}
                     </span>
