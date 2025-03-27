@@ -41,6 +41,8 @@ import JobCandidates from "./pages/employer/JobCandidates.jsx";
 import Blog from "./pages/employer/Blog.jsx";
 import ViewProject from "./pages/employee/ViewProject.jsx";
 import AdminDashboard from "./pages/admin/adminDashboard.jsx";
+import { AdminNotification } from "./pages/admin/AdminNotification.jsx";
+import JobMangement from "./pages/admin/JobMangement.jsx";
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -107,6 +109,8 @@ function App() {
         {/* admin */}
         <Route path="/" element={<DashboardLayout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/notification" element={<AdminNotification />} />
+          <Route path="/admin/jobmanagement" element={<JobMangement />} />
         </Route>
       </Route>,
     ),
