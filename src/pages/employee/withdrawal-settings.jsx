@@ -1,9 +1,11 @@
-"use client"
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs"
 import "react-tabs/style/react-tabs.css"
 import { Plus } from "lucide-react"
+import { useState } from "react"
+import { BankAccountModal } from "../../components/employee/add-bank-modal"
 
 export default function WithdrawalSettings() {
+    const [showAddBank, setShowAddBank] = useState(false)
     return (
         <div className="max-w-4xl mx-auto p-6">
 
@@ -39,17 +41,18 @@ export default function WithdrawalSettings() {
 
                                 <div className="py-8">
                                     <p className="text-Regular-Title-Large text-neutral-40 mb-8">No bank account added yet</p>
-                                    <a
-                                        href="#"
+                                    <button
+
                                         className="text-Medium-Title-Large text-primary-40"
                                         onClick={(e) => {
                                             e.preventDefault()
-                                            console.log("Add bank account clicked")
+                                            setShowAddBank(true)
                                         }}
                                     >
                                         Add your first withdrawal bank account
-                                    </a>
+                                    </button>
                                 </div>
+                                {showAddBank && <BankAccountModal onClose={() => setShowAddBank(false)} />}
                             </div>
                         </div>
                     </TabPanel>
