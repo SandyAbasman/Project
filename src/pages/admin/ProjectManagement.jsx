@@ -226,7 +226,7 @@ const ProjectManagement = () => {
                                     <span className="text-Regular-Body-Large">{project.latestUpdate.date}</span>
                                     <button
                                         onClick={() => handleDeleteClick(project.id)}
-                                        className="bg-error-50 hover:bg-error-40 text-primary-100 px-4 py-2 rounded-full transition-colors"
+                                        className="bg-error-50 text-Medium-Body-Large hover:bg-error-40 text-primary-100 px-4 py-1 md:px-6 rounded-full transition-colors"
                                     >
                                         Delete
                                     </button>
