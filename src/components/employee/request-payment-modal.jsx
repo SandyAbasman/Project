@@ -36,7 +36,7 @@ const EmployeePaymentModal = ({ payment, onClose, onApprove }) => {
                         <textarea name="approval-notes" id="approval-notes" rows={4} className="w-full rounded-lg bg-transparent border border-primary-70"></textarea>
                     </div>
 
-                    <div className="flex justify-end">
+                    <div className="flex justify-center md:justify-end">
 
                         <button
                             className="bg-primary-40 text-Medium-Body-Small text-primary-100 py-2 px-6 rounded-full"
