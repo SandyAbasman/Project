@@ -14,7 +14,7 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
 
             <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 lg:pl-[12rem]">
                 <div className="bg-primary-20 rounded-xl p-6 w-full lg:w-[600px]">
-  
+
                     <div className="flex items-start justify-between w-full border-b border-b-[#B3B3B3] mb-6">
                         <h1 className="text-Semi-bold-Title-Medium md:text-Semi-bold-Headline-Small text-primary-100 mb-4">
                             Add funds to your escrow bank account
@@ -110,7 +110,7 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
                             </div>
                         </TabPanel>
                         <TabPanel>
-                       
+
                             <div className="mb-4">
                                 <label className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100 block">
                                     Amount
@@ -122,7 +122,7 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
                                 />
                             </div>
 
-   
+
                             <div className="mb-4">
                                 <label className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100 block">
                                     Card Number
