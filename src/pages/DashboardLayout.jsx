@@ -142,11 +142,6 @@ export default function Index() {
       link: "/admin/support",
       icon: "/images/support.svg",
     },
-    {
-      name: "Settings",
-      link: "/admin/settings",
-      icon: "/images/settings.svg",
-    },
   ];
 
   return (

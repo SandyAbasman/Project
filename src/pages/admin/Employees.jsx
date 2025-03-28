@@ -2,7 +2,7 @@ import { useState } from "react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
 import Search from "../../components/Search";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
 function Employees() {
   return (
@@ -32,13 +32,17 @@ function Employees() {
       </div>
 
       <PageTitle
-        subTitle="Receive and manage applications posted by talents seekers with ease"
-        tittle="All Applications"
+        subTitle="Manage all the employees on Uwa here"
+        tittle="User  Management"
       >
         <Button className="flex">Export Data</Button>
       </PageTitle>
 
       <FilterComponent />
+      <div className="flex w-full flex-col gap-[1rem]">
+        <EmployeeCard />
+        <EmployeeCard />
+      </div>
     </div>
   );
 }
@@ -103,7 +107,90 @@ const DropDown = () => {
   );
 };
 
+const EmployeeCard = () => {
+  const [isOverlay, setIsOverlay] = useState();
+  return (
+    <>
+      <div className="flex h-auto w-full flex-col gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] shadow-md">
+        <div className="flex items-center justify-between self-stretch">
+          <div className="flex items-center gap-[1rem]">
+            <img
+              src="/images/candidatephoto.svg"
+              className="hidden h-[3rem] w-[3rem] sm:block"
+            />
+            <div className="flex flex-col gap-1">
+              <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+                John Smith
+              </h3>
 
-// const Employee = () => {
-//   return <div className="h-auto w-full p-[1.5rem]"></div>;
-// };
+              <div className="flex items-center gap-[1rem]">
+                <p className="flex items-center gap-[0.5rem] text-Medium-Title-Small text-neutral-60">
+                  <Mail />
+                  johnsmith@gmail.com
+                </p>
+
+                <p className="flex items-center gap-[0.5rem] text-Medium-Title-Small text-neutral-60">
+                  <Phone />
+                  {`(+234) 708 000 0000`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-[1rem]">
+            <p className="items-center rounded-[6.25rem] bg-[#E5F7E9] px-[0.625rem] py-[0.375rem] text-success-30">
+              Active
+            </p>
+            <p className="items-center rounded-[6.25rem] bg-success-90 px-[0.625rem] py-[0.375rem] text-secondary-10">
+              Unskilled
+            </p>
+          </div>
+        </div>
+        <div className="flex w-full items-center justify-end gap-[1rem]">
+          <button className="rounded-[6.25rem] border border-neutral-50 p-[0.625rem] px-[1rem] text-center">
+            Deactivate
+          </button>
+          <button
+            onClick={() => setIsOverlay(true)}
+            className="rounded-[6.25rem] border border-error-50 p-[0.625rem] px-[1rem] text-center text-error-50"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      {isOverlay && <DeleteOverLay setIsOverlay={setIsOverlay} />}
+    </>
+  );
+};
+
+const DeleteOverLay = ({ setIsOverlay }) => {
+  return (
+    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
+      <div className="flex w-[27rem] flex-col justify-center gap-[1rem] rounded-[1rem] bg-white p-[1.5rem]">
+        <div className="flex items-start gap-[1rem] self-stretch">
+          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
+          <div className="flex flex-col items-start gap-[0.5rem]">
+            <h3 className="text-Semi-bold-Title-Large text-neutral-40">
+              Delete User
+            </h3>
+            <p className="text-Regular-Body-Large text-neutral-40">
+              Are you sure you want to delete this user?
+            </p>
+          </div>
+        </div>
+        <div className="flex w-full items-center justify-end gap-[1rem]">
+          <button
+            onClick={() => setIsOverlay(false)}
+            className="w-[10.1875rem] rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white"
+          >
+            Cancel
+          </button>
+          <button className="w-[10.1875rem] rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40">
+            Delete User
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
