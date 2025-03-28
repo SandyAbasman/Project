@@ -15,7 +15,7 @@ export function FundsWithdrawalModal({ onClose }) {
                 className="fixed inset-0 bg-black bg-opacity-50 z-40"
                 onClick={onClose}
             ></div>
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 mx-auto max-w-md lg:max-w-[600px] lg:pl-[12rem]">
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 mx-auto max-w-lg lg:max-w-[800px] lg:pl-[12rem]">
                 <div className="bg-primary-20 rounded-xl p-3 text-white overflow-y-scroll" style={{ maxHeight: '90vh' }}>
                     <div className="p-2">
                         <div className="flex items-start justify-between w-full border-b border-b-[#B3B3B3] mb-6">
