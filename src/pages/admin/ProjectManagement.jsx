@@ -1,7 +1,7 @@
 import Button from "../../components/Button"
 import Search from "../../components/Search"
 import { useState } from "react"
-import { Search as SXCH, Calendar, X, Briefcase } from "lucide-react"
+import { Search as SXCH, Calendar, Briefcase, TriangleAlert } from "lucide-react"
 
 const projectsData = [
     {
@@ -40,6 +40,19 @@ const projectsData = [
             date: "Dec 10, 2024, 2:15PM",
         },
     },
+    {
+        id: 3,
+        title: "Office Renovation for TechGlobal",
+        company: "TechGlobal Inc",
+        dueDate: "Due 2 months ago",
+        description: "Complete office renovation and modernization",
+        progress: 100,
+        status: "Completed",
+        latestUpdate: {
+            text: "Electrical work completed",
+            date: "Dec 10, 2024, 2:15PM",
+        },
+    },
 ]
 const statusOptions = ["All Statuses", "Ongoing", "On Hold", "Completed", "Cancelled"]
 const ProjectManagement = () => {
@@ -73,13 +86,13 @@ const ProjectManagement = () => {
     const getStatusColor = (status) => {
         switch (status) {
             case "Ongoing":
-                return "bg-green-100 text-green-800"
+                return "bg-accent-90 text-accent-30"
             case "On Hold":
-                return "bg-blue-100 text-blue-800"
+                return "bg-secondary-90 text-secondary-20"
             case "Completed":
-                return "bg-purple-100 text-purple-800"
+                return "bg-success-90 text-success-20"
             case "Cancelled":
-                return "bg-red-100 text-red-800"
+                return "bg-error-95 text-error-20"
             default:
                 return "bg-gray-100 text-gray-800"
         }
@@ -174,7 +187,7 @@ const ProjectManagement = () => {
                             <div className="flex flex-col md:flex-row justify-between mb-2">
                                 <h2 className="text-Semi-bold-Title-Medium text-primary-10">{project.title}</h2>
                                 <div
-                                    className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}
+                                    className={`inline-flex items-center w-fit my-2 md:my-0 px-3 py-1 rounded-full text-Regular-Body-Small ${getStatusColor(project.status)}`}
                                 >
                                     {project.status}
                                 </div>
@@ -194,7 +207,7 @@ const ProjectManagement = () => {
                             <p className="text-Regular-Title-Small text-[#3f3f42]">{project.description}</p>
 
                             {/* Progress Bar */}
-                            <section className="flex md:items-center gap-4">
+                            <section className="flex items-center gap-4 mt-2">
 
                                 <div className="relative w-full h-2 bg-primary-90 rounded-full">
                                     <div
@@ -232,31 +245,34 @@ const ProjectManagement = () => {
                 {/* Confirmation Modal */}
                 {showModal && (
                     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                        <div className="bg-primary-100 rounded-lg shadow-xl max-w-md w-full p-6 animate-fade-in">
-                            <div className="flex justify-between items-start mb-4">
-                                <h3 className="text-lg font-semibold text-gray-900">Confirm Delete</h3>
-                                <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-gray-500">
-                                    <X size={20} />
-                                </button>
-                            </div>
-                            <div className="mb-6">
-                                <p className="text-gray-600">
-                                    Are you sure you want to delete this project? This action cannot be undone.
-                                </p>
-                            </div>
-                            <div className="flex justify-end gap-3">
-                                <button
-                                    onClick={() => setShowModal(false)}
-                                    className="px-4 py-2 border border-neutral-60 rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    onClick={confirmDelete}
-                                    className="px-4 py-2 bg-red-500 hover:bg-red-600 text-primary-100 rounded-md transition-colors"
-                                >
-                                    Delete
-                                </button>
+                        <div className="bg-primary-100 rounded-xl shadow-xl max-w-md w-full p-6 animate-fade-in">
+                            <div className="flex gap-4">
+                                <TriangleAlert size={28} className="text-error-50" />
+                                <div>
+                                    <div className="flex justify-between items-start mb-4">
+                                        <h3 className="text-Semi-bold-Title-Large text-neutral-40">Delete Project</h3>
+                                       
+                                    </div>
+                                    <div className="mb-6">
+                                        <p className="text-neutral-40">
+                                            Are you sure you want to delete this project?
+                                        </p>
+                                    </div>
+                                    <div className="flex justify-center gap-3">
+                                        <button
+                                            onClick={() => setShowModal(false)}
+                                            className="px-4 py-2 border border-neutral-40 rounded-full text-neutral-40 flex-1"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            onClick={confirmDelete}
+                                            className="px-4 py-2 bg-error-50 hover:bg-error-40 text-primary-100 rounded-full transition-colors flex-1"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
