@@ -142,16 +142,11 @@ export default function Index() {
       link: "/admin/support",
       icon: "/images/support.svg",
     },
-    {
-      name: "Settings",
-      link: "/admin/settings",
-      icon: "/images/settings.svg",
-    },
   ];
 
   return (
     <div className="relative flex h-full w-full bg-[#FAFAFA]">
-      <div className="relative hidden h-auto w-[17.9375rem] border md:block">
+      <div className="relative z-40 hidden h-auto w-[17.9375rem] md:block">
         <Sidebar
           Navcontent={
             currentroute === "employee"

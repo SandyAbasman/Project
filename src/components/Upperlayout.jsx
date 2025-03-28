@@ -8,7 +8,7 @@ const Upperlayout = () => {
   const { data: notificationData } = useGetNotificationQuery();
 
   return (
-    <div className="flex h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem]">
+    <div className="hidden h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem] md:flex">
       {/* search bar */}
       <div className="w-2/3">
         <Search placeholder={"Search"} />
