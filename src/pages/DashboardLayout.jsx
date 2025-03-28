@@ -101,6 +101,7 @@ export default function Index() {
       icon: "/images/settings.svg",
     },
   ];
+
   const adminNav = [
     {
       name: "Dashboard",
@@ -120,12 +121,12 @@ export default function Index() {
     {
       name: "Employers",
       link: "/admin/employers",
-      icon: "/images/notifications.svg",
+      icon: "/images/employerStar.svg",
     },
     {
       name: "Employees",
       link: "/admin/employees",
-      icon: "/images/notifications.svg",
+      icon: "/images/usersdash.svg",
     },
     {
       name: "Blog",
