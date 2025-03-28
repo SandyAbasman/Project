@@ -15,7 +15,7 @@ export default function EmployeeDashboard() {
   // const [page, setPages] = useState("1");
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
 
       {!isOverlay ? (
