@@ -3,6 +3,7 @@ import "react-tabs/style/react-tabs.css"
 import { Plus } from "lucide-react"
 import { useState } from "react"
 import { BankAccountModal } from "../../components/employee/add-bank-modal"
+import BankAccounts from "../../components/employee/bank-accounts"
 
 export default function WithdrawalSettings() {
     const [showAddBank, setShowAddBank] = useState(false)
@@ -28,7 +29,7 @@ export default function WithdrawalSettings() {
                 <div className="mt-8">
 
                     <TabPanel className="pb-8 mb-8">
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi sunt accusantium provident vitae eos fugiat at ipsum veritatis iusto iste.</p>
+                        <BankAccounts />
                     </TabPanel>
                     <TabPanel>
                         <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-100">

@@ -4,11 +4,15 @@ import Button from "../../components/Button";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react"
 import WithdrawalSettings from "./withdrawal-settings";
+import { useState } from "react";
+import EmployeePaymentModal from "../../components/employee/request-payment-modal";
 
 
 
 
 const Payment = () => {
+    const [selectedPayment, setSelectedPayment] = useState(null);
+    const [showModal, setShowModal] = useState(false);
     const payments = [
         {
             id: "1",
@@ -43,8 +47,16 @@ const Payment = () => {
             payment: "N500,000",
         },
     ]
-
-
+    const handleReviewPayment = (payment) => {
+        setSelectedPayment(payment);
+        setShowModal(true);
+    };
+    
+    const handleApprovePayment = () => {
+        // Add your payment approval logic here
+        console.log("Approving payment for:", selectedPayment);
+        setShowModal(false);
+      };
     return (
         <div className="w-full">
             <div className="flex h-auto w-full flex-col md:flex-row items-start justify-between self-stretch bg-white p-[1rem]">
@@ -171,6 +183,7 @@ const Payment = () => {
                                         </div>
                                         <div className="flex justify-end mt-4">
                                             <button
+                                                onClick={() => payment.status === "Completed" && handleReviewPayment(payment)}
                                                 className={`py-2 px-4 rounded-full text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? 'bg-secondary-40' : "bg-primary-40"}`}
                                             >
                                                 {payment.status === "Ongoing" ? "Request Payment" : payment.status === "Paid" ? "Payment Approved" : "Review Payment"}
@@ -184,7 +197,17 @@ const Payment = () => {
                             <WithdrawalSettings />
                         </TabPanel>
                     </Tabs>
-                </div>            </section>
+                </div> 
+                   </section>
+                   {
+                    showModal &&(
+                        <EmployeePaymentModal
+                        payment={selectedPayment}
+                        onClose={() => setShowModal(false)}
+                        onApprove={handleApprovePayment}
+                        />
+                    )
+                   }
         </div>
     );
 };

@@ -10,8 +10,13 @@ export function BankAccountModal({onClose}) {
     }
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={onClose}>
-            <div className="w-full max-w-2xl bg-primary-20 my-8 text-white rounded-lg overflow-y-scroll" style={{ maxHeight: '90vh' }}>
+        <>
+          <div
+                className="fixed inset-0 bg-black bg-opacity-50 z-40"
+                onClick={onClose}
+            ></div>
+               <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 lg:pl-[12rem]">
+            <div className="bg-primary-20 rounded-xl p-3 w-full lg:w-[600px] text-white overflow-y-scroll" style={{ maxHeight: '90vh' }}>
                 <div className="p-6">
                 <div className="flex items-start justify-between w-full border-b border-b-[#B3B3B3] mb-6">
                             <h2 className="text-Medium-Title-Large text-primary-95 text-center mb-4">Add withdrawal bank account</h2>
@@ -95,14 +100,14 @@ export function BankAccountModal({onClose}) {
                                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                                 </button>
                             </div>
-                            <div className="flex justify-end mt-2 mb-3">
-                                <button className="text-sm bg-accent-80 text-Regular-Body-Small text-accent-10 px-3 py-1 rounded-full">
+                            <div className="flex justify-end mt-2">
+                                <button className="text-sm bg-accent-80 text-Regular-Body-Small text-accent-10 px-3 py-1 rounded-full outline-none border-none">
                                     Tap here to change your Security Question
                                 </button>
                             </div>
                         </div>
 
-                        <button className="w-full bg-primary-40 hover:bg-[#5c8a10] text-primary-100 py-3 rounded-md mt-4 flex items-center justify-center gap-2 transition-colors">
+                        <button className="w-full bg-primary-40 hover:bg-[#5c8a10] text-primary-100 py-3 rounded-md !mt-[3rem] flex items-center justify-center gap-2 transition-colors">
                             <span>Save Bank Details</span>
                             <CircleCheck className="size-4" />
                         </button>
@@ -110,6 +115,8 @@ export function BankAccountModal({onClose}) {
                 </div>
             </div>
         </div>
+        </>
+     
     )
 }
 
