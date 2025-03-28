@@ -2,19 +2,20 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs"
 import "react-tabs/style/react-tabs.css"
 import { Plus } from "lucide-react"
 import { useState } from "react"
-import { BankAccountModal } from "../../components/employee/add-bank-modal"
-import BankAccounts from "../../components/employee/bank-accounts"
+// import { BankAccountModal } from "./add-bank-modal"
+import BankAccounts from "./bank-accounts"
+import { FundsWithdrawalModal } from "./funds-withdrawal-modal"
 
-export default function WithdrawalSettings() {
+export function WithdrawalSettings() {
     const [showAddBank, setShowAddBank] = useState(false)
     return (
-        <div className="max-w-4xl mx-auto p-6">
+        <div className="max-w-4xl mx-auto md:p-4">
 
 
             <Tabs defaultIndex={0}>
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col md:flex-row justify-between items-center">
                     <h1 className="text-2xl text-gray-900">Withdrawal Settings</h1>
-                    <TabList className="flex gap-3">
+                    <TabList className="flex flex-col md:flex-row mt-3 md:mt-0 gap-5 md:gap-3">
                         <Tab className="flex items-center gap-2 p-[0.33rem] md:py-2 md:px-4 rounded-full text-Medium-Body-Small cursor-pointer border-primary-40 border bg-primary-100 text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                             selectedClassName="!bg-primary-40 !text-white !border-primary-40">
                             Withdraw Funds
@@ -32,7 +33,7 @@ export default function WithdrawalSettings() {
                         <BankAccounts />
                     </TabPanel>
                     <TabPanel>
-                        <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-100">
+                        <div className="bg-white rounded-lg shadow-sm p-2 border border-gray-100">
                             <div className="text-center max-w-2xl mx-auto">
                                 <h2 className="text-Medium-Headline-Large text-primary-10 mb-4">Withdrawal Bank</h2>
                                 <p className="text-neutral-40 mt-1 text-Regular-Body-Large mb-12">
@@ -53,7 +54,8 @@ export default function WithdrawalSettings() {
                                         Add your first withdrawal bank account
                                     </button>
                                 </div>
-                                {showAddBank && <BankAccountModal onClose={() => setShowAddBank(false)} />}
+                                {/* {showAddBank && <BankAccountModal onClose={() => setShowAddBank(false)} />} */}
+                                {showAddBank && <FundsWithdrawalModal onClose={() => setShowAddBank(false)} />}
                             </div>
                         </div>
                     </TabPanel>

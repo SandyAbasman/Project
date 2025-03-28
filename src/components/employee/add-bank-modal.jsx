@@ -15,11 +15,11 @@ export function BankAccountModal({onClose}) {
                 className="fixed inset-0 bg-black bg-opacity-50 z-40"
                 onClick={onClose}
             ></div>
-               <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 lg:pl-[12rem]">
-            <div className="bg-primary-20 rounded-xl p-3 w-full lg:w-[600px] text-white overflow-y-scroll" style={{ maxHeight: '90vh' }}>
-                <div className="p-6">
+               <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 mx-auto max-w-md lg:max-w-[600px] lg:pl-[12rem]">
+            <div className="bg-primary-20 rounded-xl p-3 text-white overflow-y-scroll" style={{ maxHeight: '90vh' }}>
+                <div className="p-2">
                 <div className="flex items-start justify-between w-full border-b border-b-[#B3B3B3] mb-6">
-                            <h2 className="text-Medium-Title-Large text-primary-95 text-center mb-4">Add withdrawal bank account</h2>
+                            <h2 className="text-Medium-Title-Large text-primary-95 text-left mb-4">Add withdrawal bank account</h2>
                         <button onClick={onClose}>
                             <X className="text-primary-100" />
                         </button>
