@@ -276,8 +276,8 @@ const Blog = () => {
                         </div>
                     ))}
                 </div>
-                <div className="flex justify-center md:justify-end">
-                    <button className="px-4 py-2 border border-primary-40 rounded-full text-primary-40 bg-primary-100 hover:bg-primary-40 hover:text-primary-100 transition-colors ease-in-out">Load More</button>
+                <div className="flex justify-center md:justify-end mt-6">
+                    <button className="px-4 py-2 border border-primary-40 rounded-full text-primary-40 bg-primary-100 hover:bg-primary-40 hover:text-primary-100 transition-colors ease-in-out w-1/3">Load More</button>
                 </div>
                 {/* Delete Confirmation Dialog */}
                 {deleteConfirmId && (
