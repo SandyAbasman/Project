@@ -64,5 +64,8 @@ notification page :
 -the view details should make expand the notication with more details, and maybe delete the notification 
 
 
+edit profile 
+- refresh on realtime
 
+- a user should not access other dashboard, employer should not access admin
 .

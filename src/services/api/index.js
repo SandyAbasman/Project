@@ -1,16 +1,13 @@
 import axios from "axios";
-import { getToken } from "../../utils/token";
-
-const token = getToken();
-
-
-if (token) {
-  axios.defaults.headers.common.Authorization = `Bearer ${token}`;
-}
+import { getToken, removeToken } from "../../utils/token";
 
 const axiosBaseQuery =
   ({ baseUrl } = { baseUrl: "" }) =>
   async ({ url, method, data, params, headers }) => {
+    const token = getToken();
+    if (token) {
+      axios.defaults.headers.common.Authorization = `Bearer ${token}`;
+    }
     try {
       const result = await axios({
         url: baseUrl + url,
@@ -24,10 +21,10 @@ const axiosBaseQuery =
     } catch (axiosError) {
       const err = axiosError;
       if (err.response) {
-        // if (err.response.status === 401) {
-        //   removeToken();
-        //   window.location.replace("/login");
-        // }
+        if (err.response.status === 401) {
+          removeToken();
+          window.location.replace("/login");
+        }
       }
       return {
         error: err.response?.data || err.message,

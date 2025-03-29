@@ -133,6 +133,11 @@ export default function Index() {
       icon: "/images/projects.svg",
     },
     {
+      name: "Project",
+      link: "admin/project-management",
+      icon: "/images/projects.svg",
+    },
+    {
       name: "Payment",
       link: "/admin/payment",
       icon: "/images/payments.svg",
