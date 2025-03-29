@@ -71,16 +71,16 @@ const EditProfile = ({ setEditprofile, profileData }) => {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[2rem]">
+    <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[1rem] md:p-[2rem]">
       {isSuccess && (
         <div className="flex h-auto w-full justify-center text-PrimaryColor">
           Your profile has been updated successfully!
         </div>
       )}
-      <div className="flex h-auto w-full items-center gap-[1rem] bg-white">
+      <div className="flex items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] md:items-center">
         <div className="relative h-fit w-fit">
           <img
-            className="h-[6.875rem] w-[6.8125rem] rounded-[6.25rem]"
+            className="h-[2rem] w-[1.98181rem] rounded-[6.25rem] bg-center md:h-[6.875rem] md:w-[6.8125rem]"
             src={profileData.photo}
           />
           <div className="absolute left-[20%] top-[30%] cursor-pointer rounded-full bg-white/20 p-4">
@@ -89,14 +89,14 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         </div>
         <div className="flex flex-col items-start gap-[1rem]">
           <div className="flex flex-col items-start justify-center gap-[0.25rem] self-stretch">
-            <h2 className="self-stretch text-Semi-bold-Title-Large">
+            <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
               Company Logo
             </h2>
-            <p className="self-stretch text-Regular-Body-Large text-neutral-40">
+            <p className="text-Regular-Body-Small text-neutral-60">
               Upload a high-resolution logo for your company profile
             </p>
           </div>
-          <label className="flex h-auto w-[8.875rem] cursor-pointer items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-white hover:opacity-80">
+          <label className="flex h-auto w-[8.875rem] cursor-pointer items-center justify-center rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-white hover:opacity-80">
             Choose File
             <input
               type="file"
@@ -135,7 +135,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         >
           {({ errors, touched }) => (
             <Form className="flex h-auto w-full flex-col gap-[1rem]">
-              <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
+              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput
                   label="Company Name"
                   name="companyName"
@@ -149,7 +149,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   error={touched.industry && errors.industry}
                 />
               </div>
-              <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
+              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput
                   label="Email"
                   name="email"
@@ -170,7 +170,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 type="text-area"
                 error={touched.description && errors.description}
               />
-              <div className="flex h-full w-full items-center justify-between gap-[1rem] self-stretch">
+              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput label="Website" name="website" type="text" />
                 <TextInput
                   label="company Size"
@@ -209,15 +209,18 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 error={touched.facebook && errors.facebook}
               />
 
-              <div className="flex h-auto w-full items-center justify-between py-[0.5rem]">
+              <div className="flex h-auto w-full flex-col items-center justify-between gap-[0.5rem] py-[0.5rem] md:flex-row">
                 <Button
                   type="button"
                   onClick={() => setEditprofile(false)}
-                  className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+                  className="flex w-full gap-[0.62rem] border border-primary-40 bg-white text-primary-40 md:w-fit"
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="flex gap-[0.62rem]">
+                <Button
+                  type="submit"
+                  className="flex w-full gap-[0.62rem] md:w-fit"
+                >
                   Save changes
                 </Button>
               </div>

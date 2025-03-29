@@ -41,88 +41,92 @@ export default function Jobs() {
     {
       title: "Job Title",
       dataIndex: "title",
-      className: " text-Medium-Body-Large text-[#777] ",
+      className: "text-Medium-Body-Large text-nowrap text-[#777]",
+      // No responsive prop - always visible
     },
     {
       title: "Applicant",
       dataIndex: "applicants_count",
-      className: "text-Medium-Body-Large text-[#777] ",
+      className: "text-Medium-Body-Large text-[#777]",
+      responsive: ["md"], // Hidden on mobile
     },
     {
       title: "Shortlisted",
       dataIndex: "shortlisted_count",
-      className: "text-Medium-Body-Large text-[#777] ",
+      className: "text-Medium-Body-Large text-[#777]",
+      responsive: ["md"], // Hidden on mobile
     },
     {
       title: "Status",
       dataIndex: "status",
       render: (_, record) => {
         const colorStatus = statusStyles[record.status];
-
         return (
           <span
             className={`rounded-[6.25rem] ${colorStatus} px-[1rem] py-[0.625rem] text-[0.875rem] font-semibold`}
           >
-            {" "}
             {record.status}
           </span>
         );
       },
+      // No responsive prop - always visible
     },
     {
       title: "Date Posted",
       dataIndex: "created_at",
+      responsive: ["md"], // Hidden on mobile
       render: (_, record) => {
         const date = new Date(record?.created_at);
         const formattedDate = date.toISOString().split("T")[0];
         return (
           <span className="w-1/3 text-nowrap pr-4 text-center">
-            {" "}
             {formattedDate}
           </span>
         );
       },
     },
-
     {
       title: "Action",
       render: (_, record) => (
         <NavLink
           to={`/employer/job_candidates/${record.id}`}
-          className="underline"
+          className="flex justify-center text-center underline md:block"
         >
-          {" "}
           View Candidates
         </NavLink>
       ),
+      // No responsive prop - always visible
     },
   ];
 
-  const tablecolumns = Jobtablecolumns.map((item) => ({
-    title: item.title,
-    dataIndex: item.dataIndex,
-    render: item.render,
-  }));
-  // console.log(tablecolumns);
-  // const currentPage = (page) => {
-  //   setPages(page);
-  // };
-  // // console.log(currentPage);
-
-  // const response =  userJobs({ text: page }).unwrap();
-  // console.log("Response:", response);
-
+  // Remove the tablecolumns mapping and use Jobtablecolumns directly
+  <Table
+    className="h-auto w-full text-center text-Medium-Body-Large text-[#777]"
+    columns={Jobtablecolumns} // Use original columns array
+    dataSource={userJobs}
+    expandable={{
+      align: "center ",
+      className: "w-60",
+    }}
+    pagination={{
+      align: "center",
+      current: currentPage,
+      pageSize: 4,
+      responsive: true,
+      total: userJobs?.length,
+      onChange: (page) => {
+        setCurrentPage(page);
+      },
+    }}
+  />;
   return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       {/* upper level */}
       <Upperlayout />
-      <PageTitle
-        subTitle=" Manage your job postings and create new opportunies"
-        tittle="My Jobs"
-      >
+      <PageTitle tittle="My Jobs">
         <div>
           <Link to={"/employer/createjobs"}>
-            <Button className="flex">
+            <Button className="flex px-[0.4rem] py-[0.4rem]">
               <span>
                 <Plus />
               </span>
@@ -137,12 +141,12 @@ export default function Jobs() {
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
           <div className="w-full border-gray-200">
             <Table
-              className="h-auto w-full text-Medium-Body-Large text-[#777]"
-              columns={tablecolumns}
+              className="h-auto w-full text-center text-Medium-Body-Large text-[#777]"
+              columns={Jobtablecolumns}
               dataSource={userJobs}
               expandable={{
                 align: "center",
-                className: "w-60",
+                className: "w-60 text-center ",
               }}
               pagination={{
                 align: "center",
@@ -176,57 +180,4 @@ Click on the ‘Create New Job’ button below to create your first job
       )}
     </div>
   );
-
-  /* <table className="h-auto w-full">
-            <tbody>
-              <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
-                <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
-                  Job Title
-                </th>
-                <th className="w-1/5 text-center">Applicant</th>
-                <th className="w-1/5 text-center">Shortlisted</th>
-                <th className="w-1/5 text-center">Status</th>
-                <th className="w-1/5 text-nowrap text-center">Date posted</th>
-                <th className="w-1/5 pr-[1rem] text-center">Action</th>
-              </tr>
-              {userJobs.map((person, index) => {
-                const colorStatus = statusStyles[person.status];
-
-                const date = new Date(person?.created_at);
-                const formattedDate = date.toISOString().split("T")[0];
-
-                return (
-                  <tr
-                    className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
-                    key={index}
-                  >
-                    <td className="w-1/5 py-[1.5rem] pl-[1rem] text-start">
-                      {person.title}
-                    </td>
-                    <td className="w-1/5 text-center">
-                      {person.applicants_count}
-                    </td>
-                    <td className="w-1/5 text-center">
-                      {person.shortlisted_count}
-                    </td>
-                    <td className={`w-1/5 text-center`}>
-                      <span
-                        className={`rounded-[6.25rem] ${colorStatus} px-[1rem] py-[0.625rem] text-[0.875rem] font-semibold`}
-                      >
-                        {person.status}
-                      </span>
-                    </td>
-                    <td className="w-1/3 text-nowrap pr-4 text-center">
-                      {formattedDate}
-                    </td>
-                    <td className="w-1/3 cursor-pointer text-nowrap pr-[1rem] text-center text-success-40">
-                      <a className="text-Regular-Body-Medium" href="#">
-                        View Candidates
-                      </a>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table> */
 }

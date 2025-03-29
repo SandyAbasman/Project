@@ -26,8 +26,6 @@ export default function EmployerDashboard() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
-
-
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
     review: "bg-[#FFF8F3] text-[#842900]",
@@ -43,7 +41,7 @@ export default function EmployerDashboard() {
   ) : (
     <div className="relative flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      <div className="flex w-full flex-row items-center justify-between gap-[1.1rem] self-stretch">
+      <div className="flex w-full flex-col items-center justify-between gap-[1.1rem] self-stretch md:flex-row">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Applicants"
@@ -95,15 +93,23 @@ export default function EmployerDashboard() {
 
           <div className="w-full border-gray-200">
             <table className="h-auto w-full">
-              <tbody>
+              <tbody className="w-full">
                 <tr className="h-auto w-full bg-[#F8FAF3] text-Semi-bold-Title-Medium text-[#5F5F5F]">
-                  <th className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                  <th className="w-1/3 py-4 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/4">
                     Job Title
                   </th>
-                  <th className="w-1/4 text-center">Applicant</th>
-                  <th className="w-1/4 text-center">Status</th>
-                  <th className="w-1/4 text-center">Date posted</th>
-                  <th className="w-1/4 pr-[2rem] text-right">Action</th>
+                  <th className="hidden text-center sm:table-cell sm:w-1/6">
+                    Applicant
+                  </th>
+                  <th className="w-1/3 py-4 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/4">
+                    Status
+                  </th>
+                  <th className="hidden text-center sm:table-cell sm:w-1/6">
+                    Date posted
+                  </th>
+                  <th className="w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4">
+                    Action
+                  </th>
                 </tr>
                 {userJobs.slice(0, 6).map((person, index) => {
                   const colorStatus = statusStyles[person.status];
@@ -114,21 +120,23 @@ export default function EmployerDashboard() {
                       className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
                       key={index}
                     >
-                      <td className="w-1/4 py-[1.5rem] pl-[1rem] text-start">
+                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start sm:w-1/4">
                         {person.title}
                       </td>
-                      <td className="w-1/4 text-center">
+                      <td className="hidden w-1/4 text-center sm:table-cell">
                         {person.applicants_count}
                       </td>
-                      <td className="w-1/4 text-center">
+                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start sm:w-1/4">
                         <span
                           className={`rounded-[6.25rem] px-[1rem] py-[0.625rem] text-[0.875rem] ${colorStatus} font-semibold`}
                         >
                           {person.status}
                         </span>
                       </td>
-                      <td className="w-1/4 text-center">{formattedDate}</td>
-                      <td className="w-1/4 cursor-pointer pr-[2rem] text-right text-success-40 hover:underline hover:opacity-80">
+                      <td className="hidden w-1/4 text-center sm:table-cell">
+                        {formattedDate}
+                      </td>
+                      <td className="w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4">
                         <NavLink to={`/employer/job_candidates/${person.id}`}>
                           View
                         </NavLink>

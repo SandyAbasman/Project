@@ -25,7 +25,7 @@ const EmptyState = ({
           <h2 className="text-center text-Semi-bold-Headline-Small text-neutral-20">
             {description}
           </h2>
-          <p className="w-1/2 text-center text-Regular-Body-Large text-neutral-40">
+          <p className="w-full text-center text-Regular-Body-Large text-neutral-40 md:w-1/2">
             {subDescription}
           </p>
 
