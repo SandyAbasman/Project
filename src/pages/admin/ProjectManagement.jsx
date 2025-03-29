@@ -150,7 +150,7 @@ const ProjectManagement = () => {
                         <input
                             type="text"
                             placeholder="Search Projects"
-                            className="w-full border border-neutral-60 rounded-lg py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:border-transparent"
+                            className="w-full border border-neutral-60 text-Regular-Body-Large text-neutral-60 rounded-lg py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:border-transparent"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -158,7 +158,7 @@ const ProjectManagement = () => {
                     </div>
                     <div className="relative">
                         <select
-                            className="w-full border border-neutral-60 rounded-lg py-3 px-4 appearance-none focus:outline-none focus:ring-2 focus:ring-primary-40 focus:border-transparent"
+                            className="w-full border border-neutral-60 text-Regular-Body-Large text-neutral-60 rounded-lg py-3 px-4 appearance-none focus:outline-none focus:ring-2 focus:ring-primary-40 focus:border-transparent"
                             value={selectedStatus}
                             onChange={(e) => setSelectedStatus(e.target.value)}
                         >
