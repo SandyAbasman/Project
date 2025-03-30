@@ -17,7 +17,7 @@ export default function JobCandidates() {
 
   const { data } = useGetJobApplicationQuery({ job_id: id });
 
-  console.log(data);
+
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
