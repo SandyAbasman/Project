@@ -47,23 +47,21 @@ export default Profile;
 
 const ProfileData = ({ profileData }) => {
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#ECF1DF] p-[1.5rem]">
-      <div className="flex items-center gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
-        <div className="h-fit w-fit rounded-[6.25rem]">
-
+    <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
+      <div className="flex items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] md:items-center">
+        <div className="h-fit w-fit">
           <img
-             src={
-            profileData?.photo
-              ? profileData?.photo
-              : "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
-          }
-            // src={profileData?.photo}
-            className="h-[6.875rem] w-[6.8125rem] rounded-[6.25rem]"
+            src={
+              profileData?.photo
+                ? profileData?.photo
+                : "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
+            }
+            className="h-[2rem] w-[1.98181rem] rounded-[6.25rem] bg-center md:h-[6.875rem] md:w-[6.8125rem]"
           />
         </div>
 
         <div className="flex flex-col items-start justify-center gap-[0.25rem]">
-          <h2 className="text-Semi-bold-Title-Large text-primary-10">
+          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
             {profileData?.company_name}
           </h2>
           <p className="text-Regular-Body-Small text-neutral-60">
@@ -73,27 +71,27 @@ const ProfileData = ({ profileData }) => {
       </div>
 
       <div className="flex w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
-        <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10">
+        <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
           Personal Information
         </h2>
 
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
-          <div className="flex w-full items-center gap-[1.5rem] self-stretch">
-            <div className="h-auto w-1/3 gap-[0.25rem]">
+          <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
               <h3 className="text-Medium-Title-Medium text-[#334F00]">Email</h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.email}
               </p>
             </div>
-            <div className="h-auto w-1/3 gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
+              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
                 Phone Number
               </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.phone}
               </p>
             </div>
-            <div className="h-auto w-1/3 gap-[0.25rem]">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
               <h3 className="text-Medium-Title-Medium text-[#334F00]">
                 Industry
               </h3>
@@ -102,8 +100,8 @@ const ProfileData = ({ profileData }) => {
               </p>
             </div>
           </div>
-          <div className="flex w-full items-center gap-[1.5rem] self-stretch">
-            <div className="h-auto w-1/3 gap-[0.25rem]">
+          <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
               <h3 className="text-Medium-Title-Medium text-[#334F00]">
                 Website
               </h3>
@@ -111,15 +109,15 @@ const ProfileData = ({ profileData }) => {
                 {profileData?.website}
               </p>
             </div>
-            <div className="h-auto w-1/3 gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
+              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
                 Company Size
               </h3>
-              <p className="text-Regular-Body-Small text-neutral-60">
+              <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
                 {profileData?.company_size} employees
               </p>
             </div>
-            <div className="h-auto w-1/3 gap-[0.25rem]">
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
               <h3 className="text-Medium-Title-Medium text-[#334F00]">
                 Location
               </h3>
@@ -132,7 +130,7 @@ const ProfileData = ({ profileData }) => {
       </div>
 
       <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
-        <h2 className="text-Semi-bold-Title-Large text-primary-10">
+        <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
           Social Media Information
         </h2>
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">

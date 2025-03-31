@@ -1,46 +1,84 @@
+// import { useParams } from "react-router";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Check, ChevronLeft, ChevronRight, Pencil, Trash2 } from "lucide-react";
 import Button from "../../components/Button";
 
+// Mock data for project details
+const mockProjectDetails = {
+  id: 1,
+  title: "Construction of Builder’s Property",
+  status: "ongoing",
+  startDate: "May 2024",
+  images: [
+    { url: "/images/image1.svg", caption: "Front view of Builder’s Property" },
+    {
+      url: "/images/image2.svg",
+      caption: "Backview view of Builder’s Property",
+    },
+    { url: "/images/image3.svg", caption: "Inside view of Builder’s Property" },
+  ],
+  overview: `The Builder’s project focuses on developing a 20-floor residential
+  complex in the heart of the city. The project combines modern
+  architecture with sustainable construction practices...`,
+  features: [
+    {
+      title: "Green Building Design",
+      description:
+        "Incorporates energy-efficient materials and solar panels to promote sustainability.",
+    },
+    {
+      title: "Modern Amenities",
+      description:
+        "Includes rooftop garden, fitness center, swimming pool, and smart home integration.",
+    },
+    {
+      title: "Community-Centered",
+      description:
+        "Designed with shared community spaces and recreational areas.",
+    },
+    {
+      title: "Premium Safety Standards",
+      description:
+        "State-of-the-art fire safety and earthquake-resistant structure.",
+    },
+  ],
+};
+
 const ViewProject = () => {
+  // const { id } = useParams();
+  const project = mockProjectDetails; // In real app, fetch by ID
+
+  if (!project) return <div>Project not found</div>;
+
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col items-start bg-white pb-[1rem]">
-      <ImageSlider />
-      <ProjectInfo />
-      <ProjectInfo />
+    <div className="flex h-auto w-full flex-col bg-white pb-4 md:pb-8">
+      <ImageSlider project={project} />
+      <ProjectInfo features={project.features} />
       <ActionButtons />
     </div>
   );
 };
 
-export default ViewProject;
+const ImageSlider = ({ project }) => {
+  const NextArrow = ({ onClick }) => (
+    <button
+      className="absolute right-2 top-1/2 z-10 -translate-y-1/2 transform rounded-full bg-white/80 p-2 shadow-lg hover:bg-white md:right-4"
+      onClick={onClick}
+    >
+      <ChevronRight className="h-6 w-6 text-neutral-800 md:h-8 md:w-8" />
+    </button>
+  );
 
-const ImageSlider = () => {
-  const NextArrow = ({ className, style, onClick }) => {
-    return (
-      <div
-        className={`${className} absolute right-4 top-1/2 z-10 -translate-y-1/2 transform cursor-pointer rounded-full bg-black p-2 text-white`}
-        style={{ ...style }}
-        onClick={onClick}
-      >
-        <ChevronRight className="absolute right-10 h-[2rem] w-[2rem] rounded-[6.25rem] bg-white text-[#343330]" />
-      </div>
-    );
-  };
-
-  const PrevArrow = ({ className, style, onClick }) => {
-    return (
-      <div
-        className={`${className} absolute left-4 top-1/2 z-10 -translate-y-1/2 transform cursor-pointer rounded-full bg-black p-2 text-white`}
-        style={{ ...style }}
-        onClick={onClick}
-      >
-        <ChevronLeft className="absolute left-10 h-[2rem] w-[2rem] rounded-[6.25rem] bg-white text-[#343330]" />
-      </div>
-    );
-  };
+  const PrevArrow = ({ onClick }) => (
+    <button
+      className="absolute left-2 top-1/2 z-10 -translate-y-1/2 transform rounded-full bg-white/80 p-2 shadow-lg hover:bg-white md:left-4"
+      onClick={onClick}
+    >
+      <ChevronLeft className="h-6 w-6 text-neutral-800 md:h-8 md:w-8" />
+    </button>
+  );
 
   const settings = {
     dots: true,
@@ -55,137 +93,84 @@ const ImageSlider = () => {
   return (
     <div className="relative w-full">
       <Slider {...settings}>
-        <div className="flex h-[23.5rem] flex-col items-center gap-[0.5rem]">
-          <img
-            src="/images/image1.svg"
-            className="h-full w-full object-cover"
-          />
-          <h1 className="w-full pt-[0.5rem] text-center text-Medium-Body-Medium text-neutral-40">
-            Front view of Builder’s Property
-          </h1>
-        </div>
-        <div className="flex h-[23.5rem] flex-col items-center gap-[0.5rem]">
-          <img
-            src="/images/image2.svg"
-            className="h-full w-full object-cover"
-          />
-          <h1 className="w-full pt-[0.5rem] text-center text-Medium-Body-Medium text-neutral-40">
-            Backview view of Builder’s Property
-          </h1>
-        </div>
-        <div className="flex h-[23.5rem] flex-col items-center gap-[0.5rem]">
-          <img
-            src="/images/image3.svg"
-            className="h-full w-full object-cover"
-          />
-          <h1 className="w-full pt-[0.5rem] text-center text-Medium-Body-Medium text-neutral-40">
-            Inside view of Builder’s Property
-          </h1>
-        </div>
+        {project.images.map((image, index) => (
+          <div key={index} className="relative">
+            <img
+              src={image.url}
+              alt={image.caption}
+              className="h-64 w-full object-cover md:h-96"
+            />
+            <p className="w-full bg-white/80 p-2 text-center text-sm text-neutral-600 md:text-base">
+              {image.caption}
+            </p>
+          </div>
+        ))}
       </Slider>
 
-      <div className="flex h-auto w-full flex-col items-start gap-[3.1875rem] p-[1.5rem]">
-        <div className="flex h-auto w-full items-center justify-between self-stretch">
-          <div className="flex flex-col gap-[0.5rem]">
-            <h2 className="text-Semi-bold-Headline-Small text-neutral-20">
-              Construction of Builder’s Property
-            </h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              Ongoing since May 2024
+      <div className="p-4 md:p-6">
+        <div className="flex flex-col justify-between gap-4 md:flex-row">
+          <div>
+            <h1 className="text-xl font-semibold md:text-2xl">
+              {project.title}
+            </h1>
+            <p className="text-neutral-600">
+              Ongoing since {project.startDate}
             </p>
           </div>
-
-          <p className="rounded-[6.25rem] bg-[#E5F7E9] px-[1.5rem] py-[0.75rem] text-Medium-Body-Large text-success-20">
-            Ongoing
-          </p>
+          <span className="text-success-600 inline-flex h-fit rounded-full bg-[#E5F7E9] px-4 py-2">
+            {project.status}
+          </span>
         </div>
 
-        {/* project overview */}
-        <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
-          <h2 className="text-Semi-bold-Title-Large text-primary-40">
+        <div className="mt-6">
+          <h2 className="mb-2 text-lg font-semibold md:text-xl">
             Project Overview
           </h2>
-          <p className="text-Regular-Body-Large text-neutral-40">
-            The Builder’s project focuses on developing a 20-floor residential
-            complex in the heart of the city. The project combines modern
-            architecture with sustainable construction practices, aiming to
-            provide residents with a premium living experience. My role as a
-            civil engineer includes coordinating with architects and
-            contractors, managing resources, and ensuring compliance with safety
-            standards and project deadlines.
-          </p>
+          <p className="text-neutral-600">{project.overview}</p>
         </div>
       </div>
     </div>
   );
 };
 
-const ProjectInfo = () => {
-  return (
-    <div className="w-full flex-col items-start gap-[1.5rem] self-stretch">
-      <img src="/images/image2.svg" />
-      <div className="flex flex-col items-start gap-[1.5rem] self-stretch p-[1.5rem]">
-        <h2 className="text-Semi-bold-Title-Large text-primary-40">
-          Key Features
-        </h2>
-
-        <div className="flex w-full flex-col gap-[1rem]">
-          <div className="flex flex-col gap-[0.5rem]">
-            <h2 className="text-Medium-Body-Large text-neutral-20">
-              Green Building Design:
-            </h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              {`Incorporates energy-efficient materials and solar panels to
-              promote sustainability.`}
-            </p>
-          </div>
-          <div className="flex flex-col gap-[0.5rem]">
-            <h2 className="text-Medium-Body-Large text-neutral-20">
-              Modern Amenities:
-            </h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              {`Includes a rooftop garden, fitness center, swimming pool, and smart home integration.`}
-            </p>
-          </div>
-          <div className="flex flex-col gap-[0.5rem]">
-            <h2 className="text-Medium-Body-Large text-neutral-20">
-              Community-Centered:
-            </h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              {`Incorporates energy-efficient materials and solar panels to
-              promote sustainability. `}
-            </p>
-          </div>
-          <div className="flex flex-col gap-[0.5rem]">
-            <h2 className="text-Medium-Body-Large text-neutral-20">
-              Premium Safety Standards:
-            </h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              {`Incorporates energy-efficient materials and solar panels to
-              promote sustainability.`}
-            </p>
-          </div>
+const ProjectInfo = ({ features }) => (
+  <div className="p-4 md:p-6">
+    <h2 className="mb-4 text-lg font-semibold md:text-xl">Key Features</h2>
+    <div className="grid gap-6 md:grid-cols-2">
+      {features.map((feature, index) => (
+        <div key={index} className="rounded-lg border p-4">
+          <h3 className="mb-2 font-medium text-neutral-800">{feature.title}</h3>
+          <p className="text-neutral-600">{feature.description}</p>
         </div>
-      </div>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
-const ActionButtons = () => {
-  return (
-    <div className="self-s flex items-center gap-[1rem] px-[1.5rem]">
-      <Button className="flex gap-[0.62rem] border border-secondary-40 bg-white text-Medium-Body-Large text-secondary-40">
-        <Pencil className="h-[1.25rem] w-[1.25rem]" />
-        Edit Project
-      </Button>
-      <Button className="flex gap-[0.62rem] border border-error-50 bg-white text-Medium-Body-Large text-error-50">
-        <Trash2 className="h-[1.25rem] w-[1.25rem]" />
-        Delete Project
-      </Button>
-      <Button className="flex gap-[0.62rem] border border-success-50 bg-white text-Medium-Body-Large text-success-50">
-        <Check className="h-[1.25rem] w-[1.25rem]" />
-        Mark as Completed
-      </Button>
-    </div>
-  );
-};
+const ActionButtons = () => (
+  <div className="flex flex-wrap gap-4 p-4 md:p-6">
+    <Button
+      variant="outline"
+      className="border-secondary-400 text-secondary-600 flex items-center gap-2"
+    >
+      <Pencil className="h-5 w-5" />
+      Edit Project
+    </Button>
+    <Button
+      variant="outline"
+      className="border-error-400 text-error-600 flex items-center gap-2"
+    >
+      <Trash2 className="h-5 w-5" />
+      Delete Project
+    </Button>
+    <Button
+      variant="outline"
+      className="border-success-400 text-success-600 flex items-center gap-2"
+    >
+      <Check className="h-5 w-5" />
+      Mark as Completed
+    </Button>
+  </div>
+);
+
+export default ViewProject;

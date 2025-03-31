@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 import {
-  // CircleAlert,
-  // Clock,
-  // Dot,
+  CircleAlert,
+  Clock,
+  Dot,
   MessageSquare,
   SendHorizonal,
 } from "lucide-react";
@@ -17,21 +17,26 @@ const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
 
   return (
-    <div className="flex h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA]">
+    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
       <Upperlayout />
 
-      <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.4rem]">
-        <div className="flex h-auto w-full items-center justify-between">
-          <h2 className="text-Semi-bold-Title-Large text-primary-10">
+      <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
+        <div className="flex w-full flex-row items-center justify-between gap-4">
+          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
             Contact Support
           </h2>
-          <Button onClick={() => setIsOverlay(true)}>New Support Ticket</Button>
+          <Button
+            onClick={() => setIsOverlay(true)}
+            className="w-auto text-Medium-Body-Small"
+          >
+            New Support Ticket
+          </Button>
         </div>
 
-        <div className="flex h-auto w-full flex-col items-start justify-start gap-[1rem]">
-          {/* <SupportCard />
+        <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
           <SupportCard />
-          <SupportCard /> */}
+          <SupportCard />
+          <SupportCard />
         </div>
       </div>
 
@@ -40,56 +45,50 @@ const Support = () => {
   );
 };
 
-// const SupportCard = () => {
-//   return (
-//     <div className="flex h-auto w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
-//       <div className="flex items-start justify-between self-stretch">
-//         <div className="flex w-1/2 flex-col items-start justify-center gap-[1rem]">
-//           <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-//             Payment not received
-//           </h3>
+const SupportCard = () => {
+  return (
+    <div className="flex w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-4 shadow-md md:p-[1.5rem]">
+      <div className="flex w-full flex-row items-start justify-between gap-4">
+        <div className="flex w-[60%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
+          <h3 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
+            Payment not received
+          </h3>
 
-//           <div className="flex h-auto w-full flex-row items-center justify-start">
-//             <div className="flex h-auto flex-row items-center">
-//               <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
-//                 <span>
-//                   <MessageSquare />
-//                 </span>
-//                 <span>1</span> message
-//               </p>
-//               <Dot className="text-[#B3B3B3]" />
-//             </div>
-//             <div className="flex h-auto flex-row items-center">
-//               <p className="flex items-center gap-[0.12rem] text-Regular-Body-Medium text-neutral-30">
-//                 <span>
-//                   <CircleAlert />
-//                 </span>
-//                 Billing
-//               </p>
-//               <Dot className="text-[#B3B3B3]" />
-//             </div>
-//             <div className="flex h-auto flex-row items-center">
-//               <p className="flex items-center gap-[0.12rem] text-nowrap text-Regular-Body-Medium text-neutral-30">
-//                 <span>
-//                   <Clock />
-//                 </span>
-//                 About 2 hours ago
-//               </p>
-//             </div>
-//           </div>
-//         </div>
+          <div className="flex w-full flex-row items-center justify-start gap-[0.1px] md:items-center md:gap-0">
+            <div className="hidden flex-row items-center md:flex">
+              <p className="flex items-center gap-1 text-sm text-neutral-30 md:text-Regular-Body-Medium">
+                <MessageSquare size={16} />
+                <span>1 message</span>
+              </p>
+              <Dot className="text-[#B3B3B3]" />
+            </div>
+            <div className="flex flex-row items-center">
+              <p className="flex items-center gap-1 text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                <CircleAlert size={16} />
+                <span>Billing</span>
+              </p>
+              <Dot className="text-[#B3B3B3]" />
+            </div>
+            <div className="flex flex-row items-center">
+              <p className="flex items-center gap-1 text-nowrap text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                <Clock size={16} />
+                <span>About 2 hours ago</span>
+              </p>
+            </div>
+          </div>
+        </div>
 
-//         <div className="h-fit w-fit items-start justify-end">
-//           <div className="flex h-fit w-fit shrink-0 items-center justify-center rounded-[6.25rem] bg-[#FFEE97] p-[0.625rem] text-center">
-//             <p className="text-Medium-Body-Small text-secondary-10">
-//               In-progress
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
+        <div className="flex w-[40%] justify-end md:w-fit">
+          <div className="flex w-fit items-center justify-center rounded-[6.25rem] bg-[#FFEE97] px-3 py-1 md:p-[0.625rem]">
+            <p className="text-xs text-secondary-10 md:text-Medium-Body-Small">
+              In-progress
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const CreateNewSupport = ({ setIsOverlay }) => {
   const validationSchema = Yup.object().shape({
@@ -100,15 +99,7 @@ const CreateNewSupport = ({ setIsOverlay }) => {
 
   const handleSubmit = async (values) => {
     try {
-      // const formattedData = {
-      //   ...values,
-      //   //to make sure the data has same format with backen
-      // };
-
       console.log(values);
-
-      // const response = await createJob(formattedData).unwrap();
-      // console.log("Response:", response);
       setIsOverlay(true);
     } catch (error) {
       console.log("Submission error:", error);
@@ -116,16 +107,15 @@ const CreateNewSupport = ({ setIsOverlay }) => {
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 top-0 flex h-auto w-full flex-row items-start justify-center bg-[#93939380]/40 py-[1rem]">
-      <div className="my-auto flex h-fit w-[70%] shrink-0 flex-col items-start gap-[2rem] self-stretch rounded-[1.5rem] bg-white p-[1.5rem]">
-        <div className="flex h-auto w-full items-center gap-[0.8125rem]">
-          <MessageSquare className="h-[2rem] w-[2rem]" />
-          <p className="text-Medium-Title-Large text-primary-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4 md:p-[1rem]">
+      <div className="flex w-full max-w-3xl flex-col items-start gap-4 rounded-xl bg-white p-4 md:gap-[2rem] md:rounded-[1.5rem] md:p-[1.5rem]">
+        <div className="flex w-full items-center gap-2 md:gap-[0.8125rem]">
+          <MessageSquare className="h-6 w-6 md:h-[2rem] md:w-[2rem]" />
+          <p className="text-lg text-primary-10 md:text-Medium-Title-Large">
             Create New Support
           </p>
         </div>
 
-        {/* form*/}
         <Formik
           initialValues={{
             subject: "",
@@ -133,13 +123,10 @@ const CreateNewSupport = ({ setIsOverlay }) => {
             message: "",
           }}
           validationSchema={validationSchema}
-          onSubmit={(values) => {
-            console.log(values);
-            handleSubmit(values);
-          }}
+          onSubmit={handleSubmit}
         >
           {({ errors, touched }) => (
-            <Form className="flex h-auto w-full flex-col gap-[1rem]">
+            <Form className="flex w-full flex-col gap-3 md:gap-[1rem]">
               <TextInput
                 label="Subject"
                 name="subject"
@@ -152,6 +139,7 @@ const CreateNewSupport = ({ setIsOverlay }) => {
                 as="select"
                 error={touched.category && errors.category}
               >
+                <option value="">Select a category</option>
                 <option value="technical">Technical</option>
                 <option value="billing">Billing</option>
                 <option value="account">Account</option>
@@ -165,18 +153,17 @@ const CreateNewSupport = ({ setIsOverlay }) => {
                 error={touched.message && errors.message}
               />
 
-              <div className="flex items-center justify-end gap-[1.5rem]">
+              <div className="flex flex-col-reverse items-center justify-end gap-3 md:flex-row md:gap-[1.5rem]">
                 <Button
                   type="button"
                   onClick={() => setIsOverlay(false)}
-                  className="flex border border-primary-40 bg-white px-[4rem] py-[0.75rem] text-primary-40"
+                  className="w-full border border-primary-40 bg-white px-4 py-2 text-primary-40 md:w-auto md:px-[4rem] md:py-[0.75rem]"
                 >
-                  cancel
+                  Cancel
                 </Button>
-                {/* Submit Button - Ensure type="submit" */}
-                <Button className="flex" type="submit">
+                <Button type="submit" className="w-full md:w-auto">
                   Submit Ticket
-                  <SendHorizonal className="h-[1.25rem] w-[1.25rem]" />
+                  <SendHorizonal className="h-5 w-5 md:h-[1.25rem] md:w-[1.25rem]" />
                 </Button>
               </div>
             </Form>

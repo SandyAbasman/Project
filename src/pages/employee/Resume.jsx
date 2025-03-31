@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-// import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import Upperlayout from "../../components/Upperlayout";
@@ -9,45 +7,35 @@ import EditResume from "./EditResume";
 
 const Resume = () => {
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <Upperlayout />
 
-      <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
-        <TabList className="flex h-auto w-[100%] flex-row justify-start gap-[2rem]">
-          <Tab
-            selectedClassName="rounded-[6.25rem]  flex gap-[0.62rem] bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center gap-[0.62rem] rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            <FileText className="h-[1.25rem] w-[1.25rem]" />
-            Preview
-          </Tab>
-          <Tab
-            selectedClassName="rounded-[6.25rem] flex  gap-[0.62rem] bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center gap-[0.62rem] rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            <Edit />
-            Edit Resume
-          </Tab>
-          <Tab
-            selectedClassName="rounded-[6.25rem] flex  gap-[0.62rem]   bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center gap-[0.62rem] rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            <Upload />
-            Upload CV
-          </Tab>
+      <Tabs defaultIndex={0} className="w-full">
+        <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
+          {[
+            { icon: <FileText className="h-5 w-5" />, text: "Preview" },
+            { icon: <Edit className="h-5 w-5" />, text: "Edit Resume" },
+            { icon: <Upload className="h-5 w-5" />, text: "Upload CV" },
+          ].map((tab, index) => (
+            <Tab
+              key={index}
+              selectedClassName="rounded-full bg-[#466804] text-white"
+              className="flex items-center justify-center gap-1 rounded-full border border-primary-40 px-[0.5rem] py-2 text-Medium-Body-Large text-primary-40 hover:cursor-pointer md:gap-2"
+            >
+              {tab.icon}
+              {tab.text}
+            </Tab>
+          ))}
         </TabList>
 
-        {/* resume details */}
         <TabPanel>
           <ResumeDetails />
         </TabPanel>
 
-        {/* edit resume*/}
         <TabPanel>
           <EditResume />
         </TabPanel>
 
-        {/* upload cv  */}
         <TabPanel>
           <UploadCV />
         </TabPanel>
@@ -56,14 +44,13 @@ const Resume = () => {
   );
 };
 
-export default Resume;
-
 const ResumeDetails = () => {
   return (
-    <div className="flex h-auto w-full flex-row items-start gap-[1.25rem] self-stretch rounded-[1.5rem] bg-white p-[0.5rem]">
-      <div className="flex h-auto w-2/3 flex-col items-center gap-[2.5rem] p-[2rem]">
-        <div className="flex h-auto w-full flex-col gap-[1rem]">
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
+    <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-2 md:flex-row">
+      {/* Main Content */}
+      <div className="flex w-full flex-col gap-6 p-4 md:w-2/3">
+        <div className="space-y-4">
+          <div className="space-y-2">
             <h2 className="text-Semi-bold-Headline-Small text-primary-10">
               Andrew Smith
             </h2>
@@ -71,8 +58,8 @@ const ResumeDetails = () => {
               Architect
             </p>
           </div>
-          {/* BIO */}
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
+
+          <div className="space-y-2">
             <h2 className="text-Semi-bold-Title-Large text-primary-40">Bio</h2>
             <p className="text-Regular-Body-Large text-neutral-40">
               Hi, I’m Andrew, a passionate and experienced Civil Engineer with 4
@@ -84,14 +71,12 @@ const ResumeDetails = () => {
           </div>
         </div>
 
-        {/* Job Experience  */}
-        <div className="flex h-auto w-full flex-col gap-[1rem]">
+        <div className="space-y-4">
           <h2 className="text-Semi-bold-Title-Large text-primary-40">
             Job Experience
           </h2>
-
-          <div className="flex h-auto w-full flex-col gap-[1rem]">
-            <div className="flex h-auto w-full flex-col gap-[0.1rem]">
+          <div className="space-y-4">
+            <div className="space-y-1">
               <h3 className="text-Medium-Title-Medium text-neutral-20">
                 Senior Civil Engineer
               </h3>
@@ -99,28 +84,18 @@ const ResumeDetails = () => {
                 GreenBuild Construction Ltd | Jan 2020 – Present
               </p>
             </div>
-            <div>
-              <ul className="text-Regular-Body-Large text-neutral-40">
-                <li>
-                  Conducted detailed structural analysis to ensure projects met
-                  safety, regulatory, and environmental standards.
-                </li>
-                <li>
-                  Optimized construction workflows, reducing project timelines
-                  by 20% through strategic planning and technology adoption.
-                </li>
-              </ul>
-            </div>
+            <ul className="space-y-2 text-Regular-Body-Large text-neutral-40">
+              <li>• Conducted detailed structural analysis...</li>
+              <li>• Optimized construction workflows...</li>
+            </ul>
           </div>
         </div>
 
-        {/* Education */}
-        <div className="flex h-auto w-full flex-col gap-[1rem]">
+        <div className="space-y-4">
           <h2 className="text-Semi-bold-Title-Large text-primary-40">
             Education & Certification
           </h2>
-
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
+          <div className="space-y-1">
             <h3 className="text-Medium-Title-Medium text-neutral-20">
               Bachelor of Science in Civil Engineering
             </h3>
@@ -131,67 +106,47 @@ const ResumeDetails = () => {
         </div>
       </div>
 
-      {/* contact */}
-      <div className="flex h-auto w-1/3 flex-col gap-[2.5rem] p-[2rem]">
-        {/* contact */}
-
-        <div className="flex h-auto w-full flex-col gap-[2rem]">
+      {/* Sidebar */}
+      <div className="flex w-full flex-col gap-6 p-4 md:w-1/3">
+        <div className="space-y-6">
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Contact
           </h2>
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
-            <p className="text-Regular-Body-Large text-neutral-40">
-              Email address
-            </p>
-            <p className="text-Medium-Body-Large text-primary-10">
-              andrewsmith@gmail.com
-            </p>
-          </div>
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
-            <p className="text-Regular-Body-Large text-neutral-40">
-              Phone Number
-            </p>
-            <p className="text-Medium-Body-Large text-primary-10">
-              +234 708 000 0000
-            </p>
-          </div>
-          <div className="flex h-auto w-full flex-col gap-[0.5rem]">
-            <p className="text-Regular-Body-Large text-neutral-40">
-              Portfolio Website
-            </p>
-            <p className="text-Medium-Body-Large text-primary-10">
-              https://www.dribbble.com/...
-            </p>
+          <div className="space-y-4">
+            <ContactItem label="Email address" value="andrewsmith@gmail.com" />
+            <ContactItem label="Phone Number" value="+234 708 000 0000" />
+            <ContactItem
+              label="Portfolio Website"
+              value="https://www.dribbble.com/..."
+            />
           </div>
         </div>
-        {/* skills */}
-        <div className="flex h-auto w-full flex-col gap-[2rem]">
+
+        <div className="space-y-6">
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Skills
           </h2>
-
-          <div className="flex h-auto w-full flex-col gap-[1rem]">
-            <div className="flex h-[2.25rem] w-[10.8125rem] shrink-0 items-center justify-center gap-[0.5rem] rounded-[6.25rem] bg-secondary-60 px-[0.5rem] py-[0.5rem] text-center text-Regular-Body-Medium text-white">
-              Structural Design
-            </div>
-            <div className="flex h-[2.25rem] w-[10.8125rem] shrink-0 items-center justify-center gap-[0.5rem] rounded-[6.25rem] bg-secondary-60 px-[0.5rem] py-[0.5rem] text-center text-Regular-Body-Medium text-white">
-              AutoCAD
-            </div>
-            <div className="flex h-[2.25rem] w-[10.8125rem] shrink-0 items-center justify-center gap-[0.5rem] rounded-[6.25rem] bg-secondary-60 px-[0.5rem] py-[0.5rem] text-center text-Regular-Body-Medium text-white">
-              Cost Estimation
-            </div>
+          <div className="flex flex-col items-start gap-2">
+            {["Structural Design", "AutoCAD", "Cost Estimation"].map(
+              (skill) => (
+                <div
+                  key={skill}
+                  className="flex h-9 w-fit items-center justify-start rounded-full bg-secondary-60 px-4 text-start text-Regular-Body-Medium text-white md:w-[10.8125rem]"
+                >
+                  {skill}
+                </div>
+              ),
+            )}
           </div>
         </div>
-        {/* document */}
-        <div className="flex h-auto w-full flex-col gap-[1.5rem]">
+
+        <div className="space-y-4">
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Document
           </h2>
-          <Button
-            className={"flex border border-primary-40 bg-white text-primary-40"}
-          >
+          <Button className="flex w-full border border-primary-40 bg-white text-primary-40 hover:bg-primary-40/10">
             Download Resume
-            <UploadIcon className="h-[1.25rem] w-[1.25rem]" />
+            <UploadIcon className="h-5 w-5" />
           </Button>
         </div>
       </div>
@@ -199,25 +154,37 @@ const ResumeDetails = () => {
   );
 };
 
+const ContactItem = ({ label, value }) => (
+  <div className="space-y-1">
+    <p className="text-Regular-Body-Large text-neutral-40">{label}</p>
+    <p className="text-Medium-Body-Large text-primary-10">{value}</p>
+  </div>
+);
+
 const UploadCV = () => {
   return (
-    <div className="flex h-full w-full flex-row items-center justify-center px-[10rem] py-[1rem]">
-      <div className="flex w-[35.6875rem] flex-col items-center gap-[1.5rem] rounded-[1.5rem] border border-dashed border-neutral-60 bg-white p-[6.25rem]">
-        <img src="/images/uploadcv.svg" className="h-[3.75rem] w-[3.75rem]" />
-
-        <div className="flex flex-col gap-[1rem]">
-          <h2 className="text-center text-Semi-bold-Title-Large text-primary-10">
+    <div className="mt-4 flex items-center justify-center p-4">
+      <div className="flex w-full max-w-[35.6875rem] flex-col items-center gap-4 rounded-xl border-2 border-dashed border-neutral-60 bg-white p-8 md:p-16">
+        <img
+          src="/images/uploadcv.svg"
+          className="md:h-15 md:w-15 h-12 w-12"
+          alt="Upload CV"
+        />
+        <div className="space-y-2 text-center">
+          <h2 className="text-Semi-bold-Title-Large text-primary-10">
             Drag and drop your CV here
           </h2>
           <p className="text-Medium-Body-Large text-neutral-40">
             Support PDF, DOC, DOCX (Max 5mb)
           </p>
         </div>
-        <Button className="flex">
-          <Upload />
+        <Button className="flex gap-2">
+          <Upload className="h-5 w-5" />
           Browse Files
         </Button>
       </div>
     </div>
   );
 };
+
+export default Resume;

@@ -52,8 +52,8 @@ const CreateJobs = () => {
   }));
 
   const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
-      <div className="flex h-auto w-[50%] flex-col items-center gap-8 rounded-[3rem] bg-white p-[3rem]">
+    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-[1rem] backdrop-blur-sm md:pl-[5rem]">
+      <div className="flex h-auto w-full flex-col items-center gap-8 rounded-[3rem] bg-white px-[1rem] py-[2rem] md:w-[50%] md:p-[3rem] md:py-[4rem]">
         <div className="flex flex-col items-center justify-start gap-[2rem] self-stretch">
           <img src="/images/warning-circle.svg" />
           <h2 className="text-center text-Medium-Headline-Medium text-primary-10">
@@ -130,11 +130,11 @@ const CreateJobs = () => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit py-[1rem] md:py-[0px]">
       <Upperlayout />
       <PageTitle subTitle="Create a new job posting" tittle="Create New Job " />
 
-      <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border border-neutral-80 p-[2rem]">
+      <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border border-neutral-80 p-[1rem] md:p-[2rem]">
         <Formik
           initialValues={{
             title: "",
@@ -194,7 +194,7 @@ const CreateJobs = () => {
               <TextInput label="Requirements" name="requirements" />
 
               {/* Location and Job Type */}
-              <div className="flex gap-[2rem]">
+              <div className="flex flex-col items-center gap-[1rem] md:flex-row md:gap-[2rem]">
                 <TextInput
                   label="Location"
                   name="location"
@@ -219,7 +219,7 @@ const CreateJobs = () => {
               </div>
 
               {/* Salary Range */}
-              <div className="flex gap-[1rem]">
+              <div className="flex flex-col gap-[1rem] md:flex-row md:gap-[2rem]">
                 <TextInput
                   label="Minimum Salary"
                   name="salary_range_min"
@@ -234,7 +234,7 @@ const CreateJobs = () => {
                 />
               </div>
 
-              <div className="flex justify-between py-[0.5rem]">
+              <div className="flex flex-col gap-[1rem] py-[1rem] md:flex-row md:justify-between md:py-[0.5rem]">
                 <Button
                   type="button"
                   onClick={() => handleSubmitDraft(values)}

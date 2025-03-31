@@ -36,7 +36,6 @@ import ManageJobs from "./pages/employee/ManageJobs.jsx";
 import EmployeeSettings from "./pages/employee/EmployeeSettings.jsx";
 import EmployeeSupport from "./pages/employee/EmployeeSupport.jsx";
 import EmployerProject from "./pages/employee/EmployerProject.jsx";
-import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
 import EmployeePayment from "./pages/employee/EmployeePayment.jsx";
 import JobCandidates from "./pages/employer/JobCandidates.jsx";
 import Blog from "./pages/employer/Blog.jsx";
@@ -87,11 +86,11 @@ function App() {
           />
           <Route path="/employee/managejobs" element={<ManageJobs />} />
           <Route path="/employee/portfolio" element={<EmployerProject />} />
-          <Route path="/employee/profile" element={<EmployeeProfile />} />
+
           <Route path="/employee/payment" element={<EmployeePayment />} />
           <Route path="/employee/support" element={<EmployeeSupport />} />
           <Route path="/employee/settings" element={<EmployeeSettings />} />
-          <Route path="/employee/viewproject" element={<ViewProject />} />
+          <Route path="/employee/projects/:id" element={<ViewProject />} />
           <Route path="/employee/blog" element={<Blog />} />
         </Route>
 
@@ -102,6 +101,7 @@ function App() {
           <Route path="/employer/createjobs" element={<CreateJobs />} />
           <Route path="/employer/notifications" element={<Notification />} />
           <Route path="/employer/projects" element={<Projects />} />
+
           <Route path="/employer/payments" element={<Payment />} />
           <Route path="/employer/profile" element={<Profile />} />
           <Route path="/employer/support" element={<Support />} />
