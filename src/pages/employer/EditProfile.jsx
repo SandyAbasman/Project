@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-
 import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
@@ -11,8 +9,6 @@ import * as Yup from "yup";
 import { useState } from "react";
 import { Upload } from "lucide-react";
 
-// Plus,
-
 const EditProfile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
@@ -20,15 +16,16 @@ const EditProfile = ({ setEditprofile, profileData }) => {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const validationSchema = Yup.object().shape({
-    companyName: Yup.string().required("Company name is required"), // Must fill this
+    companyName: Yup.string().required("Company name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
     phoneNumber: Yup.string().required("Phone number is required"),
     description: Yup.string().required("Description is required"),
-    website: Yup.string(),
+    website: Yup.string().url("Invalid URL format").nullable(),
     size: Yup.string().required("Company size is required"),
     location: Yup.string().required("Location is required"),
-    linkedin: Yup.string(),
-    facebook: Yup.string(),
+    linkedin: Yup.string().url("Invalid URL format").nullable().optional(),
+    facebook: Yup.string().url("Invalid URL format").nullable().optional(),
+    twitter: Yup.string().url("Invalid URL format").nullable().optional(),
   });
 
   const handleSubmit = async (values) => {
@@ -54,7 +51,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         twitter: values.twitter,
       };
 
-      const response = await updateProfile(formattedData).unwrap();
+      await updateProfile(formattedData).unwrap();
       //   alert("Profile saved successfully!");
 
       if (selectedFile) {
@@ -63,7 +60,8 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         await uploadProfilePhoto(formData).unwrap();
       }
       setIsSuccess(true);
-      console.log(response);
+      // console.log(response);
+      setEditprofile(false);
     } catch (error) {
       console.log(error);
       //   alert("Oops! Something went wrong.");
@@ -81,11 +79,17 @@ const EditProfile = ({ setEditprofile, profileData }) => {
         <div className="relative h-fit w-fit">
           <img
             className="h-[2rem] w-[1.98181rem] rounded-[6.25rem] bg-center md:h-[6.875rem] md:w-[6.8125rem]"
-            src={profileData.photo}
+            src={
+              selectedFile
+                ? URL.createObjectURL(selectedFile)
+                : profileData.photo
+            }
           />
-          <div className="absolute left-[20%] top-[30%] cursor-pointer rounded-full bg-white/20 p-4">
-            <Upload className="text-white/60" />
-          </div>
+          {selectedFile || profileData.photo ? null : (
+            <div className="absolute left-[25%] top-[25%] cursor-pointer rounded-full bg-white/20 p-4">
+              : <Upload className=" " />
+            </div>
+          )}
         </div>
         <div className="flex flex-col items-start gap-[1rem]">
           <div className="flex flex-col items-start justify-center gap-[0.25rem] self-stretch">
@@ -105,11 +109,11 @@ const EditProfile = ({ setEditprofile, profileData }) => {
               accept="image/*"
             />
           </label>
-          {selectedFile && (
+          {/* {selectedFile && (
             <p className="text-Regular-Body-Small text-primary-40">
               Selected file: {selectedFile.name}
             </p>
-          )}
+          )} */}
         </div>
       </div>
 
@@ -128,25 +132,25 @@ const EditProfile = ({ setEditprofile, profileData }) => {
             facebook: profileData.facebook,
             twitter: profileData.twitter,
           }}
-          validationSchema={validationSchema} // 🔐 Use our rule book
-          onSubmit={handleSubmit} // 🚀 Use our delivery method
-          validateOnChange={false}
-          validateOnBlur={false}
+          validationSchema={validationSchema}
+          onSubmit={handleSubmit}
+          // validateOnChange={false}
+          // validateOnBlur={false}
         >
-          {({ errors, touched }) => (
+          {() => (
             <Form className="flex h-auto w-full flex-col gap-[1rem]">
               <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput
                   label="Company Name"
                   name="companyName"
                   type="text"
-                  error={touched.companyName && errors.companyName}
+                  // error={touched.companyName && errors.companyName}
                 />
                 <TextInput
                   label="Industry"
                   name="industry"
                   type="text"
-                  error={touched.industry && errors.industry}
+                  // error={touched.industry && errors.industry}
                 />
               </div>
               <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
@@ -154,13 +158,13 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   label="Email"
                   name="email"
                   type="email"
-                  error={touched.email && errors.email}
+                  // error={touched.email && errors.email}
                 />
                 <TextInput
                   label="Phone Number"
                   name="phoneNumber"
                   type="tel"
-                  error={touched.phoneNumber && errors.phoneNumber}
+                  // error={touched.phoneNumber && errors.phoneNumber}
                 />
               </div>
 
@@ -168,7 +172,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 label="Company Description"
                 name="description"
                 type="text-area"
-                error={touched.description && errors.description}
+                // error={touched.description && errors.description}
               />
               <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput label="Website" name="website" type="text" />
@@ -177,7 +181,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   name="size"
                   as="select"
                   type="text"
-                  error={touched.size && errors.size}
+                  // error={touched.size && errors.size}
                 >
                   <option>Select size</option>
                   <option value="21-50">21-50 employees</option>
@@ -188,25 +192,25 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 label="Location"
                 name="location"
                 type="text"
-                error={touched.location && errors.location}
+                // error={touched.location && errors.location}
               />
               <TextInput
                 label="Linkedin"
                 name="linkedin"
                 type="text"
-                error={touched.linkedin && errors.linkedin}
+                // error={touched.linkedin && errors.linkedin}
               />
               <TextInput
                 label="Twitter"
                 name="twitter"
                 type="text"
-                error={touched.twitter && errors.twitter}
+                // error={touched.twitter && errors.twitter}
               />
               <TextInput
                 label="Facebook"
                 name="facebook"
                 type="text"
-                error={touched.facebook && errors.facebook}
+                // error={touched.facebook && errors.facebook}
               />
 
               <div className="flex h-auto w-full flex-col items-center justify-between gap-[0.5rem] py-[0.5rem] md:flex-row">

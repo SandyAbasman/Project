@@ -1,8 +1,4 @@
-/* eslint-disable react/prop-types */
-// import Button from "../../components/Button";
-
 import { Link } from "react-router";
-
 import Upperlayout from "../../components/Upperlayout";
 import Button from "../../components/Button";
 import { Check, Edit } from "lucide-react";
@@ -55,7 +51,11 @@ const ProfileData = ({ profileData }) => {
       <div className="flex items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] md:items-center">
         <div className="h-fit w-fit">
           <img
-            src={profileData?.photo}
+            src={
+              profileData?.photo
+                ? profileData?.photo
+                : "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
+            }
             className="h-[2rem] w-[1.98181rem] rounded-[6.25rem] bg-center md:h-[6.875rem] md:w-[6.8125rem]"
           />
         </div>
