@@ -1,229 +1,256 @@
-/* eslint-disable react/prop-types */
 import PageTitle from "../../components/PageTitle";
 import Upperlayout from "../../components/Upperlayout";
-import { Calendar, EllipsisVertical, Plus, PlusIcon } from "lucide-react";
-// import { Plus } from "lucide-react";
+import { ArrowBigRight, Calendar, Plus, PlusIcon } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import { useState } from "react";
-import ViewProject from "./ViewProject";
+import { Link } from "react-router";
+
+// Mock data
+const mockProjects = [
+  {
+    id: 1,
+    title: "Modern Residential Complex",
+    status: "ongoing",
+    description:
+      "A contemporary residential project featuring sustainable materials and energy-efficient design.",
+    progress: 100,
+    image: "/images/projectImage.svg",
+    startDate: "May 2024",
+  },
+  {
+    id: 2,
+    title: "Urban Office Tower",
+    status: "completed",
+    description: "50-story commercial building with smart office solutions",
+    progress: 100,
+    image: "/images/projectImage.svg",
+    startDate: "Jan 2023",
+  },
+  {
+    id: 3,
+    title: "Community Hospital",
+    status: "draft",
+    description: "State-of-the-art medical facility design",
+    progress: 30,
+    image: "/images/projectImage.svg",
+    startDate: "Mar 2024",
+  },
+  {
+    id: 3,
+    title: "Community Hospital",
+    status: "draft",
+    description: "State-of-the-art medical facility design",
+    progress: 60,
+    image: "/images/projectImage.svg",
+    startDate: "Mar 2024",
+  },
+];
+
+// Simulated API call
+// const fetchProjects = async () => {
+//   await new Promise((resolve) => setTimeout(resolve, 1000));
+//   return mockProjects;
+// };
 
 const EmployerProject = () => {
   const [isCreate, setIsCreate] = useState(false);
+  // const { data: projects = [] } = useQuery({
+  //   queryKey: ["projects"],
+  //   queryFn: fetchProjects,
+  // });
+
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
       <Upperlayout />
 
       <PageTitle
         tittle="My Projects"
-        subTitle=" Showcase your projects to attract the right clients"
+        subTitle="Showcase your projects to attract the right clients"
       >
         <div>
           <Button
             onClick={() => setIsCreate(true)}
-            className="flex border border-primary-40 bg-white text-primary-40"
+            className="flex border border-primary-40 bg-white text-primary-40 hover:bg-primary-40/10"
           >
-            <span>
-              <Plus />
-            </span>
-            Create Project
+            <Plus className="h-5 w-5" />
+            <span className="ml-2">Create Project</span>
           </Button>
         </div>
       </PageTitle>
 
-      <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
-        <TabList className="flex h-auto w-[100%] flex-row items-center justify-start gap-[1rem]">
-          <Tab
-            selectedClassName="rounded-[6.25rem]  bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            Ongoing Projects
-          </Tab>
-          <Tab
-            selectedClassName="rounded-[6.25rem]  bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            Completed Projects
-          </Tab>
-          <Tab
-            selectedClassName="rounded-[6.25rem]  bg-[#466804] text-white outline-none"
-            className="flex items-center justify-center rounded-[6.25rem] border border-primary-40 px-[1.5rem] py-[0.75rem] text-center text-Medium-Body-Large text-primary-40 hover:cursor-pointer"
-          >
-            Drafts
-          </Tab>
+      <Tabs defaultIndex={0} className="w-full">
+        <TabList className="flex w-full flex-row gap-3 md:gap-4">
+          {["Ongoing Projects", "Completed Projects", "Drafts"].map((tab) => (
+            <Tab
+              key={tab}
+              selectedClassName="rounded-full bg-[#466804] text-white"
+              className="flex items-center justify-center text-nowrap rounded-full border border-primary-40 px-[0.3rem] py-2 text-Medium-Body-Small text-primary-40 hover:cursor-pointer md:px-4 md:text-Medium-Body-Large"
+            >
+              {tab}
+            </Tab>
+          ))}
         </TabList>
 
-        {/* Ongoing Projects */}
         <TabPanel>
-          {/* {isCreate ? (
-            <CreateProject setIsCreate={setIsCreate} />
-          ) : (
-            <OngoingProjects />
-          )} */}
-          <ViewProject />
+          <div className="mt-4">
+            {isCreate ? (
+              <CreateProject setIsCreate={setIsCreate} />
+            ) : (
+              <OngoingProjects
+                mockProjects={mockProjects.filter(
+                  (p) => p.status === "ongoing",
+                )}
+              />
+            )}
+          </div>
         </TabPanel>
 
-        {/*  Completed Projects */}
         <TabPanel>
-          {isCreate ? (
-            <CreateProject setIsCreate={setIsCreate} />
+          <OngoingProjects
+            mockProjects={mockProjects.filter((p) => p.status === "completed")}
+          />
+        </TabPanel>
+
+        <TabPanel>
+          {mockProjects.filter((p) => p.status === "draft").length === 0 ? (
+            <NoProject setIsCreate={setIsCreate} />
           ) : (
-            <OngoingProjects />
+            <OngoingProjects
+              mockProjects={mockProjects.filter((p) => p.status === "draft")}
+            />
           )}
-        </TabPanel>
-
-        {/* Drafts*/}
-        <TabPanel>
-          <NoProject />
         </TabPanel>
       </Tabs>
     </div>
   );
 };
 
-const OngoingProjects = () => {
+const OngoingProjects = ({ mockProjects }) => {
   return (
-    <div className="flex h-auto w-full flex-col justify-start gap-[2rem]">
-      <div className="flex h-auto w-full flex-row items-center justify-start gap-[4.1875rem] self-stretch bg-inherit">
-        <ProjectCard />
-        <ProjectCard />
+    <div className="mt-4 flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {mockProjects.map((project) => (
+          <ProjectCard key={project.id} mockProjects={project} />
+        ))}
       </div>
 
-      <div className="flex h-auto w-full flex-row justify-end">
-        <Button className="flex border border-primary-40 bg-white text-primary-40">
-          See More
-        </Button>
-      </div>
+      {mockProjects.length > 0 && (
+        <div className="flex justify-end">
+          <Button className="border border-primary-40 bg-white text-primary-40 hover:bg-primary-40/10">
+            See More
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
 
-const ProjectCard = () => {
+const ProjectCard = ({ mockProjects }) => {
   return (
-    <div className="flex h-fit w-[28.9375rem] flex-col rounded-[1.5rem] shadow-md shadow-[#D9D9D9]">
+    <div className="flex flex-col rounded-2xl shadow-md shadow-[#D9D9D9] transition-shadow hover:shadow-lg">
       <img
-        src="/images/projectImage.svg"
-        className="h-full w-full self-stretch rounded-tl-[1.5rem] rounded-tr-[1.5rem]"
+        src={mockProjects.image}
+        alt={mockProjects.title}
+        className="h-48 w-full rounded-t-2xl object-cover"
       />
 
-      <div className="flex flex-col gap-[1rem] self-stretch p-[1.5rem]">
-        <div className="flex flex-col items-start gap-[0.5rem]">
-          <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-            Modern Residential Complex
-          </h3>
-          <p className="text-Regular-Body-Medium text-neutral-40">
-            A contemporary residential project featuring sustainable materials
-            and energy-efficient design.
-          </p>
+      <div className="flex flex-col gap-3 p-4">
+        <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+          {mockProjects.title}
+        </h3>
+        <p className="line-clamp-3 text-Regular-Body-Medium text-neutral-40">
+          {mockProjects.description}
+        </p>
+
+        <div className="space-y-2">
+          <div className="flex justify-between text-Regular-Body-Medium text-neutral-40">
+            <span>Progress</span>
+            <span>{mockProjects.progress}%</span>
+          </div>
+          <div className="h-1 w-full rounded-full bg-neutral-70">
+            <div
+              className="h-full rounded-full bg-primary-40"
+              style={{ width: `${mockProjects.progress}%` }}
+            />
+          </div>
         </div>
 
-        <div className="flex h-auto w-full flex-col gap-[0.94rem]">
-          <p className="flex flex-row items-center justify-between text-Regular-Body-Medium text-neutral-40">
-            <span> progress</span> <span>100%</span>
-          </p>
-          <div className="h-[0.25rem] w-full rounded-[6.25rem] bg-primary-30" />
-        </div>
-        <div className="flex w-full flex-row items-center justify-between">
-          <div className="flex items-end gap-[0.5rem] text-Medium-Body-Medium text-neutral-40">
-            <Calendar className="h-[1.25rem] w-[1.25rem]" />{" "}
-            <p>Ongoing since May 2024 </p>{" "}
+        <div className="flex items-center justify-between text-Regular-Body-Medium text-neutral-40">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-5 w-5" />
+            <span>Started {mockProjects.startDate}</span>
           </div>
-          <EllipsisVertical className="h-[2rem] w-[2rem] text-neutral-40" />
+          <Link to={`/employee/projects/${mockProjects.id}`}>
+            <ArrowBigRight className="h-6 w-6 cursor-pointer hover:text-neutral-20" />
+          </Link>
         </div>
       </div>
     </div>
   );
 };
+
+const NoProject = ({ setIsCreate }) => (
+  <div className="mt-4 flex items-center justify-center p-4">
+    <div className="w-full max-w-md rounded-2xl border-2 border-dashed border-neutral-60 bg-white p-8 text-center">
+      <img src="/images/folder-open.svg" className="mx-auto mb-4 h-12 w-12" />
+      <h2 className="mb-2 text-Semi-bold-Title-Large text-primary-10">
+        No projects
+      </h2>
+      <p className="mb-4 text-Regular-Body-Medium text-neutral-40">
+        Keep track of your ideas and unfinished work
+      </p>
+      <Button onClick={() => setIsCreate(true)} className="mx-auto gap-2">
+        <Plus className="h-5 w-5" />
+        Create Projects
+      </Button>
+    </div>
+  </div>
+);
+
+const CreateProject = ({ setIsCreate }) => (
+  <div className="mx-auto mt-4 w-full max-w-2xl rounded-2xl bg-white p-4 md:p-6">
+    <Formik
+      initialValues={{
+        title: "",
+        status: "ongoing",
+        description: "",
+        image: "",
+      }}
+      onSubmit={(values) => console.log(values)}
+    >
+      <Form className="space-y-4">
+        <TextInput label="Project Title" name="title" />
+        <TextInput label="Status" name="status" as="select">
+          <option value="ongoing">Ongoing</option>
+          <option value="completed">Completed</option>
+        </TextInput>
+        <TextArea label="Description" name="description" />
+        <TextInput
+          label="Project Image"
+          name="image"
+          className="h-32 border-dashed"
+        />
+
+        <div className="flex flex-col gap-3 md:flex-row md:justify-end">
+          <Button type="submit" className="flex w-full py-[0.5rem] md:w-auto">
+            <PlusIcon className="mr-2 h-5 w-5" />
+            Add Another Project
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setIsCreate(false)}
+            variant="outline"
+            className="flex w-full border border-primary-40 bg-white py-[0.5rem] text-primary-40 md:w-auto"
+          >
+            Cancel
+          </Button>
+        </div>
+      </Form>
+    </Formik>
+  </div>
+);
 
 export default EmployerProject;
-
-const NoProject = ({ setIsCreate }) => {
-  return (
-    <div className="flex h-auto w-full flex-row items-center justify-center px-[10rem] py-[1rem]">
-      <div className="flex w-[35.6875rem] flex-col items-center gap-[1.5rem] rounded-[1.5rem] border border-dashed border-neutral-60 bg-white p-[6.25rem]">
-        <img src="/images/folder-open.svg" className="h-[2rem] w-[2rem]" />
-
-        <div>
-          <h2 className="text-center text-Semi-bold-Title-Large text-primary-10">
-            No projects
-          </h2>
-          <p>Keep track of your ideas and unfinished work</p>
-        </div>
-        <Button onClick={() => setIsCreate(true)} className="flex">
-          Create Projects
-          <Plus />
-        </Button>
-      </div>
-    </div>
-  );
-};
-
-const CreateProject = ({ setIsCreate }) => {
-  return (
-    <div className="flex h-fit w-full shrink-0 flex-col items-start gap-[2rem] self-stretch rounded-[1.5rem] bg-white p-[1.5rem]">
-      {/* form*/}
-      <Formik
-        initialValues={{
-          title: "",
-          status: "",
-          description: "",
-        }}
-        // validationSchema={validationSchema}
-        onSubmit={(values) => {
-          console.log(values);
-          //   handleSubmit(values);
-        }}
-      >
-        {({ errors, touched }) => (
-          <Form className="flex h-auto w-full flex-col gap-[1rem]">
-            <TextInput
-              label="Project Title"
-              name="title"
-              error={touched.title && errors.title}
-            />
-
-            <TextInput
-              label="Status"
-              name="Status"
-              as="select"
-              error={touched.status && errors.status}
-            >
-              <option value="ongoing">Ongoing </option>
-              <option value="completed">Completed</option>
-            </TextInput>
-
-            <TextArea
-              label="Description"
-              name="description"
-              error={touched.description && errors.description}
-            />
-            <TextInput
-              label="Project Image"
-              name="image"
-              error={touched.image && errors.image}
-              className={"h-[10rem] border-dashed"}
-            />
-
-            <div className="flex items-center justify-end gap-[1.5rem]">
-              <Button className="flex" type="submit">
-                <PlusIcon />
-                Add Another Project
-              </Button>
-
-              <Button
-                type="button"
-                onClick={() => setIsCreate(false)}
-                className="flex border border-primary-40 bg-white text-primary-40"
-              >
-                cancel
-                <PlusIcon />
-              </Button>
-            </div>
-          </Form>
-        )}
-      </Formik>
-    </div>
-  );
-};

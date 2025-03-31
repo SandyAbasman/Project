@@ -4,112 +4,125 @@ import { TextArea, TextInput } from "../../components/InputField";
 import Button from "../../components/Button";
 import { Form, Formik } from "formik";
 import { useState } from "react";
+import * as Yup from "yup";
 
-// const validationSchema = Yup.object().shape({
-//     title: Yup.string().required("Job title is required"),
-//     location: Yup.string().required("Location is required"),
-//
-//   });
+// Mock data for the job application
+const mockJob = {
+  title: "Painter",
+  company: "Building Dreams Construction",
+  location: "Lagos, Nigeria",
+  deadline: "2024-12-01",
+  description: "Seeking experienced painter for residential projects...",
+};
 
-//   const handleSubmit = async (values) => {
-//     try {
-//       const formattedData = {
-//         ...values,
-//         salary_range_min: Number(values.salary_range_min),
-//         salary_range_max: Number(values.salary_range_max),
-//         status: "draft",
-//       };
-
-//       console.log(values);
-
-//       const response = await createJob(formattedData).unwrap();
-//       console.log("Response:", response);
-
-//       setIsOverlay(true);
-//     } catch (error) {
-//       console.log("Submission error:", error);
-//     }
-//   };
+// Validation schema
+const validationSchema = Yup.object().shape({
+  motivation: Yup.string()
+    .required("Motivation letter is required")
+    .max(1000, "Maximum 1000 characters"),
+  location: Yup.string().required("Location is required"),
+  relocate: Yup.string().required("Relocation willingness is required"),
+});
 
 const ApplyForJob = ({ setIsApplyForJob }) => {
   const [isSuccess, setIsSuccess] = useState(false);
 
+  const handleSubmit = async (values, { setSubmitting }) => {
+    try {
+      console.log("Submitting:", values);
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setIsSuccess(true);
+    } catch (error) {
+      console.error("Submission error:", error);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div className="flex h-auto w-full flex-col gap-[1.5rem]">
-      {/* title */}
+    <div className="flex h-auto w-full flex-col gap-4 md:gap-6 md:p-6">
       {!isSuccess ? (
-        <div>
-          <div className="flex h-auto w-full flex-row items-center justify-between">
-            <h2 className="text-Medium-Headline-Small text-primary-10">
-              New Job Alert: Hiring for a Painter
+        <div className="w-full">
+          {/* Header */}
+          <div className="flex items-center justify-between border-b pb-4">
+            <h2 className="text-text-Semi-bold-Label-small md:text-Semi-bold-Label-Medium">
+              {mockJob.title} at {mockJob.company}
             </h2>
             <X
               onClick={() => setIsApplyForJob(false)}
-              className="h-[1.5rem] w-[1.5rem] cursor-pointer text-primary-10"
+              className="h-6 w-6 cursor-pointer text-gray-600 hover:text-gray-800"
             />
           </div>
-          <div className="flex h-full w-full flex-col items-start gap-[1.62rem] rounded-[1rem] border border-neutral-80 p-[2rem]">
-            <h1>Kindly fill in your details correctly</h1>
 
-            {/* form  */}
-
+          {/* Application Form */}
+          <div className="mt-4 w-full rounded-[1rem] border p-[1rem]">
             <Formik
               initialValues={{
-                title: "",
+                motivation: "",
                 location: "",
+                relocate: "",
               }}
-              // validationSchema={validationSchema}
-              onSubmit={(values) => {
-                console.log(values);
-                // handleSubmit(values);
-              }}
+              validationSchema={validationSchema}
+              onSubmit={handleSubmit}
             >
-              {/* {({ errors, touched }) => ( */}
-              {() => (
-                <Form className="flex h-auto w-full flex-col gap-[1rem]">
-                  <div className="flex h-auto w-full flex-col gap-[1.5rem]">
-                    <p>Kindly tell us why you are the best fit for this role</p>
+              {({ isSubmitting, errors, touched }) => (
+                <Form className="flex flex-col gap-4">
+                  <div className="space-y-4">
+                    <p className="text-gray-600">{mockJob.description}</p>
 
                     <TextArea
-                      label="Kindly tell us why you are the best fit for this role"
-                      name="#"
-                      className="h-[15.75rem] px-[1rem] py-[0.8125rem]"
+                      label="Why are you the best fit for this role?*"
+                      name="motivation"
+                      className="min-h-[200px] w-full"
+                      error={touched.motivation && errors.motivation}
                     />
 
-                    <div className="flex h-auto w-full justify-between gap-[2rem]">
-                      <TextInput label="Location" name="location" as="select">
+                    <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+                      <TextInput
+                        label="Preferred Location*"
+                        name="location"
+                        as="select"
+                        className="w-full py-[0.5rem]"
+                        error={touched.location && errors.location}
+                      >
                         <option value="">Select Location</option>
-                        <option value="location1">Location 1</option>
-                        <option value="location2">Location 2</option>
+                        <option value="lagos">Lagos</option>
+                        <option value="abuja">Abuja</option>
+                        <option value="remote">Remote</option>
                       </TextInput>
 
                       <TextInput
-                        label="willing to relocate"
-                        name="#"
+                        label="Willing to relocate?*"
+                        name="relocate"
                         as="select"
+                        className="w-full py-[0.5rem]"
+                        error={touched.relocate && errors.relocate}
                       >
-                        <option value="Yes">Yes</option>
-                        <option value="No">NO</option>
+                        <option value="">Select Option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
                       </TextInput>
                     </div>
 
-                    <div className="flex justify-between py-[0.5rem]">
+                    <div className="flex flex-col gap-3 md:flex-row md:justify-between">
                       <Button
                         type="button"
                         onClick={() => setIsApplyForJob(false)}
-                        className="flex border border-primary-40 bg-white text-primary-40"
+                        variant="outline"
+                        className="flex w-full border border-primary-40 bg-white py-[0.5rem] text-primary-40 md:w-auto"
                       >
-                        Save As Draft
-                        <File className="h-[1.25rem] w-[1.25rem]" />
+                        Save Draft
+                        <File className="mr-2 h-5 w-5" />
                       </Button>
-                      {/* Submit Button - Ensure type="submit" */}
+
                       <Button
-                        className="flex"
                         type="submit"
-                        onClick={() => setIsSuccess(true)}
+                        disabled={isSubmitting}
+                        className="flex w-full py-[0.5rem] md:w-auto"
                       >
-                        Submit For Approval
-                        <SendHorizonal className="h-[1.25rem] w-[1.25rem]" />
+                        {isSubmitting ? "Submitting..." : "Submit Application"}
+                        <SendHorizonal className="mr-2 h-5 w-5" />
                       </Button>
                     </div>
                   </div>
@@ -119,18 +132,18 @@ const ApplyForJob = ({ setIsApplyForJob }) => {
           </div>
         </div>
       ) : (
-        <SummitedSuccessOverlay />
+        <ApplicationSuccess />
       )}
     </div>
   );
 };
 
-const SummitedSuccessOverlay = () => {
+const ApplicationSuccess = () => {
   return (
     <div className="flex h-auto w-full flex-row items-start justify-center pb-[4rem]">
-      <div className="flex h-auto w-[65%] flex-col gap-[2.06rem]">
+      <div className="flex h-auto w-full flex-col gap-[2.06rem] md:w-[65%]">
         <div className="flex h-auto w-full flex-col items-center justify-center gap-[1.31rem]">
-          <h2 className="text-center text-Semi-bold-Headline-Large text-primary-10">
+          <h2 className="text-center text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Large">
             Apply for Your Dream Job in Construction
           </h2>
           <p className="text-center text-Regular-Headline-Small">
@@ -138,12 +151,12 @@ const SummitedSuccessOverlay = () => {
           </p>
         </div>
 
-        <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] self-stretch rounded-[2rem] border border-[#ABABAB] bg-primary-40 px-[2rem] py-[2rem]">
+        <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] self-stretch rounded-[2rem] border border-[#ABABAB] bg-primary-40 px-[1rem] py-[2rem] md:px-[2rem]">
           <h2 className="text-center text-Regular-Title-Large text-white">
             Application Status
           </h2>
 
-          <div className="flex h-auto w-full flex-shrink-0 flex-col items-center justify-center gap-[1.5rem] rounded-[1.5rem] bg-white p-[2rem]">
+          <div className="flex h-auto w-full flex-shrink-0 flex-col items-center justify-center gap-[1.5rem] rounded-[1.5rem] bg-white p-[1rem] md:p-[2rem]">
             <p className="text-center text-Regular-Body-Large text-neutral-40">
               Your application has been submitted successfully!{" "}
             </p>

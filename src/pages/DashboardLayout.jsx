@@ -85,11 +85,6 @@ export default function Index() {
       icon: "/images/payments.svg",
     },
     {
-      name: "Profile",
-      link: "/employee/profile",
-      icon: "/images/profile.svg",
-    },
-    {
       name: "Support",
       link: "/employee/support",
       icon: "/images/support.svg",

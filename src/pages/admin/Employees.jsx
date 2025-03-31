@@ -1,98 +1,163 @@
 import { useState } from "react";
 import Button from "../../components/Button";
-import PageTitle from "../../components/PageTitle";
 import Search from "../../components/Search";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
+// Mock data
+const mockEmployees = [
+  {
+    id: 1,
+    name: "John Smith",
+    email: "johnsmith@gmail.com",
+    phone: "+234 708 000 0000",
+    status: "Active",
+    type: "Unskilled",
+    image: "/images/candidatephoto.svg",
+  },
+  {
+    id: 2,
+    name: "Sarah Johnson",
+    email: "sarahj@example.com",
+    phone: "+234 809 111 2222",
+    status: "Inactive",
+    type: "Skilled",
+    image: "/images/candidatephoto.svg",
+  },
+  // Add more mock data as needed
+];
+
 function Employees() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All Categories");
+  const [selectedStatus, setSelectedStatus] = useState("All Statuses");
+  const [deleteEmployeeId, setDeleteEmployeeId] = useState(null);
+
+  const filteredEmployees = mockEmployees.filter((employee) => {
+    const matchesSearch =
+      employee.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      employee.email.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory =
+      selectedCategory === "All Categories" ||
+      employee.type === selectedCategory;
+    const matchesStatus =
+      selectedStatus === "All Statuses" || employee.status === selectedStatus;
+    return matchesSearch && matchesCategory && matchesStatus;
+  });
+
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <div className="hidden h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex md:flex-row md:items-center">
-        {/* Search bar */}
-        <div className="lg:w-2/3">
-          <Search />
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
+      {/* Search Header */}
+      <div className="hidden w-full flex-col items-start justify-between bg-white p-4 md:flex md:flex-row md:items-center">
+        <div className="w-full lg:w-2/3">
+          <Search
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
-
-        <div className="mt-4 flex h-auto flex-col items-center justify-center gap-[1.5rem] md:mt-0 md:flex-row md:justify-end lg:w-1/3">
-          <div>
-            <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          </div>
-
-          <div className="relative h-fit w-fit">
+        <div className="mt-4 flex w-full items-center justify-end gap-4 md:mt-0 lg:w-1/3">
+          <p className="text-Medium-Body-Large text-primary-10">Blog</p>
+          <div className="relative">
             <img
               src="/images/bell.svg"
               alt="Notifications"
-              className="h-[1.5rem] w-[1.55563rem]"
+              className="h-6 w-6"
             />
-            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
+            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
               0
             </span>
           </div>
         </div>
       </div>
 
-      <PageTitle
-        subTitle="Manage all the employees on Uwa here"
-        tittle="User  Management"
-      >
-        <Button className="flex">Export Data</Button>
-      </PageTitle>
-
-      <FilterComponent />
-      <div className="flex w-full flex-col gap-[1rem]">
-        <EmployeeCard />
-        <EmployeeCard />
+      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
+        <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
+          <h2
+            className={`text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large`}
+          >
+            User Management
+          </h2>
+          <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+            Manage all the employees on Uwa here
+          </p>
+        </div>
+        <Button className="flex py-[0.5rem]">Export Data</Button>
       </div>
+
+      {/* Filter Section */}
+      <div className="w-full p-4">
+        <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="relative w-full">
+            <input
+              type="text"
+              placeholder="Search Employees"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full rounded border border-neutral-90 bg-white p-2 pr-10"
+            />
+            <img
+              src="/images/search.svg"
+              className="absolute right-3 top-3 h-5 w-5 cursor-pointer"
+              alt="Search"
+            />
+          </div>
+          <div className="flex w-full gap-4">
+            <DropDown
+              options={["All Categories", "Unskilled", "Skilled"]}
+              selected={selectedCategory}
+              setSelected={setSelectedCategory}
+            />
+            <DropDown
+              options={["All Statuses", "Active", "Inactive"]}
+              selected={selectedStatus}
+              setSelected={setSelectedStatus}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Employee Cards */}
+      <div className="flex w-full flex-col gap-4">
+        {filteredEmployees.map((employee) => (
+          <EmployeeCard
+            key={employee.id}
+            employee={employee}
+            onDelete={() => setDeleteEmployeeId(employee.id)}
+          />
+        ))}
+      </div>
+
+      {/* Delete Confirmation Modal */}
+      {deleteEmployeeId && (
+        <DeleteOverlay
+          onCancel={() => setDeleteEmployeeId(null)}
+          onConfirm={() => {
+            // Add delete logic here
+            setDeleteEmployeeId(null);
+          }}
+        />
+      )}
     </div>
   );
 }
 
-export default Employees;
-
-const FilterComponent = () => {
-  return (
-    <div className="flex w-full items-center justify-center p-[1rem]">
-      <div className="flex w-full items-center justify-between gap-[1rem]">
-        <div className="relative w-full">
-          <input
-            type="text"
-            placeholder={"search Employee"}
-            className="flex w-full items-center self-stretch rounded-[0.25rem] border border-neutral-90 bg-white p-[0.525rem]"
-          />
-          <img
-            src="/images/search.svg"
-            className="absolute right-4 top-3 cursor-pointer"
-          />
-        </div>
-        <DropDown />
-        <DropDown />
-      </div>
-    </div>
-  );
-};
-
-const DropDown = () => {
-  const [selected, setSelected] = useState("All Categories");
+const DropDown = ({ options, selected, setSelected }) => {
   const [open, setOpen] = useState(false);
-
-  const options = ["All Categories", "Latest", "Popular"];
 
   return (
     <div className="relative w-full">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded-[0.25rem] border border-neutral-90 bg-white p-[0.625rem] text-Medium-Body-Medium text-neutral-60"
+        className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
       >
         {selected}
-
-        <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
+        <ChevronDown className="h-5 w-5" />
       </button>
       {open && (
-        <ul className="absolute left-0 mt-1 w-full border border-neutral-90 bg-white text-Regular-Body-Medium shadow-lg">
+        <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white shadow-lg">
           {options.map((option) => (
             <li
               key={option}
-              className="cursor-pointer px-4 py-2 hover:bg-neutral-40 hover:text-white"
+              className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
               onClick={() => {
                 setSelected(option);
                 setOpen(false);
@@ -107,70 +172,71 @@ const DropDown = () => {
   );
 };
 
-const EmployeeCard = () => {
-  const [isOverlay, setIsOverlay] = useState();
+const EmployeeCard = ({ employee, onDelete }) => {
   return (
-    <>
-      <div className="flex h-auto w-full flex-col gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] shadow-md">
-        <div className="flex items-center justify-between self-stretch">
-          <div className="flex items-center gap-[1rem]">
-            <img
-              src="/images/candidatephoto.svg"
-              className="hidden h-[3rem] w-[3rem] sm:block"
-            />
-            <div className="flex flex-col gap-1">
-              <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-                John Smith
-              </h3>
-
-              <div className="flex items-center gap-[1rem]">
-                <p className="flex items-center gap-[0.5rem] text-Medium-Title-Small text-neutral-60">
-                  <Mail />
-                  johnsmith@gmail.com
-                </p>
-
-                <p className="flex items-center gap-[0.5rem] text-Medium-Title-Small text-neutral-60">
-                  <Phone />
-                  {`(+234) 708 000 0000`}
-                </p>
-              </div>
+    <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
+      <div className="flex flex-row items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <img
+            src={employee.image}
+            alt={employee.name}
+            className="hidden h-12 w-12 sm:block"
+          />
+          <div className="flex flex-col gap-1">
+            <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+              {employee.name}
+            </h3>
+            <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+              <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
+                <Mail className="h-4 w-4" />
+                {employee.email}
+              </p>
+              <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
+                <Phone className="h-4 w-4" />
+                {employee.phone}
+              </p>
             </div>
           </div>
-
-          <div className="flex items-center gap-[1rem]">
-            <p className="items-center rounded-[6.25rem] bg-[#E5F7E9] px-[0.625rem] py-[0.375rem] text-success-30">
-              Active
-            </p>
-            <p className="items-center rounded-[6.25rem] bg-success-90 px-[0.625rem] py-[0.375rem] text-secondary-10">
-              Unskilled
-            </p>
-          </div>
         </div>
-        <div className="flex w-full items-center justify-end gap-[1rem]">
-          <button className="rounded-[6.25rem] border border-neutral-50 p-[0.625rem] px-[1rem] text-center">
-            Deactivate
-          </button>
-          <button
-            onClick={() => setIsOverlay(true)}
-            className="rounded-[6.25rem] border border-error-50 p-[0.625rem] px-[1rem] text-center text-error-50"
+
+        <div className="flex flex-nowrap items-center gap-1 md:gap-2">
+          <span
+            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
+              employee.status === "Active"
+                ? "bg-[#E5F7E9] text-success-30"
+                : "bg-neutral-50 text-neutral-60"
+            }`}
           >
-            Delete
-          </button>
+            {employee.status}
+          </span>
+          <span className="rounded-full bg-success-90 px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
+            {employee.type}
+          </span>
         </div>
       </div>
 
-      {isOverlay && <DeleteOverLay setIsOverlay={setIsOverlay} />}
-    </>
+      <div className="flex w-full flex-row items-center justify-between gap-2 md:justify-end">
+        <button className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large">
+          Deactivate
+        </button>
+        <button
+          onClick={onDelete}
+          className="rounded-full border border-error-50 px-4 py-2 text-Medium-Body-Small text-error-50 hover:bg-error-50/10 md:text-Medium-Body-Large"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
   );
 };
 
-const DeleteOverLay = ({ setIsOverlay }) => {
+const DeleteOverlay = ({ onCancel, onConfirm }) => {
   return (
-    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 pl-[5rem] backdrop-blur-sm">
-      <div className="flex w-[27rem] flex-col justify-center gap-[1rem] rounded-[1rem] bg-white p-[1.5rem]">
-        <div className="flex items-start gap-[1rem] self-stretch">
-          <TriangleAlert className="h-[2rem] w-[2rem] text-error-50" />
-          <div className="flex flex-col items-start gap-[0.5rem]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-xl bg-white p-6">
+        <div className="flex items-start gap-4">
+          <TriangleAlert className="h-8 w-8 text-error-50" />
+          <div className="flex flex-col gap-2">
             <h3 className="text-Semi-bold-Title-Large text-neutral-40">
               Delete User
             </h3>
@@ -179,14 +245,17 @@ const DeleteOverLay = ({ setIsOverlay }) => {
             </p>
           </div>
         </div>
-        <div className="flex w-full items-center justify-end gap-[1rem]">
+        <div className="mt-4 flex flex-col gap-2 md:flex-row md:justify-end">
           <button
-            onClick={() => setIsOverlay(false)}
-            className="w-[10.1875rem] rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white"
+            onClick={onCancel}
+            className="rounded-full border border-neutral-40 px-6 py-2 hover:bg-neutral-50 md:w-auto"
           >
             Cancel
           </button>
-          <button className="w-[10.1875rem] rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40">
+          <button
+            onClick={onConfirm}
+            className="hover:bg-error-600 rounded-full border border-error-50 bg-error-50 px-6 py-2 text-white md:w-auto"
+          >
             Delete User
           </button>
         </div>
@@ -194,3 +263,5 @@ const DeleteOverLay = ({ setIsOverlay }) => {
     </div>
   );
 };
+
+export default Employees;
