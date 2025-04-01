@@ -1,14 +1,15 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import Upperlayout from "../../components/Upperlayout";
+
 import { Edit, FileText, Upload, UploadIcon } from "lucide-react";
 import Button from "../../components/Button";
 import EditResume from "./EditResume";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Resume = () => {
   return (
     <div className="flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
-      <Upperlayout />
+      <EmployeeUpperLayout />
 
       <Tabs defaultIndex={0} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">

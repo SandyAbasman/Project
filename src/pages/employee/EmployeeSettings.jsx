@@ -4,7 +4,7 @@ import { useUpdateProfileMutation } from "../../redux/profileSlice";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import Upperlayout from "../../components/Upperlayout";
+
 import {
   Bell,
   ChevronDown,
@@ -22,6 +22,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const EmployeeSettings = () => {
   const { data: profileData } = useGetProfileQuery();
@@ -29,7 +30,7 @@ const EmployeeSettings = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <Upperlayout />
+      <EmployeeUpperLayout />
 
       <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
         <TabList className="flex h-auto w-full flex-row gap-[0.5rem] md:flex-row md:justify-between md:gap-[2rem]">

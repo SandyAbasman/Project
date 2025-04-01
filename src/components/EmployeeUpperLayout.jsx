@@ -11,7 +11,7 @@ const EmployeeUpperLayout = () => {
       </div>
 
       <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
-        <Link to={"/employee/findJobs"}>
+        <Link to={"/employee/searchjobs"}>
           <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
             <img src="/images/search.svg" />
             Find Jobs

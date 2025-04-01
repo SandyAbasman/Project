@@ -1,5 +1,4 @@
 import PageTitle from "../../components/PageTitle";
-import Upperlayout from "../../components/Upperlayout";
 import { ArrowBigRight, Calendar, Plus, PlusIcon } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
@@ -7,6 +6,7 @@ import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import { useState } from "react";
 import { Link } from "react-router";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 // Mock data
 const mockProjects = [
@@ -64,7 +64,7 @@ const EmployerProject = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
-      <Upperlayout />
+      <EmployeeUpperLayout />
 
       <PageTitle
         tittle="My Projects"

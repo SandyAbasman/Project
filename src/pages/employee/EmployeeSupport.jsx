@@ -7,18 +7,18 @@ import {
   SendHorizonal,
 } from "lucide-react";
 import Button from "../../components/Button";
-import Upperlayout from "../../components/Upperlayout";
 import { useState } from "react";
 import * as Yup from "yup";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
-      <Upperlayout />
+      <EmployeeUpperLayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
