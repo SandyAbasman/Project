@@ -3,7 +3,7 @@ import Button from "../../components/Button";
 import Search from "../../components/Search";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
-// Mock data
+// Mock data`
 const mockEmployees = [
   {
     id: 1,
@@ -25,6 +25,8 @@ const mockEmployees = [
   },
   // Add more mock data as needed
 ];
+  
+
 
 function Employees() {
   const [searchQuery, setSearchQuery] = useState("");
