@@ -3,7 +3,6 @@ import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
 import { useState } from "react";
 import SuccessModal from "../employer/SuccessModal";
-import Search from "../../components/Search";
 
 // Mock data structure
 const mockJobs = [
@@ -93,38 +92,13 @@ const mockJobs = [
 
 const JobMangement = () => {
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <div className="hidden h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex md:flex-row md:items-center">
-        {/* Search bar */}
-        <div className="lg:w-2/3">
-          <Search />
-        </div>
-
-        <div className="mt-4 flex h-auto flex-col items-center justify-center gap-[1.5rem] md:mt-0 md:flex-row md:justify-end lg:w-1/3">
-          <div>
-            <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          </div>
-
-          <div className="relative h-fit w-fit">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-[1.5rem] w-[1.55563rem]"
-            />
-            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-              0
-            </span>
-          </div>
-        </div>
-      </div>
-
+    <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <PageTitle
         subTitle="Receive and manage applications posted by talents seekers with ease"
         tittle="All Applications"
       >
         <Button className="flex">Export Data</Button>
       </PageTitle>
-
       <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white py-[1rem] md:px-[1rem]">
         <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
           <h2 className="text-Medium-Title-Medium text-neutral-20">
@@ -265,7 +239,7 @@ const CandidateTable = ({ candidates }) => {
                   </div>
                 </div>
               </td>
-              <td className="hidden text-center  sm:table-cell sm:w-1/6">
+              <td className="hidden text-center sm:table-cell sm:w-1/6">
                 {candidate.status}
               </td>
               <td className="hidden text-center sm:table-cell sm:w-1/6">

@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import Sidebar from "../components/Sidebar";
 import { useLocation } from "react-router";
+
 export default function Index() {
   let location = useLocation();
   let currentroute = location.pathname.split("/")[1];
@@ -78,6 +79,11 @@ export default function Index() {
       name: "UWA Portfolio",
       link: "/employee/portfolio",
       icon: "/images/briefcase.svg",
+    },
+    {
+      name: "Profile",
+      link: "/employee/profile",
+      icon: "/images/profile.svg",
     },
     {
       name: "Payment",

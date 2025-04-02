@@ -6,7 +6,6 @@ import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import EmptyState from "../../components/EmptyState";
-import Search from "../../components/Search";
 
 export const AdminNotification = () => {
   const notificationData = {
@@ -48,10 +47,11 @@ export const AdminNotification = () => {
   };
 
   return notificationData.notifications.length > 0 ? (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <div className="hidden h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex md:flex-row md:items-center">
-        {/* Search bar */}
-        <div className="lg:w-2/3">
+    <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+     
+      {/* <div className="hidden h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex md:flex-row md:items-center"> */}
+      {/* Search bar */}
+      {/* <div className="lg:w-2/3">
           <Search />
         </div>
 
@@ -70,8 +70,8 @@ export const AdminNotification = () => {
               0
             </span>
           </div>
-        </div>
-      </div>
+        </div> */}
+      {/* </div> */}
 
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border border-neutral-80 px-[0.5rem] md:p-[2rem] md:px-[1rem]">
         <PageTitle

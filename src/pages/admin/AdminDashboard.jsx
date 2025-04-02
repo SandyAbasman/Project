@@ -1,71 +1,40 @@
-import { useState } from "react";
-import Search from "../../components/Search";
+import { useEffect, useState } from "react";
+
 import { DashboardCard } from "../employer/DashboardCard";
-
-// Mock data for dashboard cards
-const mockDashboardData = [
-  {
-    bg: "bg-[#DDE7C7]",
-    title: "Active Jobs",
-    number: "45",
-    percent: "+13%",
-    icon: "/images/dashboardsuitcase.svg",
-    numberColor: "text-[#466804]",
-    percentColor: "text-[#007128]",
-    iconColor: "bg-primary-40",
-  },
-  {
-    bg: "bg-[#D7E6E6]",
-    title: "Pending Approvals",
-    number: "500k",
-    percent: "+22%",
-    icon: "/images/trade.png",
-    numberColor: "text-[#3B6768]",
-    percentColor: "text-[#007128]",
-    iconColor: "bg-secondary-50",
-  },
-  {
-    bg: "bg-[#FFD8B9]",
-    title: "Ongoing Projects",
-    number: "5",
-    percent: "+5%",
-    icon: "/images/warning.png",
-    numberColor: "text-[#CA5200]",
-    percentColor: "text-[#007128]",
-    iconColor: "bg-accent-30",
-  },
-  {
-    bg: "bg-[#C6ECCF]",
-    title: "Disputed Payments",
-    number: "0",
-    percent: "0%",
-    icon: "/images/danger.png",
-    numberColor: "text-[#008C3C]",
-    percentColor: "text-[#E52A25]",
-    iconColor: "bg-success-30",
-  },
-];
-
-// Mock data for applications
-const initialApplications = [
-  { id: 1, title: "Site Engineer", company: "Buildpro Solutions" },
-  { id: 2, title: "Project Manager", company: "Construx Ltd" },
-  { id: 3, title: "Architect", company: "DesignHub Inc" },
-  { id: 4, title: "Civil Engineer", company: "InfraWorks Co" },
-];
+import {
+  useGetDashboardStatsQuery,
+  useGetJobsAllMutation,
+} from "../../redux/adminSlice";
 
 const AdminDashboard = () => {
-  const [applications, setApplications] = useState(initialApplications);
-  const [notificationCount] = useState(3); // Mock notification count
+  const [page] = useState(0);
 
-  const handleApplicationAction = (id) => {
-    setApplications((prev) => prev.filter((app) => app.id !== id));
-  };
+  const { data: dashboardData } = useGetDashboardStatsQuery();
+  const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation({ page });
+
+  console.log(allJobs);
+
+  useEffect(() => {
+    const getUserJobs = async () => {
+      try {
+        await getAllJobs(page).unwrap();
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getUserJobs();
+  }, [getAllJobs, page]);
+
+  console.log(allJobs);
+
+  // const handleApplicationAction = (id) => {
+  //   setApplications((prev) => prev.filter((app) => app.id !== id));
+  // };
 
   return (
-    <div className="flex h-full w-full flex-col gap-4">
+    <div className="flex h-screen w-full flex-col gap-4">
       {/* Header Section */}
-      <div className="flex flex-col justify-between gap-4 bg-white p-4 md:flex-row md:items-center">
+      {/* <div className="flex flex-col justify-between gap-4 bg-white p-4 md:flex-row md:items-center">
         <div className="w-full md:w-2/3">
           <Search />
         </div>
@@ -87,24 +56,53 @@ const AdminDashboard = () => {
             )}
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Dashboard Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {mockDashboardData.map((card, index) => (
+      {dashboardData && (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <DashboardCard
-            key={index}
-            bg={card.bg}
-            title={card.title}
-            number={card.number}
-            percent={card.percent}
-            icon={card.icon}
-            numberColor={card.numberColor}
-            percentColor={card.percentColor}
-            iconColor={card.iconColor}
+            bg={"bg-[#DDE7C7]"}
+            title={"Active Jobs"}
+            number={`${dashboardData.active_jobs}`}
+            percent={`${dashboardData.active_jobs_change}`}
+            icon={"/images/dashboardsuitcase.svg"}
+            numberColor={"text-[#466804]"}
+            percentColor={"text-[#007128]"}
+            iconColor={"bg-primary-40"}
           />
-        ))}
-      </div>
+          <DashboardCard
+            bg={"bg-[#D7E6E6]"}
+            title={"Total Applicants"}
+            number={`${dashboardData.applicants}`}
+            percent={`${dashboardData.applicants_change}`}
+            icon={"/images/trade.png"}
+            numberColor={"text-[#3B6768]"}
+            percentColor={"text-[#007128]"}
+            iconColor={"bg-secondary-50"}
+          />
+          <DashboardCard
+            bg={"bg-[#FFD8B9]"}
+            title={"Active Projects"}
+            number={`${dashboardData.projects}`}
+            percent={`${dashboardData.projects_change}`}
+            icon={"/images/warning.png"}
+            numberColor={"text-[#CA5200]"}
+            percentColor="text-[#007128]"
+            iconColor="bg-accent-30"
+          />
+          <DashboardCard
+            bg={"bg-[#DDE7C7]"}
+            title={"Registered Users"}
+            number={`${dashboardData.users}`}
+            percent={`${dashboardData.users_change}`}
+            icon="/images/danger.png"
+            numberColor="text-[#008C3C]"
+            percentColor="text-[#E52A25]"
+            iconColor="bg-success-30"
+          />
+        </div>
+      )}
 
       {/* Recent Applications */}
       <div className="flex w-full flex-col gap-4">
@@ -117,41 +115,39 @@ const AdminDashboard = () => {
           </button>
         </div>
 
-        <div className="flex flex-col gap-4">
-          {applications.map((application) => (
-            <ApplicationItem
-              key={application.id}
-              {...application}
-              onAction={handleApplicationAction}
-            />
-          ))}
-        </div>
+        {allJobs && (
+          <div className="flex flex-col gap-4">
+            {allJobs.map((application) => (
+              <ApplicationItem key={application.id} application={application} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
-const ApplicationItem = ({ id, title, company, onAction }) => {
+const ApplicationItem = ({ application }) => {
   return (
     <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
         <h3 className="text-Semi-bold-Title-Small text-neutral-20 md:text-Semi-bold-Title-Medium">
-          {title}
+          {application.title}
         </h3>
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-          {company}
+          {application?.user?.company_name}
         </p>
       </div>
 
       <div className="flex gap-3">
         <button
-          onClick={() => onAction(id)}
+          // onClick={() => onAction(id)}
           className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32"
         >
           Review
         </button>
         <button
-          onClick={() => onAction(id)}
+          // onClick={() => onAction(id)}
           className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32"
         >
           Reject

@@ -49,6 +49,7 @@ import ProjectManagement from "./pages/admin/ProjectManagement.jsx";
 import AdminBlog from "./pages/admin/Blog.jsx";
 import { AdminSupport } from "./pages/admin/AdminSupport.jsx";
 import SearchJobs from "./pages/employee/SearchJobs.jsx";
+import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -89,6 +90,7 @@ function App() {
           <Route path="/employee/portfolio" element={<EmployerProject />} />
 
           <Route path="/employee/payment" element={<EmployeePayment />} />
+          <Route path="/employee/profile" element={<EmployeeProfile />} />
           <Route path="/employee/support" element={<EmployeeSupport />} />
           <Route path="/employee/settings" element={<EmployeeSettings />} />
           <Route path="/employee/projects/:id" element={<ViewProject />} />

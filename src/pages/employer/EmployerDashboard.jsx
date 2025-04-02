@@ -10,8 +10,9 @@ import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import { DashboardCard } from "./DashboardCard";
 
 export default function EmployerDashboard() {
-  const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
+  const { data: dashboardData, isLoading, } = useGetDashboardDataQuery();
   const [page] = useState(0);
+  
   // const [page, setPages] = useState("1");
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 

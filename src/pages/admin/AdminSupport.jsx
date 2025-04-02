@@ -10,7 +10,6 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import Search from "../../components/Search";
 
 // Mock data
 const mockTickets = [
@@ -68,30 +67,6 @@ export const AdminSupport = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
-      <div className="hidden h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex md:flex-row md:items-center">
-        {/* Search bar */}
-        <div className="lg:w-2/3">
-          <Search />
-        </div>
-
-        <div className="mt-4 flex h-auto flex-col items-center justify-center gap-[1.5rem] md:mt-0 md:flex-row md:justify-end lg:w-1/3">
-          <div>
-            <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          </div>
-
-          <div className="relative h-fit w-fit">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-[1.5rem] w-[1.55563rem]"
-            />
-            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-              0
-            </span>
-          </div>
-        </div>
-      </div>
-
       <PageTitle tittle="Support Management">
         <Button className="flex">Export Data</Button>
       </PageTitle>
