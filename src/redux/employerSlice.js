@@ -43,6 +43,7 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    
 
     changeEmployerPassword: builder.mutation({
       query: (payload) => ({

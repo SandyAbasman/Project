@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const adminSlice = createApi({
   reducerPath: "adminApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["Admin"],
+  tagTypes: ["Admin", "Dashboard", "Jobs"],
 
   endpoints: (builder) => ({
     AcceptJobApplication: builder.mutation({
@@ -17,11 +17,28 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["Admin"],
     }),
-   
+
+    getDashboardStats: builder.query({
+      query: () => ({
+        url: `/admin/get-dashboard-stats/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["Dashboard"],
+    }),
+
+    getJobsAll: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-jobs-all/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
   }),
 });
 
 export const {
   useAcceptJobApplicationMutation,
-  
+  useGetDashboardStatsQuery,
+  useGetJobsAllMutation,
 } = adminSlice;

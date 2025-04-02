@@ -9,7 +9,6 @@ import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import dotIcon from "../../assets/dotIcon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import cock2icon from "../../assets/Clock2icon.svg";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 // Mock data for jobs
 const mockJobs = [
@@ -69,7 +68,7 @@ const SearchJobs = () => {
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
       {/* Header Section */}
-      <EmployeeUpperLayout />
+      {/* <EmployeeUpperLayout /> */}
 
       {/* Main Title Section */}
       <div className="flex w-full flex-col justify-between gap-4 md:flex-row md:items-center">

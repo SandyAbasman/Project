@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
-import Search from "../../components/Search";
+
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
 // Mock data
@@ -42,29 +42,8 @@ function Employers() {
   });
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
+    <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
       {/* Search Header */}
-      <div className="hidden w-full flex-col items-start justify-between bg-white p-4 md:flex md:flex-row md:items-center">
-        <div className="w-full lg:w-2/3">
-          <Search
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-        <div className="mt-4 flex w-full items-center justify-end gap-4 md:mt-0 lg:w-1/3">
-          <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          <div className="relative">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-6 w-6"
-            />
-            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
-              0
-            </span>
-          </div>
-        </div>
-      </div>
 
       <PageTitle
         subTitle="Manage all the employers on Uwa here"
