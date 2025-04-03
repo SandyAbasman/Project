@@ -1,27 +1,11 @@
-import { useGetDashboardDataQuery } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import Button from "../../components/Button";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import JobDetails from "./JobDetails";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useGetEmployeeDashboardQuery, useGetEmployeeUserJobsMutation } from "../../redux/employeeSlice";
+import { DashboardCard } from "../employer/DashboardCard";
 
-// Mock data
-const mockJobs = [
-  {
-    title: "Senior Constructions Manager",
-    company: "Zenith Corporations Ltd",
-    location: "Lagos, Nigeria",
-    match: 95,
-    posted: "2 days ago",
-  },
-  {
-    title: "Project Engineer",
-    company: "Skyline Builders",
-    location: "Abuja, Nigeria",
-    match: 88,
-    posted: "5 days ago",
-  },
-];
 
 const mockInterviews = [
   {
@@ -41,8 +25,33 @@ const mockInterviews = [
 ];
 
 export default function EmployeeDashboard() {
-  const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
+  const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const [isOverlay, setIsOverlay] = useState(false);
+  const [getUserJobsData, { data: userJobs }] = useGetEmployeeUserJobsMutation();
+  const [page] = useState(0);
+
+  useEffect(() => {
+    const getUserJobs = async () => {
+      try {
+        await getUserJobsData(page).unwrap();
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getUserJobs();
+  }, [getUserJobsData, page]);
+
+ 
+  const transformedJobs = userJobs?.map(job => ({
+    title: job.title,
+    company: job.user.company_name,
+    location: job.location,
+    match: calculateMatchPercentage(job),
+    posted: formatTimeSinceCreation(job.created_at),
+    jobData: job 
+  })) || [];
+
+  const transformedInterviews = mockInterviews;
 
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
@@ -61,7 +70,7 @@ export default function EmployeeDashboard() {
                 <DashboardCard
                   bg="bg-[#DDE7C7]"
                   title="Applied Jobs"
-                  number={dashboardData?.applicants || 24}
+                  number={dashboardData?.applicants}
                   percent={dashboardData?.applicants_change || "+12.5%"}
                   icon="/images/dashboardsuitcase.svg"
                   numberColor="text-[#466804]"
@@ -70,7 +79,7 @@ export default function EmployeeDashboard() {
                 <DashboardCard
                   bg="bg-[#D7E6E6]"
                   title="Profile Views"
-                  number={dashboardData?.profile_views || 150}
+                  number={dashboardData?.profile_views}
                   percent={dashboardData?.profile_views_change || "+20%"}
                   icon="/images/eyeIcon.svg"
                   numberColor="text-[#3B6768]"
@@ -79,7 +88,7 @@ export default function EmployeeDashboard() {
                 <DashboardCard
                   bg="bg-[#FFD8B9]"
                   title="Shortlisted"
-                  number={dashboardData?.shortlisted || 8}
+                  number={dashboardData?.shortlisted}
                   percent={dashboardData?.shortlisted_change || "+5%"}
                   icon="/images/dashboardStar.svg"
                   numberColor="text-[#CA5200]"
@@ -87,9 +96,9 @@ export default function EmployeeDashboard() {
                 />
                 <DashboardCard
                   bg="bg-[#C6ECCF]"
-                  title="Shortlisted"
-                  number={dashboardData?.shortlisted || 8}
-                  percent={dashboardData?.shortlisted_change || "+5%"}
+                  title="Messages"
+                  number={dashboardData?.messages || 0}
+                  percent={dashboardData?.messages_change || "+5%"}
                   icon="/images/chatdashboard.png"
                   numberColor="text-[#008C3C]"
                   percentColor="text-[#E52A25]"
@@ -102,8 +111,12 @@ export default function EmployeeDashboard() {
                   Top Job Matches
                 </h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {mockJobs.map((job, index) => (
-                    <JobCard key={index} {...job} setIsOverlay={setIsOverlay} />
+                  {transformedJobs.slice(0,6).map((job, index) => (
+                    <JobCard
+                      key={index}
+                      {...job}
+                      setIsOverlay={setIsOverlay}
+                    />
                   ))}
                 </div>
               </div>
@@ -114,7 +127,7 @@ export default function EmployeeDashboard() {
                   Upcoming Interviews
                 </h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {mockInterviews.map((interview, index) => (
+                  {transformedInterviews.map((interview, index) => (
                     <InterviewCard key={index} {...interview} />
                   ))}
                 </div>
@@ -128,31 +141,6 @@ export default function EmployeeDashboard() {
     </div>
   );
 }
-
-const DashboardCard = ({
-  bg,
-  title,
-  number,
-  percent,
-  icon,
-  numberColor,
-  percentColor,
-}) => (
-  <div
-    className={`flex min-h-[8.625rem] w-full flex-row items-center justify-between rounded-[0.5rem] p-[1rem] ${bg}`}
-  >
-    <div className="flex w-2/3 flex-col gap-[0.625rem]">
-      <p className="text-Medium-Body-Medium text-primary-10">{title}</p>
-      <p className={`${numberColor} text-[1.5rem] font-bold leading-normal`}>
-        {number}
-      </p>
-      <p className="text-[0.675rem] font-normal leading-normal text-[#474545]">
-        <span className={`${percentColor}`}>{percent} </span> vs last month
-      </p>
-    </div>
-    <img src={icon} alt={`${title} icon`} className="h-12 w-12" />
-  </div>
-);
 
 const JobCard = ({ title, company, location, match, posted, setIsOverlay }) => {
   return (
@@ -220,5 +208,23 @@ const InterviewCard = ({ title, company, date, time, type }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
+
+// eslint-disable-next-line no-unused-vars
+function calculateMatchPercentage(job) {
+  // For now, returning a random value between 80-95
+  return Math.floor(Math.random() * 16) + 80;
+}
+
+function formatTimeSinceCreation(createdAt) {
+  const createdDate = new Date(createdAt);
+  const now = new Date();
+  const diffInDays = Math.floor((now - createdDate) / (1000 * 60 * 60 * 24));
+
+  if (diffInDays === 0) {
+    const diffInHours = Math.floor((now - createdDate) / (1000 * 60 * 60));
+    return `${diffInHours} hour${diffInHours !== 1 ? 's' : ''} ago`;
+  }
+  return `${diffInDays} day${diffInDays !== 1 ? 's' : ''} ago`;
+}
