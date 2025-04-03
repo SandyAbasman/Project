@@ -4,27 +4,28 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { useManageEmployeeJobsMutation } from "../../redux/employeeSlice";
+import { useManageEmployeeJobsMutation, useGetSavedJobsQuery } from "../../redux/employeeSlice";
+import { JobCard } from "./EmployeeDashboard";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
+  const [selectedTab, setSelectedTab] = useState(0); 
   const [getManageJobsData, { data: userJobs }] = useManageEmployeeJobsMutation();
-  const [page] = useState(0);
+  const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery(); 
 
   useEffect(() => {
-    const getUserJobs = async () => {
-      try {
-        await getManageJobsData(page).unwrap();
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    getUserJobs();
-  }, [getManageJobsData, page]);
+    if (selectedTab === 5) {
+      refetchSavedJobs(0);
+    } else {
+      getManageJobsData(0).unwrap();
+    }
+  }, [selectedTab, getManageJobsData, refetchSavedJobs]);
 
-  const renderNoApplicationsMessage = (title ) => (
+  console.log(savedJobs)
+
+  const renderNoApplicationsMessage = (title) => (
     <div className="w-full text-center py-10 text-lg text-neutral-50">
-      <p className="mb-4">You have no {title} job applications.</p>
+      <p className="mb-4">You have no {title} {title==="saved"? 'jobs': 'job applications'}</p>
       <a
         href="/employee/dashboard"
         className="bg-primary-40 text-white rounded-full px-6 py-2 text-lg hover:bg-primary-30 transition-colors"
@@ -48,7 +49,7 @@ const ManageJobs = () => {
         </p>
       </div>
 
-      <Tabs defaultIndex={0} className="w-full">
+      <Tabs selectedIndex={selectedTab} onSelect={setSelectedTab} defaultIndex={0} className="w-full">
         <TabList className="scrollbar-hide flex w-full overflow-x-auto text-nowrap pb-2">
           {[
             "All Applications",
@@ -159,6 +160,13 @@ const ManageJobs = () => {
               renderNoApplicationsMessage("rejected")
             )}
           </div>
+        </TabPanel>
+        <TabPanel>
+          {savedJobs?.length > 0 ? (
+            savedJobs.map((job) => <JobCard key={job.id} job={job} />)
+          ) : (
+            renderNoApplicationsMessage("saved")
+          )}
         </TabPanel>
       </Tabs>
 
