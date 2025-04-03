@@ -1,28 +1,25 @@
-import { Link, useParams } from "react-router";
-//
+import { Link, useLocation, useParams } from "react-router";
+// import { Link } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
-import {
-  ArrowLeft,
-  Calendar,
-  ChevronDown,
-  EllipsisVertical,
-  Mail,
-  Phone,
-} from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, Calendar, ChevronDown, Mail, Phone } from "lucide-react";
+import { useState, useEffect } from "react";
 import EmptyState from "../../components/EmptyState";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
+import Loading from "../../components/Loading";
 
 export default function JobCandidates() {
   const { id } = useParams();
-  const { data } = useGetJobApplicationQuery({ job_id: id });
+  const { data: applications, isLoading } = useGetJobApplicationQuery({
+    job_id: id,
+  });
 
-  // console.log(data);
+  const location = useLocation();
+  const { name } = location.state || {};
 
-  // const data = [
+  // const applications = [
   //   {
-  //     status: "string",
+  //     status: "hired",
   //     cover_letter: "string",
   //     can_relocate: true,
   //     location: "string",
@@ -80,24 +77,132 @@ export default function JobCandidates() {
   //       reference: "string",
   //       created_at: "2025-04-03T15:42:12.794Z",
   //       updated_at: "2025-04-03T15:42:12.794Z",
-  //       photo: "string",
-  //       name: "string",
-  //       last_name: "string",
+  //       photo: "/images/candidatephoto.svg",
+  //       name: "Abas",
+  //       last_name: "sandy",
+  //       company_name: "string",
+  //       email: "user@example.com",
+  //       phone: "08028437633",
+  //     },
+  //   },
+  //   {
+  //     status: "pending",
+  //     cover_letter: "string",
+  //     can_relocate: true,
+  //     location: "string",
+  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     reference: "string",
+  //     created_at: "2025-04-03T15:42:12.793Z",
+  //     updated_at: "2025-04-03T15:42:12.793Z",
+  //     interview_date: "2025-04-03T15:42:12.793Z",
+  //     interview_link: "string",
+  //     message: "string",
+  //     job: {
+  //       title: "software development",
+  //       location: "string",
+  //       type: "full_time",
+  //       status: "string",
+  //       salary_range_min: 0,
+  //       salary_range_max: 0,
+  //       description: "string",
+  //       responsibilities: "string",
+  //       requirements: "string",
+  //       qualifications: "string",
+  //       compensation: "string",
+  //       skills: "string",
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-03T15:42:12.794Z",
+  //       updated_at: "2025-04-03T15:42:12.794Z",
+  //       user: {
+  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //         reference: "string",
+  //         created_at: "2025-04-03T15:42:12.794Z",
+  //         updated_at: "2025-04-03T15:42:12.794Z",
+  //         photo: "/images/candidatephoto.svg",
+  //         name: "candidate ",
+  //         last_name: "last name",
+  //         company_name: "string",
+  //         email: "user@example.com",
+  //         phone: "08028314244",
+  //       },
+  //       applicants_count: 0,
+  //       shortlisted_count: 0,
+  //       saved: false,
+  //     },
+  //     logs: [
+  //       {
+  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //         reference: "string",
+  //         created_at: "2025-04-03T15:42:12.794Z",
+  //         updated_at: "2025-04-03T15:42:12.794Z",
+  //         text: "string",
+  //       },
+  //     ],
+  //     user: {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-03T15:42:12.794Z",
+  //       updated_at: "2025-04-03T15:42:12.794Z",
+  //       photo: "/images/candidatephoto.svg",
+  //       name: "Abas",
+  //       last_name: "sandy",
   //       company_name: "string",
   //       email: "user@example.com",
   //       phone: "08028437633",
   //     },
   //   },
   // ];
+
+  // Filter and sort state
+  const [selectedStatus, setSelectedStatus] = useState("All Status");
+  const [selectedSort, setSelectedSort] = useState("Sort By Date");
+  const [filteredData, setFilteredData] = useState([]);
+
+  useEffect(() => {
+    if (applications) {
+      let filtered = applications;
+
+      // Apply status filter
+      if (selectedStatus !== "All Status") {
+        filtered = filtered.filter(
+          (app) => app.status.toLowerCase() === selectedStatus.toLowerCase(),
+        );
+      }
+
+      // Apply sorting
+      if (selectedSort === "Sort By Date") {
+        filtered = [...filtered].sort(
+          (a, b) => new Date(b.created_at) - new Date(a.created_at),
+        );
+      } else {
+        filtered = [...filtered].sort((a, b) =>
+          `${a.user.name} ${a.user.last_name}`.localeCompare(
+            `${b.user.name} ${b.user.last_name}`,
+          ),
+        );
+      }
+
+      setFilteredData(filtered);
+    }
+  }, [applications, selectedStatus, selectedSort]);
+
+  if (isLoading)
+    return (
+      <div className="flex justify-center p-8">
+        <Loading />
+      </div>
+    );
+
   return (
     <>
-      {data?.length > 0 ? (
+      {filteredData?.length > 0 ? (
         <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
           <Upperlayout />
 
           <PageTitle
             titleClassName="text-[1rem]"
-            tittle={`Candidates for ${data[0].job?.title} Job`}
+            tittle={`Candidates for ${name} Job`}
           >
             <Link
               className="flex items-center gap-2 text-primary-40"
@@ -110,18 +215,25 @@ export default function JobCandidates() {
             </Link>
           </PageTitle>
 
-          <Filter />
+          <Filter
+            selectedStatus={selectedStatus}
+            setSelectedStatus={setSelectedStatus}
+            selectedSort={selectedSort}
+            setSelectedSort={setSelectedSort}
+          />
 
-          <CandidatesList data={data} />
+          <CandidatesList data={filteredData} />
         </div>
       ) : (
         <div className="h-screen w-full">
           <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
             <Upperlayout />
-            <PageTitle
-              titleClassName="text-[1rem]"
-              tittle={`Candidates for this Job`}
-            >
+            <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
+              <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
+                <h2 className="text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Large">
+                  Candidates for {name} Job
+                </h2>
+              </div>
               <Link
                 className="flex items-center gap-2 text-primary-40"
                 to={"/employer/jobs"}
@@ -131,14 +243,17 @@ export default function JobCandidates() {
                   Back to Jobs
                 </p>
               </Link>
-            </PageTitle>
-            <Filter />
+            </div>
+            <Filter
+              selectedStatus={selectedStatus}
+              setSelectedStatus={setSelectedStatus}
+              selectedSort={selectedSort}
+              setSelectedSort={setSelectedSort}
+            />
             <EmptyState
               img={"/images/emptyJob.svg"}
-              subDescription="Looks like you have no candidate yet
-      Your  candidates will appear here when you do "
+              subDescription="Looks like you have no candidates yet. Your candidates will appear here when you do."
             />
-            ;
           </div>
         </div>
       )}
@@ -146,35 +261,45 @@ export default function JobCandidates() {
   );
 }
 
-const Filter = () => {
-  const [selected, setSelected] = useState("All Status");
-  const [open, setOpen] = useState(false);
-  const [selected2, setSelected2] = useState("Sort By Date");
-  const [open2, setOpen2] = useState(false);
+const Filter = ({
+  selectedStatus,
+  setSelectedStatus,
+  selectedSort,
+  setSelectedSort,
+}) => {
+  const [openStatus, setOpenStatus] = useState(false);
+  const [openSort, setOpenSort] = useState(false);
 
-  const options = ["All Status", "Pending", "Shortlisted", "Hired", "Rejected"];
-  const options2 = ["Sort By Date", "Sort By Name"];
+  const statusOptions = [
+    "All Status",
+    "Pending",
+    "Shortlisted",
+    "Hired",
+    "Rejected",
+  ];
+  const sortOptions = ["Sort By Date", "Sort By Name"];
 
   return (
     <div className="w-full bg-white p-4 md:px-6 md:py-6">
       <div className="flex flex-col gap-3 text-primary-40 md:flex-row md:gap-6">
+        {/* Status Filter */}
         <div className="relative w-fit">
           <button
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpenStatus(!openStatus)}
             className="flex w-full items-center justify-between rounded-full border border-green-800 bg-white px-4 py-2 text-Medium-Body-Medium md:px-6 md:py-3 md:text-Medium-Body-Large"
           >
-            {selected}
+            {selectedStatus}
             <ChevronDown className="h-5 w-5" />
           </button>
-          {open && (
-            <ul className="absolute left-0 mt-2 w-full rounded-lg border border-green-800 bg-white shadow-lg md:w-[200px]">
-              {options.map((option) => (
+          {openStatus && (
+            <ul className="absolute left-0 z-10 mt-2 w-full rounded-lg border border-green-800 bg-white shadow-lg md:w-[200px]">
+              {statusOptions.map((option) => (
                 <li
                   key={option}
                   className="cursor-pointer px-4 py-2 hover:bg-green-100"
                   onClick={() => {
-                    setSelected(option);
-                    setOpen(false);
+                    setSelectedStatus(option);
+                    setOpenStatus(false);
                   }}
                 >
                   {option}
@@ -184,26 +309,27 @@ const Filter = () => {
           )}
         </div>
 
-        <div className="relative hidden w-full md:block md:w-fit">
+        {/* Sort Filter */}
+        <div className="relative w-fit">
           <button
-            onClick={() => setOpen2(!open2)}
+            onClick={() => setOpenSort(!openSort)}
             className="flex w-full items-center justify-between rounded-full border border-green-800 bg-white px-4 py-2 text-Medium-Body-Medium md:px-6 md:py-3 md:text-Medium-Body-Large"
           >
-            {selected2}
+            {selectedSort}
             <ChevronDown className="h-5 w-5" />
           </button>
-          {open2 && (
-            <ul className="absolute left-0 mt-2 w-full rounded-lg border border-green-800 bg-white shadow-lg md:w-[200px]">
-              {options2.map((option2) => (
+          {openSort && (
+            <ul className="absolute left-0 z-10 mt-2 w-full rounded-lg border border-green-800 bg-white shadow-lg md:w-[200px]">
+              {sortOptions.map((option) => (
                 <li
-                  key={option2}
+                  key={option}
                   className="cursor-pointer px-4 py-2 hover:bg-green-100"
                   onClick={() => {
-                    setSelected2(option2);
-                    setOpen2(false);
+                    setSelectedSort(option);
+                    setOpenSort(false);
                   }}
                 >
-                  {option2}
+                  {option}
                 </li>
               ))}
             </ul>
@@ -215,72 +341,88 @@ const Filter = () => {
 };
 
 const CandidatesList = ({ data }) => {
+  const statusStyles = {
+    hired: "text-[#008C3C]",
+    rejected: "text-[#FF5341]",
+    pending: "text-[#484848]",
+    shortlisted: "text-[#CA5200]",
+  };
+
   return (
-    <div className="md:bg-neutral- flex w-full flex-col gap-[0.5rem] rounded-[1rem] bg-white p-[0.5rem] md:p-6">
-      {data.map((job) => {
-        return (
-          <CandidateCard key={job.id} statusColor={"bg-[#008C3C]"} job={job} />
-        );
-      })}
+    <div className="flex w-full flex-col gap-2 rounded-[1rem] bg-white p-2 md:gap-4 md:p-6">
+      {data.map((application) => (
+        <CandidateCard
+          key={application.id}
+          statusColor={statusStyles[application.status]}
+          application={application}
+        />
+      ))}
     </div>
   );
 };
 
-const CandidateCard = ({ statusColor, job }) => {
-  const date = new Date(job?.job?.user?.created_at);
-  const formattedDate = date.toISOString().split("T")[0];
+const CandidateCard = ({ statusColor, application }) => {
+  const date = new Date(application.created_at);
+  const formattedDate = date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   return (
-    <div className="flex flex-row items-center justify-between gap-4 bg-white px-[0.5rem] py-[1.5rem] md:p-6">
-      <div className="flex flex-row gap-4 md:items-start md:gap-4">
+    <div className="flex flex-col items-start justify-between gap-4 rounded-lg bg-white p-4 shadow-sm md:flex-row md:items-center md:gap-6 md:p-6">
+      {/* Candidate Info */}
+      <div className="flex flex-1 items-start gap-4">
         <img
-          src={job?.job?.user?.photo || "/images/candidatephoto.svg"}
+          src={application.user.photo || "/images/candidatephoto.svg"}
           className="hidden h-12 w-12 rounded-full md:block md:h-14 md:w-14"
           alt="Candidate"
         />
 
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-row items-center gap-2">
-            <p className="text-Medium-Title-Medium text-primary-10 md:text-Semi-bold-Title-Medium">
-              {job?.user?.name} {job?.user?.last_name}
-            </p>
-          </div>
+        <div className="flex flex-col gap-1 md:gap-2">
+          <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Semi-bold-Title-Medium">
+            {application.user.name} {application.user.last_name}
+          </h3>
 
-          <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
             <div className="flex items-center gap-2">
-              <Mail className="h-5 w-5 text-neutral-40" />
-              <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.user?.email}
-              </p>
+              <Mail className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
+              <span className="text-Regular-Title-Small text-neutral-40">
+                {application.user.email}
+              </span>
             </div>
 
-            <div className="hidden items-center gap-2 md:flex">
-              <Phone className="h-5 w-5 text-neutral-40" />
-              <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.user?.phone}
-              </p>
+            <div className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
+              <span className="text-Regular-Title-Small text-neutral-40">
+                {application.user.phone}
+              </span>
             </div>
-
             <div className="hidden items-center gap-2 md:flex">
-              <Calendar className="h-5 w-5 text-neutral-40" />
-
-              <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.user?.created_at
-                  ? `Applied on ${formattedDate}`
-                  : "Date Applied"}
-              </p>
+              <Calendar className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
+              <span className="text-Regular-Title-Small text-neutral-40">
+                Applied on {formattedDate}
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 md:gap-4">
-        <button
-          className={`flex items-center justify-center rounded-full px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-white md:px-4 md:py-2 md:text-Medium-Body-Medium ${statusColor} md:w-[140px] md:px-6`}
+      {/* Application Details */}
+      <div className="flex w-full items-center justify-between md:w-auto md:flex-col md:items-end md:gap-2">
+        <div className="flex items-center gap-2 md:hidden">
+          <Calendar className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
+          <span className="text-Regular-Title-Small text-neutral-40">
+            Applied on {formattedDate}
+          </span>
+        </div>
+
+        <span
+          className={`text-Medium-Body-Small font-medium md:text-Medium-Body-Large ${statusColor}`}
         >
-          Hire
-        </button>
-        <EllipsisVertical className="h-6 w-6 text-neutral-40" />
+          {application.status.charAt(0).toUpperCase() +
+            application.status.slice(1)}
+        </span>
       </div>
     </div>
   );

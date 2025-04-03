@@ -115,6 +115,8 @@ export default function EmployerDashboard() {
                   const colorStatus = statusStyles[person.status];
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
+
+                  const jobTitle = { name: person.title };
                   return (
                     <tr
                       className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
@@ -137,7 +139,10 @@ export default function EmployerDashboard() {
                         {formattedDate}
                       </td>
                       <td className="w-1/3 py-4 pl-2 text-center hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
-                        <NavLink to={`/employer/job_candidates/${person.id}`}>
+                        <NavLink
+                          state={jobTitle}
+                          to={`/employer/job_candidates/${person.id}`}
+                        >
                           View
                         </NavLink>
                       </td>
