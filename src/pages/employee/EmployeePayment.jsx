@@ -1,5 +1,4 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Button from "../../components/Button";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
@@ -55,32 +54,11 @@ const Payment = () => {
     setShowModal(false);
   };
   return (
-    <div className="w-full">
+    <div className="w-[95%] mx-auto">
       <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row">
         {/* Search bar */}
         <EmployeeUpperLayout />
 
-        <div className="mt-4 flex h-auto flex-col items-center justify-center gap-[1.5rem] md:mt-0 md:flex-row lg:w-1/3">
-          <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-            <img src="/images/plus.svg" alt="Plus icon" />
-            Post a Job
-          </Button>
-
-          <div>
-            <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          </div>
-
-          <div className="relative h-fit w-fit">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-[1.5rem] w-[1.55563rem]"
-            />
-            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-              0
-            </span>
-          </div>
-        </div>
       </div>
       <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
         <DashboardCard
