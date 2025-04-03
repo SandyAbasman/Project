@@ -20,3 +20,5 @@ API integegration
 employee/project 
 the details should have a edit functionality 
 
+employee notification
+update all key types to cover for the card and icon styles
