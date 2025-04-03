@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { CheckIcon, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
@@ -9,9 +9,9 @@ import { JobCard } from "./EmployeeDashboard";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
-  const [selectedTab, setSelectedTab] = useState(0); 
+  const [selectedTab, setSelectedTab] = useState(0);
   const [getManageJobsData, { data: userJobs }] = useManageEmployeeJobsMutation();
-  const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery(); 
+  const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
 
   useEffect(() => {
     if (selectedTab === 5) {
@@ -25,7 +25,7 @@ const ManageJobs = () => {
 
   const renderNoApplicationsMessage = (title) => (
     <div className="w-full text-center py-10 text-lg text-neutral-50">
-      <p className="mb-4">You have no {title} {title==="saved"? 'jobs': 'job applications'}</p>
+      <p className="mb-4">You have no {title} {title === "saved" ? 'jobs' : 'job applications'}</p>
       <a
         href="/employee/dashboard"
         className="bg-primary-40 text-white rounded-full px-6 py-2 text-lg hover:bg-primary-30 transition-colors"
@@ -250,15 +250,41 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
           <div>
             <h3 className="text-Medium-Title-Large text-neutral-70">Timeline</h3>
             <div className="space-y-3 pt-2">
-              {application.timeline.map((item, index) => (
-                <div key={index} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <CheckIcon className="h-5 w-5" />
-                    <span>{item.event}</span>
+              {application.logs.map((item, index) => {
+                const formattedDate = new Date(item.created_at).toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: '2-digit',
+                  year: 'numeric'
+                });
+
+                let statusIndicator;
+                if (item.text.includes("submitted")) {
+                  statusIndicator = "[ ]";
+                } else if (item.text.includes("reviewed")) {
+                  statusIndicator = "[x]";
+                } else if (item.text.includes("shortlisted")) {
+                  statusIndicator = "[z]";
+                } else {
+                  statusIndicator = "[ ]";
+                }
+
+                return (
+                  <div key={item.id} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center pt-1">
+                      <span className="text-neutral-70">{statusIndicator}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-neutral-70">{item.text}</span>
+                        <span className="text-neutral-70">{formattedDate}</span>
+                      </div>
+                      {index < application.logs.length - 1 && (
+                        <div className="h-4 border-l border-neutral-30 ml-2 mt-1"></div>
+                      )}
+                    </div>
                   </div>
-                  <span>{item.date}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
