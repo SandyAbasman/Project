@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employeeSlice = createApi({
   reducerPath: "employeeApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employee", "user", "jobs", "notifications", "manage-jobs"],
+  tagTypes: ["employee", "user", "jobs", "notifications", "manage-jobs", "saved-jobs"],
 
   endpoints: (builder) => ({
     getEmployeeDashboard: builder.query({
@@ -49,13 +49,22 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["manage-jobs"],
     }),
+
+    getSavedJobs: builder.query({
+      query: (payload = 0) => ({
+        url: `/jobs/get-jobs-saved/${payload}/`,
+        method: "GET",
+      }),
+      providesTags: ["saved-jobs"],
+    }),
   }),
 });
 
 export const {
   useGetEmployeeDashboardQuery,
   useGetEmployeeUserJobsMutation,
-  useManageEmployeeJobsMutation,  
-  useSaveEmployeeJobsMutation,  
+  useManageEmployeeJobsMutation,
+  useSaveEmployeeJobsMutation,
+  useGetSavedJobsQuery,
   useGetEmployeeNotificationsQuery,
 } = employeeSlice;
