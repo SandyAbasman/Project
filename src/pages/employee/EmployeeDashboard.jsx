@@ -142,7 +142,7 @@ export default function EmployeeDashboard() {
   );
 }
 
-const JobCard = ({ title, company, location, match, posted, setIsOverlay }) => {
+export const JobCard = ({ title, company, location, match, posted, setIsOverlay }) => {
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
