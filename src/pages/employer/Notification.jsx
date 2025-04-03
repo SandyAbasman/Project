@@ -2,50 +2,49 @@
 import { Bell, CircleAlert } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import Upperlayout from "../../components/Upperlayout";
-// import { useGetNotificationQuery } from "../../redux/profileSlice";
-
 import EmptyState from "../../components/EmptyState";
+import { useGetNotificationQuery } from "../../redux/employerSlice";
 
 const Notification = () => {
-  // const { data: notificationData } = useGetNotificationQuery();
+  const { data: notificationData } = useGetNotificationQuery();
 
-  const notificationData = {
-    unread_count: 2,
-    notifications: [
-      {
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-        reference: "string",
-        created_at: "November 12, 2024",
-        updated_at: "November 12, 2024",
-        title: "New Job Application",
-        key: "job_application",
-        description: "John Smith applied for Site Manager Position",
-        viewed: true,
-      },
+  // const notificationData = {
+  //   unread_count: 2,
+  //   notifications: [
+  //     {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "November 12, 2024",
+  //       updated_at: "November 12, 2024",
+  //       title: "New Job Application",
+  //       key: "job_application",
+  //       description: "John Smith applied for Site Manager Position",
+  //       viewed: true,
+  //     },
 
-      {
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-        reference: "string",
-        created_at: "November 12, 2024",
-        updated_at: "November 12, 2024",
-        title: "Account Update",
-        key: "account_update",
-        description: "Your company profile needs to be updated",
-        viewed: true,
-      },
+  //     {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "November 12, 2024",
+  //       updated_at: "November 12, 2024",
+  //       title: "Account Update",
+  //       key: "account_update",
+  //       description: "Your company profile needs to be updated",
+  //       viewed: true,
+  //     },
 
-      {
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-        reference: "string",
-        created_at: "November 12, 2024",
-        updated_at: "November 12, 2024",
-        title: "Job Post Approved",
-        key: "job_approved",
-        description: "Your job posting for a site engineer has been approved.",
-        viewed: true,
-      },
-    ],
-  };
+  //     {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "November 12, 2024",
+  //       updated_at: "November 12, 2024",
+  //       title: "Job Post Approved",
+  //       key: "job_approved",
+  //       description: "Your job posting for a site engineer has been approved.",
+  //       viewed: true,
+  //     },
+  //   ],
+  // };
 
   return notificationData?.unread_count > 0 ? (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
@@ -72,14 +71,16 @@ const Notification = () => {
       </div>
     </div>
   ) : (
-    <EmptyState
-      title="Notifications"
-      subTitle="You have no unread notifications"
-      img={"/images/emptyNotification.svg"}
-      description={"You have no notifications yet!"}
-      subDescription="Looks like you have not received any notification yet
+    <div className="h-screen w-full">
+      <EmptyState
+        title="Notifications"
+        subTitle="You have no unread notifications"
+        img={"/images/emptyNotification.svg"}
+        description={"You have no notifications yet!"}
+        subDescription="Looks like you have not received any notification yet
 Your notifications will appear here when you do "
-    />
+      />
+    </div>
   );
 };
 

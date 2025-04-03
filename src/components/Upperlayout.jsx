@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import Button from "./Button";
 import Search from "./Search";
 import { Link } from "react-router";
-import { useGetNotificationQuery } from "../redux/profileSlice";
+import { useGetNotificationQuery } from "../redux/employerSlice";
 
 const Upperlayout = () => {
   const { data: notificationData } = useGetNotificationQuery();

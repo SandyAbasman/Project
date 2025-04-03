@@ -24,13 +24,7 @@ export const profileSlice = createApi({
       }),
       providesTags: ["Profile"],
     }),
-    getNotification: builder.query({
-      query: () => ({
-        url: `/profile/get-notifications/`,
-        method: "GET",
-      }),
-      providesTags: ["Profile"],
-    }),
+  
 
     updateProfile: builder.mutation({
       query: (payload) => ({
@@ -55,7 +49,7 @@ export const profileSlice = createApi({
 export const {
   useGetDashboardDataQuery,
   useGetProfileQuery,
-  useGetNotificationQuery,
+
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
 } = profileSlice;

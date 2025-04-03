@@ -10,10 +10,9 @@ import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import { DashboardCard } from "./DashboardCard";
 
 export default function EmployerDashboard() {
-  const { data: dashboardData, isLoading, } = useGetDashboardDataQuery();
+  const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
   const [page] = useState(0);
-  
-  // const [page, setPages] = useState("1");
+
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="relative flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
       <div className="flex w-full flex-col items-center justify-between gap-[1.1rem] self-stretch md:flex-row">
         <DashboardCard
@@ -137,7 +136,7 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {formattedDate}
                       </td>
-                      <td className="w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4">
+                      <td className="w-1/3 py-4 pl-2 text-center hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
                         <NavLink to={`/employer/job_candidates/${person.id}`}>
                           View
                         </NavLink>

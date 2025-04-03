@@ -6,17 +6,9 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employer, Jobs, Password"],
+  tagTypes: ["employer, Jobs, Password", "Profile", "JobItem"],
 
   endpoints: (builder) => ({
-    // getEmployeeJobs: builder.mutation({
-    //   query: () => ({
-    //     url: `/admin/accept`,
-    //     method: "GET",
-    //   }),
-    //   //   invalidatesTags: ["Admin"],
-    // }),
-
     createJob: builder.mutation({
       query: (payload) => ({
         url: `/jobs/create-job/`,
@@ -28,22 +20,28 @@ export const employerSlice = createApi({
 
     getUserJobs: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/get-jobs-all/${payload}/`,
+        url: `/jobs/get-user-jobs/${payload}/`,
         method: "POST",
         data: payload,
       }),
       invalidatesTags: ["Jobs"],
     }),
 
-    ///get api
-    GetJobApplication: builder.query({
+    getJobApplication: builder.query({
       query: (payload) => ({
         url: `/jobs/get-job-applications/${payload.job_id}/`,
         method: "GET",
       }),
       invalidatesTags: ["Jobs"],
     }),
-    
+
+    getJobItem: builder.query({
+      query: (payload) => ({
+        url: `/jobs/get-job-item/${payload.job_id}/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["JobItem"],
+    }),
 
     changeEmployerPassword: builder.mutation({
       query: (payload) => ({
@@ -53,6 +51,14 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["Password"],
     }),
+
+    getNotification: builder.query({
+      query: () => ({
+        url: `/profile/get-notifications/`,
+        method: "GET",
+      }),
+      providesTags: ["Profile"],
+    }),
   }),
 });
 
@@ -61,4 +67,6 @@ export const {
   useGetUserJobsMutation,
   useChangeEmployerPasswordMutation,
   useGetJobApplicationQuery,
+  useGetJobItemQuery,
+  useGetNotificationQuery,
 } = employerSlice;
