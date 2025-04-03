@@ -14,7 +14,7 @@ import { useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
-import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
+import { useGetEmployeeNotificationsQuery, useSaveEmployeeJobsMutation } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import CheckListSection from "../../components/employee/notification-checklist";
@@ -23,6 +23,7 @@ const EmployeeNotification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } = useGetEmployeeNotificationsQuery();
+
 
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
@@ -165,6 +166,7 @@ const NotificationCard = ({ notification, onClick }) => {
 
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false)
+  const [saveJob] = useSaveEmployeeJobsMutation();
   return (
 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
@@ -248,7 +250,11 @@ const NotificationOverlay = ({ notification, onClose }) => {
               <Send className="h-[1.25rem] w-[1.25rem]" />
               Apply for this Job
             </Button>
-            <Button className="flex" onClick={onClose}>
+            <Button className="flex" onClick={() => {
+              saveJob(notification.id);
+              onClose();
+              console.log("saved")
+            }}>
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
               Save for Later
             </Button>
