@@ -6,22 +6,31 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employeeSlice = createApi({
   reducerPath: "employeeApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employee"],
+  tagTypes: ["employee", 'user', 'jobs'],
 
   endpoints: (builder) => ({
-
-    getEmployeeJobs: builder.mutation({
-      query: () => ({
-        url: `/admin/accept`,
+    getEmployeeDashboard: builder.query({
+      query: (payload) => ({
+        url: `/profile/get-dashboard/`,
         method: "GET",
+        data: payload
       }),
-    //   invalidatesTags: ["Admin"],
+      providesTags: ["user"],
     }),
-   
+    getEmployeeUserJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/get-jobs-all/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
+    }),
+
+
   }),
 });
 
 export const {
-  useGetEmployeeJobsMutation,
-  
+  useGetEmployeeDashboardQuery,
+  useGetEmployeeUserJobsMutation
 } = employeeSlice;
