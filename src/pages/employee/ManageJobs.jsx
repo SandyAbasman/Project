@@ -2,120 +2,61 @@
 import { CheckIcon, X } from "lucide-react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-
-// Mock data for applications
-const mockApplications = [
-  {
-    id: 1,
-    title: "Structural Engineer",
-    company: "BuildPro Solutions",
-    location: "Lagos, Nigeria",
-    salary: "N400,000-N500,000",
-    appliedDate: "05/11/2024",
-    status: "shortlisted",
-    timeline: [
-      { date: "26/10/2024", event: "Application submitted" },
-      { date: "28/10/2024", event: "Under review" },
-      { date: "01/11/2024", event: "Shortlisted" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Construction Manager",
-    company: "City Builders Ltd",
-    location: "Abuja, Nigeria",
-    salary: "N500,000-N600,000",
-    appliedDate: "04/11/2024",
-    status: "pending",
-    timeline: [
-      { date: "24/10/2024", event: "Application submitted" },
-      { date: "26/10/2024", event: "Under initial review" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Construction Manager",
-    company: "City Builders Ltd",
-    location: "Abuja, Nigeria",
-    salary: "N500,000-N600,000",
-    appliedDate: "04/11/2024",
-    status: "pending",
-    timeline: [
-      { date: "24/10/2024", event: "Application submitted" },
-      { date: "26/10/2024", event: "Under initial review" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Construction Manager",
-    company: "City Builders Ltd",
-    location: "Abuja, Nigeria",
-    salary: "N500,000-N600,000",
-    appliedDate: "04/11/2024",
-    status: "shortlisted",
-    timeline: [
-      { date: "24/10/2024", event: "Application submitted" },
-      { date: "26/10/2024", event: "Under initial review" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Construction Manager",
-    company: "City Builders Ltd",
-    location: "Abuja, Nigeria",
-    salary: "N500,000-N600,000",
-    appliedDate: "04/11/2024",
-    status: "hired",
-    timeline: [
-      { date: "24/10/2024", event: "Application submitted" },
-      { date: "26/10/2024", event: "Under initial review" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Construction Manager",
-    company: "City Builders Ltd",
-    location: "Abuja, Nigeria",
-    salary: "N500,000-N600,000",
-    appliedDate: "04/11/2024",
-    status: "rejected",
-    timeline: [
-      { date: "24/10/2024", event: "Application submitted" },
-      { date: "26/10/2024", event: "Under initial review" },
-    ],
-  },
-];
+import { useManageEmployeeJobsMutation } from "../../redux/employeeSlice";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
+  const [getManageJobsData, { data: userJobs }] = useManageEmployeeJobsMutation();
+  const [page] = useState(0);
+
+  useEffect(() => {
+    const getUserJobs = async () => {
+      try {
+        await getManageJobsData(page).unwrap();
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getUserJobs();
+  }, [getManageJobsData, page]);
+
+  const renderNoApplicationsMessage = (title ) => (
+    <div className="w-full text-center py-10 text-lg text-neutral-50">
+      <p className="mb-4">You have no {title} job applications.</p>
+      <a
+        href="/employee/dashboard"
+        className="bg-primary-40 text-white rounded-full px-6 py-2 text-lg hover:bg-primary-30 transition-colors"
+
+      >
+        Browse Jobs
+      </a>
+    </div>
+  );
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem] md:p-6">
       <EmployeeUpperLayout />
 
       <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-        <h2
-          className={`text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large`}
-        >
+        <h2 className={`text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large`}>
           Manage Your Applications
         </h2>
         <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          Track your progress, follow up on job opportunities, and stay
-          organized - all in one place.
+          Track your progress, follow up on job opportunities, and stay organized - all in one place.
         </p>
       </div>
 
       <Tabs defaultIndex={0} className="w-full">
         <TabList className="scrollbar-hide flex w-full overflow-x-auto text-nowrap pb-2">
           {[
-            "All Application",
+            "All Applications",
             "Pending",
             "Shortlisted",
             "Hired",
             "Rejected",
-            " Saved Jobs",
+            "Saved Jobs",
           ].map((tab) => (
             <Tab
               key={tab}
@@ -130,69 +71,93 @@ const ManageJobs = () => {
         {/* All Applications */}
         <TabPanel>
           <div className="mt-4 flex w-full flex-col gap-4">
-            {mockApplications.map((application) => (
-              <ApplicationCard
-                key={application.id}
-                application={application}
-                onClick={() => setSelectedApplication(application)}
-              />
-            ))}
+            {userJobs?.length > 0 ? (
+              userJobs.map((application) => (
+                <ApplicationCard
+                  key={application.id}
+                  application={application}
+                  onClick={() => setSelectedApplication(application)}
+                />
+              ))
+            ) : (
+              renderNoApplicationsMessage("")
+            )}
           </div>
         </TabPanel>
 
-        {/* Other status panels */}
+        {/* Pending */}
         <TabPanel>
           <div className="mt-4 flex w-full flex-col gap-4">
-            {mockApplications
-              .filter((app) => app.status === "pending")
-              .map((application) => (
-                <ApplicationCard
-                  key={application.id}
-                  application={application}
-                  onClick={() => setSelectedApplication(application)}
-                />
-              ))}
+            {userJobs?.filter((app) => app.status === "pending").length > 0 ? (
+              userJobs
+                .filter((app) => app.status === "pending")
+                .map((application) => (
+                  <ApplicationCard
+                    key={application.id}
+                    application={application}
+                    onClick={() => setSelectedApplication(application)}
+                  />
+                ))
+            ) : (
+              renderNoApplicationsMessage("pending")
+            )}
           </div>
         </TabPanel>
+
+        {/* Shortlisted */}
         <TabPanel>
-          {" "}
           <div className="mt-4 flex w-full flex-col gap-4">
-            {mockApplications
-              .filter((app) => app.status === "shortlisted")
-              .map((application) => (
-                <ApplicationCard
-                  key={application.id}
-                  application={application}
-                  onClick={() => setSelectedApplication(application)}
-                />
-              ))}
+            {userJobs?.filter((app) => app.status === "shortlisted").length > 0 ? (
+              userJobs
+                .filter((app) => app.status === "shortlisted")
+                .map((application) => (
+                  <ApplicationCard
+                    key={application.id}
+                    application={application}
+                    onClick={() => setSelectedApplication(application)}
+                  />
+                ))
+            ) : (
+              renderNoApplicationsMessage("shortlisted")
+            )}
           </div>
         </TabPanel>
+
+        {/* Hired */}
         <TabPanel>
-          {" "}
           <div className="mt-4 flex w-full flex-col gap-4">
-            {mockApplications
-              .filter((app) => app.status === "hired")
-              .map((application) => (
-                <ApplicationCard
-                  key={application.id}
-                  application={application}
-                  onClick={() => setSelectedApplication(application)}
-                />
-              ))}
+            {userJobs?.filter((app) => app.status === "hired").length > 0 ? (
+              userJobs
+                .filter((app) => app.status === "hired")
+                .map((application) => (
+                  <ApplicationCard
+                    key={application.id}
+                    application={application}
+                    onClick={() => setSelectedApplication(application)}
+                  />
+                ))
+            ) : (
+              renderNoApplicationsMessage("hired")
+            )}
           </div>
         </TabPanel>
+
+        {/* Rejected */}
         <TabPanel>
           <div className="mt-4 flex w-full flex-col gap-4">
-            {mockApplications
-              .filter((app) => app.status === "rejected")
-              .map((application) => (
-                <ApplicationCard
-                  key={application.id}
-                  application={application}
-                  onClick={() => setSelectedApplication(application)}
-                />
-              ))}
+            {userJobs?.filter((app) => app.status === "rejected").length > 0 ? (
+              userJobs
+                .filter((app) => app.status === "rejected")
+                .map((application) => (
+                  <ApplicationCard
+                    key={application.id}
+                    application={application}
+                    onClick={() => setSelectedApplication(application)}
+                  />
+                ))
+            ) : (
+              renderNoApplicationsMessage("rejected")
+            )}
           </div>
         </TabPanel>
       </Tabs>
@@ -213,31 +178,30 @@ const ApplicationCard = ({ application, onClick }) => {
       <div className="flex flex-row items-start justify-between">
         <div className="flex-1">
           <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-            {application.title}
+            {application.job.title}
           </h3>
           <p className="text-Regular-Body-Small text-neutral-20 md:text-Regular-Body-Large">
-            {application.company}
+            {application.job.user.company_name}
           </p>
           <div className="mt-2 space-y-1 text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-            <p>Location: {application.location}</p>
-            <p>Salary: {application.salary}</p>
-            <p>Applied: {application.appliedDate}</p>
+            <p>Location: {application.job.location}</p>
+            <p>Salary: {application.job.salary_range_min} - {application.job.salary_range_max}</p>
+            <p>Applied: {new Date(application.created_at).toLocaleDateString()}</p>
           </div>
         </div>
 
         <div className="mt-4 md:mt-0">
           <span
-            className={`rounded-full px-2 py-1 text-Medium-Body-Small md:px-4 md:py-2 md:text-Medium-Body-Medium ${
-              application.status === "shortlisted"
-                ? "bg-[#B0CCCC] text-[#131F1F]"
-                : application.status === "pending"
-                  ? "text-[#5B1C00)] bg-[#FFEBDB]"
-                  : application.status === "rejected"
-                    ? "bg-[#FFEAE4] text-[#990009]"
-                    : application.status === "hired"
-                      ? "bg-[#C6ECCF] text-[#00230C]"
-                      : " "
-            }`}
+            className={`rounded-full px-2 py-1 text-Medium-Body-Small md:px-4 md:py-2 md:text-Medium-Body-Medium ${application.status === "shortlisted"
+              ? "bg-[#B0CCCC] text-[#131F1F]"
+              : application.status === "pending"
+                ? "text-[#5B1C00)] bg-[#FFEBDB]"
+                : application.status === "rejected"
+                  ? "bg-[#FFEAE4] text-[#990009]"
+                  : application.status === "hired"
+                    ? "bg-[#C6ECCF] text-[#00230C]"
+                    : " "
+              }`}
           >
             {application.status}
           </span>
@@ -271,14 +235,12 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
                 ? "Good news! You've been shortlisted for the next phase."
                 : application.status === "hired"
                   ? "Good news! You've been hired for the next phase."
-                  : " Sorry you have been rejected for this role "}
+                  : "Sorry, you have been rejected for this role."}
             </p>
           </div>
 
           <div>
-            <h3 className="text-Medium-Title-Large text-neutral-70">
-              Timeline
-            </h3>
+            <h3 className="text-Medium-Title-Large text-neutral-70">Timeline</h3>
             <div className="space-y-3 pt-2">
               {application.timeline.map((item, index) => (
                 <div key={index} className="flex items-center justify-between">
