@@ -1,5 +1,5 @@
-import { Link } from "react-router";
-// useParams
+import { Link, useParams } from "react-router";
+//
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import {
@@ -12,121 +12,83 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import EmptyState from "../../components/EmptyState";
-// import { useGetJobApplicationQuery } from "../../redux/employerSlice";
+import { useGetJobApplicationQuery } from "../../redux/employerSlice";
 
 export default function JobCandidates() {
-  // const { id } = useParams();
-  // const { data } = useGetJobApplicationQuery({ job_id: id });
+  const { id } = useParams();
+  const { data } = useGetJobApplicationQuery({ job_id: id });
 
   // console.log(data);
 
-  const data = [
-    {
-      status: "string",
-      cover_letter: "string",
-      can_relocate: true,
-      location: "string",
-      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      reference: "string",
-      created_at: "2025-04-02T22:50:35.661Z",
-      updated_at: "2025-04-02T22:50:35.661Z",
-      interview_date: "2025-04-02T22:50:35.661Z",
-      interview_link: "string",
-      message: "string",
-      job: {
-        title: "game",
-        location: "string",
-        type: "full_time",
-        status: "string",
-        salary_range_min: 0,
-        salary_range_max: 0,
-        description: "string",
-        responsibilities: "string",
-        requirements: "string",
-        qualifications: "string",
-        compensation: "string",
-        skills: "string",
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-        reference: "string",
-        created_at: "2025-04-02T22:50:35.661Z",
-        updated_at: "2025-04-02T22:50:35.661Z",
-        user: {
-          id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-          reference: "string",
-          created_at: "2025-04-02T22:50:35.661Z",
-          updated_at: "2025-04-02T22:50:35.661Z",
-          photo: "/images/candidatephoto.svg",
-          name: "string",
-          company_name: "string",
-        },
-        applicants_count: 0,
-        shortlisted_count: 0,
-        saved: false,
-      },
-      logs: [
-        {
-          id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-          reference: "string",
-          created_at: "2025-04-02T22:50:35.661Z",
-          updated_at: "2025-04-02T22:50:35.661Z",
-          text: "string",
-        },
-      ],
-    },
-    {
-      status: "string",
-      cover_letter: "string",
-      can_relocate: true,
-      location: "string",
-      id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      reference: "string",
-      created_at: "2025-04-02T22:50:35.661Z",
-      updated_at: "2025-04-02T22:50:35.661Z",
-      interview_date: "2025-04-02T22:50:35.661Z",
-      interview_link: "string",
-      message: "string",
-      job: {
-        title: "string",
-        location: "string",
-        type: "full_time",
-        status: "string",
-        salary_range_min: 0,
-        salary_range_max: 0,
-        description: "string",
-        responsibilities: "string",
-        requirements: "string",
-        qualifications: "string",
-        compensation: "string",
-        skills: "string",
-        id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-        reference: "string",
-        created_at: "2025-04-02T22:50:35.661Z",
-        updated_at: "2025-04-02T22:50:35.661Z",
-        user: {
-          id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-          reference: "string",
-          created_at: "2025-04-02T22:50:35.661Z",
-          updated_at: "2025-04-02T22:50:35.661Z",
-          photo: "/images/candidatephoto.svg",
-          name: "string",
-          company_name: "string",
-        },
-        applicants_count: 0,
-        shortlisted_count: 0,
-        saved: false,
-      },
-      logs: [
-        {
-          id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-          reference: "string",
-          created_at: "2025-04-02T22:50:35.661Z",
-          updated_at: "2025-04-02T22:50:35.661Z",
-          text: "string",
-        },
-      ],
-    },
-  ];
-
+  // const data = [
+  //   {
+  //     status: "string",
+  //     cover_letter: "string",
+  //     can_relocate: true,
+  //     location: "string",
+  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     reference: "string",
+  //     created_at: "2025-04-03T15:42:12.793Z",
+  //     updated_at: "2025-04-03T15:42:12.793Z",
+  //     interview_date: "2025-04-03T15:42:12.793Z",
+  //     interview_link: "string",
+  //     message: "string",
+  //     job: {
+  //       title: "software development",
+  //       location: "string",
+  //       type: "full_time",
+  //       status: "string",
+  //       salary_range_min: 0,
+  //       salary_range_max: 0,
+  //       description: "string",
+  //       responsibilities: "string",
+  //       requirements: "string",
+  //       qualifications: "string",
+  //       compensation: "string",
+  //       skills: "string",
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-03T15:42:12.794Z",
+  //       updated_at: "2025-04-03T15:42:12.794Z",
+  //       user: {
+  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //         reference: "string",
+  //         created_at: "2025-04-03T15:42:12.794Z",
+  //         updated_at: "2025-04-03T15:42:12.794Z",
+  //         photo: "/images/candidatephoto.svg",
+  //         name: "candidate ",
+  //         last_name: "last name",
+  //         company_name: "string",
+  //         email: "user@example.com",
+  //         phone: "08028314244",
+  //       },
+  //       applicants_count: 0,
+  //       shortlisted_count: 0,
+  //       saved: false,
+  //     },
+  //     logs: [
+  //       {
+  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //         reference: "string",
+  //         created_at: "2025-04-03T15:42:12.794Z",
+  //         updated_at: "2025-04-03T15:42:12.794Z",
+  //         text: "string",
+  //       },
+  //     ],
+  //     user: {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-03T15:42:12.794Z",
+  //       updated_at: "2025-04-03T15:42:12.794Z",
+  //       photo: "string",
+  //       name: "string",
+  //       last_name: "string",
+  //       company_name: "string",
+  //       email: "user@example.com",
+  //       phone: "08028437633",
+  //     },
+  //   },
+  // ];
   return (
     <>
       {data?.length > 0 ? (
@@ -149,17 +111,35 @@ export default function JobCandidates() {
           </PageTitle>
 
           <Filter />
+
           <CandidatesList data={data} />
         </div>
       ) : (
         <div className="h-screen w-full">
-          <EmptyState
-            img={"/images/emptyJob.svg"}
-            title="Candidates for job"
-            subTitle="You have no candidates yet for this jobs"
-            subDescription="Looks like you have no candidate yet
-      Your  candidate will appear here when you do "
-          />
+          <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
+            <Upperlayout />
+            <PageTitle
+              titleClassName="text-[1rem]"
+              tittle={`Candidates for this Job`}
+            >
+              <Link
+                className="flex items-center gap-2 text-primary-40"
+                to={"/employer/jobs"}
+              >
+                <ArrowLeft className="h-5 w-5" />
+                <p className="text-Medium-Body-Medium md:text-Medium-Body-Large">
+                  Back to Jobs
+                </p>
+              </Link>
+            </PageTitle>
+            <Filter />
+            <EmptyState
+              img={"/images/emptyJob.svg"}
+              subDescription="Looks like you have no candidate yet
+      Your  candidates will appear here when you do "
+            />
+            ;
+          </div>
         </div>
       )}
     </>
@@ -247,6 +227,9 @@ const CandidatesList = ({ data }) => {
 };
 
 const CandidateCard = ({ statusColor, job }) => {
+  const date = new Date(job?.job?.user?.created_at);
+  const formattedDate = date.toISOString().split("T")[0];
+
   return (
     <div className="flex flex-row items-center justify-between gap-4 bg-white px-[0.5rem] py-[1.5rem] md:p-6">
       <div className="flex flex-row gap-4 md:items-start md:gap-4">
@@ -259,7 +242,7 @@ const CandidateCard = ({ statusColor, job }) => {
         <div className="flex flex-col gap-2">
           <div className="flex flex-row items-center gap-2">
             <p className="text-Medium-Title-Medium text-primary-10 md:text-Semi-bold-Title-Medium">
-              {job?.job?.user?.name || "John Smith"}
+              {job?.user?.name} {job?.user?.last_name}
             </p>
           </div>
 
@@ -267,22 +250,23 @@ const CandidateCard = ({ statusColor, job }) => {
             <div className="flex items-center gap-2">
               <Mail className="h-5 w-5 text-neutral-40" />
               <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.job?.user?.email}
+                {job?.user?.email}
               </p>
             </div>
 
             <div className="hidden items-center gap-2 md:flex">
               <Phone className="h-5 w-5 text-neutral-40" />
               <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.job?.user?.name || "John Smith"}
+                {job?.user?.phone}
               </p>
             </div>
 
             <div className="hidden items-center gap-2 md:flex">
               <Calendar className="h-5 w-5 text-neutral-40" />
+
               <p className="text-Regular-Title-Small text-neutral-40">
-                {job?.job?.created_at
-                  ? `Applied ${job.job.created_at}`
+                {job?.user?.created_at
+                  ? `Applied on ${formattedDate}`
                   : "Date Applied"}
               </p>
             </div>
