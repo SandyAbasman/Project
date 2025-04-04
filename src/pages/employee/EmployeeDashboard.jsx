@@ -29,7 +29,7 @@ const mockInterviews = [
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const [isOverlay, setIsOverlay] = useState(false);
-  const [getUserJobsData, { data: userJobs }] =
+  const [getUserJobsData, { data: userJobs, isLoading: isUserJobsLoading }] =
     useGetEmployeeUserJobsMutation();
   const [page] = useState(0);
 
@@ -63,7 +63,7 @@ export default function EmployeeDashboard() {
 
       {!isOverlay ? (
         <div>
-          {isLoading ? (
+          {isLoading ||isUserJobsLoading ? (
             <div className="flex h-screen w-full items-center justify-center">
               <Loading />
             </div>
@@ -174,7 +174,7 @@ export const JobCard = ({
       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
         posted {posted}
       </p>
-      <Link  className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] md:py-[0.75rem] lg:py-[0.625rem] py-[0.375rem]  text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:text-Medium-Body-Large" to={`/employee/jobs/${id}`}> Apply Now</Link>
+      <Link className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] md:py-[0.75rem] lg:py-[0.625rem] py-[0.375rem]  text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:text-Medium-Body-Large" to={`/employee/jobs/${id}`}> Apply Now</Link>
     </div>
   );
 };

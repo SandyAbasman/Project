@@ -6,6 +6,7 @@ import { Form, Formik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
 import { useSubmitEmployeeJobApplicationMutation } from "../../redux/employeeSlice";
+import { useNavigate } from "react-router";
 
 const validationSchema = Yup.object().shape({
   motivation: Yup.string()
@@ -17,6 +18,7 @@ const validationSchema = Yup.object().shape({
 
 const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
   const [isSuccess, setIsSuccess] = useState(false);
+  const navigate = useNavigate()
 
   const [submitApplication] = useSubmitEmployeeJobApplicationMutation();
 
@@ -33,6 +35,9 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
       const response = await submitApplication(payload).unwrap();
       console.log(response);
       setIsSuccess(true);
+      setTimeout(() => {
+        navigate(`/employee/dashboard`)
+      }, 5000)
     } catch (error) {
       console.error("Submission error:", error);
     }
