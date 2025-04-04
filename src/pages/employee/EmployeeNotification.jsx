@@ -16,7 +16,7 @@ import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import {
   useGetEmployeeNotificationsQuery,
-  useSaveEmployeeJobsMutation,
+  useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
@@ -169,9 +169,10 @@ const NotificationCard = ({ notification, onClick }) => {
 
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
-  const [saveJob] = useSaveEmployeeJobsMutation();
+  const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
 
-  console.log(saveJob);
+  console.log(data);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
       <div
@@ -270,15 +271,16 @@ const NotificationOverlay = ({ notification, onClose }) => {
               Apply for this Job
             </Button>
             <Button
+              disabled={isLoading}
               className="flex"
               onClick={() => {
-                saveJob(notification.id);
-                onClose();
+                triggerSaveJob(notification?.job?.id);
                 console.log("saved");
+               
               }}
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              Save for Later
+              {isLoading ? "Saving..." : "Save for later"}
             </Button>
           </div>
         </div>
