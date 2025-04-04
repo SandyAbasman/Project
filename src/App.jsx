@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -9,7 +10,6 @@ import LandingPage from "./pages/landingpage/LandingPage";
 import Signup from "./pages/auth/signup";
 import Login from "./pages/auth/Login";
 import CheckEmail from "./pages/auth/CheckEmail";
-// import SentEmail from "./pages/auth/SentEmail";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ChangePassword from "./pages/auth/ChangePassword";
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -17,42 +17,71 @@ import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
-import DashboardLayout from "./pages/DashboardLayout";
 
-import EmployerJobs from "./pages/employer/Jobs";
-import EmployeeResume from "./pages/employee/Resume";
-import EmployerDashboard from "./pages/employer/EmployerDashboard";
-
-import Profile from "./pages/employer/Profile";
-import Settings from "./pages/employer/Settings";
-import Notification from "./pages/employer/Notification";
-import Projects from "./pages/employer/Projects";
-import Payment from "./pages/employer/Payment";
-import Support from "./pages/employer/Support";
-import CreateJobs from "./pages/employer/CreateJobs";
-import EmployeeDashboard from "./pages/employee/EmployeeDashboard.jsx";
-import EmployeeNotification from "./pages/employee/EmployeeNotification.jsx";
-import ManageJobs from "./pages/employee/ManageJobs.jsx";
-import EmployeeSettings from "./pages/employee/EmployeeSettings.jsx";
-import EmployeeSupport from "./pages/employee/EmployeeSupport.jsx";
-import EmployerProject from "./pages/employee/EmployerProject.jsx";
-import EmployeePayment from "./pages/employee/EmployeePayment.jsx";
-import JobCandidates from "./pages/employer/JobCandidates.jsx";
-import Blog from "./pages/employer/Blog.jsx";
-import ViewProject from "./pages/employee/ViewProject.jsx";
-import AdminDashboard from "./pages/admin/adminDashboard.jsx";
-import { AdminNotification } from "./pages/admin/AdminNotification.jsx";
-import JobMangement from "./pages/admin/JobMangement.jsx";
-import Employees from "./pages/admin/Employees.jsx";
-import Employers from "./pages/admin/Employers.jsx";
-import ProjectManagement from "./pages/admin/ProjectManagement.jsx";
-import AdminBlog from "./pages/admin/Blog.jsx";
-import { AdminSupport } from "./pages/admin/AdminSupport.jsx";
-import SearchJobs from "./pages/employee/SearchJobs.jsx";
-import EmployeeProfile from "./pages/employee/EmployeeProfile.jsx";
+// Lazy-loaded components
+const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
+const EmployerJobs = React.lazy(() => import("./pages/employer/Jobs"));
+const EmployeeResume = React.lazy(() => import("./pages/employee/Resume"));
+const EmployerDashboard = React.lazy(
+  () => import("./pages/employer/EmployerDashboard"),
+);
+const Profile = React.lazy(() => import("./pages/employer/Profile"));
+const Settings = React.lazy(() => import("./pages/employer/Settings"));
+const Notification = React.lazy(() => import("./pages/employer/Notification"));
+const Projects = React.lazy(() => import("./pages/employer/Projects"));
+const Payment = React.lazy(() => import("./pages/employer/Payment"));
+const Support = React.lazy(() => import("./pages/employer/Support"));
+const CreateJobs = React.lazy(() => import("./pages/employer/CreateJobs"));
+const EmployeeDashboard = React.lazy(
+  () => import("./pages/employee/EmployeeDashboard"),
+);
+const EmployeeNotification = React.lazy(
+  () => import("./pages/employee/EmployeeNotification"),
+);
+const ManageJobs = React.lazy(() => import("./pages/employee/ManageJobs"));
+const EmployeeSettings = React.lazy(
+  () => import("./pages/employee/EmployeeSettings"),
+);
+const EmployeeSupport = React.lazy(
+  () => import("./pages/employee/EmployeeSupport"),
+);
+const EmployerProject = React.lazy(
+  () => import("./pages/employee/EmployerProject"),
+);
+const EmployeePayment = React.lazy(
+  () => import("./pages/employee/EmployeePayment"),
+);
+const JobCandidates = React.lazy(
+  () => import("./pages/employer/JobCandidates"),
+);
+const Blog = React.lazy(() => import("./pages/employer/Blog"));
+const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
+const AdminDashboard = React.lazy(() => import("./pages/admin/adminDashboard"));
+const AdminNotification = React.lazy(
+  () => import("./pages/admin/AdminNotification"),
+);
+const JobMangement = React.lazy(() => import("./pages/admin/JobMangement"));
+const Employees = React.lazy(() => import("./pages/admin/Employees"));
+const Employers = React.lazy(() => import("./pages/admin/Employers"));
+const ProjectManagement = React.lazy(
+  () => import("./pages/admin/ProjectManagement"),
+);
+const AdminBlog = React.lazy(() => import("./pages/admin/Blog"));
+const AdminSupport = React.lazy(() => import("./pages/admin/AdminSupport"));
+const SearchJobs = React.lazy(() => import("./pages/employee/SearchJobs"));
+const EmployeeProfile = React.lazy(
+  () => import("./pages/employee/EmployeeProfile"),
+);
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+  // Loading component
+  const Loading = () => (
+    <div className="flex h-screen items-center justify-center">
+      <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-gray-900"></div>
+    </div>
+  );
 
   const router = createBrowserRouter(
     createRoutesFromElements(
@@ -65,71 +94,89 @@ function App() {
             </GoogleOAuthProvider>
           }
         >
-          <Route path="/" index element={<LandingPage />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/checkemail" element={<CheckEmail />} />
-          {/* <Route path="/sentemail" element={<SentEmail />} /> */}
-          <Route path="/forgotpassword" element={<ForgotPassword />} />
-          <Route path="/changepassword" element={<ChangePassword />} />
-          <Route path="/completed" element={<Completed />} />
-          <Route path="/verifyemail" element={<VerifyEmail />} />
-          <Route path="/passwordcompleted" element={<PasswordCompleted />} />
-          <Route path="/verifyPhone" element={<VerifyPhone />} />
+          <Route index element={<LandingPage />} />
+          <Route path="signup" element={<Signup />} />
+          <Route path="login" element={<Login />} />
+          <Route path="checkemail" element={<CheckEmail />} />
+          <Route path="forgotpassword" element={<ForgotPassword />} />
+          <Route path="changepassword" element={<ChangePassword />} />
+          <Route path="completed" element={<Completed />} />
+          <Route path="verifyemail" element={<VerifyEmail />} />
+          <Route path="passwordcompleted" element={<PasswordCompleted />} />
+          <Route path="verifyPhone" element={<VerifyPhone />} />
         </Route>
 
-        {/* Employee */}
-        <Route path="/" element={<DashboardLayout />}>
-          <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
-          <Route path="/employee/resume" element={<EmployeeResume />} />
+        {/* Employee Routes */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<Loading />}>
+              <DashboardLayout />
+            </Suspense>
+          }
+        >
+          <Route path="employee/dashboard" element={<EmployeeDashboard />} />
+          <Route path="employee/resume" element={<EmployeeResume />} />
           <Route
-            path="/employee/notification"
+            path="employee/notification"
             element={<EmployeeNotification />}
           />
-          <Route path="/employee/managejobs" element={<ManageJobs />} />
-          <Route path="/employee/portfolio" element={<EmployerProject />} />
-
-          <Route path="/employee/payment" element={<EmployeePayment />} />
-          <Route path="/employee/profile" element={<EmployeeProfile />} />
-          <Route path="/employee/support" element={<EmployeeSupport />} />
-          <Route path="/employee/settings" element={<EmployeeSettings />} />
-          <Route path="/employee/projects/:id" element={<ViewProject />} />
-          <Route path="/employee/blog" element={<Blog />} />
-          <Route path="/employee/Searchjobs" element={<SearchJobs />} />
+          <Route path="employee/managejobs" element={<ManageJobs />} />
+          <Route path="employee/portfolio" element={<EmployerProject />} />
+          <Route path="employee/payment" element={<EmployeePayment />} />
+          <Route path="employee/profile" element={<EmployeeProfile />} />
+          <Route path="employee/support" element={<EmployeeSupport />} />
+          <Route path="employee/settings" element={<EmployeeSettings />} />
+          <Route path="employee/projects/:id" element={<ViewProject />} />
+          <Route path="employee/blog" element={<Blog />} />
+          <Route path="employee/searchjobs" element={<SearchJobs />} />
         </Route>
 
-        {/* Employer */}
-        <Route path="/" element={<DashboardLayout />}>
-          <Route path="/employer/dashboard" element={<EmployerDashboard />} />
-          <Route path="/employer/jobs" element={<EmployerJobs />} />
-          <Route path="/employer/createjobs" element={<CreateJobs />} />
-          <Route path="/employer/notifications" element={<Notification />} />
-          <Route path="/employer/projects" element={<Projects />} />
-
-          <Route path="/employer/payments" element={<Payment />} />
-          <Route path="/employer/profile" element={<Profile />} />
-          <Route path="/employer/support" element={<Support />} />
-          <Route path="/employer/settings" element={<Settings />} />
+        {/* Employer Routes */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<Loading />}>
+              <DashboardLayout />
+            </Suspense>
+          }
+        >
+          <Route path="employer/dashboard" element={<EmployerDashboard />} />
+          <Route path="employer/jobs" element={<EmployerJobs />} />
+          <Route path="employer/createjobs" element={<CreateJobs />} />
+          <Route path="employer/notifications" element={<Notification />} />
+          <Route path="employer/projects" element={<Projects />} />
+          <Route path="employer/payments" element={<Payment />} />
+          <Route path="employer/profile" element={<Profile />} />
+          <Route path="employer/support" element={<Support />} />
+          <Route path="employer/settings" element={<Settings />} />
           <Route
-            path="/employer/job_candidates/:id"
+            path="employer/job_candidates/:id"
             element={<JobCandidates />}
           />
-          <Route path="/employer/blog" element={<Blog />} />
+          <Route path="employer/blog" element={<Blog />} />
         </Route>
 
-        {/* admin */}
-        <Route path="/" element={<DashboardLayout />}>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/notification" element={<AdminNotification />} />
-          <Route path="/admin/jobmanagement" element={<JobMangement />} />
-          <Route path="/admin/employers" element={<Employers />} />
-          <Route path="/admin/employees" element={<Employees />} />
-          <Route path="/admin/blog" element={<AdminBlog />} />
+        {/* Admin Routes */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<Loading />}>
+              <DashboardLayout />
+            </Suspense>
+          }
+        >
+          <Route path="admin/dashboard" element={<AdminDashboard />} />
+          <Route path="admin/notification" element={<AdminNotification />} />
+          <Route path="admin/jobmanagement" element={<JobMangement />} />
+          <Route path="admin/employers" element={<Employers />} />
+          <Route path="admin/employees" element={<Employees />} />
+          <Route path="admin/blog" element={<AdminBlog />} />
           <Route
-            path="/admin/project-management"
+            path="admin/project-management"
             element={<ProjectManagement />}
           />
-          <Route path="/admin/support" element={<AdminSupport />} />
+          <Route path="admin/support" element={<AdminSupport />} />
         </Route>
       </Route>,
     ),

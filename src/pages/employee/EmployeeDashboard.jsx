@@ -3,9 +3,11 @@ import Button from "../../components/Button";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import JobDetails from "./JobDetails";
 import { useEffect, useState } from "react";
-import { useGetEmployeeDashboardQuery, useGetEmployeeUserJobsMutation } from "../../redux/employeeSlice";
+import {
+  useGetEmployeeDashboardQuery,
+  useGetEmployeeUserJobsMutation,
+} from "../../redux/employeeSlice";
 import { DashboardCard } from "../employer/DashboardCard";
-
 
 const mockInterviews = [
   {
@@ -27,7 +29,8 @@ const mockInterviews = [
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const [isOverlay, setIsOverlay] = useState(false);
-  const [getUserJobsData, { data: userJobs }] = useGetEmployeeUserJobsMutation();
+  const [getUserJobsData, { data: userJobs }] =
+    useGetEmployeeUserJobsMutation();
   const [page] = useState(0);
 
   useEffect(() => {
@@ -41,15 +44,15 @@ export default function EmployeeDashboard() {
     getUserJobs();
   }, [getUserJobsData, page]);
 
- 
-  const transformedJobs = userJobs?.map(job => ({
-    title: job.title,
-    company: job.user.company_name,
-    location: job.location,
-    match: calculateMatchPercentage(job),
-    posted: formatTimeSinceCreation(job.created_at),
-    jobData: job 
-  })) || [];
+  const transformedJobs =
+    userJobs?.map((job) => ({
+      title: job?.title,
+      company: job?.user?.company_name,
+      location: job?.location,
+      match: calculateMatchPercentage(job),
+      posted: formatTimeSinceCreation(job?.created_at),
+      jobData: job,
+    })) || [];
 
   const transformedInterviews = mockInterviews;
 
@@ -111,12 +114,8 @@ export default function EmployeeDashboard() {
                   Top Job Matches
                 </h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {transformedJobs.slice(0,6).map((job, index) => (
-                    <JobCard
-                      key={index}
-                      {...job}
-                      setIsOverlay={setIsOverlay}
-                    />
+                  {transformedJobs.slice(0, 6).map((job, index) => (
+                    <JobCard key={index} {...job} setIsOverlay={setIsOverlay} />
                   ))}
                 </div>
               </div>
@@ -142,7 +141,14 @@ export default function EmployeeDashboard() {
   );
 }
 
-export const JobCard = ({ title, company, location, match, posted, setIsOverlay }) => {
+export const JobCard = ({
+  title,
+  company,
+  location,
+  match,
+  posted,
+  setIsOverlay,
+}) => {
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
@@ -208,8 +214,8 @@ const InterviewCard = ({ title, company, date, time, type }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // eslint-disable-next-line no-unused-vars
 function calculateMatchPercentage(job) {
@@ -224,7 +230,7 @@ function formatTimeSinceCreation(createdAt) {
 
   if (diffInDays === 0) {
     const diffInHours = Math.floor((now - createdDate) / (1000 * 60 * 60));
-    return `${diffInHours} hour${diffInHours !== 1 ? 's' : ''} ago`;
+    return `${diffInHours} hour${diffInHours !== 1 ? "s" : ""} ago`;
   }
-  return `${diffInDays} day${diffInDays !== 1 ? 's' : ''} ago`;
+  return `${diffInDays} day${diffInDays !== 1 ? "s" : ""} ago`;
 }

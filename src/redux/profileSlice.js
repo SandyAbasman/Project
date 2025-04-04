@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["User", "Profile", "Delete"],
+  tagTypes: ["User", "Profile"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -40,16 +40,15 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Upload"],
+      invalidatesTags: ["Profile"],
     }),
 
     deleteProfile: builder.mutation({
       query: (payload) => ({
-        url: `/profile/delete-profile/`,
+        url: `/profile/delete-profile/?soft_delete=${payload}`,
         method: "DELETE",
-        data: payload,
       }),
-      invalidatesTags: ["Delete"],
+      invalidatesTags: ["Profile"],
     }),
   }),
 });

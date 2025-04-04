@@ -1,10 +1,27 @@
-import { Outlet } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import Sidebar from "../components/Sidebar";
 import { useLocation } from "react-router";
+import { useEffect } from "react";
 
 export default function Index() {
   let location = useLocation();
   let currentroute = location.pathname.split("/")[1];
+
+  const navigate = useNavigate();
+
+  // console.log(currentroute);
+
+  const userRole = localStorage.getItem("userData");
+
+  useEffect(() => {
+    if (userRole) {
+      const { user_class: userClass } = JSON.parse(userRole);
+      console.log(userClass);
+      if (currentroute !== userClass) {
+        navigate("/login");
+      }
+    }
+  }, [userRole, currentroute, navigate]);
 
   const employerNav = [
     {
@@ -164,7 +181,7 @@ export default function Index() {
         />
       </div>
 
-      <div className="relative h-auto w-full bg-[#FAFAFA] md:w-[90%] mx-auto pb-10">
+      <div className="relative mx-auto h-auto w-full bg-[#FAFAFA] pb-10 md:w-[90%]">
         <div className="relative px-[1rem] md:px-[1.2rem] md:pt-[1.31rem]">
           <Outlet />
         </div>

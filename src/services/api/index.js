@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getToken} from "../../utils/token";
+import { getToken, removeToken } from "../../utils/token";
 
 const axiosBaseQuery =
   ({ baseUrl } = { baseUrl: "" }) =>
@@ -21,11 +21,11 @@ const axiosBaseQuery =
     } catch (axiosError) {
       const err = axiosError;
       if (err.response) {
-        console.log(err.response)
-        // if (err.response.status === 401) {
-        //   removeToken();
-        //   window.location.replace("/login");
-        // }
+        console.log(err.response);
+        if (err.response.status === 403 || err.response.status === 401) {
+          removeToken();
+          window.location.replace("/login");
+        }
       }
       return {
         error: err.response?.data || err.message,
