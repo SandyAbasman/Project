@@ -72,6 +72,9 @@ const SearchJobs = React.lazy(() => import("./pages/employee/SearchJobs"));
 const EmployeeProfile = React.lazy(
   () => import("./pages/employee/EmployeeProfile"),
 );
+const JobDetails = React.lazy(
+  () => import("./pages/employee/JobDetails"),
+);
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -128,6 +131,7 @@ function App() {
           <Route path="employee/support" element={<EmployeeSupport />} />
           <Route path="employee/settings" element={<EmployeeSettings />} />
           <Route path="employee/projects/:id" element={<ViewProject />} />
+          <Route path="employee/jobs/:id" element={<JobDetails />} />
           <Route path="employee/blog" element={<Blog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
         </Route>

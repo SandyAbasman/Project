@@ -1,5 +1,4 @@
 import Loading from "../../components/Loading";
-import Button from "../../components/Button";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import JobDetails from "./JobDetails";
 import { useEffect, useState } from "react";
@@ -8,6 +7,7 @@ import {
   useGetEmployeeUserJobsMutation,
 } from "../../redux/employeeSlice";
 import { DashboardCard } from "../employer/DashboardCard";
+import { Link } from "react-router";
 
 const mockInterviews = [
   {
@@ -46,6 +46,7 @@ export default function EmployeeDashboard() {
 
   const transformedJobs =
     userJobs?.map((job) => ({
+      id: job?.id,
       title: job?.title,
       company: job?.user?.company_name,
       location: job?.location,
@@ -147,7 +148,7 @@ export const JobCard = ({
   location,
   match,
   posted,
-  setIsOverlay,
+  id
 }) => {
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
@@ -173,12 +174,7 @@ export const JobCard = ({
       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
         posted {posted}
       </p>
-      <Button
-        onClick={() => setIsOverlay(true)}
-        className="bg-white px-[2rem] text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:text-Medium-Body-Large"
-      >
-        Apply Now
-      </Button>
+      <Link  className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] md:py-[0.75rem] lg:py-[0.625rem] py-[0.375rem]  text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:text-Medium-Body-Large" to={`/employee/jobs/${id}`}> Apply Now</Link>
     </div>
   );
 };

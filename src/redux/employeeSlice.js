@@ -13,6 +13,7 @@ export const employeeSlice = createApi({
     "notifications",
     "manage-jobs",
     "saved-jobs",
+    "jobs-id"
   ],
 
   endpoints: (builder) => ({
@@ -64,6 +65,18 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["saved-jobs"],
     }),
+
+    getEmployeeJobById: builder.query({
+      query: (payload) => ({
+        url: `/jobs/get-job-item/${payload}/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["jobs-id"],
+      onError: (error) => {
+        console.error('Failed to fetch job data:', error);
+      },
+    }),
+   
   }),
 });
 
@@ -74,4 +87,5 @@ export const {
   useLazySaveEmployeeJobsQuery,
   useGetSavedJobsQuery,
   useGetEmployeeNotificationsQuery,
+  useGetEmployeeJobByIdQuery,
 } = employeeSlice;
