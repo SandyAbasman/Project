@@ -5,6 +5,7 @@ import Button from "../../components/Button";
 import { Form, Formik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
+import { useSubmitEmployeeJobApplicationMutation } from "../../redux/employeeSlice";
 
 // Mock data for the job application
 const mockJob = {
@@ -15,7 +16,7 @@ const mockJob = {
   description: "Seeking experienced painter for residential projects...",
 };
 
-// Validation schema
+
 const validationSchema = Yup.object().shape({
   motivation: Yup.string()
     .required("Motivation letter is required")
@@ -24,22 +25,28 @@ const validationSchema = Yup.object().shape({
   relocate: Yup.string().required("Relocation willingness is required"),
 });
 
-const ApplyForJob = ({ setIsApplyForJob }) => {
+const ApplyForJob = ({ setIsApplyForJob, jobId }) => {
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = async (values, { setSubmitting }) => {
+  const [submitApplication] = useSubmitEmployeeJobApplicationMutation();
+
+
+  const handleSubmit = async (values) => {
     try {
-      console.log("Submitting:", values);
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const payload = {
+        job_id: jobId,  
+        status: "draft",  
+        cover_letter: values.motivation, 
+        can_relocate: values.relocate === "yes", 
+        location: values.location 
+      };
+  
+      await submitApplication(payload).unwrap();
       setIsSuccess(true);
     } catch (error) {
       console.error("Submission error:", error);
-    } finally {
-      setSubmitting(false);
     }
   };
-
   return (
     <div className="flex h-auto w-full flex-col gap-4 md:gap-6 md:p-6">
       {!isSuccess ? (
