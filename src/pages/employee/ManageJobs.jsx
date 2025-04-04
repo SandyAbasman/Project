@@ -4,14 +4,16 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { useManageEmployeeJobsMutation, useGetSavedJobsQuery } from "../../redux/employeeSlice";
-import { JobCard } from "./EmployeeDashboard";
+import { useManageEmployeeJobsMutation, useGetSavedJobsQuery, useLazySaveEmployeeJobsQuery } from "../../redux/employeeSlice";
+import JobCard from "../../components/employee/saved-jobs-card";
+import Loading from "../../components/Loading";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [selectedTab, setSelectedTab] = useState(0);
-  const [getManageJobsData, { data: userJobs }] = useManageEmployeeJobsMutation();
+  const [getManageJobsData, { data: userJobs, isLoading }] = useManageEmployeeJobsMutation();
   const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
+  const [triggerSaveJob, { data: savedJobsState, isLoading: loadingSavedJobs }] = useLazySaveEmployeeJobsQuery();
 
   useEffect(() => {
     if (selectedTab === 5) {
@@ -19,7 +21,7 @@ const ManageJobs = () => {
     } else {
       getManageJobsData(0).unwrap();
     }
-  }, [selectedTab, getManageJobsData, refetchSavedJobs]);
+  }, [selectedTab, getManageJobsData, refetchSavedJobs, triggerSaveJob]);
 
   console.log(savedJobs)
 
@@ -62,113 +64,129 @@ const ManageJobs = () => {
             <Tab
               key={tab}
               selectedClassName="rounded-full bg-[#466804] text-white"
-              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 hover:cursor-pointer md:text-Medium-Body-Large"
+              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 hover:cursor-pointer md:text-Medium-Body-Large ring-0 outline-none"
             >
               {tab}
             </Tab>
           ))}
         </TabList>
+        {isLoading ? (
+          <div className="flex justify-center mt-12">
 
-        {/* All Applications */}
-        <TabPanel>
-          <div className="mt-4 flex w-full flex-col gap-4">
-            {userJobs?.length > 0 ? (
-              userJobs.map((application) => (
-                <ApplicationCard
-                  key={application.id}
-                  application={application}
-                  onClick={() => setSelectedApplication(application)}
-                />
-              ))
-            ) : (
-              renderNoApplicationsMessage("")
-            )}
+            <Loading />
           </div>
-        </TabPanel>
+        ) : (
+          <>
+            {/* All Applications */}
+            <TabPanel>
+              <div className="mt-4 flex w-full flex-col gap-4">
+                {userJobs?.length > 0 ? (
+                  userJobs.map((application) => (
+                    <ApplicationCard
+                      key={application.id}
+                      application={application}
+                      onClick={() => setSelectedApplication(application)}
+                    />
+                  ))
+                ) : (
+                  renderNoApplicationsMessage("")
+                )}
+              </div>
+            </TabPanel>
 
-        {/* Pending */}
-        <TabPanel>
-          <div className="mt-4 flex w-full flex-col gap-4">
-            {userJobs?.filter((app) => app.status === "pending").length > 0 ? (
-              userJobs
-                .filter((app) => app.status === "pending")
-                .map((application) => (
-                  <ApplicationCard
-                    key={application.id}
-                    application={application}
-                    onClick={() => setSelectedApplication(application)}
-                  />
-                ))
-            ) : (
-              renderNoApplicationsMessage("pending")
-            )}
-          </div>
-        </TabPanel>
+            {/* Pending */}
+            <TabPanel>
+              <div className="mt-4 flex w-full flex-col gap-4">
+                {userJobs?.filter((app) => app.status === "pending").length > 0 ? (
+                  userJobs
+                    .filter((app) => app.status === "pending")
+                    .map((application) => (
+                      <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onClick={() => setSelectedApplication(application)}
+                      />
+                    ))
+                ) : (
+                  renderNoApplicationsMessage("pending")
+                )}
+              </div>
+            </TabPanel>
 
-        {/* Shortlisted */}
-        <TabPanel>
-          <div className="mt-4 flex w-full flex-col gap-4">
-            {userJobs?.filter((app) => app.status === "shortlisted").length > 0 ? (
-              userJobs
-                .filter((app) => app.status === "shortlisted")
-                .map((application) => (
-                  <ApplicationCard
-                    key={application.id}
-                    application={application}
-                    onClick={() => setSelectedApplication(application)}
-                  />
-                ))
-            ) : (
-              renderNoApplicationsMessage("shortlisted")
-            )}
-          </div>
-        </TabPanel>
+            {/* Shortlisted */}
+            <TabPanel>
+              <div className="mt-4 flex w-full flex-col gap-4">
+                {userJobs?.filter((app) => app.status === "shortlisted").length > 0 ? (
+                  userJobs
+                    .filter((app) => app.status === "shortlisted")
+                    .map((application) => (
+                      <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onClick={() => setSelectedApplication(application)}
+                      />
+                    ))
+                ) : (
+                  renderNoApplicationsMessage("shortlisted")
+                )}
+              </div>
+            </TabPanel>
 
-        {/* Hired */}
-        <TabPanel>
-          <div className="mt-4 flex w-full flex-col gap-4">
-            {userJobs?.filter((app) => app.status === "hired").length > 0 ? (
-              userJobs
-                .filter((app) => app.status === "hired")
-                .map((application) => (
-                  <ApplicationCard
-                    key={application.id}
-                    application={application}
-                    onClick={() => setSelectedApplication(application)}
-                  />
-                ))
-            ) : (
-              renderNoApplicationsMessage("hired")
-            )}
-          </div>
-        </TabPanel>
+            {/* Hired */}
+            <TabPanel>
+              <div className="mt-4 flex w-full flex-col gap-4">
+                {userJobs?.filter((app) => app.status === "hired").length > 0 ? (
+                  userJobs
+                    .filter((app) => app.status === "hired")
+                    .map((application) => (
+                      <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onClick={() => setSelectedApplication(application)}
+                      />
+                    ))
+                ) : (
+                  renderNoApplicationsMessage("hired")
+                )}
+              </div>
+            </TabPanel>
 
-        {/* Rejected */}
-        <TabPanel>
-          <div className="mt-4 flex w-full flex-col gap-4">
-            {userJobs?.filter((app) => app.status === "rejected").length > 0 ? (
-              userJobs
-                .filter((app) => app.status === "rejected")
-                .map((application) => (
-                  <ApplicationCard
-                    key={application.id}
-                    application={application}
-                    onClick={() => setSelectedApplication(application)}
-                  />
-                ))
-            ) : (
-              renderNoApplicationsMessage("rejected")
-            )}
-          </div>
-        </TabPanel>
-        <TabPanel>
-          {savedJobs?.length > 0 ? (
-            savedJobs.map((job) => <JobCard key={job.id} job={job} />)
-          ) : (
-            renderNoApplicationsMessage("saved")
-          )}
-        </TabPanel>
+            {/* Rejected */}
+            <TabPanel>
+              <div className="mt-4 flex w-full flex-col gap-4">
+                {userJobs?.filter((app) => app.status === "rejected").length > 0 ? (
+                  userJobs
+                    .filter((app) => app.status === "rejected")
+                    .map((application) => (
+                      <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onClick={() => setSelectedApplication(application)}
+                      />
+                    ))
+                ) : (
+                  renderNoApplicationsMessage("rejected")
+                )}
+              </div>
+            </TabPanel>
+            <TabPanel className="grid gap-6 mt-4">
+              {savedJobs?.length > 0 ? (
+                savedJobs.map((job) => <JobCard
+                  savedJobsState={savedJobsState}
+                  triggerSaveJob={triggerSaveJob}
+                  key={job?.id}
+                  job={job}
+                  loadingSavedJobs={loadingSavedJobs}
+                  refetchSavedJobs={refetchSavedJobs}
+                />)
+              ) : loadingSavedJobs ? (<Loading />) : (
+                renderNoApplicationsMessage("saved")
+              )}
+            </TabPanel>
+          </>
+        )}
       </Tabs>
+
 
       {selectedApplication && (
         <ApplicationDetailsOverlay
