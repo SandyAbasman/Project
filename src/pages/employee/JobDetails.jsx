@@ -21,7 +21,7 @@ const JobDetails = ({ setIsOverlay }) => {
   const handleSaveJob = async (id) => {
     try {
       const result = await triggerSaveJob(id).unwrap();
-      console.log(result.saved); // Sync UI with API response
+      console.log(result.saved); 
       console.log("Job saved:", result.saved);
     } catch (err) {
       console.error("Failed to save job:", err);
@@ -136,7 +136,7 @@ const JobDetails = ({ setIsOverlay }) => {
           </div>
         </div>
       ) : (
-        <ApplyForJob setIsApplyForJob={setIsApplyForJob} setIsOverlay={setIsOverlay} />
+        <ApplyForJob setIsApplyForJob={setIsApplyForJob} setIsOverlay={setIsOverlay} jobId={job?.id} />
       )}
     </div>
   );

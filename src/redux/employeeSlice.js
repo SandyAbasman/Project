@@ -13,7 +13,8 @@ export const employeeSlice = createApi({
     "notifications",
     "manage-jobs",
     "saved-jobs",
-    "jobs-id"
+    "jobs-id",
+    "submit-application"
   ],
 
   endpoints: (builder) => ({
@@ -76,6 +77,19 @@ export const employeeSlice = createApi({
         console.error('Failed to fetch job data:', error);
       },
     }),
+    submitEmployeeJobApplication: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/submit-application/${payload.job_id}/`,  
+        method: "POST",
+        body: { 
+          status: payload.status,
+          cover_letter: payload.cover_letter,
+          can_relocate: payload.can_relocate,
+          location: payload.location
+        }
+      }),
+      invalidatesTags: ["submit-application"],
+    })
    
   }),
 });
@@ -88,4 +102,5 @@ export const {
   useGetSavedJobsQuery,
   useGetEmployeeNotificationsQuery,
   useGetEmployeeJobByIdQuery,
+  useSubmitEmployeeJobApplicationMutation,
 } = employeeSlice;
