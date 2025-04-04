@@ -1,10 +1,15 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
-import { useUpdateProfileMutation } from "../../redux/profileSlice";
+import {
+  useDeleteProfileMutation,
+  useUpdateProfileMutation,
+} from "../../redux/profileSlice";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import Upperlayout from "../../components/Upperlayout";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import {
   Bell,
   ChevronDown,
@@ -22,6 +27,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Settings = () => {
   const { data: profileData } = useGetProfileQuery();
@@ -29,7 +35,21 @@ const Settings = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <Upperlayout />
+      <EmployeeUpperLayout />
+      <ToastContainer
+        position="top-center"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+        toastClassName="rounded-lg font-medium"
+        progressClassName=""
+      />
 
       <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
         <TabList className="flex h-auto w-full flex-row gap-[0.5rem] md:flex-row md:justify-between md:gap-[2rem]">
@@ -106,8 +126,15 @@ const PassWordForm = () => {
         old_password: values.old_password,
         password: values.password,
       }).unwrap();
+      toast.success("Password changed successfully!", {
+        icon: "🔒",
+        className: "bg-green-100 text-green-800",
+      });
       console.log(response);
     } catch (error) {
+      toast.error(error.data?.message || "Failed to change password", {
+        className: "bg-red-100 text-red-800",
+      });
       console.error("Failed to change password", error);
     } finally {
       setSubmitting(false);
@@ -202,6 +229,7 @@ const PassWordForm = () => {
 const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({ visible_profile: false });
   const [isOverlay, setIsOverlay] = useState(false);
+  const [isProfileOverlay, setIsProfileOverlay] = useState(false);
 
   useEffect(() => {
     if (isOverlay) document.body.classList.add("overflow-hidden");
@@ -218,7 +246,13 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
     try {
       await updateProfile({ [field]: newValue }).unwrap();
       setSettings((prev) => ({ ...prev, [field]: newValue }));
+      toast.success("Settings updated successfully!", {
+        className: "bg-green-100 text-green-800",
+      });
     } catch (error) {
+      toast.error("Failed to update settings", {
+        className: "bg-red-100 text-red-800",
+      });
       console.error("Update failed:", error);
     }
   };
@@ -275,13 +309,19 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
       </div>
 
       <PassWordForm />
-      <DeleteAccount setIsOverlay={setIsOverlay} />
-      {isOverlay && <DeleteOverLay setIsOverlay={setIsOverlay} />}
+      <DeleteAccount
+        setIsOverlay={setIsOverlay}
+        setIsProfileOverlay={setIsProfileOverlay}
+      />
+      {isProfileOverlay && (
+        <DeleteProfileOverLay setIsProfileOverlay={setIsProfileOverlay} />
+      )}
+      {isOverlay && <DeleteAccountOverLay setIsOverlay={setIsOverlay} />}
     </div>
   );
 };
 
-const DeleteAccount = ({ setIsOverlay }) => {
+const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
   return (
     <div className="flex w-full flex-col gap-[1rem] md:gap-[1.5rem]">
       <div className="flex flex-col gap-[1rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
@@ -294,12 +334,14 @@ const DeleteAccount = ({ setIsOverlay }) => {
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
           Once you delete your account, all data will be permanently removed.
         </p>
-        <Button
-          onClick={() => setIsOverlay(true)}
-          className="w-full bg-error-50 text-white md:w-auto"
-        >
-          Delete Account
-        </Button>
+        <div className="flex w-full justify-start">
+          <button
+            onClick={() => setIsOverlay(true)}
+            className="rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-auto"
+          >
+            Delete Account
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-[1rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
@@ -312,18 +354,37 @@ const DeleteAccount = ({ setIsOverlay }) => {
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
           Deleting your profile will permanently remove all associated data.
         </p>
-        <Button
-          onClick={() => setIsOverlay(true)}
-          className="w-full bg-error-50 text-white md:w-auto"
-        >
-          Delete Account
-        </Button>
+        <div className="flex w-full justify-start">
+          <button
+            onClick={() => setIsProfileOverlay(true)}
+            className="rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-auto"
+          >
+            Delete Profile
+          </button>
+        </div>
       </div>
     </div>
   );
 };
 
-const DeleteOverLay = ({ setIsOverlay }) => {
+const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
+  const [deleteProfile] = useDeleteProfileMutation();
+
+  const handleDelete = async () => {
+    try {
+      await deleteProfile({ soft_delete: true }).unwrap();
+      toast.success("Profile deleted successfully", {
+        className: "bg-green-100 text-green-800",
+      });
+      setIsProfileOverlay(false); // Close overlay after successful deletion
+    } catch (err) {
+      toast.error(err.data?.message || "Failed to delete profile", {
+        className: "bg-red-100 text-red-800",
+      });
+      console.error("Delete failed:", err);
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
       <div className="mx-[1rem] w-full max-w-[27rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
@@ -340,12 +401,15 @@ const DeleteOverLay = ({ setIsOverlay }) => {
         </div>
         <div className="mt-[1rem] flex flex-col gap-[1rem] md:flex-row md:justify-end">
           <button
-            onClick={() => setIsOverlay(false)}
+            onClick={() => setIsProfileOverlay(false)}
             className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white md:w-[10.1875rem]"
           >
             Cancel
           </button>
-          <button className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]">
+          <button
+            onClick={handleDelete}
+            className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
+          >
             Delete Profile
           </button>
         </div>
@@ -354,6 +418,56 @@ const DeleteOverLay = ({ setIsOverlay }) => {
   );
 };
 
+const DeleteAccountOverLay = ({ setIsOverlay }) => {
+  const [deleteProfile] = useDeleteProfileMutation();
+
+  const handleDelete = async () => {
+    try {
+      await deleteProfile({ soft_delete: false }).unwrap();
+      toast.success("Account deleted successfully", {
+        className: "bg-green-100 text-green-800",
+      });
+      setIsOverlay(false); // Close overlay after successful deletion
+    } catch (err) {
+      toast.error(err.data?.message || "Failed to delete account", {
+        className: "bg-red-100 text-red-800",
+      });
+      console.error("Delete failed:", err);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+      <div className="mx-[1rem] w-full max-w-[27rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
+        <div className="flex gap-[1rem]">
+          <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
+          <div className="flex flex-col gap-[0.5rem]">
+            <h3 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
+              Delete Account
+            </h3>
+            <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+              Are you sure you want to permanently delete your Account?
+            </p>
+          </div>
+        </div>
+        <div className="mt-[1rem] flex flex-col gap-[1rem] md:flex-row md:justify-end">
+          <button
+            onClick={() => setIsOverlay(false)}
+            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white md:w-[10.1875rem]"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleDelete}
+            className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
+          >
+            Delete Account
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
     get_application_updates: false,
