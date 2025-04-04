@@ -5,8 +5,7 @@ import { formatDate } from "../../utils/date-formatter"
 
 const JobCard = ({ job, triggerSaveJob, savedJobsState, loadingSavedJobs, refetchSavedJobs }) => {
   const navigate = useNavigate()
-  console.log(job)
-  const handleSaveToggle = async () => {
+    const handleSaveToggle = async () => {
     try {
       await triggerSaveJob(job?.id).unwrap();
       refetchSavedJobs();
