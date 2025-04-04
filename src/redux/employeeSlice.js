@@ -6,7 +6,14 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employeeSlice = createApi({
   reducerPath: "employeeApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employee", "user", "jobs", "notifications", "manage-jobs", "saved-jobs"],
+  tagTypes: [
+    "employee",
+    "user",
+    "jobs",
+    "notifications",
+    "manage-jobs",
+    "saved-jobs",
+  ],
 
   endpoints: (builder) => ({
     getEmployeeDashboard: builder.query({
@@ -28,15 +35,15 @@ export const employeeSlice = createApi({
       query: (payload) => ({
         url: `/profile/get-notifications/`,
         method: "GET",
-        data: payload
+        data: payload,
       }),
       providesTags: ["notifications"],
     }),
 
-    saveEmployeeJobs: builder.mutation({
+    saveEmployeeJobs: builder.query({
       query: (jobId) => ({
         url: `/jobs/save-unsave-job-item/${jobId}/`,
-        method: "POST",
+        method: "GET",
       }),
       invalidatesTags: ["jobs"],
     }),
@@ -45,7 +52,7 @@ export const employeeSlice = createApi({
       query: (payload) => ({
         url: `/jobs/get-applications/${payload}/`,
         method: "POST",
-        data: payload
+        data: payload,
       }),
       invalidatesTags: ["manage-jobs"],
     }),
@@ -64,7 +71,7 @@ export const {
   useGetEmployeeDashboardQuery,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,
-  useSaveEmployeeJobsMutation,
+  useLazySaveEmployeeJobsQuery,
   useGetSavedJobsQuery,
   useGetEmployeeNotificationsQuery,
 } = employeeSlice;

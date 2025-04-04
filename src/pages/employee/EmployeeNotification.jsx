@@ -14,7 +14,10 @@ import { useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
-import { useGetEmployeeNotificationsQuery, useSaveEmployeeJobsMutation } from "../../redux/employeeSlice";
+import {
+  useGetEmployeeNotificationsQuery,
+  useLazySaveEmployeeJobsQuery,
+} from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import CheckListSection from "../../components/employee/notification-checklist";
@@ -22,8 +25,8 @@ import CheckListSection from "../../components/employee/notification-checklist";
 const EmployeeNotification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
-  const { data: notificationsData, isLoading } = useGetEmployeeNotificationsQuery();
-
+  const { data: notificationsData, isLoading } =
+    useGetEmployeeNotificationsQuery();
 
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
@@ -165,12 +168,16 @@ const NotificationCard = ({ notification, onClick }) => {
 };
 
 const NotificationOverlay = ({ notification, onClose }) => {
-  const [displayCheckList, setDisplayCheckList] = useState(false)
-  const [saveJob] = useSaveEmployeeJobsMutation();
-  return (
+  const [displayCheckList, setDisplayCheckList] = useState(false);
+  const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
 
+  console.log(data);
+
+  return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
-      <div className={`flex ${displayCheckList ? 'max-h-[95vh] overflow-y-scroll' : 'h-auot'} w-full max-w-4xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}>
+      <div
+        className={`flex ${displayCheckList ? "max-h-[95vh] overflow-y-scroll" : "h-auot"} w-full max-w-4xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
+      >
         <div className="border-b border-b-primary-70 pb-[2rem]">
           <div className="flex items-center justify-between">
             <h2 className="text-Medium-Headline-Small text-white">
@@ -220,9 +227,18 @@ const NotificationOverlay = ({ notification, onClose }) => {
         <div className="flex flex-col gap-[2rem]">
           {displayCheckList ? (
             <>
-              <CheckListSection title="Responsibiities" items={notification.job.responsibilities} />
-              <CheckListSection title="Qualifications" items={notification.job.qualifications} />
-              <CheckListSection title="Compensation" items={notification.job.compensation} />
+              <CheckListSection
+                title="Responsibiities"
+                items={notification.job.responsibilities}
+              />
+              <CheckListSection
+                title="Qualifications"
+                items={notification.job.qualifications}
+              />
+              <CheckListSection
+                title="Compensation"
+                items={notification.job.compensation}
+              />
             </>
           ) : (
             <div className="rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
@@ -230,7 +246,10 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 <h3 className="text-Medium-Title-Medium text-primary-10">
                   Application Details
                 </h3>
-                <Button className="bg-transparent rounded-none hover:bg-transparent" onClick={() => setDisplayCheckList(true)}>
+                <Button
+                  className="rounded-none bg-transparent hover:bg-transparent"
+                  onClick={() => setDisplayCheckList(true)}
+                >
                   <ChevronRight className="h-[1.5rem] w-[1.5rem] text-neutral-40" />
                 </Button>
               </div>
@@ -240,7 +259,8 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 <p>Position: Project Engineer</p>
                 <p>Application ID: APP-2024-001</p>
               </div>
-            </div>)}
+            </div>
+          )}
 
           <div className="flex flex-col gap-3 md:flex-row md:justify-between">
             <Button
@@ -250,20 +270,22 @@ const NotificationOverlay = ({ notification, onClose }) => {
               <Send className="h-[1.25rem] w-[1.25rem]" />
               Apply for this Job
             </Button>
-            <Button className="flex" onClick={() => {
-              saveJob(notification.id);
-              onClose();
-              console.log("saved")
-            }}>
+            <Button
+              disabled={isLoading}
+              className="flex"
+              onClick={() => {
+                triggerSaveJob(notification?.job?.id);
+                console.log("saved");
+               
+              }}
+            >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              Save for Later
+              {isLoading ? "Saving..." : "Save for later"}
             </Button>
           </div>
         </div>
       </div>
     </div>
-
-
   );
 };
 
