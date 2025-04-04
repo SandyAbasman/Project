@@ -276,11 +276,10 @@ const NotificationOverlay = ({ notification, onClose }) => {
               onClick={() => {
                 triggerSaveJob(notification?.job?.id);
                 console.log("saved");
-               
               }}
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {isLoading ? "Saving..." : "Save for later"}
+              {data?.saved ? " Unsave Job" : "Save for later"}
             </Button>
           </div>
         </div>
