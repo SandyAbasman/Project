@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { X } from "lucide-react";
+import { Clock, CircleCheck, CheckCircle, X} from 'lucide-react';
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
@@ -245,6 +245,7 @@ const ApplicationCard = ({ application, onClick }) => {
 };
 
 const ApplicationDetailsOverlay = ({ application, onClose }) => {
+  console.log(application)
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
       <div className="flex w-full max-w-2xl flex-col rounded-[1rem] bg-primary-20 p-6 text-white md:p-8">
@@ -261,7 +262,7 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
                 ? "Good news! You've been shortlisted for the next phase."
                 : application.status === "hired"
                   ? "Good news! You've been hired for the next phase."
-                  : "Sorry, you have been rejected for this role."}
+                  : "Your application is yet to be reviewed"}
             </p>
           </div>
 
@@ -275,21 +276,21 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
                   year: 'numeric'
                 });
 
-                let statusIndicator;
-                if (item.text.includes("submitted")) {
-                  statusIndicator = "[ ]";
+                let StatusIndicator;
+                if (item.text.includes("pending")) {
+                  StatusIndicator = CircleCheck;
                 } else if (item.text.includes("reviewed")) {
-                  statusIndicator = "[x]";
+                  StatusIndicator = Clock;
                 } else if (item.text.includes("shortlisted")) {
-                  statusIndicator = "[z]";
+                  StatusIndicator = CheckCircle;
                 } else {
-                  statusIndicator = "[ ]";
+                  StatusIndicator = CircleCheck;
                 }
 
                 return (
-                  <div key={item.id} className="flex items-start gap-4">
+                  <div key={item.id} className="flex items-center gap-2">
                     <div className="flex flex-col items-center pt-1">
-                      <span className="text-neutral-70">{statusIndicator}</span>
+                    <StatusIndicator className="text-neutral-70 w-5 h-5" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
