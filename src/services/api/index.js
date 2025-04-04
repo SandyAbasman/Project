@@ -21,8 +21,8 @@ const axiosBaseQuery =
     } catch (axiosError) {
       const err = axiosError;
       if (err.response) {
-        console.log(err.response);
-        if (err.response.status === 403 || err.response.status === 401) {
+        // console.log(err.response);
+        if (err.response.status === 403) {
           removeToken();
           window.location.replace("/login");
         }
