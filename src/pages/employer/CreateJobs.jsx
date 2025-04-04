@@ -187,11 +187,11 @@ const CreateJobs = () => {
               </SelectInput>
 
               {/* Qualifications */}
-              <TextInput label="Qualifications" name="qualifications" />
+              <TextArea label="Qualifications" name="qualifications" />
 
               {/* Compensation */}
-              <TextInput label="Compensation" name="compensation" />
-              <TextInput label="Requirements" name="requirements" />
+              <TextArea label="Compensation" name="compensation" />
+              <TextArea label="Requirements" name="requirements" />
 
               {/* Location and Job Type */}
               <div className="flex flex-col items-center gap-[1rem] md:flex-row md:gap-[2rem]">

@@ -1,10 +1,8 @@
 import { Link, useLocation, useParams } from "react-router";
-// import { Link } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import { ArrowLeft, Calendar, ChevronDown, Mail, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
-import EmptyState from "../../components/EmptyState";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 
@@ -250,10 +248,22 @@ export default function JobCandidates() {
               selectedSort={selectedSort}
               setSelectedSort={setSelectedSort}
             />
-            <EmptyState
-              img={"/images/emptyJob.svg"}
-              subDescription="Looks like you have no candidates yet. Your candidates will appear here when you do."
-            />
+
+            <div className="flex h-auto w-full flex-col items-center justify-start gap-[1rem]">
+              <div className="flex flex-shrink-0 flex-col content-center items-center justify-start gap-[0.5rem] rounded-[1rem] border-neutral-80 bg-none p-[4rem]">
+                <img
+                  src={"/images/emptyJob.svg"}
+                  className="h-[10.625rem] w-[10.625rem]"
+                />
+
+                <div className="flex flex-col items-center gap-[1rem] self-stretch">
+                  <p className="w-full text-center text-Regular-Body-Large text-neutral-40 md:w-1/2">
+                    Looks like you have no candidates yet for this job. Your
+                    candidates will appear here when you do.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

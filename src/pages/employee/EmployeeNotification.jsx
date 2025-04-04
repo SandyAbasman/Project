@@ -29,7 +29,6 @@ const EmployeeNotification = () => {
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
 
-
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
     setIsOverlay(true);
@@ -172,10 +171,9 @@ const NotificationCard = ({ notification, onClick }) => {
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
   const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  console.log(data);
-
+  console.log(notification);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
       <div
@@ -184,7 +182,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
         <div className="border-b border-b-primary-70 pb-[2rem]">
           <div className="flex items-center justify-between">
             <h2 className="text-Medium-Headline-Small text-white">
-              Reminder: Application Deadline Approaching!
+              {notification.title}
             </h2>
             <X
               onClick={onClose}
@@ -200,7 +198,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 alt="company"
               />
               <p className="text-Regular-Body-Medium text-neutral-90">
-                {notification.job.user?.company_name}
+                {notification?.job.user?.company_name}
               </p>
             </div>
             <div className="flex items-center gap-[0.1rem]">
@@ -258,9 +256,15 @@ const NotificationOverlay = ({ notification, onClose }) => {
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large text-neutral-40">
-                <p>Deadline: 2 days remaining</p>
-                <p>Position: Project Engineer</p>
-                <p>Application ID: APP-2024-001</p>
+                <p>POSITION: {notification?.job?.title.toUpperCase()}</p>
+                <p>
+                  TYPE:
+                  {notification?.job?.type === "part_time"
+                    ? " PART TIME"
+                    : notification?.job?.type === "full_time"
+                      ? " FULL TIME"
+                      : " CONTRACT"}{" "}
+                </p>
               </div>
             </div>
           )}

@@ -28,6 +28,7 @@ import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import { useNavigate } from "react-router";
 
 const EmployeeSettings = () => {
   const { data: profileData } = useGetProfileQuery();
@@ -370,13 +371,19 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
 const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
   const [deleteProfile] = useDeleteProfileMutation();
 
+  const navigate = useNavigate();
+
   const handleDelete = async () => {
     try {
-      await deleteProfile({ soft_delete: true }).unwrap();
+      const response = await deleteProfile(true).unwrap();
+      console.log(response);
       toast.success("Profile deleted successfully", {
         className: "bg-green-100 text-green-800",
       });
-      setIsProfileOverlay(false); // Close overlay after successful deletion
+      if (response) {
+        navigate("/employer/profile");
+      }
+      setIsProfileOverlay(false);
     } catch (err) {
       toast.error(err.data?.message || "Failed to delete profile", {
         className: "bg-red-100 text-red-800",
@@ -419,14 +426,20 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
 };
 
 const DeleteAccountOverLay = ({ setIsOverlay }) => {
-  const [deleteProfile] = useDeleteProfileMutation();
+  const [deleteAccount] = useDeleteProfileMutation();
+
+  const navigate = useNavigate();
 
   const handleDelete = async () => {
     try {
-      await deleteProfile({ soft_delete: false }).unwrap();
+      const response = await deleteAccount(false).unwrap();
+      console.log(response);
       toast.success("Account deleted successfully", {
         className: "bg-green-100 text-green-800",
       });
+      if (response) {
+        navigate("/login");
+      }
       setIsOverlay(false); // Close overlay after successful deletion
     } catch (err) {
       toast.error(err.data?.message || "Failed to delete account", {
@@ -468,6 +481,7 @@ const DeleteAccountOverLay = ({ setIsOverlay }) => {
     </div>
   );
 };
+
 const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
     get_application_updates: false,
@@ -572,6 +586,7 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
     </div>
   );
 };
+
 
 const Accordion = ({ title, answer }) => {
   const [accordionOpen, setAccordionOpen] = useState(false);

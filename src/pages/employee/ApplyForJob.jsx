@@ -7,16 +7,6 @@ import { useState } from "react";
 import * as Yup from "yup";
 import { useSubmitEmployeeJobApplicationMutation } from "../../redux/employeeSlice";
 
-// Mock data for the job application
-const mockJob = {
-  title: "Painter",
-  company: "Building Dreams Construction",
-  location: "Lagos, Nigeria",
-  deadline: "2024-12-01",
-  description: "Seeking experienced painter for residential projects...",
-};
-
-
 const validationSchema = Yup.object().shape({
   motivation: Yup.string()
     .required("Motivation letter is required")
@@ -25,23 +15,23 @@ const validationSchema = Yup.object().shape({
   relocate: Yup.string().required("Relocation willingness is required"),
 });
 
-const ApplyForJob = ({ setIsApplyForJob, jobId }) => {
+const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const [submitApplication] = useSubmitEmployeeJobApplicationMutation();
 
-
   const handleSubmit = async (values) => {
     try {
       const payload = {
-        job_id: jobId,  
-        status: "draft",  
-        cover_letter: values.motivation, 
-        can_relocate: values.relocate === "yes", 
-        location: values.location 
+        job_id: jobData.id,
+        status: "pending",
+        cover_letter: values.motivation,
+        can_relocate: values.relocate,
+        location: values.location,
       };
-  
-      await submitApplication(payload).unwrap();
+
+      const response = await submitApplication(payload).unwrap();
+      console.log(response);
       setIsSuccess(true);
     } catch (error) {
       console.error("Submission error:", error);
@@ -54,7 +44,7 @@ const ApplyForJob = ({ setIsApplyForJob, jobId }) => {
           {/* Header */}
           <div className="flex items-center justify-between border-b pb-4">
             <h2 className="text-text-Semi-bold-Label-small md:text-Semi-bold-Label-Medium">
-              {mockJob.title} at {mockJob.company}
+              {jobData.title} at {jobData?.user?.company_name}
             </h2>
             <X
               onClick={() => setIsApplyForJob(false)}
@@ -76,7 +66,7 @@ const ApplyForJob = ({ setIsApplyForJob, jobId }) => {
               {({ isSubmitting, errors, touched }) => (
                 <Form className="flex flex-col gap-4">
                   <div className="space-y-4">
-                    <p className="text-gray-600">{mockJob.description}</p>
+                    <p className="text-gray-600">{jobData.description}</p>
 
                     <TextArea
                       label="Why are you the best fit for this role?*"
@@ -139,24 +129,24 @@ const ApplyForJob = ({ setIsApplyForJob, jobId }) => {
           </div>
         </div>
       ) : (
-        <ApplicationSuccess />
+        <ApplicationSuccess jobData={jobData} />
       )}
     </div>
   );
 };
 
-const ApplicationSuccess = () => {
+const ApplicationSuccess = ({ jobData }) => {
   return (
     <div className="flex h-auto w-full flex-row items-start justify-center pb-[4rem]">
       <div className="flex h-auto w-full flex-col gap-[2.06rem] md:w-[65%]">
-        <div className="flex h-auto w-full flex-col items-center justify-center gap-[1.31rem]">
+        {/* <div className="flex h-auto w-full flex-col items-center justify-center gap-[1.31rem]">
           <h2 className="text-center text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Large">
             Apply for Your Dream Job in Construction
           </h2>
           <p className="text-center text-Regular-Headline-Small">
             Submit Your Application
           </p>
-        </div>
+        </div> */}
 
         <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] self-stretch rounded-[2rem] border border-[#ABABAB] bg-primary-40 px-[1rem] py-[2rem] md:px-[2rem]">
           <h2 className="text-center text-Regular-Title-Large text-white">
@@ -165,7 +155,7 @@ const ApplicationSuccess = () => {
 
           <div className="flex h-auto w-full flex-shrink-0 flex-col items-center justify-center gap-[1.5rem] rounded-[1.5rem] bg-white p-[1rem] md:p-[2rem]">
             <p className="text-center text-Regular-Body-Large text-neutral-40">
-              Your application has been submitted successfully!{" "}
+              Your application for {jobData.title} been submitted successfully!
             </p>
 
             <div className="flex h-[10rem] w-[10rem] flex-col items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 p-[4rem]">
