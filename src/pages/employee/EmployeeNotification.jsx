@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { useNavigate } from "react-router";
 import {
   Bell,
   Bookmark,
@@ -27,6 +28,7 @@ const EmployeeNotification = () => {
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
+
 
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
@@ -170,6 +172,7 @@ const NotificationCard = ({ notification, onClick }) => {
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
   const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
+  const navigate = useNavigate()
 
   console.log(data);
 
@@ -265,7 +268,9 @@ const NotificationOverlay = ({ notification, onClose }) => {
           <div className="flex flex-col gap-3 md:flex-row md:justify-between">
             <Button
               className="flex border border-primary-40 bg-white text-primary-40"
-              onClick={onClose}
+              onClick={() => {
+                navigate(`/employee/jobs/${notification?.job?.id}`);
+              }}
             >
               <Send className="h-[1.25rem] w-[1.25rem]" />
               Apply for this Job

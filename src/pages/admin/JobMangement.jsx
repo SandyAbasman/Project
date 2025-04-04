@@ -135,7 +135,7 @@ const JobMangement = () => {
 
         {/* Job Rows - Mapped from mock data */}
         {mockJobs.map((job) => (
-          <JobRow key={job.id} job={job} />
+          <JobRow key={job?.id} job={job} />
         ))}
       </div>
     </div>

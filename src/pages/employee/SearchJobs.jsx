@@ -103,7 +103,7 @@ const SearchJobs = () => {
       {/* Jobs List */}
       <div className="flex w-full flex-col gap-4">
         {sortedJobs.map((job) => (
-          <JobCard key={job.id} job={job} />
+          <JobCard key={job?.id} job={job} />
         ))}
       </div>
     </div>
