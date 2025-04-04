@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { Bookmark, Send, X } from "lucide-react";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
@@ -12,6 +12,7 @@ import { formatDate } from "../../utils/date-formatter";
 
 const JobDetails = ({ setIsOverlay }) => {
   const { id } = useParams();
+  const navigate = useNavigate()
   const { data: job, isLoading, error } = useGetEmployeeJobByIdQuery(id);
   const [isApplyForJob, setIsApplyForJob] = useState(false);
   const [triggerSaveJob, { data, isLoading: isSaving }] = useLazySaveEmployeeJobsQuery();
@@ -43,7 +44,9 @@ const JobDetails = ({ setIsOverlay }) => {
                 {job.title}
               </h2>
               <X
-                onClick={() => setIsOverlay(false)}
+                onClick={() => {
+                  navigate(`/employee/dashboard`);
+                }}
                 className="h-[1.5rem] w-[1.5rem] cursor-pointer text-primary-10"
               />
             </div>
