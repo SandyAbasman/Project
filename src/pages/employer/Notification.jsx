@@ -4,10 +4,12 @@ import PageTitle from "../../components/PageTitle";
 import Upperlayout from "../../components/Upperlayout";
 import EmptyState from "../../components/EmptyState";
 import { useGetNotificationQuery } from "../../redux/employerSlice";
+import { formatDate } from "../../utils/date-formatter";
 
 const Notification = () => {
   const { data: notificationData } = useGetNotificationQuery();
 
+  console.log(notificationData);
   // const notificationData = {
   //   unread_count: 2,
   //   notifications: [
@@ -47,7 +49,7 @@ const Notification = () => {
   // };
 
   return notificationData?.unread_count > 0 ? (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[2rem]">
@@ -93,6 +95,7 @@ const notificationStyles = {
 const NotificationCard = ({ notification_data }) => {
   const colorClasses =
     notificationStyles[notification_data.key] || "bg-gray-500 text-black";
+
   return (
     <div
       className={`flex w-full flex-row items-start justify-start gap-[0.5rem] self-stretch rounded-[0.5rem] border md:h-[9.0625rem] md:gap-[1rem] ${colorClasses} px-[0.4rem] py-[1rem] md:pb-[1rem] md:pl-[1.5rem] md:pr-[1.5rem] md:pt-[1.5rem]`}
@@ -107,16 +110,22 @@ const NotificationCard = ({ notification_data }) => {
         <div className="flex h-auto w-full flex-col gap-[0.25rem]">
           <div className="flex h-auto w-full flex-row items-start justify-between">
             <p className="text-Semi-bold-Body-Medium text-primary-10 md:text-Semi-bold-Body-Large">
-              {notification_data?.title}
+              {notification_data?.key === "job_application"
+                ? "Job Application"
+                : notification_data?.key === "job_approved"
+                  ? "Job Approved"
+                  : notification_data?.key === "account_update"
+                    ? "Account Update"
+                    : " "}
             </p>
             <p className="text-nowrap text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-              {notification_data?.created_at}
+              {formatDate(notification_data.created_at)}
             </p>
           </div>
 
           <div>
             <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-              {notification_data?.description}
+              {notification_data?.title}
             </p>
           </div>
         </div>

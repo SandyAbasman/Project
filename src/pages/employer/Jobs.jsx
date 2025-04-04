@@ -8,7 +8,7 @@ import { useState, useEffect } from "react";
 import Loading from "../../components/Loading";
 import { Table } from "antd";
 import { NavLink } from "react-router";
-import EmptyState from "../../components/EmptyState";
+
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 
 export default function Jobs() {
@@ -142,15 +142,6 @@ export default function Jobs() {
         <div className="my-[5rem] flex w-full justify-center">
           <Loading />
         </div>
-      )}
-
-      {userJobs?.length === 0 && (
-        <EmptyState
-          img={"/images/emptyJob.svg"}
-          description={"Your Job List Is Empty"}
-          subDescription={`Looks like you have not created a job yet. 
-Click on the ‘Create New Job’ button below to create your first job.`}
-        />
       )}
     </div>
   );
