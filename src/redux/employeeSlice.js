@@ -88,7 +88,7 @@ export const employeeSlice = createApi({
     }),
     withdrawApplication: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/withdraw-application/${payload}/`,
+        url: `/jobs/withdraw-application/${payload.application_id}/`,
         method: "DELETE",
       }),
       invalidatesTags: ["withdraw-application"],

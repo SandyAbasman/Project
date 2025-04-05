@@ -42,7 +42,7 @@ const mockTickets = [
   },
 ];
 
-export const AdminSupport = () => {
+const AdminSupport = () => {
   const [tickets, setTickets] = useState(mockTickets);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
@@ -412,3 +412,5 @@ const TicketDetails = ({ ticket, setOpenTicketDetails, setTickets }) => {
     </div>
   );
 };
+
+export default AdminSupport;

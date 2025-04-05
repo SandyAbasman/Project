@@ -56,9 +56,9 @@ const JobCandidates = React.lazy(
 );
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
 const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
-const AdminDashboard = React.lazy(() => import("./pages/admin/adminDashboard"));
+const AdminDashboard = React.lazy(() => import("./pages/admin/AdminDashboard"));
 const AdminNotification = React.lazy(
-  () => import("./pages/admin/AdminNotification"),
+  () => import("./pages/admin/AdminNotification.jsx"),
 );
 const JobMangement = React.lazy(() => import("./pages/admin/JobMangement"));
 const Employees = React.lazy(() => import("./pages/admin/Employees"));
@@ -72,9 +72,8 @@ const SearchJobs = React.lazy(() => import("./pages/employee/SearchJobs"));
 const EmployeeProfile = React.lazy(
   () => import("./pages/employee/EmployeeProfile"),
 );
-const JobDetails = React.lazy(
-  () => import("./pages/employee/JobDetails"),
-);
+const JobDetails = React.lazy(() => import("./pages/employee/JobDetails"));
+const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -181,6 +180,7 @@ function App() {
             element={<ProjectManagement />}
           />
           <Route path="admin/support" element={<AdminSupport />} />
+          <Route path="admin/payment" element={<AdminPayment />} />
         </Route>
       </Route>,
     ),
