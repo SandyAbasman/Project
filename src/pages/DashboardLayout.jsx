@@ -169,7 +169,7 @@ export default function Index() {
 
   return (
     <div className="relative flex h-full w-full bg-[#FAFAFA]">
-      <div className="relative z-40 hidden h-auto w-[17.9375rem] md:block">
+      <div className="relative z-40 hidden h-auto w-[19.9375rem] md:block">
         <Sidebar
           Navcontent={
             currentroute === "employee"
@@ -182,7 +182,7 @@ export default function Index() {
       </div>
 
       <div className="relative mx-auto h-auto w-full bg-[#FAFAFA] pb-10 md:w-[90%]">
-        <div className="relative px-[1rem] md:px-[1.2rem] md:pt-[1.31rem]">
+        <div className="relative px-[1rem] md:px-[3rem] md:pt-[1.31rem]">
           <Outlet />
         </div>
       </div>

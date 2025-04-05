@@ -1,19 +1,30 @@
 /* eslint-disable react/prop-types */
-import { Clock, CircleCheck, CheckCircle, X} from 'lucide-react';
+import { Clock, CircleCheck, CheckCircle, X } from "lucide-react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { useManageEmployeeJobsMutation, useGetSavedJobsQuery, useLazySaveEmployeeJobsQuery } from "../../redux/employeeSlice";
+import {
+  useManageEmployeeJobsMutation,
+  useGetSavedJobsQuery,
+  useLazySaveEmployeeJobsQuery,
+  useWithdrawApplicationMutation,
+} from "../../redux/employeeSlice";
 import JobCard from "../../components/employee/saved-jobs-card";
 import Loading from "../../components/Loading";
+
+import { ToastContainer, toast } from "react-toastify";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [selectedTab, setSelectedTab] = useState(0);
-  const [getManageJobsData, { data: userJobs, isLoading }] = useManageEmployeeJobsMutation();
+  const [getManageJobsData, { data: userJobs, isLoading }] =
+    useManageEmployeeJobsMutation();
   const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
-  const [triggerSaveJob, { data: savedJobsState, isLoading: loadingSavedJobs }] = useLazySaveEmployeeJobsQuery();
+  const [
+    triggerSaveJob,
+    { data: savedJobsState, isLoading: loadingSavedJobs },
+  ] = useLazySaveEmployeeJobsQuery();
 
   useEffect(() => {
     if (selectedTab === 5) {
@@ -23,15 +34,16 @@ const ManageJobs = () => {
     }
   }, [selectedTab, getManageJobsData, refetchSavedJobs, triggerSaveJob]);
 
-  console.log(savedJobs)
+  console.log(savedJobs);
 
   const renderNoApplicationsMessage = (title) => (
-    <div className="w-full text-center py-10 text-lg text-neutral-50">
-      <p className="mb-4">You have no {title} {title === "saved" ? 'jobs' : 'job applications'}</p>
+    <div className="h-full w-full py-10 text-center text-lg text-neutral-50">
+      <p className="mb-4">
+        You have no {title} {title === "saved" ? "jobs" : "job applications"}
+      </p>
       <a
         href="/employee/dashboard"
-        className="bg-primary-40 text-white rounded-full px-6 py-2 text-lg hover:bg-primary-30 transition-colors"
-
+        className="rounded-full bg-primary-40 px-6 py-2 text-lg text-white transition-colors hover:bg-primary-30"
       >
         Browse Jobs
       </a>
@@ -43,15 +55,23 @@ const ManageJobs = () => {
       <EmployeeUpperLayout />
 
       <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-        <h2 className={`text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large`}>
+        <h2
+          className={`text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large`}
+        >
           Manage Your Applications
         </h2>
         <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          Track your progress, follow up on job opportunities, and stay organized - all in one place.
+          Track your progress, follow up on job opportunities, and stay
+          organized - all in one place.
         </p>
       </div>
 
-      <Tabs selectedIndex={selectedTab} onSelect={setSelectedTab} defaultIndex={0} className="w-full">
+      <Tabs
+        selectedIndex={selectedTab}
+        onSelect={setSelectedTab}
+        defaultIndex={0}
+        className="w-full"
+      >
         <TabList className="scrollbar-hide flex w-full overflow-x-auto text-nowrap pb-2">
           {[
             "All Applications",
@@ -64,15 +84,14 @@ const ManageJobs = () => {
             <Tab
               key={tab}
               selectedClassName="rounded-full bg-[#466804] text-white"
-              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 hover:cursor-pointer md:text-Medium-Body-Large ring-0 outline-none"
+              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 outline-none ring-0 hover:cursor-pointer md:text-Medium-Body-Large"
             >
               {tab}
             </Tab>
           ))}
         </TabList>
         {isLoading ? (
-          <div className="flex justify-center mt-12">
-
+          <div className="mt-12 flex justify-center">
             <Loading />
           </div>
         ) : (
@@ -80,113 +99,107 @@ const ManageJobs = () => {
             {/* All Applications */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
-                {userJobs?.length > 0 ? (
-                  userJobs.map((application) => (
-                    <ApplicationCard
-                      key={application.id}
-                      application={application}
-                      onClick={() => setSelectedApplication(application)}
-                    />
-                  ))
-                ) : (
-                  renderNoApplicationsMessage("")
-                )}
+                {userJobs?.length > 0
+                  ? userJobs.map((application) => (
+                      <ApplicationCard
+                        key={application.id}
+                        application={application}
+                        onClick={() => setSelectedApplication(application)}
+                      />
+                    ))
+                  : renderNoApplicationsMessage("")}
               </div>
             </TabPanel>
 
             {/* Pending */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
-                {userJobs?.filter((app) => app.status === "pending").length > 0 ? (
-                  userJobs
-                    .filter((app) => app.status === "pending")
-                    .map((application) => (
-                      <ApplicationCard
-                        key={application.id}
-                        application={application}
-                        onClick={() => setSelectedApplication(application)}
-                      />
-                    ))
-                ) : (
-                  renderNoApplicationsMessage("pending")
-                )}
+                {userJobs?.filter((app) => app.status === "pending").length > 0
+                  ? userJobs
+                      .filter((app) => app.status === "pending")
+                      .map((application) => (
+                        <ApplicationCard
+                          key={application.id}
+                          application={application}
+                          onClick={() => setSelectedApplication(application)}
+                        />
+                      ))
+                  : renderNoApplicationsMessage("pending")}
               </div>
             </TabPanel>
 
             {/* Shortlisted */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
-                {userJobs?.filter((app) => app.status === "shortlisted").length > 0 ? (
-                  userJobs
-                    .filter((app) => app.status === "shortlisted")
-                    .map((application) => (
-                      <ApplicationCard
-                        key={application.id}
-                        application={application}
-                        onClick={() => setSelectedApplication(application)}
-                      />
-                    ))
-                ) : (
-                  renderNoApplicationsMessage("shortlisted")
-                )}
+                {userJobs?.filter((app) => app.status === "shortlisted")
+                  .length > 0
+                  ? userJobs
+                      .filter((app) => app.status === "shortlisted")
+                      .map((application) => (
+                        <ApplicationCard
+                          key={application.id}
+                          application={application}
+                          onClick={() => setSelectedApplication(application)}
+                        />
+                      ))
+                  : renderNoApplicationsMessage("shortlisted")}
               </div>
             </TabPanel>
 
             {/* Hired */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
-                {userJobs?.filter((app) => app.status === "hired").length > 0 ? (
-                  userJobs
-                    .filter((app) => app.status === "hired")
-                    .map((application) => (
-                      <ApplicationCard
-                        key={application.id}
-                        application={application}
-                        onClick={() => setSelectedApplication(application)}
-                      />
-                    ))
-                ) : (
-                  renderNoApplicationsMessage("hired")
-                )}
+                {userJobs?.filter((app) => app.status === "hired").length > 0
+                  ? userJobs
+                      .filter((app) => app.status === "hired")
+                      .map((application) => (
+                        <ApplicationCard
+                          key={application.id}
+                          application={application}
+                          onClick={() => setSelectedApplication(application)}
+                        />
+                      ))
+                  : renderNoApplicationsMessage("hired")}
               </div>
             </TabPanel>
 
             {/* Rejected */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
-                {userJobs?.filter((app) => app.status === "rejected").length > 0 ? (
-                  userJobs
-                    .filter((app) => app.status === "rejected")
-                    .map((application) => (
-                      <ApplicationCard
-                        key={application.id}
-                        application={application}
-                        onClick={() => setSelectedApplication(application)}
-                      />
-                    ))
-                ) : (
-                  renderNoApplicationsMessage("rejected")
-                )}
+                {userJobs?.filter((app) => app.status === "rejected").length > 0
+                  ? userJobs
+                      .filter((app) => app.status === "rejected")
+                      .map((application) => (
+                        <ApplicationCard
+                          key={application.id}
+                          application={application}
+                          onClick={() => setSelectedApplication(application)}
+                        />
+                      ))
+                  : renderNoApplicationsMessage("rejected")}
               </div>
             </TabPanel>
-            <TabPanel className="grid gap-6 mt-4">
+            <TabPanel className="mt-4 grid gap-6">
               {savedJobs?.length > 0 ? (
-                savedJobs.map((job) => <JobCard
-                  savedJobsState={savedJobsState}
-                  triggerSaveJob={triggerSaveJob}
-                  key={job?.id}
-                  job={job}
-                  loadingSavedJobs={loadingSavedJobs}
-                  refetchSavedJobs={refetchSavedJobs}
-                />)
-              ) : loadingSavedJobs ? (<Loading />) : (
+                savedJobs.map((job) => (
+                  <JobCard
+                    savedJobsState={savedJobsState}
+                    triggerSaveJob={triggerSaveJob}
+                    key={job?.id}
+                    job={job}
+                    loadingSavedJobs={loadingSavedJobs}
+                    refetchSavedJobs={refetchSavedJobs}
+                  />
+                ))
+              ) : loadingSavedJobs ? (
+                <Loading />
+              ) : (
                 renderNoApplicationsMessage("saved")
               )}
             </TabPanel>
           </>
         )}
       </Tabs>
-
 
       {selectedApplication && (
         <ApplicationDetailsOverlay
@@ -211,23 +224,29 @@ const ApplicationCard = ({ application, onClick }) => {
           </p>
           <div className="mt-2 space-y-1 text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
             <p>Location: {application.job.location}</p>
-            <p>Salary: {application.job.salary_range_min} - {application.job.salary_range_max}</p>
-            <p>Applied: {new Date(application.created_at).toLocaleDateString()}</p>
+            <p>
+              Salary: {application.job.salary_range_min} -{" "}
+              {application.job.salary_range_max}
+            </p>
+            <p>
+              Applied: {new Date(application.created_at).toLocaleDateString()}
+            </p>
           </div>
         </div>
 
         <div className="mt-4 md:mt-0">
           <span
-            className={`rounded-full px-2 py-1 text-Medium-Body-Small md:px-4 md:py-2 md:text-Medium-Body-Medium ${application.status === "shortlisted"
-              ? "bg-[#B0CCCC] text-[#131F1F]"
-              : application.status === "pending"
-                ? "text-[#5B1C00)] bg-[#FFEBDB]"
-                : application.status === "rejected"
-                  ? "bg-[#FFEAE4] text-[#990009]"
-                  : application.status === "hired"
-                    ? "bg-[#C6ECCF] text-[#00230C]"
-                    : " "
-              }`}
+            className={`rounded-full px-2 py-1 text-Medium-Body-Small md:px-4 md:py-2 md:text-Medium-Body-Medium ${
+              application.status === "shortlisted"
+                ? "bg-[#B0CCCC] text-[#131F1F]"
+                : application.status === "pending"
+                  ? "text-[#5B1C00)] bg-[#FFEBDB]"
+                  : application.status === "rejected"
+                    ? "bg-[#FFEAE4] text-[#990009]"
+                    : application.status === "hired"
+                      ? "bg-[#C6ECCF] text-[#00230C]"
+                      : " "
+            }`}
           >
             {application.status}
           </span>
@@ -245,7 +264,28 @@ const ApplicationCard = ({ application, onClick }) => {
 };
 
 const ApplicationDetailsOverlay = ({ application, onClose }) => {
-  console.log(application)
+  console.log(application);
+
+  const [withdrawApplication, { isLoading }] = useWithdrawApplicationMutation();
+  const notify = () => toast("Application withdrawn successfully");
+
+  const handleWithdraw = async () => {
+    try {
+      // Replace '123' with actual application_id from your component's data
+      const response = await withdrawApplication({
+        application_id: application.id,
+      }).unwrap();
+      // Optional: Add success handling (e.g., notification, redirect)
+      console.log(response);
+
+      notify();
+      // onClose();
+    } catch (error) {
+      // Optional: Add error handling (e.g., show error message)
+      console.error("Failed to withdraw application:", error);
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
       <div className="flex w-full max-w-2xl flex-col rounded-[1rem] bg-primary-20 p-6 text-white md:p-8">
@@ -267,13 +307,17 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
           </div>
 
           <div>
-            <h3 className="text-Medium-Title-Large text-neutral-70">Timeline</h3>
+            <h3 className="text-Medium-Title-Large text-neutral-70">
+              Timeline
+            </h3>
             <div className="space-y-3 pt-2">
               {application.logs.map((item, index) => {
-                const formattedDate = new Date(item.created_at).toLocaleDateString('en-GB', {
-                  day: '2-digit',
-                  month: '2-digit',
-                  year: 'numeric'
+                const formattedDate = new Date(
+                  item.created_at,
+                ).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "2-digit",
+                  year: "numeric",
                 });
 
                 let StatusIndicator;
@@ -290,7 +334,7 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
                 return (
                   <div key={item.id} className="flex items-center gap-2">
                     <div className="flex flex-col items-center pt-1">
-                    <StatusIndicator className="text-neutral-70 w-5 h-5" />
+                      <StatusIndicator className="h-5 w-5 text-neutral-70" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
@@ -298,7 +342,7 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
                         <span className="text-neutral-70">{formattedDate}</span>
                       </div>
                       {index < application.logs.length - 1 && (
-                        <div className="h-4 border-l border-neutral-30 ml-2 mt-1"></div>
+                        <div className="ml-2 mt-1 h-4 border-l border-neutral-30"></div>
                       )}
                     </div>
                   </div>
@@ -306,9 +350,9 @@ const ApplicationDetailsOverlay = ({ application, onClose }) => {
               })}
             </div>
           </div>
-
-          <Button onClick={onClose} className="w-full">
-            Withdraw Application
+          <ToastContainer />
+          <Button onClick={handleWithdraw} className="w-full">
+            {isLoading ? "Withdrawing..." : "Withdraw Application"}
           </Button>
         </div>
       </div>

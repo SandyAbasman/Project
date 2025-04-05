@@ -15,6 +15,7 @@ export const employeeSlice = createApi({
     "saved-jobs",
     "jobs-id",
     "submit-application",
+    "withdraw-application",
   ],
 
   endpoints: (builder) => ({
@@ -85,6 +86,13 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["submit-application"],
     }),
+    withdrawApplication: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/withdraw-application/${payload}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["withdraw-application"],
+    }),
   }),
 });
 
@@ -97,4 +105,5 @@ export const {
   useGetEmployeeNotificationsQuery,
   useGetEmployeeJobByIdQuery,
   useSubmitEmployeeJobApplicationMutation,
+  useWithdrawApplicationMutation,
 } = employeeSlice;
