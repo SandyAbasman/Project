@@ -353,7 +353,7 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
           </h4>
         </div>
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-          Deleting your profile will permanently remove all associated data.
+          Your account will be permanently deleted after 7 days
         </p>
         <div className="flex w-full justify-start">
           <button
@@ -381,7 +381,7 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
         className: "bg-green-100 text-green-800",
       });
       if (response) {
-        navigate("/employer/profile");
+        navigate("/login");
       }
       setIsProfileOverlay(false);
     } catch (err) {
