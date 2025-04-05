@@ -18,7 +18,7 @@ const validationSchema = Yup.object().shape({
 
 const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
   const [isSuccess, setIsSuccess] = useState(false);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const [submitApplication] = useSubmitEmployeeJobApplicationMutation();
 
@@ -36,8 +36,8 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
       console.log(response);
       setIsSuccess(true);
       setTimeout(() => {
-        navigate(`/employee/dashboard`)
-      }, 5000)
+        navigate(`/employee/dashboard`);
+      }, 3000);
     } catch (error) {
       console.error("Submission error:", error);
     }
@@ -48,7 +48,7 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
         <div className="w-full">
           {/* Header */}
           <div className="flex items-center justify-between border-b pb-4">
-            <h2 className="text-text-Semi-bold-Label-small md:text-Semi-bold-Label-Medium">
+            <h2 className="text-Semi-bold-Headline-Medium md:text-Semi-bold-Headline-Large">
               {jobData.title} at {jobData?.user?.company_name}
             </h2>
             <X
