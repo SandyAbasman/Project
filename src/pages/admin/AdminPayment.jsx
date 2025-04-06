@@ -1,5 +1,215 @@
-function AdminPayment() {
-  return <div>AdminPayment</div>;
-}
+import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import Search from "../../components/Search";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Info,
+  Wallet,
+} from "lucide-react";
+
+const AdminPayment = () => {
+  const payments = [
+    {
+      id: "1",
+      company: "Build Pro Ltd",
+      role: "Carpenter",
+      employee: "Kaye Henry",
+      jobTitle: "Residential Housing Development",
+      status: "Ongoing",
+      payment: "N300,000",
+      date: "3/12/2024",
+      employerStatus: "Approved",
+    },
+    {
+      id: "2",
+      company: "Urban Construct",
+      role: "Electrician",
+      employee: "John Doe",
+      jobTitle: "Commercial Complex Wiring",
+      status: "Completed",
+      payment: "N450,000",
+      date: "4/12/2024",
+      employerStatus: "Pending",
+    },
+    {
+      id: "3",
+      company: "Skyline Builders",
+      role: "Plumber",
+      employee: "Jane Smith",
+      jobTitle: "High-rise Plumbing Installation",
+      status: "Paid",
+      payment: "N200,000",
+      date: "5/12/2024",
+      employerStatus: "Approved",
+    },
+  ];
+
+  return (
+    <div className="md:mx-auto md:w-[95%]">
+      {/* Header Section */}
+      <div className="flex w-full flex-col gap-4 bg-white p-4 md:flex-row md:items-center md:justify-between">
+        <div className="w-full md:w-2/3">
+          <Search />
+        </div>
+        <div className="flex items-center justify-between gap-4 md:justify-end">
+          <p className="hidden text-Medium-Body-Large text-primary-10 md:block">
+            Blog
+          </p>
+          <div className="relative">
+            <img
+              src="/images/bell.svg"
+              alt="Notifications"
+              className="h-6 w-6"
+            />
+            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
+              0
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <section className="mt-4 w-full rounded-2xl bg-inherit md:p-4">
+        <div className="mb-6">
+          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+            Manage Payments
+          </h1>
+          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+            Manage payment request from employers and resolve payment disputes
+          </p>
+        </div>
+
+        <div>
+          <Tabs defaultIndex={0}>
+            <TabList className="mb-8 flex flex-col gap-4 md:flex-row">
+              <Tab
+                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 md:px-6 md:py-3"
+                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
+              >
+                Payment Requests
+              </Tab>
+              <Tab
+                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white md:px-6 md:py-3"
+                selectedClassName="!bg-primary-40 !text-white"
+              >
+                Disputed Payments
+              </Tab>
+            </TabList>
+
+            <TabPanel>
+              <div className="flex w-full flex-col gap-4 md:gap-[2rem]">
+                {payments.map((payment) => (
+                  <div
+                    key={payment.id}
+                    className="flex flex-col-reverse gap-4 rounded-[1rem] border border-[#507F80] bg-secondary-90 p-[1rem] md:flex-row md:items-center"
+                  >
+                    {/* Payment Details Card */}
+                    <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/2 md:p-6">
+                      <div className="flex items-start justify-between">
+                        <div className="flex flex-col gap-1">
+                          <p className="text-Medium-Body-Large">
+                            {payment.company}
+                          </p>
+                          <p className="text-Regular-Body-Small text-neutral-40">
+                            Submitted: {payment.date}{" "}
+                            <span>• {payment.role}</span>
+                          </p>
+                        </div>
+                        <div
+                          className={`rounded-full p-2 ${payment.status === "Ongoing" ? "bg-accent-95" : payment.status === "Completed" ? "bg-success-90" : "bg-secondary-40"} flex items-center justify-center`}
+                        >
+                          {payment.status === "Ongoing" ? (
+                            <Info className="h-5 w-5 text-[#343330]" />
+                          ) : (
+                            <Check className="h-5 w-5 text-[#343330]" />
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-2">
+                        <p className="text-Regular-Body-Large">
+                          <span className="text-neutral-10">Job Title:</span>{" "}
+                          {payment.jobTitle}
+                        </p>
+                        <p className="text-Regular-Body-Large">
+                          <span className="text-neutral-10">Employee:</span>{" "}
+                          {payment.employee}
+                        </p>
+                        <p className="text-Regular-Body-Large">
+                          <span className="text-neutral-10">Job Status:</span>{" "}
+                          <span
+                            className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "Completed" ? "text-accent-60" : "text-success-40"}`}
+                          >
+                            {payment.status}
+                          </span>
+                        </p>
+                        <p className="text-Regular-Body-Large">
+                          <span className="text-neutral-10">
+                            Employer Status:
+                          </span>{" "}
+                          {payment.employerStatus}
+                        </p>
+                      </div>
+
+                      <div className="mt-2 flex flex-row items-center justify-between gap-4 md:mt-4">
+                        <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Label-Small">
+                          Amount Due: {payment.payment}
+                        </h3>
+                        <button
+                          className={`text-nowrap rounded-full px-2 py-2 text-Regular-Body-Small text-primary-100 md:px-4 md:text-Medium-Body-Small ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
+                        >
+                          {payment.status === "Ongoing"
+                            ? "Request Payment"
+                            : payment.status === "Paid"
+                              ? "Payment Approved"
+                              : "Review Payment"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Account Overview Card */}
+                    <div className="flex w-full flex-col gap-4 rounded-xl bg-secondary-40 p-4 md:w-1/2 md:p-6">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-95 text-secondary-50">
+                          <Wallet className="h-5 w-5" />
+                        </span>
+                        <h2 className="text-Medium-Title-Small text-white md:text-Medium-Title-Large">
+                          Account Overview
+                        </h2>
+                      </div>
+                      <div className="flex w-full flex-col gap-4">
+                        <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
+                          <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
+                            <ArrowDownRight className="h-4 w-4" />
+                            <span>Escrow Account</span>
+                          </p>
+                          <h3 className="text-center text-Medium-Title-Medium">
+                            N3,000,000
+                          </h3>
+                        </div>
+                        <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
+                          <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
+                            <ArrowUpRight className="h-4 w-4" />
+                            <span>Pending</span>
+                          </p>
+                          <h3 className="text-center text-Medium-Title-Medium">
+                            N3,000,000
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </TabPanel>
+
+            <TabPanel>{/* <WithdrawalSettings /> */}</TabPanel>
+          </Tabs>
+        </div>
+      </section>
+    </div>
+  );
+};
 
 export default AdminPayment;
