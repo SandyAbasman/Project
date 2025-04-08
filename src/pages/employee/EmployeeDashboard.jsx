@@ -126,7 +126,7 @@ export default function EmployeeDashboard() {
                 <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
                   Upcoming Interviews
                 </h2>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   {transformedInterviews.map((interview, index) => (
                     <InterviewCard key={index} {...interview} />
                   ))}

@@ -1,11 +1,15 @@
 import { Outlet, useNavigate } from "react-router";
 import Sidebar from "../components/Sidebar";
 import { useLocation } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import Profile from "../components/Profile";
 
 export default function Index() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   let location = useLocation();
   let currentroute = location.pathname.split("/")[1];
+
 
   const navigate = useNavigate();
 
@@ -166,26 +170,50 @@ export default function Index() {
       icon: "/images/support.svg",
     },
   ];
+  const navItems =
+    currentroute === "employee"
+      ? employeeNav
+      : currentroute === "employer"
+        ? employerNav
+        : adminNav;
 
   return (
-    <div className="relative flex h-full w-full bg-[#FAFAFA]">
-      <div className="relative z-40 hidden h-auto w-[19.9375rem] md:block">
-        <Sidebar
-          Navcontent={
-            currentroute === "employee"
-              ? employeeNav
-              : currentroute === "employer"
-                ? employerNav
-                : adminNav
-          }
-        />
+    <div className="h-screen w-full flex overflow-hidden bg-[#FAFAFA]">
+    
+    {sidebarOpen && (
+      <div
+        className="fixed inset-0 z-30 bg-black bg-opacity-40 md:hidden"
+        onClick={() => setSidebarOpen(false)}
+      ></div>
+    )}
+
+    
+    <div
+      className={`fixed z-40 h-full w-64 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        sidebarOpen ? "translate-x-0" : "-translate-x-full"
+      } md:block`}
+    >
+      <Sidebar Navcontent={navItems} />
+    </div>
+
+    
+    <div className="flex flex-col flex-1 h-full overflow-hidden">
+      
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between bg-primary-10 px-4 py-3 shadow-md">
+        <Profile />
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="p-2 rounded-md hover:bg-gray-100 hover:text-primary-10 transition text-primary-100"
+        >
+          {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
-      <div className="relative mx-auto h-auto w-full bg-[#FAFAFA] pb-10 md:w-[90%]">
-        <div className="relative px-[1rem] md:px-[3rem] md:pt-[1.31rem]">
-          <Outlet />
-        </div>
+      
+      <div className="flex-1 overflow-y-auto bg-[#FAFAFA] pt-[6rem] md:pt-[1.31rem] px-4">
+        <Outlet />
       </div>
     </div>
+  </div>
   );
 }
