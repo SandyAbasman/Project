@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const authSlice = createApi({
   reducerPath: "authApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  // tagTypes: ["User"],
+  tagTypes: ["User", "Jobs"],
 
   endpoints: (builder) => ({
     createUser: builder.mutation({
@@ -89,9 +89,16 @@ export const authSlice = createApi({
       }),
       // invalidatesTags: ["User"],
     }),
-  }),
 
-  
+    getLandingPageJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/get-jobs-open/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+  }),
 });
 
 export const {
@@ -104,4 +111,5 @@ export const {
   useResetPasswordMutation,
   useChangePasswordMutation,
   useResendOtpMutation,
+  useGetLandingPageJobsMutation,
 } = authSlice;

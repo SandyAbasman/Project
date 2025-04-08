@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Button from "../../components/Button";
-import Search from "../../components/Search";
+// import Search from "../../components/Search";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
 // Mock data`
@@ -25,8 +25,6 @@ const mockEmployees = [
   },
   // Add more mock data as needed
 ];
-  
-
 
 function Employees() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -49,7 +47,7 @@ function Employees() {
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
       {/* Search Header */}
-      <div className="hidden w-full flex-col items-start justify-between bg-white p-4 md:flex md:flex-row md:items-center">
+      {/* <div className="hidden w-full flex-col items-start justify-between bg-white p-4 md:flex md:flex-row md:items-center">
         <div className="w-full lg:w-2/3">
           <Search
             value={searchQuery}
@@ -69,7 +67,7 @@ function Employees() {
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">

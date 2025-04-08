@@ -1,5 +1,5 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import Search from "../../components/Search";
+// import Search from "../../components/Search";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -48,7 +48,7 @@ const AdminPayment = () => {
   return (
     <div className="md:mx-auto md:w-[95%]">
       {/* Header Section */}
-      <div className="flex w-full flex-col gap-4 bg-white p-4 md:flex-row md:items-center md:justify-between">
+      {/* <div className="flex w-full flex-col gap-4 bg-white p-4 md:flex-row md:items-center md:justify-between">
         <div className="w-full md:w-2/3">
           <Search />
         </div>
@@ -67,7 +67,7 @@ const AdminPayment = () => {
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Content */}
       <section className="mt-4 w-full rounded-2xl bg-inherit md:p-4">
@@ -153,7 +153,7 @@ const AdminPayment = () => {
                       </div>
 
                       <div className="mt-2 flex flex-row items-center justify-between gap-4 md:mt-4">
-                        <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Label-Small">
+                        <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Body-Medium">
                           Amount Due: {payment.payment}
                         </h3>
                         <button

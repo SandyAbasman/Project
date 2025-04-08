@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Button from "../../components/Button";
-import PageTitle from "../../components/PageTitle";
+// import Button from "../../components/Button";
+// import PageTitle from "../../components/PageTitle";
 
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 
@@ -45,12 +45,12 @@ function Employers() {
     <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
       {/* Search Header */}
 
-      <PageTitle
+      {/* <PageTitle
         subTitle="Manage all the employers on Uwa here"
         tittle="User Management"
       >
         <Button className="flex">Export Data</Button>
-      </PageTitle>
+      </PageTitle> */}
 
       {/* Filter Section */}
       <div className="w-full p-4">
