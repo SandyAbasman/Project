@@ -349,18 +349,20 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
-            Delete Profile
+            Deactivate Account
           </h4>
         </div>
-        <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-          Your account will be permanently deleted after 7 days
+        <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+          Deactivating your profile will permanently remove your account and all
+          associated data after 30 days. <br /> Are you sure you want to
+          continue?
         </p>
         <div className="flex w-full justify-start">
           <button
             onClick={() => setIsProfileOverlay(true)}
             className="rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-auto"
           >
-            Delete Profile
+            Deactivate Account
           </button>
         </div>
       </div>
@@ -399,10 +401,10 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <div className="flex flex-col gap-[0.5rem]">
             <h3 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
-              Delete Profile
+              Deactivate Account
             </h3>
             <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-              Are you sure you want to delete your profile?
+              Are you sure you want to deactivate your Account?
             </p>
           </div>
         </div>
@@ -417,7 +419,7 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
             onClick={handleDelete}
             className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
           >
-            Delete Profile
+            Deactivate Account
           </button>
         </div>
       </div>
@@ -481,6 +483,7 @@ const DeleteAccountOverLay = ({ setIsOverlay }) => {
     </div>
   );
 };
+
 const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
     get_application_updates: false,

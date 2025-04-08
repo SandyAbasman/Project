@@ -70,9 +70,43 @@ function DiscoverNewJobs() {
 }
 
 const Jobcard = ({ job }) => {
+  /**
+   * Utility function to format a date string into a relative time string (e.g., "2 days ago").
+   * @param {string} dateString - An ISO 8601 date string.
+   * @returns {string} A relative time string.
+   */
+  const timeAgo = (dateString) => {
+    // ... (timeAgo function remains the same)
+    if (!dateString) return "Date unavailable";
+    try {
+      const date = new Date(dateString);
+      if (isNaN(date.getTime())) return "Invalid date";
+      const now = new Date();
+      const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+      if (diffInSeconds < 0) return "In the future";
+      if (diffInSeconds < 5) return "Just now";
+      const intervals = [
+        { label: "year", seconds: 31536000 },
+        { label: "month", seconds: 2592000 },
+        { label: "week", seconds: 604800 },
+        { label: "day", seconds: 86400 },
+        { label: "hour", seconds: 3600 },
+        { label: "minute", seconds: 60 },
+      ];
+      for (const interval of intervals) {
+        const count = Math.floor(diffInSeconds / interval.seconds);
+        if (count >= 1)
+          return `${count} ${interval.label}${count !== 1 ? "s" : ""} ago`;
+      }
+      return `${diffInSeconds} second${diffInSeconds !== 1 ? "s" : ""} ago`;
+    } catch (error) {
+      console.error("Error parsing date in timeAgo:", error);
+      return "Date error";
+    }
+  };
   return (
     <div className="item-center my-[0.5rem] flex h-[12rem] w-[90%] cursor-pointer flex-row justify-between gap-[1rem] rounded-[1rem] border-[0.5px] bg-white px-[1.8rem] py-[3rem]">
-      <div className="flex h-auto w-[80%] flex-col items-start justify-start gap-[0.5rem]">
+      <div className="flex h-auto w-[80%] flex-col items-start justify-start gap-[1rem]">
         <h2 className="text-nowrap text-Semi-bold-Title-Medium text-primary-10">
           {job.title.toUpperCase()}
         </h2>
@@ -86,6 +120,9 @@ const Jobcard = ({ job }) => {
             : job.type === "full_time"
               ? "Full time"
               : "Contract"}
+        </p>
+        <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
+          {timeAgo(job?.created_at)}
         </p>
       </div>
 
