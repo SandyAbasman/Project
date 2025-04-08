@@ -16,6 +16,7 @@ export const employeeSlice = createApi({
     "jobs-id",
     "submit-application",
     "withdraw-application",
+    "Search",
   ],
 
   endpoints: (builder) => ({
@@ -26,6 +27,7 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["user"],
     }),
+
     getEmployeeUserJobs: builder.mutation({
       query: (payload) => ({
         url: `/jobs/get-jobs-all/${payload}/`,
@@ -34,6 +36,7 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["jobs"],
     }),
+
     getEmployeeNotifications: builder.query({
       query: (payload) => ({
         url: `/profile/get-notifications/`,
@@ -86,12 +89,22 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["submit-application"],
     }),
+
     withdrawApplication: builder.mutation({
       query: (payload) => ({
         url: `/jobs/withdraw-application/${payload.application_id}/`,
         method: "DELETE",
       }),
       invalidatesTags: ["withdraw-application"],
+    }),
+
+    getSearchJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/get-jobs-all/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Search"],
     }),
   }),
 });
@@ -106,4 +119,5 @@ export const {
   useGetEmployeeJobByIdQuery,
   useSubmitEmployeeJobApplicationMutation,
   useWithdrawApplicationMutation,
+  useGetSearchJobsMutation,
 } = employeeSlice;

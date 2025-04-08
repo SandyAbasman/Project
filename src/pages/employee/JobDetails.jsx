@@ -1,184 +1,174 @@
 /* eslint-disable react/prop-types */
-import { useParams, useNavigate } from "react-router";
+import { useState } from "react"; // Added useEffect for potential future use
+import { useParams, useNavigate } from "react-router"; // Use react-router-dom
 import { Bookmark, Send, X } from "lucide-react";
-import suitCase2icon from "../../assets/Suitcase2icon.svg";
-import mapPinicon from "../../assets/MapPinicon.svg";
-import Button from "../../components/Button";
-import { useState } from "react";
-import ApplyForJob from "./ApplyForJob";
+
+// Import Assets & Components
+import suitCase2icon from "../../assets/Suitcase2icon.svg"; // Assuming path is correct
+import mapPinicon from "../../assets/MapPinicon.svg"; // Assuming path is correct
+// Assuming custom image paths are relative to public or handled by build process
+const calendarIcon = "/images/calender.svg";
+const checkIcon = "/images/checkbox.svg";
+import Button from "../../components/Button"; // Assuming path is correct
+import Loading from "../../components/Loading"; // Assuming path is correct
+import ApplyForJob from "./ApplyForJob"; // Assuming path is correct
+
+// Import RTK Query Hooks & Utils
 import {
   useGetEmployeeJobByIdQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
-import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
 const JobDetails = ({ setIsOverlay }) => {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const { data: job, isLoading, error } = useGetEmployeeJobByIdQuery(id);
-  const [isApplyForJob, setIsApplyForJob] = useState(false);
-  const [triggerSaveJob, { data, isLoading: isSaving }] =
+  const [triggerSaveJob, { data: savedData, isLoading: isSaving }] =
     useLazySaveEmployeeJobsQuery();
-  const isSaved = data?.saved || job?.saved || false;
 
-  // const [submitApplication, { isLoading }] useSubmitEmployeeJobApplicationMutation()
+  const [isApplyForJob, setIsApplyForJob] = useState(false);
+  const isSaved = savedData?.saved ?? job?.saved ?? false;
 
-  const handleSaveJob = async (id) => {
+  const handleSaveJob = async (jobId) => {
+    if (!jobId || isSaving) return;
     try {
-      const result = await triggerSaveJob(id).unwrap();
-      console.log(result.saved);
-      console.log("Job saved:", result.saved);
+      await triggerSaveJob(jobId).unwrap();
     } catch (err) {
-      console.error("Failed to save job:", err);
+      console.error("Failed to save/unsave job:", err);
     }
   };
 
-  if (isLoading)
+  const handleClose = () => {
+    navigate(`/employee/dashboard`);
+    setIsOverlay?.(false);
+  };
+
+  if (isLoading) {
     return (
-      <div className="flex justify-center p-8">
+      <div className="flex min-h-[50vh] w-full items-center justify-center p-8">
         <Loading />
       </div>
     );
-  if (error)
+  }
+
+  if (error) {
     return (
-      <p className="text-center text-red-500">Error loading job details.</p>
+      <div className="flex min-h-[50vh] w-full items-center justify-center p-8">
+        <p className="text-center text-red-500">
+          Error loading job details. Please try again later.
+        </p>
+      </div>
     );
+  }
+
+  if (!job) {
+    return (
+      <div className="flex min-h-[50vh] w-full items-center justify-center p-8">
+        <p className="text-center text-neutral-500">Job details not found.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="h-auto w-full md:p-[2rem]">
+    <div className="h-auto w-full p-4 sm:p-6 lg:p-8">
       {!isApplyForJob ? (
-        <div className="flex h-full w-full flex-col gap-[1.62rem] rounded-[1rem] border border-neutral-80 bg-white p-[1rem] md:p-[2rem]">
+        <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl sm:p-6 lg:p-8">
           {/* Header Section */}
-          <div className="flex w-full flex-col gap-[1rem] border-b border-b-primary-70 pb-[2rem]">
-            <div className="flex w-full items-center justify-between">
-              <h2 className="text-Medium-Title-Small text-primary-10 md:text-Medium-Headline-Medium">
-                {job.title}
-              </h2>
-              <X
-                onClick={() => {
-                  navigate(`/employee/dashboard`);
-                }}
-                className="h-[1.5rem] w-[1.5rem] cursor-pointer text-primary-10"
-              />
+          <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
+            <div className="flex w-full items-start justify-between gap-4">
+              <h1 className="text-xl font-semibold text-primary-10 sm:text-2xl lg:text-3xl">
+                {job.title || "Job Title Unavailable"}
+              </h1>
+              <button
+                onClick={handleClose}
+                className="rounded-full p-1 text-neutral-500 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2"
+                aria-label="Close job details"
+              >
+                <X className="h-6 w-6 sm:h-7 sm:w-7" />
+              </button>
             </div>
 
-            {/* Meta Information */}
-            <div className="flex w-full flex-wrap items-center gap-[1rem] md:gap-[2rem]">
-              <div className="flex items-center gap-[0.1rem]">
-                <img
-                  src={suitCase2icon}
-                  alt="company"
-                  className="h-[1rem] w-[1rem]"
-                />
-                <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-                  {job.user?.company_name || "Unknown Company"}
-                </p>
-              </div>
-              <div className="flex items-center gap-[0.1rem]">
-                <img
-                  src={mapPinicon}
-                  alt="location"
-                  className="h-[1rem] w-[1rem]"
-                />
-                <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-                  {job.location}
-                </p>
-              </div>
-              <div className="flex items-center gap-[0.5rem]">
-                <img
-                  src="/images/calender.svg"
-                  alt="date"
-                  className="h-[1rem] w-[1rem]"
-                />
-                <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-                  {formatDate(job.created_at)}
-                </p>
-              </div>
+            <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+              <MetaItem
+                icon={suitCase2icon}
+                text={job.user?.company_name || "Unknown Company"}
+                alt="Company"
+              />
+              <MetaItem
+                icon={mapPinicon}
+                text={job.location || "Location not specified"}
+                alt="Location"
+              />
+              <MetaItem
+                icon={calendarIcon}
+                text={
+                  job.created_at
+                    ? formatDate(job.created_at)
+                    : "Date unavailable"
+                }
+                alt="Date posted"
+              />
             </div>
           </div>
 
           {/* Job Details Sections */}
-          <div className="flex w-full flex-col gap-[1.62rem]">
-            <JobSection title="Job Description">
-              <p className="text-Regular-Body-Large text-neutral-40">
-                {job.description}
-              </p>
-            </JobSection>
+          <div className="flex w-full flex-col gap-4 sm:gap-6">
+            <JobSection title="Job Description" content={job.description} />
+            <JobSection
+              title="Responsibilities"
+              content={job.responsibilities}
+            />
+            <JobSection title="Requirements" content={job.requirements} />
 
-            <JobSection title="Responsibilities">
-              <p className="text-Regular-Body-Large text-neutral-40">
-                {job.responsibilities}
-              </p>
-            </JobSection>
+            {job.qualifications && (
+              <ListSection
+                title="Qualifications"
+                items={job.qualifications.split(",")}
+              />
+            )}
 
-            <JobSection title="Requirements">
-              <p className="text-Regular-Body-Large text-neutral-40">
-                {job.requirements}
-              </p>
-            </JobSection>
+            {job.skills && (
+              <ListSection
+                title="Skills Required"
+                items={job.skills.split(",")}
+              />
+            )}
 
-            <JobSection title="Qualifications">
-              <ul className="flex w-full flex-col gap-[0.5rem]">
-                {(job.qualifications?.split(",") || []).map((item, index) => (
-                  <li key={index} className="flex items-start gap-[0.5rem]">
-                    <img
-                      src="/images/checkbox.svg"
-                      alt="check"
-                      className="mt-[0.25rem] h-[1rem] w-[1rem]"
-                    />
-                    <span className="text-Regular-Body-Large text-neutral-40">
-                      {item.trim()}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </JobSection>
-
-            <JobSection title="Skills Required">
-              <ul className="flex w-full flex-col gap-[0.5rem]">
-                {(job.skills?.split(",") || []).map((skill, index) => (
-                  <li key={index} className="flex items-start gap-[0.5rem]">
-                    <img
-                      src="/images/checkbox.svg"
-                      alt="check"
-                      className="mt-[0.25rem] h-[1rem] w-[1rem]"
-                    />
-                    <span className="text-Regular-Body-Large text-neutral-40">
-                      {skill.trim()}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </JobSection>
-
-            <JobSection title="Compensation">
-              <p className="text-Regular-Body-Large text-neutral-40">
-                {`₦${job.salary_range_min.toLocaleString()} - ₦${job.salary_range_max.toLocaleString()} monthly`}
-              </p>
-            </JobSection>
+            {(job.salary_range_min > 0 || job.salary_range_max > 0) && (
+              <JobSection title="Compensation">
+                <p className="text-wrap text-sm font-medium text-neutral-700 sm:text-base">
+                  {`₦${(job.salary_range_min || 0).toLocaleString()} - ₦${(
+                    job.salary_range_max || 0
+                  ).toLocaleString()} monthly`}
+                </p>
+              </JobSection>
+            )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex w-full flex-col gap-[1rem] md:flex-row md:justify-between">
+          <div className="flex w-full flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
             <Button
               onClick={() => setIsApplyForJob(true)}
-              className="flex w-full items-center justify-center border border-primary-40 bg-white text-primary-40 md:w-auto"
+              className="flex w-full items-center justify-center gap-2 border border-primary-40 bg-white px-4 py-2.5 text-sm text-primary-40 hover:bg-primary-50 sm:w-auto sm:text-base"
             >
-              <Send className="h-[1.25rem] w-[1.25rem]" />
-              <span className="ml-[0.5rem]">Apply for this Job</span>
+              <Send className="h-5 w-5" />
+              Apply for this Job
             </Button>
             <Button
               onClick={() => handleSaveJob(job?.id)}
-              className="flex w-full items-center justify-center md:w-auto"
+              disabled={isSaving}
+              className={`flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm text-white sm:w-auto sm:text-base ${
+                isSaving
+                  ? "bg-primary-200 cursor-not-allowed"
+                  : "hover:bg-primary-500 bg-primary-40"
+              }`}
             >
               <Bookmark
-                disabled={isSaving}
-                className={`h-[1.25rem] w-[1.25rem] ${isSaved ? "text-yellow-400" : "text-white"}`}
+                className={`h-5 w-5 ${isSaved ? "fill-current" : ""}`}
               />
-              <span className="ml-[0.5rem]">
-                {isSaved ? "Unsave Job" : "Save for later"}
-              </span>
+              {isSaving ? "Saving..." : isSaved ? "Saved" : "Save for later"}
             </Button>
           </div>
         </div>
@@ -193,11 +183,49 @@ const JobDetails = ({ setIsOverlay }) => {
   );
 };
 
-const JobSection = ({ title, children }) => (
-  <div className="flex w-full flex-col items-start justify-start gap-[1rem] rounded-[0.5rem] border border-primary-30 bg-white p-[1.5rem]">
-    <h2 className="text-Medium-Title-Medium text-primary-10">{title}</h2>
-    {children}
+const MetaItem = ({ icon, text, alt }) => (
+  <div className="flex items-center gap-2">
+    <img
+      src={icon}
+      alt={alt}
+      className="h-5 w-5 flex-shrink-0 text-neutral-500 sm:h-6 sm:w-6"
+    />
+    <p className="text-sm text-neutral-600 sm:text-base">{text}</p>
   </div>
+);
+
+const JobSection = ({ title, children, content }) => (
+  <div className="flex w-full flex-col gap-2 rounded-md border border-primary-30 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
+    <h2 className="text-lg font-semibold text-primary-10 sm:text-xl">
+      {title}
+    </h2>
+    {content ? (
+      <p className="whitespace-pre-line text-wrap text-sm text-neutral-600 sm:text-base">
+        {content}
+      </p>
+    ) : (
+      children
+    )}
+  </div>
+);
+
+const ListSection = ({ title, items }) => (
+  <JobSection title={title}>
+    <ul className="flex w-full flex-col gap-2">
+      {items.map((item, index) => (
+        <li key={index} className="flex items-start gap-3">
+          <img
+            src={checkIcon}
+            alt="check"
+            className="mt-1 h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5"
+          />
+          <span className="text-sm text-neutral-600 sm:text-base">
+            {item.trim()}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </JobSection>
 );
 
 export default JobDetails;

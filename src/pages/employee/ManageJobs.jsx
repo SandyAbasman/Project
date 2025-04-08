@@ -22,7 +22,9 @@ const ManageJobs = () => {
     getManageJobsData,
     { data: userJobs, isLoading, refetch: refetchManageJobs },
   ] = useManageEmployeeJobsMutation();
+
   const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
+
   const [
     triggerSaveJob,
     { data: savedJobsState, isLoading: loadingSavedJobs },
@@ -181,6 +183,8 @@ const ManageJobs = () => {
                   : renderNoApplicationsMessage("rejected")}
               </div>
             </TabPanel>
+
+            {/* saved jobs */}
             <TabPanel className="mt-4 grid gap-6">
               {savedJobs?.length > 0 ? (
                 savedJobs.map((job) => (
