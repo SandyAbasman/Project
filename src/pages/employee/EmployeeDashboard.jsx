@@ -111,11 +111,15 @@ export default function EmployeeDashboard() {
 
               {/* Job Matches */}
               <div className="flex flex-col gap-[0.5rem]">
+                <div className="flex justify-between">
+
                 <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
                   Top Job Matches
                 </h2>
+                <Link to={"/employee/searchjobs"}>See more</Link>
+                </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {transformedJobs.slice(0, 6).map((job, index) => (
+                  {transformedJobs.slice(0, 4).map((job, index) => (
                     <JobCard key={index} {...job} setIsOverlay={setIsOverlay} />
                   ))}
                 </div>
