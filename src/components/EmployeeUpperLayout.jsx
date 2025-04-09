@@ -1,8 +1,10 @@
+import { useGetEmployeeNotificationsQuery } from "../redux/employeeSlice";
 import Button from "./Button";
 import Search from "./Search";
 import { Link } from "react-router";
 
 const EmployeeUpperLayout = () => {
+  const { data: notificationData } = useGetEmployeeNotificationsQuery();
   return (
     <div className="h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem] md:flex">
       {/* search bar */}
@@ -31,7 +33,7 @@ const EmployeeUpperLayout = () => {
           <Link to={"/employee/notification"}>
             <img src="/images/bell.svg" className="h-[1.5rem] w-[1.55563rem]" />
             <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-              0
+            {notificationData?.unread_count}
             </span>
           </Link>
           {/* notification count */}
