@@ -20,7 +20,7 @@ const ManageJobs = () => {
   const [selectedTab, setSelectedTab] = useState(0);
   const [
     getManageJobsData,
-    { data: userJobs, isLoading, refetch: refetchManageJobs },
+    { data: userJobs, isLoading },
   ] = useManageEmployeeJobsMutation();
 
   const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
@@ -211,7 +211,7 @@ const ManageJobs = () => {
         <ApplicationDetailsOverlay
           application={selectedApplication}
           onClose={() => setSelectedApplication(null)}
-          refetchManageJobs={refetchManageJobs}
+          refetchManageJobs={getManageJobsData}
         />
       )}
     </div>
@@ -270,110 +270,6 @@ const ApplicationCard = ({ application, onClick }) => {
   );
 };
 
-// const ApplicationDetailsOverlay = ({
-//   application,
-//   onClose,
-//   refetchManageJobs,
-// }) => {
-//   // console.log(application);
-
-//   const [withdrawApplication, { isLoading }] = useWithdrawApplicationMutation();
-//   const notify = () => toast("Application withdrawn successfully");
-
-//   const handleWithdraw = async () => {
-//     try {
-//       const response = await withdrawApplication({
-//         application_id: application.id,
-//       }).unwrap();
-
-//       console.log(response);
-//       refetchManageJobs;
-//       notify();
-//     } catch (error) {
-//       // Optional: Add error handling (e.g., show error message)
-//       console.error("Failed to withdraw application:", error);
-//     }
-//   };
-
-//   const close = () => {
-//     onClose();
-//     // refetchManageJobs(0);
-//   };
-
-//   return (
-//     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
-//       <div className="flex w-full max-w-2xl flex-col rounded-[1rem] bg-primary-20 p-6 text-white md:p-8">
-//         <div className="flex items-center justify-between border-b border-primary-60 pb-4">
-//           <h2 className="text-Medium-Headline-Small">Application Details</h2>
-//           <X onClick={() => close()} className="h-6 w-6 cursor-pointer" />
-//         </div>
-
-//         <div className="space-y-6 pt-4">
-//           <div>
-//             <h3 className="text-Medium-Title-Large text-neutral-70">Status</h3>
-//             <p className="text-Regular-Body-Large text-primary-98">
-//               {application.status === "shortlisted"
-//                 ? "Good news! You've been shortlisted for the next phase."
-//                 : application.status === "hired"
-//                   ? "Good news! You've been hired for the next phase."
-//                   : "Your application is yet to be reviewed"}
-//             </p>
-//           </div>
-
-//           <div>
-//             <h3 className="text-Medium-Title-Large text-neutral-70">
-//               Timeline
-//             </h3>
-//             <div className="space-y-3 pt-2">
-//               {application.logs.map((item, index) => {
-//                 const formattedDate = new Date(
-//                   item.created_at,
-//                 ).toLocaleDateString("en-GB", {
-//                   day: "2-digit",
-//                   month: "2-digit",
-//                   year: "numeric",
-//                 });
-
-//                 let StatusIndicator;
-//                 if (item.text.includes("pending")) {
-//                   StatusIndicator = CircleCheck;
-//                 } else if (item.text.includes("reviewed")) {
-//                   StatusIndicator = Clock;
-//                 } else if (item.text.includes("shortlisted")) {
-//                   StatusIndicator = CheckCircle;
-//                 } else {
-//                   StatusIndicator = CircleCheck;
-//                 }
-
-//                 return (
-//                   <div key={item.id} className="flex items-center gap-2">
-//                     <div className="flex flex-col items-center pt-1">
-//                       <StatusIndicator className="h-5 w-5 text-neutral-70" />
-//                     </div>
-//                     <div className="flex-1">
-//                       <div className="flex items-center justify-between">
-//                         <span className="text-neutral-70">{item.text}</span>
-//                         <span className="text-neutral-70">{formattedDate}</span>
-//                       </div>
-//                       {index < application.logs.length - 1 && (
-//                         <div className="ml-2 mt-1 h-4 border-l border-neutral-30"></div>
-//                       )}
-//                     </div>
-//                   </div>
-//                 );
-//               })}
-//             </div>
-//           </div>
-//           <ToastContainer />
-//           <Button onClick={handleWithdraw} className="w-full">
-//             {isLoading ? "Withdrawing..." : "Withdraw Application"}
-//           </Button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
 const ApplicationDetailsOverlay = ({
   application,
   onClose,
@@ -387,12 +283,9 @@ const ApplicationDetailsOverlay = ({
         application_id: application.id,
       }).unwrap();
       console.log(response);
-
+      await onClose();
+      await refetchManageJobs(0).unwrap();
       toast.success("Application withdrawn successfully", {
-        onClose: () => {
-          refetchManageJobs();
-          onClose();
-        },
         autoClose: 2000,
         hideProgressBar: true,
       });

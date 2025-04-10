@@ -19,6 +19,7 @@ import {
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
 import { formatDate } from "../../utils/date-formatter";
+import { toast } from "react-toastify";
 
 const JobDetails = ({ setIsOverlay }) => {
   const { id } = useParams();
@@ -35,8 +36,10 @@ const JobDetails = ({ setIsOverlay }) => {
     if (!jobId || isSaving) return;
     try {
       await triggerSaveJob(jobId).unwrap();
+      toast.success(`Job ${isSaved? 'unsaved ': 'saved '} successfully`)
     } catch (err) {
       console.error("Failed to save/unsave job:", err);
+      toast.error(`Failed to ${isSaved? 'unsave ': 'save '} job`)
     }
   };
 
