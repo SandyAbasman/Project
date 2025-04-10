@@ -5,6 +5,8 @@ import { Edit, FileText, Upload, UploadIcon } from "lucide-react";
 import Button from "../../components/Button";
 import EditResume from "./EditResume";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import { useGetProfileQuery } from "../../redux/profileSlice";
+import Loading from "../../components/Loading";
 
 const Resume = () => {
   return (
@@ -46,6 +48,12 @@ const Resume = () => {
 };
 
 const ResumeDetails = () => {
+  const { data: profileData } = useGetProfileQuery();
+  if (!profileData) {
+    return <div className="min-h-screen grid place-items-center w-full">
+      <Loading />
+    </div>
+  }
   return (
     <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-2 md:flex-row">
       {/* Main Content */}
@@ -53,21 +61,17 @@ const ResumeDetails = () => {
         <div className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-              Andrew Smith
+              {profileData.name + " " + profileData.last_name}
             </h2>
             <p className="text-Regular-Title-Medium text-neutral-40">
-              Architect
+              {profileData.current_role || "N/A"}
             </p>
           </div>
 
           <div className="space-y-2">
             <h2 className="text-Semi-bold-Title-Large text-primary-40">Bio</h2>
             <p className="text-Regular-Body-Large text-neutral-40">
-              Hi, I’m Andrew, a passionate and experienced Civil Engineer with 4
-              years in the construction industry. I specialize in structural
-              design, project management and cost estimation, and I have
-              successfully led diverse teams, delivered projects on time,
-              optimized resources.
+              {profileData.bio || "N/A"}
             </p>
           </div>
         </div>
@@ -114,11 +118,11 @@ const ResumeDetails = () => {
             Contact
           </h2>
           <div className="space-y-4">
-            <ContactItem label="Email address" value="andrewsmith@gmail.com" />
-            <ContactItem label="Phone Number" value="+234 708 000 0000" />
+            <ContactItem label="Email address" value={profileData.email || "N/A"} />
+            <ContactItem label="Phone Number" value={profileData.phone || "N/A"} />
             <ContactItem
               label="Portfolio Website"
-              value="https://www.dribbble.com/..."
+              value={profileData.website}
             />
           </div>
         </div>
@@ -128,16 +132,17 @@ const ResumeDetails = () => {
             Skills
           </h2>
           <div className="flex flex-col items-start gap-2">
-            {["Structural Design", "AutoCAD", "Cost Estimation"].map(
-              (skill) => (
+            {profileData?.skills?.length > 0 ? (
+              profileData.skills.map((skill) => (
                 <div
-                  key={skill}
-                  className="flex h-9 w-fit items-center justify-start rounded-full bg-secondary-60 px-4 text-start text-Regular-Body-Medium text-white md:w-[10.8125rem]"
+                  key={skill.id}
+                  className="flex h-9 w-fit items-center justify-start rounded-full bg-secondary-60 px-4 text-start text-Regular-Body-Medium text-white"
                 >
-                  {skill}
+                  {skill.name}
                 </div>
-              ),
-            )}
+              ))
+            ) : (
+              <p className="text-sm text-neutral-60">No skills added yet.</p>)}
           </div>
         </div>
 
