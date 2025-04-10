@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["User", "Profile"],
+  tagTypes: ["User", "Profile", "blog"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -51,7 +51,14 @@ export const profileSlice = createApi({
       invalidatesTags: ["Profile"],
     }),
 
-    
+    createBlog: builder.mutation({
+      query: (payload) => ({
+        url: `/blog/create-post/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["blog"],
+    }),
   }),
 });
 
@@ -61,4 +68,5 @@ export const {
   useDeleteProfileMutation,
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
+  useCreateBlogMutation,
 } = profileSlice;

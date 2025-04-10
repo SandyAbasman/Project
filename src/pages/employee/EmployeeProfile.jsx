@@ -50,7 +50,7 @@ const ProfileData = ({ profileData }) => {
   if (!profileData) {
     return <Loading />;
   }
-
+  console.log(profileData);
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       {/* Profile header */}
@@ -71,7 +71,7 @@ const ProfileData = ({ profileData }) => {
             {profileData?.name}
           </h2>
           <p className="text-Regular-Body-Small text-neutral-60">
-            {profileData?.job_title || "No job title"}
+            {profileData?.current_role || "No job title"}
           </p>
         </div>
       </div>
@@ -85,44 +85,64 @@ const ProfileData = ({ profileData }) => {
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
           <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">First Name</h3>
+              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                First Name
+              </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.name}
               </p>
             </div>
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">Last Name</h3>
+              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+                Last Name
+              </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.last_name}
               </p>
             </div>
+          </div>
+          <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
               <h3 className="text-Medium-Title-Medium text-[#334F00]">Email</h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.email}
               </p>
             </div>
+            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
+              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+                Phone number
+              </h3>
+              <p className="text-Regular-Body-Small text-neutral-60">
+                {profileData?.phone || "N/A"}
+              </p>
+            </div>
           </div>
-
           <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">Website</h3>
-              <p className="text-Regular-Body-Small text-neutral-60">
-                {profileData?.website || "N/A"}
-              </p>
-            </div>
-            <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">Company Size</h3>
+              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+                Current role
+              </h3>
               <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
-                {profileData?.company_size || "N/A"}
+                {profileData?.current_role}
               </p>
             </div>
+
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">Available to start immediately</h3>
-              <p className="text-Regular-Body-Small text-neutral-60">
-                {profileData?.can_start_immediately ? "Yes" : "No"}
+              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+                Years of experience
+              </h3>
+              <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
+                {profileData?.years_of_experience || "N/A"}
               </p>
             </div>
+          </div>
+          <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
+            <h3 className="text-Medium-Title-Medium text-[#334F00]">
+              Available to start immediately
+            </h3>
+            <p className="text-Regular-Body-Small text-neutral-60">
+              {profileData?.can_start_immediately ? "Yes" : "No"}
+            </p>
           </div>
         </div>
       </div>
@@ -151,7 +171,9 @@ const ProfileData = ({ profileData }) => {
 
           {/* Certifications */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
-            <h3 className="text-Medium-Title-Medium text-[#334F00]">Certifications</h3>
+            <h3 className="text-Medium-Title-Medium text-[#334F00]">
+              Certifications
+            </h3>
             <div className="flex flex-wrap gap-[0.5rem]">
               {profileData?.certifications?.length > 0 ? (
                 profileData.certifications.map((certification) => (
@@ -163,7 +185,9 @@ const ProfileData = ({ profileData }) => {
                   </Button>
                 ))
               ) : (
-                <p className="text-sm text-neutral-60">No certifications added yet.</p>
+                <p className="text-sm text-neutral-60">
+                  No certifications added yet.
+                </p>
               )}
             </div>
           </div>
