@@ -3,11 +3,16 @@ import Search from "../../components/Search";
 import BlogPostEmptyState from "../../components/admin-blogpost/blog-post-empty-state";
 import CreateBlogPost from "../../components/admin-blogpost/create-blog-post";
 import { Pencil, Trash2, X, Check, Plus } from "lucide-react";
-import { useGetBlogMutation } from "../../redux/profileSlice";
+import {
+  useGetBlogMutation,
+  useUpdateBlogPostMutation,
+  useDeleteBlogPostMutation,
+} from "../../redux/profileSlice";
+import Loading from "../../components/Loading";
 
 // ----------------------------------------------------------------------------
 // Component: BlogHeader
-// Renders a search bar and a bell icon with notifications.
+// This shows the search bar and the notification bell at the top of the page.
 // ----------------------------------------------------------------------------
 const BlogHeader = () => {
   return (
@@ -29,7 +34,7 @@ const BlogHeader = () => {
 
 // ----------------------------------------------------------------------------
 // Component: BlogTabs
-// Renders the tabs ("All", "Draft", "Scheduled") with the count of posts in each.
+// This component renders the tabs ("All", "Draft", "Scheduled") with their counts.
 // ----------------------------------------------------------------------------
 const BlogTabs = ({ activeTab, setActiveTab, counts }) => {
   return (
@@ -81,7 +86,8 @@ const BlogTabs = ({ activeTab, setActiveTab, counts }) => {
 
 // ----------------------------------------------------------------------------
 // Component: BlogPostCard
-// Renders a single blog post card in either display mode or edit mode.
+// This shows a single blog post card. It displays either in view or edit mode.
+// Only one card can be edited at a time.
 // ----------------------------------------------------------------------------
 const BlogPostCard = ({
   post,
@@ -100,7 +106,6 @@ const BlogPostCard = ({
       {isEditing ? (
         // --- EDIT MODE ---
         <div className="p-4">
-          {/* Title Input */}
           <div className="mb-4">
             <label className="block text-sm font-medium text-neutral-40">
               Title
@@ -113,7 +118,6 @@ const BlogPostCard = ({
               className="w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
             />
           </div>
-          {/* Content Input */}
           <div className="mb-4">
             <label className="block text-sm font-medium text-neutral-40">
               Description
@@ -126,7 +130,6 @@ const BlogPostCard = ({
               className="w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
             />
           </div>
-          {/* Status Input */}
           <div className="mb-4">
             <label className="block text-sm font-medium text-neutral-40">
               Status
@@ -142,7 +145,6 @@ const BlogPostCard = ({
               <option value="scheduled">Scheduled</option>
             </select>
           </div>
-          {/* Action Buttons */}
           <div className="flex justify-end space-x-2">
             <button
               onClick={cancelEdit}
@@ -227,7 +229,7 @@ const BlogPostCard = ({
 
 // ----------------------------------------------------------------------------
 // Component: DeleteConfirmationDialog
-// Shows a popup asking the user to confirm deletion.
+// This shows a popup asking the user to confirm deletion.
 // ----------------------------------------------------------------------------
 const DeleteConfirmationDialog = ({ onCancel, onConfirm }) => {
   return (
@@ -260,57 +262,55 @@ const DeleteConfirmationDialog = ({ onCancel, onConfirm }) => {
 
 // ----------------------------------------------------------------------------
 // Main Component: Blog
-// This assembles the header, tabs, blog post cards, and handles data fetching.
+// This is the main Blog page that assembles the components together and handles API operations.
 // ----------------------------------------------------------------------------
 const Blog = () => {
-  // Local state for pagination (if needed) and for filtering/editing
-  const [page] = useState(0);
   const [activeTab, setActiveTab] = useState("all");
-  // Initialize blogPosts as an empty array so that filtering doesn't fail
   const [blogPosts, setBlogPosts] = useState([]);
   const [editingPostId, setEditingPostId] = useState(null);
   const [editFormData, setEditFormData] = useState({});
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [page] = useState(0);
+  const [loading, setLoading] = useState(false);
 
-  // Get blog data from the backend using a mutation hook.
-  // (Using a mutation here is unusual for fetching; typically you would use a query.
-  // Adjust as needed if you switch to useGetBlogQuery.)
-  const [getBlog, { data: blog, isSuccess }] = useGetBlogMutation();
+  // RTK Query mutations and queries.
+  const [getBlog] = useGetBlogMutation();
+  const [updateBlogPost] = useUpdateBlogPostMutation();
+  const [deleteBlogPost] = useDeleteBlogPostMutation();
 
-  // Call the backend when component mounts (or page changes).
+  // Fetch blog posts from the API.
   useEffect(() => {
     const fetchBlogPosts = async () => {
+      setLoading(true);
       try {
-        await getBlog(page).unwrap();
+        const res = await getBlog(page).unwrap();
+        setBlogPosts(res);
       } catch (error) {
         console.error("Error fetching blog posts:", error);
+      } finally {
+        setLoading(false);
       }
     };
     fetchBlogPosts();
   }, [getBlog, page]);
 
-  // When the blog data is successfully fetched, update local state.
-  useEffect(() => {
-    if (isSuccess && blog) {
-      setBlogPosts(blog);
-    }
-  }, [blog, isSuccess]);
-
   // Filter posts based on active tab.
-  const filteredPosts =
-    activeTab === "all"
-      ? blogPosts
-      : blogPosts.filter((post) => post.status === activeTab);
+  const filteredPosts = blogPosts.filter((post) => {
+    if (activeTab === "all") return true;
+    if (activeTab === "draft") return post.status === "draft";
+    if (activeTab === "scheduled") return post.status === "scheduled";
+    return false;
+  });
 
-  // Get counts for tabs.
+  // Count for tabs.
   const counts = {
     all: blogPosts.length,
     draft: blogPosts.filter((post) => post.status === "draft").length,
     scheduled: blogPosts.filter((post) => post.status === "scheduled").length,
   };
 
-  // Simple date format helpers.
+  // Date formatting helpers.
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString(undefined, {
@@ -325,22 +325,29 @@ const Blog = () => {
     return date.toLocaleString();
   };
 
-  // Called when clicking the edit button.
+  // Edit a blog post.
   const handleEditClick = (post) => {
     setEditingPostId(post.id);
     setEditFormData(post);
   };
 
-  // Called when clicking the delete button.
+  // Delete a blog post.
   const handleDeleteClick = (postId) => {
     setDeleteConfirmId(postId);
   };
 
-  // Confirm deletion (only updating local state here).
-  const confirmDelete = () => {
+  // Confirm deletion using the API.
+  const confirmDelete = async () => {
     if (deleteConfirmId) {
-      setBlogPosts(blogPosts.filter((post) => post.id !== deleteConfirmId));
-      setDeleteConfirmId(null);
+      try {
+        await deleteBlogPost(deleteConfirmId).unwrap();
+        setBlogPosts((prev) =>
+          prev.filter((post) => post.id !== deleteConfirmId),
+        );
+        setDeleteConfirmId(null);
+      } catch (error) {
+        console.error("Delete failed:", error);
+      }
     }
   };
 
@@ -349,22 +356,32 @@ const Blog = () => {
     setDeleteConfirmId(null);
   };
 
-  // Handle change in the edit form inputs.
+  // Handle input changes in the edit form.
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setEditFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Save the edited post (locally updating).
-  const savePost = () => {
+  // Save the edited post via the API.
+  const savePost = async () => {
     if (editingPostId && editFormData) {
-      setBlogPosts(
-        blogPosts.map((post) =>
-          post.id === editingPostId ? { ...post, ...editFormData } : post,
-        ),
-      );
-      setEditingPostId(null);
-      setEditFormData({});
+      try {
+        // Call update endpoint.
+        await updateBlogPost({
+          blog_id: editingPostId,
+          ...editFormData,
+        }).unwrap();
+        // Update local state.
+        setBlogPosts((prev) =>
+          prev.map((post) =>
+            post.id === editingPostId ? { ...post, ...editFormData } : post,
+          ),
+        );
+        setEditingPostId(null);
+        setEditFormData({});
+      } catch (error) {
+        console.error("Update failed:", error);
+      }
     }
   };
 
@@ -373,6 +390,14 @@ const Blog = () => {
     setEditingPostId(null);
     setEditFormData({});
   };
+
+  if (loading) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -394,12 +419,10 @@ const Blog = () => {
       </div>
 
       {showCreateForm ? (
-        // Show Create Blog Post form.
         <CreateBlogPost setShowCreateForm={setShowCreateForm} />
       ) : (
         <div>
           {blogPosts.length === 0 ? (
-            // If no blog posts, show an empty state.
             <BlogPostEmptyState
               showCreateForm={showCreateForm}
               setShowCreateForm={setShowCreateForm}

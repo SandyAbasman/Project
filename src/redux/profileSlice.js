@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["User", "Profile", "blog", "job-experience", "experience"],
+  tagTypes: ["User", "Profile", "Blog", "job-experience", "experience"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -87,7 +87,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["blog"],
+      invalidatesTags: ["Blog"],
     }),
 
     getBlog: builder.mutation({
@@ -97,6 +97,31 @@ export const profileSlice = createApi({
         data: payload,
       }),
       providesTags: ["Blog"],
+    }),
+
+    getBlogPostById: builder.query({
+      query: (blog_id) => ({
+        url: `/blog/get-post/${blog_id}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, blog_id) => [{ type: "Blog", blog_id }],
+    }),
+  
+    updateBlogPost: builder.mutation({
+      query: ({ blog_id, ...updatedData }) => ({
+        url: `/blog/update-post/${blog_id}/`,
+        method: "PUT",
+        data: updatedData,
+      }),
+      invalidatesTags: ["Blog"],
+    }),
+  
+    deleteBlogPost: builder.mutation({
+      query: (blog_id) => ({
+        url: `/blog/delete-post/${blog_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Blog"],
     }),
   }),
 });
@@ -113,4 +138,7 @@ export const {
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
   useGetBlogMutation,
+  useGetBlogPostByIdMutation,
+  useUpdateBlogPostMutation,
+  useDeleteBlogPostMutation,
 } = profileSlice;
