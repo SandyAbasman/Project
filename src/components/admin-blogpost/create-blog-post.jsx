@@ -1,24 +1,95 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useCreateBlogMutation } from "../../redux/profileSlice";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
+import { ArrowUpFromLine } from "lucide-react";
 
 export default function CreateBlogPost({ setShowCreateForm }) {
+  // RTK Query mutation hook for creating a blog post.
   const [createBlog, { isLoading, error }] = useCreateBlogMutation();
-  const [previewImage, setPreviewImage] = useState("");
 
-  // Yup schema ensures required fields are present.
+  // State for storing multiple image files.
+  const [images, setImages] = useState([]);
+  // For UI styling during drag-and-drop.
+  const [isDragging, setIsDragging] = useState(false);
+  // File input ref to trigger the file selector programmatically.
+  const fileInputRef = useRef(null);
+
+  // Yup validation schema for the text/form fields.
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
     content: Yup.string().required("Content is required"),
-    tags: Yup.string(), // Comma-separated string
+    tags: Yup.string(), // Comma-separated string (later converted to an array)
     status: Yup.string().required("Status is required"),
     scheduled_time: Yup.string(), // ISO date string
   });
 
-  // onSubmit builds the payload and sends it directly.
+  // Helpers for file upload / drag and drop
+
+  // Trigger the file input click.
+  const handleUploadClick = () => {
+    fileInputRef.current && fileInputRef.current.click();
+  };
+
+  // Handle change in file input (when user selects files using the dialog).
+  const handleFileSelect = (e) => {
+    if (e.target.files) {
+      const selectedFiles = Array.from(e.target.files);
+      const validFiles = selectedFiles.filter((file) => {
+        const isValidType = ["image/png", "image/jpeg", "image/jpg"].includes(
+          file.type,
+        );
+        const isValidSize = file.size <= 10 * 1024 * 1024; // up to 10MB
+        return isValidType && isValidSize;
+      });
+      setImages((prev) => [...prev, ...validFiles]);
+    }
+  };
+
+  // Drag and drop event handlers.
+  const handleDragEnter = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const droppedFiles = Array.from(e.dataTransfer.files);
+      const validFiles = droppedFiles.filter((file) => {
+        const isValidType = ["image/png", "image/jpeg", "image/jpg"].includes(
+          file.type,
+        );
+        const isValidSize = file.size <= 10 * 1024 * 1024; // up to 10MB
+        return isValidType && isValidSize;
+      });
+      setImages((prev) => [...prev, ...validFiles]);
+      e.dataTransfer.clearData();
+    }
+  };
+
+  // Remove an image from the list by index.
+  const removeImage = (index) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // onSubmit constructs a FormData payload (multipart/form-data) and sends it to the mutation.
   const onSubmit = async (values, { resetForm }) => {
-    // Transform the tags string into an array if needed.
+    // Convert the comma-separated tags string into an array.
     const tagArr =
       values.tags && values.tags.trim().length > 0
         ? values.tags
@@ -27,24 +98,35 @@ export default function CreateBlogPost({ setShowCreateForm }) {
             .filter(Boolean)
         : [];
 
-    // Build the payload. Only include the image field if a preview exists.
-    const payload = {
-      title: values.title,
-      content: values.content,
-      // Only include image if there's a preview (i.e. a file was selected).
-      ...(previewImage ? { image: previewImage } : {}),
-      tags: tagArr,
-      status: values.status,
-      scheduled_time: values.scheduled_time || new Date().toISOString(),
-    };
+    // Create a new FormData instance.
+    const formDataPayload = new FormData();
+    formDataPayload.append("title", values.title);
+    formDataPayload.append("content", values.content);
+    // Append tags as JSON (adjust if your backend expects a different format).
+    formDataPayload.append("tags", JSON.stringify(tagArr));
+    formDataPayload.append("status", values.status);
+    formDataPayload.append(
+      "scheduled_time",
+      values.scheduled_time || new Date().toISOString(),
+    );
 
-    // Log payload for debugging.
-    console.log("Payload being sent:", payload);
+    // Append each selected image file.
+    if (images.length > 0) {
+      images.forEach((file) => {
+        formDataPayload.append("image", file);
+      });
+    }
+
+    // (Optional) Log FormData keys for debugging.
+    for (let pair of formDataPayload.entries()) {
+      console.log(pair[0] + ": " + pair[1]);
+    }
 
     try {
-      const response = await createBlog(payload).unwrap();
+      const response = await createBlog(formDataPayload).unwrap();
       console.log(response);
       resetForm();
+      setImages([]); // Clear the images array
       if (setShowCreateForm) {
         setShowCreateForm(false);
       }
@@ -67,7 +149,7 @@ export default function CreateBlogPost({ setShowCreateForm }) {
           title: "",
           content: "",
           tags: "",
-          status: "", // Will be set by button actions.
+          status: "", // This field will be set via action buttons.
           scheduled_time: "",
         }}
         validationSchema={validationSchema}
@@ -134,37 +216,69 @@ export default function CreateBlogPost({ setShowCreateForm }) {
               />
             </div>
 
-            {/* File Upload */}
+            {/* Blog Images (File Upload with Drag and Drop) */}
             <div>
-              <label
-                htmlFor="image"
-                className="block text-sm font-medium text-neutral-40"
-              >
-                Upload Blog Image
+              <label className="mb-1 block text-Regular-Body-Medium text-neutral-40">
+                Blog Images
               </label>
-              <input
-                id="image"
-                name="image"
-                type="file"
-                accept="image/png, image/jpeg"
-                className="mt-1 block"
-                onChange={(event) => {
-                  const file = event.currentTarget.files[0];
-                  if (file) {
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                      setPreviewImage(reader.result);
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                }}
-              />
-              {previewImage && (
-                <img
-                  src={previewImage}
-                  alt="Preview"
-                  className="mt-2 h-32 w-32 rounded"
+              <div
+                onClick={handleUploadClick}
+                onDragEnter={handleDragEnter}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                className={`cursor-pointer rounded border-2 border-dashed p-8 text-center transition-colors ${
+                  isDragging
+                    ? "border-primary-40 bg-primary-40"
+                    : "border-[#B3B3B3] hover:border-primary-40"
+                }`}
+              >
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileSelect}
+                  multiple
+                  accept=".png,.jpg,.jpeg"
+                  className="hidden"
                 />
+                <div className="flex flex-col items-center justify-center text-Regular-Body-Large text-primary-10">
+                  <ArrowUpFromLine className="mb-2 h-10 w-10 text-primary-40" />
+                  <p>Upload files or drag and drop</p>
+                  <p className="mt-1">PNG, JPG up to 10MB</p>
+                </div>
+              </div>
+
+              {/* Preview of Uploaded Images */}
+              {images.length > 0 && (
+                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+                  {images.map((file, index) => (
+                    <div key={index} className="group relative">
+                      <img
+                        src={URL.createObjectURL(file) || "/placeholder.svg"}
+                        alt={`Upload ${index + 1}`}
+                        className="h-24 w-full rounded object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(index)}
+                        className="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-4 w-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
 
@@ -185,7 +299,6 @@ export default function CreateBlogPost({ setShowCreateForm }) {
               >
                 Save Draft
               </button>
-
               <button
                 type="button"
                 className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
@@ -201,7 +314,6 @@ export default function CreateBlogPost({ setShowCreateForm }) {
               >
                 Schedule
               </button>
-
               <button
                 type="button"
                 className="rounded-full border border-primary-40 bg-primary-40 px-5 py-2 text-white transition-all hover:bg-primary-100 hover:text-primary-40"
