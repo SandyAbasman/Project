@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["User", "Profile", "blog"],
+  tagTypes: ["User", "Profile", "blog", "job-experience", "experience"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -24,6 +24,20 @@ export const profileSlice = createApi({
       }),
       providesTags: ["Profile"],
     }),
+    getJobExperience: builder.query({
+      query: () => ({
+        url: `/profile/get-experience/`,
+        method: "GET",
+      }),
+      providesTags: ["job-experience"],
+    }),
+    getEducation: builder.query({
+      query: () => ({
+        url: `/profile/get-education/`,
+        method: "GET",
+      }),
+      providesTags: ["education"],
+    }),
 
     updateProfile: builder.mutation({
       query: (payload) => ({
@@ -32,6 +46,22 @@ export const profileSlice = createApi({
         data: payload,
       }),
       invalidatesTags: ["Profile"],
+    }),
+    updateExperience: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/create-experience/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["experience"],
+    }),
+    updateEducation: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/create-education/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["experience"],
     }),
 
     uploadProfilePhoto: builder.mutation({
@@ -65,8 +95,12 @@ export const profileSlice = createApi({
 export const {
   useGetDashboardDataQuery,
   useGetProfileQuery,
+  useGetJobExperienceQuery,
+  useGetEducationQuery,
   useDeleteProfileMutation,
   useUpdateProfileMutation,
+  useUpdateExperienceMutation,
+  useUpdateEducationMutation,
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
 } = profileSlice;

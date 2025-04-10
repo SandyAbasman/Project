@@ -15,7 +15,7 @@ import {
 // ChipInput component handles the addition and removal of skill and certification
 // items. It enforces a maximum number of items (maxItems) and updates the Formik field value.
 // ------------------------------------------------------------------------
-const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
+export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
   const [inputValue, setInputValue] = useState("");
 
   // Handle adding a new chip; only add if trimmed value exists and maxItems not exceeded.
@@ -37,12 +37,15 @@ const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
     <div className="w-full">
       <label className="text-md flex gap-1 font-semibold text-black/50">
         {label}
-        <span className="flex items-center gap-1 text-sm font-medium text-black/20">
-          (max.{maxItems})
-          <Info size={16} className="inline-block" />
-        </span>
+        {maxItems &&
+
+          <span className="flex items-center gap-1 text-sm font-medium text-black/20">
+            (max.{maxItems})
+            <Info size={16} className="inline-block" />
+          </span>
+        }
       </label>
-      <div className="flex flex-col gap-2 md:flex-row">
+      <div className="flex flex-col gap-2 md:flex-row mt-1">
         <input
           type="text"
           value={inputValue}
@@ -115,7 +118,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="mx-auto w-full rounded-2xl bg-white p-6 shadow-lg">
-            {/* Profile photo section */}
+      {/* Profile photo section */}
       <div className="mb-8 flex flex-col gap-6 md:flex-row">
         <div className="relative flex-shrink-0">
           <img
@@ -236,10 +239,10 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               await uploadProfilePhoto(formData).unwrap();
             }
 
-            
+
             toast.success("Profile updated successfully!");
             setEditprofile(false);
-           
+
           } catch (error) {
             console.error("Update failed:", error);
             toast.error("Failed to update profile. Please try again.");
