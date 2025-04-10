@@ -27,7 +27,7 @@ const EditResume = () => {
 
       <Formik
         initialValues={{
-          name: "",
+          first_name: "",
           last_name: "",
           email: "",
           phone: "",
@@ -57,16 +57,14 @@ const EditResume = () => {
                 <div className="flex flex-col gap-4 md:flex-row md:gap-2">
                   <TextInput
                     label="First Name"
-                    name="name"
+                    name="first_name"
                     className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
-                    placeholder="Andrew"
-                    error={touched.name && errors.name}
+                    error={touched.first_name && errors.first_name}
                   />
                   <TextInput
                     label="Last Name"
                     name="last_name"
                     className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
-                    placeholder="Smith"
                     error={touched.last_name && errors.last_name}
                   />
                 </div>
@@ -76,14 +74,12 @@ const EditResume = () => {
                     label="Email"
                     name="email"
                     className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
-                    placeholder="andrewsmith@gmail.com"
                     error={touched.email && errors.email}
                   />
                   <TextInput
                     label="Phone number"
                     name="phone"
                     className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
-                    placeholder="+234 708 000 0000"
                     error={touched.phone && errors.phone}
                   />
                 </div>

@@ -59,6 +59,15 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["blog"],
     }),
+
+    getBlog: builder.mutation({
+      query: (payload) => ({
+        url: `/blog/get-posts/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      providesTags: ["Blog"],
+    }),
   }),
 });
 
@@ -69,4 +78,5 @@ export const {
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
+  useGetBlogMutation,
 } = profileSlice;
