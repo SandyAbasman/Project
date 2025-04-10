@@ -6,7 +6,7 @@ import Logout from "./Logout";
 export default function Sidebar({ Navcontent, closeSidebar }) {
   return (
     <div className="fixed bottom-0 left-0 top-16 md:top-0 flex flex-col items-start gap-[1rem] bg-primary-10 px-[1.5rem] py-[2rem]">
-      <div className="flex w-full flex-col items-start gap-[1rem] self-stretch overflow-y-auto">
+      <div className="flex w-full flex-col items-start gap-[1rem] self-stretch overflow-y-auto scroll no-scrollbar">
         <span className="hidden md:block"><Profile /></span>
 
         {/* <section className="flex items-center gap-[1rem] md:hidden mb-4">
