@@ -12,76 +12,6 @@ import {
 } from "../../redux/profileSlice";
 
 // ------------------------------------------------------------------------
-// This is the mock profile data that simulates the initial profile state.
-// It now includes all the fields required by the API request body.
-// Note that the original skills are available as an array of objects under the "skills" key.
-// We need to map them into an array of strings for the chip input component.
-// ------------------------------------------------------------------------
-// const mockProfileData = {
-//   name: "string",
-//   last_name: "string",
-//   email: "user@example.com",
-//   phone: "string",
-//   employee_skill_category: "Frontend", // example value; adjust as needed
-//   job: "Software Engineer",
-//   industry: "Technology",
-//   company_name: "TechCorp",
-//   company_description: "A leading technology company.",
-//   website: "https://techcorp.com",
-//   company_size: "100-500 employees",
-//   location: "New York, USA",
-//   linkedin: "https://linkedin.com/company/techcorp",
-//   twitter: "https://twitter.com/techcorp",
-//   facebook: "https://facebook.com/techcorp",
-//   get_interview_reminders: true,
-//   get_job_alerts: true,
-//   get_application_updates: true,
-//   visible_profile: true,
-//   bio: "Passionate about building scalable software.",
-//   cv: "https://techcorp.com/my-cv.pdf",
-//   current_role: "Frontend Developer",
-//   can_start_immediately: true,
-//   certification_items: ["AWS Certified", "Google Cloud Professional"],
-//   skill_items: ["React", "Node.js", "AWS"],
-//   // Additional fields which are not being updated in this form can be added if needed.
-//   id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//   reference: "string",
-//   created_at: "2025-04-09T15:59:55.048Z",
-//   updated_at: "2025-04-09T15:59:55.048Z",
-//   email_verified: true,
-//   phone_verified: true,
-//   photo: "https://via.placeholder.com/150",
-//   user_class: "string",
-//   last_pay: 0,
-//   // The real initial skills data is stored as an array of objects in "skills"
-//   skills: [
-//     {
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-04-09T15:59:55.048Z",
-//       updated_at: "2025-04-09T15:59:55.048Z",
-//       name: "React",
-//     },
-//     {
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa7",
-//       reference: "string",
-//       created_at: "2025-04-09T15:59:55.048Z",
-//       updated_at: "2025-04-09T15:59:55.048Z",
-//       name: "Node.js",
-//     },
-//   ],
-//   certifications: [
-//     {
-//       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-//       reference: "string",
-//       created_at: "2025-04-09T15:59:55.048Z",
-//       updated_at: "2025-04-09T15:59:55.048Z",
-//       name: "AWS Certified",
-//     },
-//   ],
-// };
-
-// ------------------------------------------------------------------------
 // ChipInput component handles the addition and removal of skill and certification
 // items. It enforces a maximum number of items (maxItems) and updates the Formik field value.
 // ------------------------------------------------------------------------
@@ -164,8 +94,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
   // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
-  // Flag for showing the success message.
-  const [isSuccess, setIsSuccess] = useState(false);
+
 
   // Validation schema for the fields that are present in the form.
   // Note: Only validate the fields that the user can update via this form.
@@ -186,14 +115,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="mx-auto w-full rounded-2xl bg-white p-6 shadow-lg">
-      {/* Success message */}
-      {isSuccess && (
-        <div className="mb-4 rounded-lg bg-green-100 p-3 text-green-600">
-          Profile updated successfully!
-        </div>
-      )}
-
-      {/* Profile photo section */}
+            {/* Profile photo section */}
       <div className="mb-8 flex flex-col gap-6 md:flex-row">
         <div className="relative flex-shrink-0">
           <img
@@ -314,11 +236,10 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               await uploadProfilePhoto(formData).unwrap();
             }
 
-            setIsSuccess(true);
+            
             toast.success("Profile updated successfully!");
             setEditprofile(false);
-            // Optionally clear the success flag after a delay.
-            setTimeout(() => setIsSuccess(false), 3000);
+           
           } catch (error) {
             console.error("Update failed:", error);
             toast.error("Failed to update profile. Please try again.");
