@@ -131,7 +131,7 @@ function App() {
           <Route path="employee/settings" element={<EmployeeSettings />} />
           <Route path="employee/projects/:id" element={<ViewProject />} />
           <Route path="employee/jobs/:id" element={<JobDetails />} />
-          {/* <Route path="employee/blog" element={< />} /> */}
+          <Route path="employee/blog" element={<Blog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
         </Route>
 
