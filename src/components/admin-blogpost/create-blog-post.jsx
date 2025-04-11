@@ -19,7 +19,7 @@ export default function CreateBlogPost({ setShowCreateForm }) {
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
     content: Yup.string().required("Content is required"),
-    tags: Yup.string(), // Comma-separated string (later converted to an array)
+    tags: Yup.string(),
     status: Yup.string().required("Status is required"),
     scheduled_time: Yup.string(), // ISO date string
   });
@@ -89,7 +89,6 @@ export default function CreateBlogPost({ setShowCreateForm }) {
 
   // onSubmit constructs a FormData payload (multipart/form-data) and sends it to the mutation.
   const onSubmit = async (values) => {
-
     // Convert the comma-separated tags string into an array.
     const tagArr =
       values.tags && values.tags.trim().length > 0
@@ -104,7 +103,7 @@ export default function CreateBlogPost({ setShowCreateForm }) {
     formDataPayload.append("title", values.title);
     formDataPayload.append("content", values.content);
     // Append tags as JSON (adjust if your backend expects a different format).
-    formDataPayload.append("tags", JSON.stringify(tagArr));
+    formDataPayload.append("tags", tagArr);
     formDataPayload.append("status", values.status);
     formDataPayload.append(
       "scheduled_time",
@@ -154,9 +153,9 @@ export default function CreateBlogPost({ setShowCreateForm }) {
           scheduled_time: "",
         }}
         validationSchema={validationSchema}
-        onSubmit={(values)=>onSubmit(values)}
+        onSubmit={(values) => onSubmit(values)}
       >
-          {({ setFieldValue }) => (
+        {({ setFieldValue }) => (
           <Form className="space-y-6">
             {/* Title Field */}
             <div>
@@ -179,6 +178,22 @@ export default function CreateBlogPost({ setShowCreateForm }) {
               />
             </div>
 
+            {/* Tags Field */}
+            <div>
+              <label
+                htmlFor="tags"
+                className="block text-sm font-medium text-neutral-40"
+              >
+                keywords
+              </label>
+              <Field
+                name="tags"
+                type="text"
+                placeholder="keyword"
+                className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+              />
+            </div>
+
             {/* Content Field */}
             <div>
               <label
@@ -198,22 +213,6 @@ export default function CreateBlogPost({ setShowCreateForm }) {
                 name="content"
                 component="div"
                 className="text-xs text-red-600"
-              />
-            </div>
-
-            {/* Tags Field */}
-            <div>
-              <label
-                htmlFor="tags"
-                className="block text-sm font-medium text-neutral-40"
-              >
-                Tags (comma separated)
-              </label>
-              <Field
-                name="tags"
-                type="text"
-                placeholder="technology, design, etc."
-                className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
               />
             </div>
 
@@ -289,11 +288,18 @@ export default function CreateBlogPost({ setShowCreateForm }) {
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 pt-4">
               <button
+                onClick={() => setShowCreateForm(false)}
+                type="button"
+                className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
+              >
+                Cancel
+              </button>
+              <button
                 type="submit"
                 className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
                 onClick={() => {
                   setFieldValue("status", "draft"),
-                  setFieldValue("scheduled_time", new Date().toISOString())
+                    setFieldValue("scheduled_time", new Date().toISOString());
                   // submitForm();
                 }}
                 disabled={isLoading}

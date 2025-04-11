@@ -117,7 +117,6 @@ export const profileSlice = createApi({
     }),
 
     updateBlogPost: builder.mutation({
-   
       query: ({ blog_id, formDataPayload }) => ({
         url: `/blog/update-post/${blog_id}/`,
         method: "PUT",
@@ -132,6 +131,14 @@ export const profileSlice = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["Blog"],
+    }),
+
+    getBlogTags: builder.query({
+      query: () => ({
+        url: `/blog/get-tags/`,
+        method: "GET",
+      }),
+      providesTags: ["Blog"],
     }),
   }),
 });
@@ -152,4 +159,5 @@ export const {
   useGetBlogPostByIdMutation,
   useUpdateBlogPostMutation,
   useDeleteBlogPostMutation,
+  useGetBlogTagsQuery,
 } = profileSlice;
