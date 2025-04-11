@@ -135,7 +135,16 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             <input
               type="file"
               className="hidden"
-              onChange={(e) => setSelectedFile(e.target.files[0])}
+           
+              onChange={(e) => {
+                if (e.currentTarget.files) {
+                  if (e.currentTarget.files[0].size > 100000) {
+                    toast.error("Image too large");
+                  } else {
+                    setSelectedFile(e.target.files[0])
+                  }
+                }
+              }}
               accept="image/*"
             />
           </label>

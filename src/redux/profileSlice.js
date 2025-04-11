@@ -90,13 +90,22 @@ export const profileSlice = createApi({
       invalidatesTags: ["Blog"],
     }),
 
+    getBlogAdmin: builder.mutation({
+      query: (payload) => ({
+        url: `/blog/get-posts-admin/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Blog"],
+    }),
+
     getBlog: builder.mutation({
       query: (payload) => ({
         url: `/blog/get-posts/${payload}/`,
         method: "POST",
         data: payload,
       }),
-      providesTags: ["Blog"],
+      invalidatesTags: ["Blog"],
     }),
 
     getBlogPostById: builder.query({
@@ -108,10 +117,11 @@ export const profileSlice = createApi({
     }),
 
     updateBlogPost: builder.mutation({
-      query: ({ blog_id, ...updatedData }) => ({
+   
+      query: ({ blog_id, formDataPayload }) => ({
         url: `/blog/update-post/${blog_id}/`,
         method: "PUT",
-        data: updatedData,
+        data: formDataPayload,
       }),
       invalidatesTags: ["Blog"],
     }),
@@ -137,6 +147,7 @@ export const {
   useUpdateEducationMutation,
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
+  useGetBlogAdminMutation,
   useGetBlogMutation,
   useGetBlogPostByIdMutation,
   useUpdateBlogPostMutation,

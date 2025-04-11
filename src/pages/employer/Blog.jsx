@@ -89,6 +89,7 @@ const Blog = () => {
     fetchBlogPosts();
   }, [getBlog, page]);
 
+  console.log(blogPosts)
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -167,6 +168,7 @@ const DropDown = () => {
 };
 
 const UpperBlog = ({ posts, formatDate }) => {
+  console.log(posts)
   const mainPost = posts[0];
   // const sidebarPosts = posts.slice(1, 1);
 
@@ -257,10 +259,10 @@ const UpperBlog = ({ posts, formatDate }) => {
 const LowerBlog = ({ posts, formatDate }) => {
   // Skip first 3 posts since they're used in UpperBlog
   // const lowerPosts = posts.slice(1);
-
+console.log(posts)
   return (
     <div className="flex w-full flex-col items-start gap-[1.5rem]">
-      {posts.map((post) => (
+      {posts?.map((post) => (
         <div
           key={post.id}
           className="flex w-full flex-col items-start rounded-[1.5rem] bg-white p-[1.5rem] md:flex-row"

@@ -88,7 +88,8 @@ export default function CreateBlogPost({ setShowCreateForm }) {
   };
 
   // onSubmit constructs a FormData payload (multipart/form-data) and sends it to the mutation.
-  const onSubmit = async (values, { resetForm }) => {
+  const onSubmit = async (values) => {
+
     // Convert the comma-separated tags string into an array.
     const tagArr =
       values.tags && values.tags.trim().length > 0
@@ -118,14 +119,14 @@ export default function CreateBlogPost({ setShowCreateForm }) {
     }
 
     // (Optional) Log FormData keys for debugging.
-    for (let pair of formDataPayload.entries()) {
-      console.log(pair[0] + ": " + pair[1]);
-    }
+    // for (let pair of formDataPayload.entries()) {
+    //   console.log(pair[0] + ": " + pair[1]);
+    // }
 
     try {
       const response = await createBlog(formDataPayload).unwrap();
       console.log(response);
-      resetForm();
+      // resetForm();
       setImages([]); // Clear the images array
       if (setShowCreateForm) {
         setShowCreateForm(false);
@@ -153,9 +154,9 @@ export default function CreateBlogPost({ setShowCreateForm }) {
           scheduled_time: "",
         }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={(values)=>onSubmit(values)}
       >
-        {({ setFieldValue, submitForm }) => (
+          {({ setFieldValue }) => (
           <Form className="space-y-6">
             {/* Title Field */}
             <div>
@@ -288,19 +289,19 @@ export default function CreateBlogPost({ setShowCreateForm }) {
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 pt-4">
               <button
-                type="button"
+                type="submit"
                 className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
                 onClick={() => {
-                  setFieldValue("status", "draft");
-                  setFieldValue("scheduled_time", new Date().toISOString());
-                  submitForm();
+                  setFieldValue("status", "draft"),
+                  setFieldValue("scheduled_time", new Date().toISOString())
+                  // submitForm();
                 }}
                 disabled={isLoading}
               >
                 Save Draft
               </button>
               <button
-                type="button"
+                type="submit"
                 className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
                 onClick={() => {
                   setFieldValue("status", "scheduled");
@@ -308,19 +309,19 @@ export default function CreateBlogPost({ setShowCreateForm }) {
                     Date.now() + 3600 * 1000,
                   ).toISOString();
                   setFieldValue("scheduled_time", scheduled);
-                  submitForm();
+                  // submitForm();
                 }}
                 disabled={isLoading}
               >
                 Schedule
               </button>
               <button
-                type="button"
+                type="submit"
                 className="rounded-full border border-primary-40 bg-primary-40 px-5 py-2 text-white transition-all hover:bg-primary-100 hover:text-primary-40"
                 onClick={() => {
                   setFieldValue("status", "published");
                   setFieldValue("scheduled_time", new Date().toISOString());
-                  submitForm();
+                  // submitForm();
                 }}
                 disabled={isLoading}
               >

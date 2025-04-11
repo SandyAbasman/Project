@@ -56,7 +56,7 @@ const ProfileData = ({ profileData }) => {
       </div>
     );
   }
-  console.log(profileData);
+  // console.log(profileData);
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       <div className="flex items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] md:items-center">

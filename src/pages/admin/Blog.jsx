@@ -4,7 +4,7 @@ import BlogPostEmptyState from "../../components/admin-blogpost/blog-post-empty-
 import CreateBlogPost from "../../components/admin-blogpost/create-blog-post";
 import { Pencil, Trash2, X, Check, Plus } from "lucide-react";
 import {
-  useGetBlogMutation,
+  useGetBlogAdminMutation,
   useUpdateBlogPostMutation,
   useDeleteBlogPostMutation,
 } from "../../redux/profileSlice";
@@ -275,7 +275,7 @@ const Blog = () => {
   const [loading, setLoading] = useState(false);
 
   // RTK Query mutations and queries.
-  const [getBlog] = useGetBlogMutation();
+  const [getBlog] = useGetBlogAdminMutation();
   const [updateBlogPost] = useUpdateBlogPostMutation();
   const [deleteBlogPost] = useDeleteBlogPostMutation();
 
@@ -372,12 +372,16 @@ const Blog = () => {
             post.id === editingPostId ? { ...post, ...editFormData } : post,
           ),
         );
-        // Call update endpoint with the correct parameters
-        const res = await updateBlogPost({
+
+        const formDataPayload = new FormData();
+        formDataPayload.append("title", editFormData.title);
+        formDataPayload.append("content", editFormData.content);
+        formDataPayload.append("status", editFormData.status);
+
+        await updateBlogPost({
           blog_id: editingPostId,
-          ...editFormData,
+          formDataPayload,
         }).unwrap();
-        console.log(res);
 
         setEditingPostId(null);
         setEditFormData({});
