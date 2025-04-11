@@ -37,15 +37,14 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
     <div className="w-full">
       <label className="text-md flex gap-1 font-semibold text-black/50">
         {label}
-        {maxItems &&
-
+        {maxItems && (
           <span className="flex items-center gap-1 text-sm font-medium text-black/20">
             (max.{maxItems})
             <Info size={16} className="inline-block" />
           </span>
-        }
+        )}
       </label>
-      <div className="flex flex-col gap-2 md:flex-row mt-1">
+      <div className="mt-1 flex flex-col gap-2 md:flex-row">
         <input
           type="text"
           value={inputValue}
@@ -98,7 +97,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
 
-
   // Validation schema for the fields that are present in the form.
   // Note: Only validate the fields that the user can update via this form.
   const validationSchema = Yup.object().shape({
@@ -108,6 +106,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
     phone: Yup.string().required("Phone number is required"),
     current_role: Yup.string().required("Current role is required"),
     can_start_immediately: Yup.string().required("This field is required"),
+    years_of_experience: Yup.number().required("This field is required"),
     skill_items: Yup.array()
       .max(5, "Max 5 skills allowed")
       .min(1, "Add at least 1 skill"),
@@ -178,6 +177,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           get_application_updates: profileData.get_application_updates,
           visible_profile: profileData.visible_profile,
           bio: profileData.bio || "",
+          years_of_experience: profileData.years_of_experience || "",
           cv: profileData.cv || "",
           current_role: profileData.current_role || "",
           // Convert the boolean for can_start_immediately to a "Yes" or "No" string.
@@ -226,6 +226,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             // Use the chip input values for skills and certifications.
             certification_items: values.certification_items,
             skill_items: values.skill_items,
+            years_of_experience: values.years_of_experience,
           };
 
           try {
@@ -239,10 +240,8 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               await uploadProfilePhoto(formData).unwrap();
             }
 
-
             toast.success("Profile updated successfully!");
             setEditprofile(false);
-
           } catch (error) {
             console.error("Update failed:", error);
             toast.error("Failed to update profile. Please try again.");
@@ -286,6 +285,11 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 error={touched.website && errors.website}
               />
             </div>
+            <TextInput
+              label="Years of experience"
+              name="years_of_experience"
+              error={touched.years_of_experience && errors.years_of_experience}
+            />
 
             {/* Chip input for skills */}
             <ChipInput

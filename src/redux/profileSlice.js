@@ -106,7 +106,7 @@ export const profileSlice = createApi({
       }),
       providesTags: (result, error, blog_id) => [{ type: "Blog", blog_id }],
     }),
-  
+
     updateBlogPost: builder.mutation({
       query: ({ blog_id, ...updatedData }) => ({
         url: `/blog/update-post/${blog_id}/`,
@@ -115,7 +115,7 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["Blog"],
     }),
-  
+
     deleteBlogPost: builder.mutation({
       query: (blog_id) => ({
         url: `/blog/delete-post/${blog_id}/`,

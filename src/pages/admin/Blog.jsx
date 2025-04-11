@@ -366,19 +366,19 @@ const Blog = () => {
   const savePost = async () => {
     if (editingPostId && editFormData) {
       try {
-        // Call update endpoint.
-        const res = await updateBlogPost({
-          blog_id: editingPostId,
-       
-          ...editFormData,
-        }).unwrap();
-        console.log(res);
-        // Update local state.
+        // Update local state with the response data
         setBlogPosts((prev) =>
           prev.map((post) =>
             post.id === editingPostId ? { ...post, ...editFormData } : post,
           ),
         );
+        // Call update endpoint with the correct parameters
+        const res = await updateBlogPost({
+          blog_id: editingPostId,
+          ...editFormData,
+        }).unwrap();
+        console.log(res);
+
         setEditingPostId(null);
         setEditFormData({});
       } catch (error) {

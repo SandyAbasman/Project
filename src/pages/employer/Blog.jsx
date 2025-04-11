@@ -1,12 +1,106 @@
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
 import Search from "../../components/Search";
 import Upperlayout from "../../components/Upperlayout";
 import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import Button from "../../components/Button";
+import { useGetBlogMutation } from "../../redux/profileSlice";
+
+// Mock data based on the provided structure
+// const mockBlogData = [
+//   {
+//     id: "1",
+//     reference: "construction-tips",
+//     created_at: "2024-04-11T16:22:46.818Z",
+//     updated_at: "2024-04-11T16:22:46.818Z",
+//     user: {
+//       name: "John",
+//       last_name: "Doe",
+//       photo: "/images/avatar.png",
+//     },
+//     title: "5 Ways to Find the Best Construction Talent",
+//     slug: "construction-talent-tips",
+//     content:
+//       "Discover actionable strategies to identify and hire the right talent for your construction projects while saving time and resources.",
+//     image: "/images/blogImage.svg",
+//     status: "published",
+//     scheduled_time: "2024-04-11T16:22:46.819Z",
+//     tags: ["Hiring Tips"],
+//   },
+//   {
+//     id: "2",
+//     reference: "industry-trends",
+//     created_at: "2024-04-10T10:00:00.000Z",
+//     updated_at: "2024-04-10T10:00:00.000Z",
+//     user: {
+//       name: "Jane",
+//       last_name: "Smith",
+//       photo: "/images/avatar2.png",
+//     },
+//     title: "The Top Skills Employers Look for in Construction Workers",
+//     slug: "construction-skills",
+//     content:
+//       "Learn which skills are most in-demand in the construction industry, and how to evaluate them during the hiring process.",
+//     image: "/images/industryTrends.svg",
+//     status: "published",
+//     scheduled_time: "2024-04-11T16:22:46.819Z",
+//     tags: ["Industry Trends"],
+//   },
+//   {
+//     id: "3",
+//     reference: "management-guide",
+//     created_at: "2024-04-09T14:30:00.000Z",
+//     updated_at: "2024-04-09T14:30:00.000Z",
+//     user: {
+//       name: "Mike",
+//       last_name: "Johnson",
+//       photo: "/images/avatar3.png",
+//     },
+//     title: "Effective Project Management in Construction",
+//     slug: "project-management",
+//     content:
+//       "Essential tips for managing construction projects efficiently and staying on budget.",
+//     image: "/images/projectManagement.svg",
+//     status: "published",
+//     scheduled_time: "2024-04-11T16:22:46.819Z",
+//     tags: ["Management"],
+//   },
+// ];
 
 const Blog = () => {
-  return (
+  const [getBlog, { isloading }] = useGetBlogMutation();
+  const [blogPosts, setBlogPosts] = useState([]);
+  const [page] = useState(0);
+  // const [isloading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchBlogPosts = async () => {
+      try {
+        // In real implementation, uncomment this:
+        const res = await getBlog(page).unwrap();
+        setBlogPosts(res);
+        console.log(res);
+        // For now, use mock data
+
+        // setBlogPosts(mockBlogData);
+      } catch (error) {
+        console.error("Error fetching blog posts:", error);
+      }
+    };
+    fetchBlogPosts();
+  }, [getBlog, page]);
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
+  return isloading ? (
+    <p>loading...</p>
+  ) : (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[1rem] md:px-0">
       <Upperlayout />
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
@@ -23,13 +117,11 @@ const Blog = () => {
         </div>
       </div>
       <Filter />
-      <UpperBlog />
-      <LowerBlog />
+      <UpperBlog posts={blogPosts} formatDate={formatDate} />
+      <LowerBlog posts={blogPosts} formatDate={formatDate} />
     </div>
   );
 };
-
-export default Blog;
 
 const Filter = () => {
   return (
@@ -43,7 +135,6 @@ const Filter = () => {
 const DropDown = () => {
   const [selected, setSelected] = useState("All Categories");
   const [open, setOpen] = useState(false);
-
   const options = ["All Categories", "Latest", "Popular"];
 
   return (
@@ -75,34 +166,34 @@ const DropDown = () => {
   );
 };
 
-const UpperBlog = () => {
+const UpperBlog = ({ posts, formatDate }) => {
+  const mainPost = posts[0];
+  // const sidebarPosts = posts.slice(1, 1);
+
   return (
     <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row">
       {/* Main blog post */}
       <div className="flex w-full flex-col items-start rounded-[1.5rem] md:w-[60%]">
         <img
-          src="/images/blogImage.svg"
+          src={mainPost?.image || "/images/blogImage.svg"}
           className="w-full rounded-t-[1.5rem] object-cover"
           alt="Blog main image"
         />
-
         <div className="flex flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
           <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-[1.875rem]">
             <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
-              Hiring Tips
+              {mainPost?.tags[0] || "Hiring Tips"}
             </p>
             <p className="text-Regular-Body-Medium text-primary-10">
-              Nov 15, 2024
+              {formatDate(mainPost?.created_at)}
             </p>
           </div>
           <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
             <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
-              5 Ways to Find the Best Construction Talent
+              {mainPost?.title}
             </h2>
             <p className="text-Regular-Body-Large text-neutral-40">
-              Discover actionable strategies to identify and hire the right
-              talent for your construction projects while saving time and
-              resources.
+              {mainPost?.content}
             </p>
             <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
               Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
@@ -117,24 +208,23 @@ const UpperBlog = () => {
           <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
             Hot Reads for Employers
           </h2>
-
           <div className="flex w-full flex-col items-start gap-[1rem]">
-            {[1, 2].map((item) => (
+            {posts.map((post) => (
               <div
-                key={item}
+                key={post.id}
                 className="flex w-full flex-col items-start gap-[1rem] rounded-[0.5rem] bg-primary-98 p-[1rem] md:flex-row"
               >
                 <img
-                  src="/images/Imageblogsmall.svg"
+                  src={post.image || "/images/Imageblogsmall.svg"}
                   className="h-auto w-full rounded-[0.5rem] md:h-[5rem] md:w-[5rem]"
-                  alt={`Blog post ${item}`}
+                  alt={`Blog post ${post.title}`}
                 />
                 <div className="flex flex-col items-start gap-[0.5rem]">
                   <h3 className="text-lg text-primary-10 md:text-Semi-bold-Body-Large">
-                    5 Ways to Find the Best Construction Talent
+                    {post.title}
                   </h3>
                   <p className="text-Regular-Body-Large text-neutral-40">
-                    Nov 15, 2024
+                    {formatDate(post.created_at)}
                   </p>
                 </div>
               </div>
@@ -164,35 +254,37 @@ const UpperBlog = () => {
   );
 };
 
-const LowerBlog = () => {
+const LowerBlog = ({ posts, formatDate }) => {
+  // Skip first 3 posts since they're used in UpperBlog
+  // const lowerPosts = posts.slice(1);
+
   return (
     <div className="flex w-full flex-col items-start gap-[1.5rem]">
-      {[1, 2].map((item) => (
+      {posts.map((post) => (
         <div
-          key={item}
+          key={post.id}
           className="flex w-full flex-col items-start rounded-[1.5rem] bg-white p-[1.5rem] md:flex-row"
         >
           <img
-            src="/images/industryTrends.svg"
+            src={post.image || "/images/industryTrends.svg"}
             className="w-full rounded-[1.5rem] md:w-auto"
-            alt={`Industry trends ${item}`}
+            alt={post.title}
           />
           <div className="mt-4 flex flex-col items-start gap-[1rem] px-0 md:mt-0 md:px-[1.5rem]">
             <div className="flex w-full flex-col items-start justify-between md:flex-row md:items-center">
               <p className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20">
-                Industry Trends
+                {post.tags[0] || "Industry Trends"}
               </p>
               <p className="mt-2 text-Regular-Body-Medium text-primary-10 md:mt-0">
-                Nov 15, 2024
+                {formatDate(post.created_at)}
               </p>
             </div>
             <div className="flex w-full flex-col items-start gap-[0.5rem]">
               <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
-                The Top Skills Employers Look for in Construction Workers
+                {post.title}
               </h2>
               <p className="text-Regular-Body-Large text-neutral-40">
-                Learn which skills are most in-demand in the construction
-                industry, and how to evaluate them during the hiring process.
+                {post.content}
               </p>
               <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
                 Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
@@ -210,3 +302,5 @@ const LowerBlog = () => {
     </div>
   );
 };
+
+export default Blog;
