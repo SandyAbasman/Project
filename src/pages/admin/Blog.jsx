@@ -367,10 +367,12 @@ const Blog = () => {
     if (editingPostId && editFormData) {
       try {
         // Call update endpoint.
-        await updateBlogPost({
+        const res = await updateBlogPost({
           blog_id: editingPostId,
+       
           ...editFormData,
         }).unwrap();
+        console.log(res);
         // Update local state.
         setBlogPosts((prev) =>
           prev.map((post) =>
