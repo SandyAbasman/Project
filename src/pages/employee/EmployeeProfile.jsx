@@ -11,6 +11,8 @@ const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
   const { data: profileData } = useGetProfileQuery();
 
+//   console.log(profileData);
+
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
@@ -48,11 +50,13 @@ export default EmployeeProfile;
 
 const ProfileData = ({ profileData }) => {
   if (!profileData) {
-    return <div className="min-h-screen grid place-items-center w-full">
-      <Loading />
-    </div>
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   }
-  console.log(profileData);
+  // console.log(profileData);
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       <div className="flex items-start gap-[1rem] self-stretch rounded-[1rem] bg-white p-[1.5rem] md:items-center">
