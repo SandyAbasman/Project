@@ -71,7 +71,7 @@ const ManageJobs = () => {
       </div>
 
       <Tabs
-        selectedIndex={selectedTab}
+        // selectedIndex={selectedTab}
         onSelect={setSelectedTab}
         defaultIndex={0}
         className="w-full"
