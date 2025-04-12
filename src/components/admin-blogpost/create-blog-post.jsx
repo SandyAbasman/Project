@@ -4,7 +4,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { ArrowUpFromLine } from "lucide-react";
 
-export default function CreateBlogPost({ setShowCreateForm }) {
+export default function CreateBlogPost({ setShowCreateForm, refetchBlogPosts }) {
   // RTK Query mutation hook for creating a blog post.
   const [createBlog, { isLoading, error }] = useCreateBlogMutation();
 
@@ -130,6 +130,7 @@ export default function CreateBlogPost({ setShowCreateForm }) {
       setImages([]); // Clear the images array
       if (setShowCreateForm) {
         setShowCreateForm(false);
+        refetchBlogPosts()
       }
     } catch (err) {
       console.error("Error creating blog post:", err);
