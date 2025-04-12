@@ -66,19 +66,6 @@ const BlogTabs = ({ activeTab, setActiveTab, counts }) => {
             {counts.draft}
           </span>
         </button>
-        <button
-          onClick={() => setActiveTab("scheduled")}
-          className={`relative px-1 pb-4 ${
-            activeTab === "scheduled"
-              ? "border-b-2 border-primary-80 text-primary-10"
-              : "text-primary-10"
-          }`}
-        >
-          Scheduled
-          <span className="ml-2 rounded-full bg-primary-90 px-2 py-0.5 text-xs text-primary-20">
-            {counts.scheduled}
-          </span>
-        </button>
       </div>
     </div>
   );
@@ -99,7 +86,6 @@ const BlogPostCard = ({
   savePost,
   handleDeleteClick,
   formatDate,
-  formatDateTime,
 }) => {
   return (
     <div className="overflow-hidden rounded-lg border bg-white shadow-sm">
@@ -142,7 +128,6 @@ const BlogPostCard = ({
             >
               <option value="published">Published</option>
               <option value="draft">Draft</option>
-              <option value="scheduled">Scheduled</option>
             </select>
           </div>
           <div className="flex justify-end space-x-2">
@@ -202,8 +187,6 @@ const BlogPostCard = ({
                   `Published ${formatDate(post.created_at)}`}
                 {post.status === "draft" &&
                   `Last edited ${formatDate(post.updated_at)}`}
-                {post.status === "scheduled" &&
-                  `Scheduled for ${formatDateTime(post.scheduled_time)}`}
               </span>
               <div className="flex space-x-2">
                 <button
