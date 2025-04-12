@@ -125,6 +125,7 @@ export default function CreateBlogPost({ setShowCreateForm }) {
     try {
       const response = await createBlog(formDataPayload).unwrap();
       console.log(response);
+
       // resetForm();
       setImages([]); // Clear the images array
       if (setShowCreateForm) {
