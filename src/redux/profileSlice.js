@@ -156,7 +156,7 @@ export const {
   useCreateBlogMutation,
   useGetBlogAdminMutation,
   useGetBlogMutation,
-  useGetBlogPostByIdMutation,
+  useGetBlogPostByIdQuery,
   useUpdateBlogPostMutation,
   useDeleteBlogPostMutation,
   useGetBlogTagsQuery,

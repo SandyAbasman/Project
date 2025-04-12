@@ -25,6 +25,12 @@ const EmployeeResume = React.lazy(() => import("./pages/employee/Resume"));
 const EmployerDashboard = React.lazy(
   () => import("./pages/employer/EmployerDashboard"),
 );
+const EmployeeBlog = React.lazy(
+  () => import("./pages/employee/EmployeeBlog.jsx"),
+);
+const EmployeeBlogID = React.lazy(
+  () => import("./pages/employee/EmployeeBlogID.jsx"),
+);
 const Profile = React.lazy(() => import("./pages/employer/Profile"));
 const Settings = React.lazy(() => import("./pages/employer/Settings"));
 const Notification = React.lazy(() => import("./pages/employer/Notification"));
@@ -54,7 +60,9 @@ const EmployeePayment = React.lazy(
 const JobCandidates = React.lazy(
   () => import("./pages/employer/JobCandidates"),
 );
+
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
+const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
 const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
 const AdminDashboard = React.lazy(() => import("./pages/admin/AdminDashboard"));
 const AdminNotification = React.lazy(
@@ -131,8 +139,9 @@ function App() {
           <Route path="employee/settings" element={<EmployeeSettings />} />
           <Route path="employee/projects/:id" element={<ViewProject />} />
           <Route path="employee/jobs/:id" element={<JobDetails />} />
-          <Route path="employee/blog" element={<Blog />} />
+          <Route path="employee/blog" element={<EmployeeBlog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
+          <Route path="employee/singleblog/:id" element={<EmployeeBlogID />} />
         </Route>
 
         {/* Employer Routes */}
@@ -158,6 +167,7 @@ function App() {
             element={<JobCandidates />}
           />
           <Route path="employer/blog" element={<Blog />} />
+          <Route path="employer/singleblog/:id" element={<BlogID />} />
         </Route>
 
         {/* Admin Routes */}
