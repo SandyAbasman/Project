@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Search from "../../components/Search";
 import BlogPostEmptyState from "../../components/admin-blogpost/blog-post-empty-state";
 import CreateBlogPost from "../../components/admin-blogpost/create-blog-post";
@@ -280,20 +280,21 @@ const Blog = () => {
   const [deleteBlogPost] = useDeleteBlogPostMutation();
 
   // Fetch blog posts from the API.
-  useEffect(() => {
-    const fetchBlogPosts = async () => {
-      setLoading(true);
-      try {
-        const res = await getBlog(page).unwrap();
-        setBlogPosts(res);
-      } catch (error) {
-        console.error("Error fetching blog posts:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlogPosts();
+  const fetchBlogPosts = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await getBlog(page).unwrap();
+      setBlogPosts(res);
+    } catch (error) {
+      console.error("Error fetching blog posts:", error);
+    } finally {
+      setLoading(false);
+    }
   }, [getBlog, page]);
+  
+  useEffect(() => {
+    fetchBlogPosts();
+  }, [fetchBlogPosts]);
 
   // Filter posts based on active tab.
   const filteredPosts = blogPosts.filter((post) => {
@@ -425,7 +426,7 @@ const Blog = () => {
       </div>
 
       {showCreateForm ? (
-        <CreateBlogPost setShowCreateForm={setShowCreateForm} />
+        <CreateBlogPost refetchBlogPosts={fetchBlogPosts} setShowCreateForm={setShowCreateForm} />
       ) : (
         <div>
           {blogPosts.length === 0 ? (
