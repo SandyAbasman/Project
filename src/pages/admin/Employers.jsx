@@ -238,7 +238,7 @@ const EmployerCard = ({ employer, onActivate, onDeactivate, onDelete }) => {
         {employer.disabled ? (
           <button
             onClick={onActivate}
-            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large"
+            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small text-neutral-70 hover:bg-neutral-50 md:text-Medium-Body-Large"
           >
             Activate
           </button>
