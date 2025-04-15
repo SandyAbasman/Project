@@ -106,6 +106,8 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["Search"],
     }),
+
+ 
   }),
 });
 

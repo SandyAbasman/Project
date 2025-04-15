@@ -308,21 +308,7 @@ export default function CreateBlogPost({ setShowCreateForm, refetchBlogPosts }) 
               >
                 Save Draft
               </button>
-              <button
-                type="submit"
-                className="rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
-                onClick={() => {
-                  setFieldValue("status", "scheduled");
-                  const scheduled = new Date(
-                    Date.now() + 3600 * 1000,
-                  ).toISOString();
-                  setFieldValue("scheduled_time", scheduled);
-                  // submitForm();
-                }}
-                disabled={isLoading}
-              >
-                Schedule
-              </button>
+
               <button
                 type="submit"
                 className="rounded-full border border-primary-40 bg-primary-40 px-5 py-2 text-white transition-all hover:bg-primary-100 hover:text-primary-40"

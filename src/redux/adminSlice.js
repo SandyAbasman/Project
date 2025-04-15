@@ -34,6 +34,14 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    getEmployees: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-users/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
+    }),
   }),
 });
 
@@ -41,4 +49,5 @@ export const {
   useAcceptJobApplicationMutation,
   useGetDashboardStatsQuery,
   useGetJobsAllMutation,
+  useGetEmployeesMutation,
 } = adminSlice;
