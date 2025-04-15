@@ -12,6 +12,7 @@ import { useState } from "react";
 import * as Yup from "yup";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
+import { useCreateSupportMutation } from "../../redux/profileSlice";
 
 const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -58,7 +59,7 @@ const SupportCard = () => {
             <div className="hidden flex-row items-center md:flex">
               <p className="flex items-center gap-1 text-sm text-neutral-30 md:text-Regular-Body-Medium">
                 <MessageSquare size={16} />
-                <span>1 message</span>
+                <span>1 descriptions</span>
               </p>
               <Dot className="text-[#B3B3B3]" />
             </div>
@@ -91,18 +92,28 @@ const SupportCard = () => {
 };
 
 const CreateNewSupport = ({ setIsOverlay }) => {
+  const [createSupport] = useCreateSupportMutation();
+
   const validationSchema = Yup.object().shape({
-    subject: Yup.string().required("Job title is required"),
-    category: Yup.string().required("Location is required"),
-    message: Yup.string().required("Job type is required"),
+    subject: Yup.string().required("Subject is required"),
+    category: Yup.string().required("Category is required"),
+    description: Yup.string().required("Description is required"),
   });
 
-  const handleSubmit = async (values) => {
+  const handleSubmit = async (values, { resetForm }) => {
     try {
-      console.log(values);
-      setIsOverlay(true);
+      const response = await createSupport({
+        subject: values.subject,
+        description: values.description,
+        category: values.category,
+      }).unwrap();
+
+      console.log("Support ticket created:", response);
+      setIsOverlay(false);
+      resetForm();
     } catch (error) {
-      console.log("Submission error:", error);
+      console.error("Submission error:", error);
+      // Add error handling/notification here
     }
   };
 
@@ -120,7 +131,7 @@ const CreateNewSupport = ({ setIsOverlay }) => {
           initialValues={{
             subject: "",
             category: "",
-            message: "",
+            description: "",
           }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
@@ -148,9 +159,9 @@ const CreateNewSupport = ({ setIsOverlay }) => {
               </TextInput>
 
               <TextArea
-                label="Message"
-                name="message"
-                error={touched.message && errors.message}
+                label="Description"
+                name="description"
+                error={touched.description && errors.description}
               />
 
               <div className="flex flex-col-reverse items-center justify-end gap-3 md:flex-row md:gap-[1.5rem]">

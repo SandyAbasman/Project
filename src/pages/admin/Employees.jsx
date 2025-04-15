@@ -208,7 +208,7 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
       <div className="flex flex-row items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <img
-            src={employee.photo || "/images/avatar-placeholder.png"}
+            src={employee.photo || "/no_photo.jpg"}
             alt={fullName}
             className="hidden h-12 w-12 rounded-full sm:block"
           />
