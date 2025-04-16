@@ -1,96 +1,72 @@
 import { ChevronDown, ChevronUp, Mail, Phone, X } from "lucide-react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SuccessModal from "../employer/SuccessModal";
+import { useGetJobApplicantsMutation, useGetAllAdminJobsMutation } from "../../redux/adminSlice";
+import Loading from "../../components/Loading";
+import { formatDate } from "../../utils/date-formatter";
+import { toast } from "react-toastify";
 
-// Mock data structure
-const mockJobs = [
-  {
-    id: 1,
-    company: {
-      name: "Buildpro",
-      email: "work@buildpro.com",
-      logo: "/images/avatar.svg",
-    },
-    status: "Under Review",
-    position: "Architect",
-    applications: 8,
-    submitted: "2024-03-15",
-    candidates: [
-      {
-        id: 101,
-        name: "John Smith",
-        photo: "/images/candidatephoto.svg",
-        position: "Architect",
-        salary: "N300,000/Month",
-        status: "Interview",
-        dateApplied: "18/11/2024",
-        contact: {
-          email: "johnsmith@gmail.com",
-          phone: "+234 708 000 0000",
-        },
-      },
-      // Add more candidates as needed
-    ],
-  },
-  {
-    id: 2,
-    company: {
-      name: "TechCorp",
-      email: "hr@techcorp.com",
-      logo: "/images/avatar.svg",
-    },
-    status: "New",
-    position: "Software Engineer",
-    applications: 5,
-    submitted: "2024-03-16",
-    candidates: [
-      {
-        id: 102,
-        name: "Sarah Johnson",
-        photo: "/images/candidatephoto.svg",
-        position: "Senior Developer",
-        salary: "N450,000/Month",
-        status: "Screening",
-        dateApplied: "19/11/2024",
-        contact: {
-          email: "sarah.j@example.com",
-          phone: "+234 708 111 1111",
-        },
-      },
-    ],
-  },
-  {
-    id: 2,
-    company: {
-      name: "TechCorp",
-      email: "hr@techcorp.com",
-      logo: "/images/avatar.svg",
-    },
-    status: "New",
-    position: "Software Engineer",
-    applications: 5,
-    submitted: "2024-03-16",
-    candidates: [
-      {
-        id: 102,
-        name: "Sarah Johnson",
-        photo: "/images/candidatephoto.svg",
-        position: "Senior Developer",
-        salary: "N450,000/Month",
-        status: "Screening",
-        dateApplied: "19/11/2024",
-        contact: {
-          email: "sarah.j@example.com",
-          phone: "+234 708 111 1111",
-        },
-      },
-    ],
-  },
-];
+const JobManagement = () => {
+  const [page] = useState(0);
+  const [jobs, setJobs] = useState([]);
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [candidates, setCandidates] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [getAllAdminJobs] = useGetAllAdminJobsMutation();
+  const [getJobApplicants] = useGetJobApplicantsMutation();
 
-const JobMangement = () => {
+
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getAllAdminJobs(page).unwrap();
+        setJobs(response || []);
+        console.log(response)
+
+      } catch (error) {
+        console.error("Error fetching jobs:", error);
+      }
+      setIsLoading(false);
+    };
+    fetchJobs();
+  }, [getAllAdminJobs, page]);
+
+  // Fetch candidates when a job is selected
+  const fetchCandidates = async (jobId) => {
+    setIsLoading(true);
+    try {
+      const response = await getJobApplicants({ job_id: jobId, page }).unwrap();
+      setCandidates(response || []);
+      if(response.length === 0) {
+        toast.error("No candidates found for this job.");
+      }
+     
+
+    } catch (error) {
+      console.error("Error fetching candidates:", error);
+    }
+    setIsLoading(false);
+  };
+
+  const handleJobClick = (job) => {
+    if (selectedJob?.id === job.id) {
+      setSelectedJob(null);
+    } else {
+      setSelectedJob(job);
+      fetchCandidates(job.id);
+    }
+  };
+  if (isLoading) {
+    return <div className="min-h-screen grid place-items-center w-full">
+      <Loading />
+    </div>
+  }
+
+
   return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <PageTitle
@@ -133,18 +109,22 @@ const JobMangement = () => {
           </table>
         </div>
 
-        {/* Job Rows - Mapped from mock data */}
-        {mockJobs.map((job) => (
-          <JobRow key={job?.id} job={job} />
+        {/* Job Rows - Mapped from API data */}
+        {jobs.map((job) => (
+          <JobRow
+            key={job.id}
+            job={job}
+            isOpen={selectedJob?.id === job.id}
+            onClick={() => handleJobClick(job)}
+            candidates={selectedJob?.id === job.id ? candidates : []}
+          />
         ))}
       </div>
     </div>
   );
 };
 
-const JobRow = ({ job }) => {
-  const [isOpen, setIsOpen] = useState(false);
-
+const JobRow = ({ job, isOpen, onClick, candidates }) => {
   return (
     <div className="w-full border-gray-200">
       <table className="h-auto w-full">
@@ -153,36 +133,37 @@ const JobRow = ({ job }) => {
             <td className="w-2/5 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
               <div className="flex items-center gap-3">
                 <img
-                  src={job.company.logo}
+                  src={job.user?.photo || "/images/avatar.svg"}
                   className="hidden h-[2.75rem] w-[2.75rem] sm:block"
+                  alt="Company logo"
                 />
                 <div className="flex flex-col gap-1">
                   <h3 className="text-Medium-Title-Small text-primary-10 sm:text-Medium-Title-Medium">
-                    {job.company.name}
+                    {job.user?.company_name || "N/A"}
                   </h3>
                   <p className="text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium">
-                    {job.company.email}
+                    {job.user?.email || "N/A"}
                   </p>
                 </div>
               </div>
             </td>
-            <td className="w-1/4 text-center text-Regular-Body-Small sm:w-1/6 sm:text-Regular-Body-Medium">
-              {job.status}
+            <td className="w-1/4 text-center text-Regular-Body-Small sm:w-1/6 sm:text-Regular-Body-Medium capitalize">
+              {job.status || "N/A"}
             </td>
             <td className="hidden text-center text-Regular-Body-Small sm:table-cell sm:w-1/6 sm:text-Regular-Body-Medium">
               <span className="rounded-[6.25rem] text-center text-Medium-Body-Small">
-                {job.position}
+                {job.title || "N/A"}
               </span>
             </td>
             <td className="hidden text-center sm:table-cell sm:w-1/6">
-              {job.applications}
+              {job.applicants_count || 0}
             </td>
             <td className="hidden text-center sm:table-cell sm:w-1/5">
-              {job.submitted}
+              {job.created_at ? formatDate(job.created_at) : "N/A"}
             </td>
             <td className="w-1/4 text-center sm:w-1/6">
               <span
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={onClick}
                 className="flex h-auto w-full cursor-pointer justify-center"
               >
                 {isOpen ? <ChevronUp /> : <ChevronDown />}
@@ -191,7 +172,7 @@ const JobRow = ({ job }) => {
           </tr>
         </tbody>
       </table>
-      {isOpen && <CandidateTable candidates={job.candidates} />}
+      {isOpen && <CandidateTable candidates={candidates} />}
     </div>
   );
 };
@@ -200,7 +181,7 @@ const CandidateTable = ({ candidates }) => {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
 
   return (
-    <div className="relative w-full border-gray-200 px-4">
+    <div className="relative w-full border-gray-200 px-4 mt-6">
       <table className="h-auto w-full">
         <tbody>
           <tr className="h-auto w-full bg-white text-Semi-bold-Title-Small text-[#5F5F5F]">
@@ -223,28 +204,31 @@ const CandidateTable = ({ candidates }) => {
               <td className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
                 <div className="flex items-center gap-3">
                   <img
-                    src={candidate.photo}
+                    src={candidate.user?.photo || "/images/candidatephoto.svg"}
                     className="hidden h-11 w-11 sm:block"
+                    alt="Candidate"
                   />
                   <div className="flex flex-col gap-1">
                     <h3 className="text-Medium-Title-Small text-primary-10">
-                      {candidate.name}
+                      {candidate.user?.name || "N/A"}
                     </h3>
                     <p className="flex flex-row text-Regular-Body-Small text-neutral-40">
-                      {candidate.position}{" "}
+                      {candidate.job?.title || "N/A"}{" "}
                       <span className="mx-1 border-l border-neutral-40 px-1">
-                        {candidate.salary}
+                        {candidate.job?.salary_range_min
+                          ? `N${candidate.job.salary_range_min}/Month`
+                          : "N/A"}
                       </span>
                     </p>
                   </div>
                 </div>
               </td>
               <td className="hidden text-center sm:table-cell sm:w-1/6">
-                {candidate.status}
+                {candidate.status || "N/A"}
               </td>
               <td className="hidden text-center sm:table-cell sm:w-1/6">
                 <span className="rounded-full px-4 py-2 text-sm font-semibold">
-                  {candidate.dateApplied}
+                  {candidate.created_at ? new Date(candidate.created_at).toLocaleDateString() : "N/A"}
                 </span>
               </td>
               <td className="w-1/2 text-center sm:w-1/3 md:w-1/5">
@@ -272,6 +256,7 @@ const CandidateTable = ({ candidates }) => {
 const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const [sheduleInterview, setSheduleInterview] = useState(false);
   const [success, setSuccess] = useState(false);
+
   return (
     <>
       <div
@@ -288,13 +273,17 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         </div>
         <div className="flex flex-col items-start gap-[1.5rem] self-stretch rounded-[0.5rem]">
           <div className="flex items-center gap-3">
-            <img src={candidate.photo} className="h-11 w-11 sm:block" />
+            <img
+              src={candidate.user?.photo || "/images/candidatephoto.svg"}
+              className="h-11 w-11 sm:block"
+              alt="Candidate"
+            />
             <div className="flex flex-col gap-[0.5rem]">
               <h3 className="text-Medium-Title-Small text-primary-100">
-                {candidate.name}
+                {candidate.user?.name || "N/A"}
               </h3>
               <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
-                {candidate.position}
+                {candidate.job?.title || "N/A"}
               </p>
             </div>
           </div>
@@ -304,11 +293,11 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
             </h3>
             <p className="flex gap-[0.5rem] text-Regular-Body-Large text-white">
               <Mail className="h-[1.25rem] w-[1.25rem]" />{" "}
-              {candidate.contact.email}
+              {candidate.user?.email || "N/A"}
             </p>
             <p className="flex gap-[0.5rem] text-Regular-Body-Large text-white">
               <Phone className="h-[1.25rem] w-[1.25rem]" />{" "}
-              {candidate.contact.phone}
+              {candidate.user?.phone || "N/A"}
             </p>
           </div>
           <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem] md:flex-nowrap">
@@ -331,16 +320,17 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         <InterviewInviteModal
           setSuccess={setSuccess}
           setSheduleInterview={setSheduleInterview}
-          candidate={{ name: "John Smith", position: "Architect" }}
+          candidate={{
+            name: candidate.user?.name || "Candidate",
+            position: candidate.job?.title || "Position"
+          }}
         />
       )}
       {success && (
         <SuccessModal
           setSuccess={setSuccess}
           onClose={() => setSuccess(false)}
-          description={
-            "Candidate has been invited to an interview successfully"
-          }
+          description="Candidate has been invited to an interview successfully"
         />
       )}
     </>
@@ -353,7 +343,7 @@ const InterviewInviteModal = ({
   setSuccess,
 }) => {
   const [message, setMessage] = useState(
-    "Hello!\n\nI'd like to invite you for an interview with BuildPro for the position of an Architect.",
+    `Hello!\n\nI'd like to invite you for an interview for the position of ${candidate.position}.`,
   );
 
   const handleSubmit = (e) => {
@@ -381,6 +371,7 @@ const InterviewInviteModal = ({
           <img
             src="/images/candidatephoto.svg"
             className="h-11 w-11 sm:block"
+            alt="Candidate"
           />
           <div className="flex flex-col gap-[0.5rem]">
             <h3 className="text-Medium-Title-Small text-primary-100">
@@ -417,13 +408,4 @@ const InterviewInviteModal = ({
   );
 };
 
-// Example usage:
-{
-  /* <InterviewInviteModal
-  candidate={{ name: "John Smith", position: "Architect" }}
-  onClose={() => setIsModalOpen(false)}
-  onSchedule={(details) => console.log(details)}
-/>; */
-}
-
-export default JobMangement;
+export default JobManagement;
