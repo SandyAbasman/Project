@@ -4,6 +4,7 @@ import {
   useGetDashboardStatsQuery,
   useGetJobsAllMutation,
 } from "../../redux/adminSlice";
+import DashboardBarChart from "./admin-dashboard-graph";
 
 // Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
@@ -11,6 +12,7 @@ const AdminDashboard = () => {
 
   // Fetch dashboard statistics (like active jobs, applicants, etc.)
   const { data: dashboardData } = useGetDashboardStatsQuery();
+  
 
   // Mutation to fetch all jobs with the current page info
   const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation({ page });
@@ -34,6 +36,7 @@ const AdminDashboard = () => {
         <DashboardStatsCards dashboardData={dashboardData} />
       )}
 
+      <DashboardBarChart percent={dashboardData.applicants_change} />
       {/* Recent Applications Section */}
       <RecentApplications allJobs={allJobs} />
     </div>
