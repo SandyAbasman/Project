@@ -12,13 +12,16 @@ import {
 } from "recharts";
 import { useGetDashboardGraphQuery } from "../../redux/adminSlice";
 import { ArrowUp } from "lucide-react";
+import Loading from "../../components/Loading";
 
 
 const DashboardBarChart = ({ percent }) => {
-    const { data: dashboardGraphData, isLoading, error } = useGetDashboardGraphQuery();
+    const { data: dashboardGraphData, isLoading } = useGetDashboardGraphQuery();
 
-    if (isLoading) return <p>Loading chart...</p>;
-    if (error) return <p>Error loading chart data.</p>;
+    if (isLoading) return <div className="min-h-screen grid place-items-center w-full">
+        <Loading />
+    </div>
+    // if (error) return <p>Error loading chart data.</p>;
 
     return (
         <div className="w-full h-[400px] p-4 mb-20">
