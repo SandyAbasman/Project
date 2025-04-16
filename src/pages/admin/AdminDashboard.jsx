@@ -68,7 +68,7 @@ const AdminDashboard = () => {
         </div> 
   }
   return (
-    <div className="flex h-screen w-full flex-col gap-4">
+    <div className="flex h-screen w-full flex-col gap-4 mb-[20rem]">
       {/* Dashboard Cards Section */}
       {dashboardData && (
         <DashboardStatsCards dashboardData={dashboardData} />
