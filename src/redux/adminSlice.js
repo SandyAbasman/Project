@@ -68,7 +68,7 @@ export const adminSlice = createApi({
     }),
     updateJobs: builder.mutation({
       query: (payload) => ({
-        url: `/admin/update-job-item/${payload.user_id}/`,
+        url: `/admin/update-job-item/${payload.job_id}/`,
         method: "PUT",
         data: payload,
       }),
