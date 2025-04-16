@@ -36,13 +36,13 @@ const AdminDashboard = () => {
   const handleReject = async (job) => {
     try {
       await updateJobs({
-        user_id: job.id,
+        job_id: job.id,
         status: "closed"
       }).unwrap();
       toast.success("Job application rejected successfully!");
       await getAllJobs(page).unwrap();
     } catch (error) {
-      console.error("Error deactivating user:", error);
+      console.error("Error deactivating job application:", error);
       toast.error("Error rejecting job application!");
     }
   };
@@ -51,13 +51,13 @@ const AdminDashboard = () => {
   const handleReview = async (job) => {
     try {
       await updateJobs({
-        user_id: job.id,
+       job_id: job.id,
         status: "review",
       }).unwrap();
       await getAllJobs(page).unwrap();
       toast.success("Job application reviewed successfully!");
     } catch (error) {
-      console.error("Error activating user:", error);
+      console.error("Error activating job application:", error);
       toast.error("Error reviewing job application!");
     }
   };

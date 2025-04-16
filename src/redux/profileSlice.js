@@ -180,13 +180,23 @@ export const profileSlice = createApi({
       }),
       providesTags: ["support"],
     }),
+    getNotifications: builder.query({
+      query: (payload) => ({
+        url: `/profile/get-notifications/${payload.notif_type}/`,
+        method: "GET",
+        data: payload,
+      }),
+      invalidatesTags: ["notifications"],
+    }),
   }),
+
 });
 
 export const {
   useGetDashboardDataQuery,
   useGetProfileQuery,
   useGetJobExperienceQuery,
+  useGetNotificationsQuery,
   useGetEducationQuery,
   useDeleteProfileMutation,
   useUpdateProfileMutation,
