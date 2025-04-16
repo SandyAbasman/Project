@@ -332,7 +332,7 @@ const SupportCard = ({ ticket, fetchTickets }) => {
           onClick={() => setOpenTicketDetails(true)}
           className="flex items-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.38rem] text-white"
         >
-          View Details
+          Add Response
         </button>
       </div>
 
