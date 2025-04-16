@@ -6,7 +6,7 @@ export default function Logout() {
 
   const logouthandler = () => {
     removeToken();
-    navigate("login");
+    navigate("/");
   };
   return (
     <div
