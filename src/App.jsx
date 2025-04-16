@@ -75,7 +75,7 @@ const ProjectManagement = React.lazy(
   () => import("./pages/admin/ProjectManagement"),
 );
 const AdminBlog = React.lazy(() => import("./pages/admin/Blog"));
-const AdminSupport = React.lazy(() => import("./pages/admin/AdminSupport"));
+const AdminSupport = React.lazy(() => import("./pages/admin/AdminSupport.jsx"));
 const SearchJobs = React.lazy(() => import("./pages/employee/SearchJobs"));
 const EmployeeProfile = React.lazy(
   () => import("./pages/employee/EmployeeProfile"),

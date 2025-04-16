@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
-
 import {
   ChevronDown,
   CircleAlert,
@@ -10,60 +9,54 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-
-// Mock data
-const mockTickets = [
-  {
-    id: 1,
-    title: "Cannot post new job",
-    status: "In-progress",
-    priority: "Urgent",
-    category: "Technical",
-    from: "Buildpro",
-    email: "admin@buildpro.com",
-    messages: 1,
-    timestamp: "2 hours ago",
-    content:
-      "I'm trying to post a new job but keep getting an error. Please help!",
-    responses: [],
-  },
-  {
-    id: 2,
-    title: "Payment issue",
-    status: "Pending",
-    priority: "High",
-    category: "Billing",
-    from: "ConstructCo",
-    email: "billing@constructco.com",
-    messages: 2,
-    timestamp: "5 hours ago",
-    content: "Payment gateway not working for subscription renewal",
-    responses: [],
-  },
-];
+import {
+  useCreateSupportMessageMutation,
+  useGetSupportMutation,
+  useUpdateSupportMutation,
+} from "../../redux/profileSlice";
 
 const AdminSupport = () => {
-  const [tickets, setTickets] = useState(mockTickets);
+  const [tickets, setTickets] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [selectedPriority, setSelectedPriority] = useState("All Priorities");
+  const [getSupports] = useGetSupportMutation();
 
-  const filteredTickets = tickets.filter((ticket) => {
-    const matchesSearch = ticket.title
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === "All Categories" ||
-      ticket.category === selectedCategory;
-    const matchesStatus =
-      selectedStatus === "All Statuses" || ticket.status === selectedStatus;
-    const matchesPriority =
-      selectedPriority === "All Priorities" ||
-      ticket.priority === selectedPriority;
+  const fetchTickets = useCallback(async () => {
+    try {
+      const params = {
+        text: searchQuery,
+        status:
+          selectedStatus !== "All Statuses"
+            ? selectedStatus.toLowerCase()
+            : undefined,
+        priority:
+          selectedPriority !== "All Priorities"
+            ? selectedPriority.toLowerCase()
+            : undefined,
+        category:
+          selectedCategory !== "All Categories"
+            ? selectedCategory.toLowerCase()
+            : undefined,
+      };
 
-    return matchesSearch && matchesCategory && matchesStatus && matchesPriority;
-  });
+      const response = await getSupports(params).unwrap();
+      setTickets(response);
+    } catch (error) {
+      console.error("Error fetching tickets:", error);
+    }
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedStatus,
+    selectedPriority,
+    getSupports,
+  ]);
+
+  useEffect(() => {
+    fetchTickets();
+  }, [fetchTickets]);
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
@@ -83,11 +76,11 @@ const AdminSupport = () => {
       />
 
       <div className="flex w-full flex-col gap-[1.5rem]">
-        {filteredTickets.map((ticket) => (
+        {tickets.map((ticket) => (
           <SupportCard
             key={ticket.id}
             ticket={ticket}
-            setTickets={setTickets}
+            fetchTickets={fetchTickets}
           />
         ))}
       </div>
@@ -127,17 +120,17 @@ const FilterComponent = ({
           <DropDown
             selected={selectedCategory}
             setSelected={setSelectedCategory}
-            options={["All Categories", "Technical", "Billing", "Account"]}
+            options={["All Categories", "technical", "billing", "account"]}
           />
           <DropDown
             selected={selectedStatus}
             setSelected={setSelectedStatus}
-            options={["All Statuses", "In-progress", "Resolved", "Pending"]}
+            options={["All Statuses", "open", "resolved", "pending"]}
           />
           <DropDown
             selected={selectedPriority}
             setSelected={setSelectedPriority}
-            options={["All Priorities", "Urgent", "High", "Normal"]}
+            options={["All Priorities", "urgent", "high", "normal"]}
           />
         </div>
       </div>
@@ -177,37 +170,55 @@ const DropDown = ({ selected, setSelected, options }) => {
   );
 };
 
-const SupportCard = ({ ticket, setTickets }) => {
+const SupportCard = ({ ticket, fetchTickets }) => {
   const [openTicketDetails, setOpenTicketDetails] = useState(false);
   const [openStatusDropdown, setOpenStatusDropdown] = useState(false);
   const [openPriorityDropdown, setOpenPriorityDropdown] = useState(false);
+  const [updateSupport] = useUpdateSupportMutation();
 
-  const statusOptions = ["In-progress", "Resolved", "Pending"];
-  const priorityOptions = ["Urgent", "High", "Normal"];
+  const statusOptions = ["open", "resolved", "in_progress", "closed"];
+  const priorityOptions = ["urgent", "high", "medium", "low"];
 
-  const handleStatusChange = (newStatus) => {
-    setTickets((prev) =>
-      prev.map((t) => (t.id === ticket.id ? { ...t, status: newStatus } : t)),
-    );
+  const handleStatusChange = async (newStatus) => {
+    try {
+      await updateSupport({
+        support_id: ticket.id,
+        description: ticket.description,
+        subject: ticket.subject,
+        status: newStatus,
+        priority: ticket.priority,
+        category: ticket.category,
+      }).unwrap();
+      await fetchTickets();
+    } catch (error) {
+      console.error("Failed to update status:", error);
+    }
     setOpenStatusDropdown(false);
   };
 
-  const handlePriorityChange = (newPriority) => {
-    setTickets((prev) =>
-      prev.map((t) =>
-        t.id === ticket.id ? { ...t, priority: newPriority } : t,
-      ),
-    );
+  const handlePriorityChange = async (newPriority) => {
+    try {
+      await updateSupport({
+        support_id: ticket.id,
+        description: ticket.description,
+        subject: ticket.subject,
+        status: ticket.status,
+        priority: newPriority,
+        category: ticket.category,
+      }).unwrap();
+      await fetchTickets();
+    } catch (error) {
+      console.error("Failed to update priority:", error);
+    }
     setOpenPriorityDropdown(false);
   };
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[1.5rem] rounded-[1.5rem] border bg-white p-[1.5rem]">
-      {/* Header Section */}
+    <div className="flex h-auto w-full flex-col gap-[0.5rem] rounded-[1.5rem] border bg-white p-[1.5rem]">
       <div className="flex flex-col gap-[1rem] border-b border-neutral-80 pb-[1rem] md:flex-row md:justify-between">
         <div className="flex flex-col gap-[0.5rem]">
           <div className="flex flex-wrap items-center gap-[0.5rem]">
-            <h2 className="text-Semi-bold-Title-Medium">{ticket.title}</h2>
+            <h2 className="text-Semi-bold-Title-Medium">{ticket.subject}</h2>
             <span className="rounded-[6.25rem] bg-error-95 px-[1rem] py-[0.25rem] text-error-20">
               {ticket.priority}
             </span>
@@ -215,14 +226,15 @@ const SupportCard = ({ ticket, setTickets }) => {
           <div className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Medium text-neutral-50">
             <MessageCircle className="h-[1.25rem] w-[1.25rem]" />
             <span>
-              {ticket.messages} message{ticket.messages !== 1 && "s"}
+              {ticket.messages?.length || 0} message
+              {(ticket.messages?.length || 0) !== 1 && "s"}
             </span>
             <Dot />
             <CircleAlert className="h-[1.25rem] w-[1.25rem] text-accent-60" />
             <span>{ticket.category}</span>
             <Dot />
             <Clock className="h-[1.25rem] w-[1.25rem]" />
-            <span>{ticket.timestamp}</span>
+            <span>{new Date(ticket.created_at).toLocaleDateString()}</span>
           </div>
         </div>
         <div className="mt-[0.5rem] md:mt-0">
@@ -232,28 +244,51 @@ const SupportCard = ({ ticket, setTickets }) => {
         </div>
       </div>
 
-      {/* Content Section */}
       <div className="flex flex-col gap-[0.5rem]">
         <p className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Large text-neutral-50">
-          <span>From:</span> {ticket.from} <span>({ticket.email})</span>
+          <span>From:</span> {ticket.user?.company_name}{" "}
+          <span>({ticket.user?.email})</span>
           <Dot />
           <span>employer</span>
         </p>
         <p className="text-Regular-Body-Large text-neutral-40">
-          {ticket.content}
+          {ticket.description}
         </p>
       </div>
 
-      <div className="flex w-full flex-wrap justify-end gap-[1rem]">
-        {/* Status Dropdown */}
+      <div className="my-1 flex flex-col gap-[0.2rem]">
+        <h4 className="text-Medium-Body-Large text-white">Responses:</h4>
+        {ticket.messages?.map((message) => (
+          <div
+            key={message.id}
+            className="rounded-md bg-neutral-50 p-4 text-white"
+          >
+            <div className="flex items-center gap-2">
+              <img
+                src={message.user?.photo || "/images/avatar-placeholder.png"}
+                alt={message.user?.name}
+                className="h-6 w-6 rounded-full"
+              />
+              <div>
+                <p className="text-Medium-Body-Small">{message.user?.name}</p>
+                <p className="text-Regular-Body-Small text-neutral-80">
+                  {new Date(message.created_at).toLocaleString()}
+                </p>
+              </div>
+            </div>
+            <p className="mt-2 text-Regular-Body-Medium">{message.message}</p>
+          </div>
+        ))}
+      </div>
 
+      <div className="flex w-full flex-wrap justify-end gap-[1rem]">
         <div className="relative">
           <button
             onClick={() => setOpenStatusDropdown(!openStatusDropdown)}
-            className="flex items-center gap-[0.62rem] bg-white py-[0.38rem] text-primary-40"
+            className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 text-primary-40"
           >
             {ticket.status}
-            <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
+            <ChevronDown className="h-4 w-4" />
           </button>
           {openStatusDropdown && (
             <ul className="absolute right-0 z-20 mt-2 min-w-[10rem] rounded border border-neutral-90 bg-white shadow-lg">
@@ -270,14 +305,13 @@ const SupportCard = ({ ticket, setTickets }) => {
           )}
         </div>
 
-        {/* Priority Dropdown */}
         <div className="relative">
           <button
             onClick={() => setOpenPriorityDropdown(!openPriorityDropdown)}
-            className="flex items-center gap-[0.62rem] bg-white py-[0.38rem] text-primary-40"
+            className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 text-primary-40"
           >
             {ticket.priority}
-            <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
+            <ChevronDown className="h-4 w-4" />
           </button>
           {openPriorityDropdown && (
             <ul className="absolute right-0 z-20 mt-2 min-w-[10rem] rounded border border-neutral-90 bg-white shadow-lg">
@@ -294,7 +328,6 @@ const SupportCard = ({ ticket, setTickets }) => {
           )}
         </div>
 
-        {/* View Details Button */}
         <button
           onClick={() => setOpenTicketDetails(true)}
           className="flex items-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.38rem] text-white"
@@ -307,35 +340,33 @@ const SupportCard = ({ ticket, setTickets }) => {
         <TicketDetails
           ticket={ticket}
           setOpenTicketDetails={setOpenTicketDetails}
-          setTickets={setTickets}
+          fetchTickets={fetchTickets}
         />
       )}
     </div>
   );
 };
 
-const TicketDetails = ({ ticket, setOpenTicketDetails, setTickets }) => {
+const TicketDetails = ({ ticket, setOpenTicketDetails, fetchTickets }) => {
   const [message, setMessage] = useState("");
+  const [createSupportMessage] = useCreateSupportMessageMutation();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!message.trim()) return;
 
-    setTickets((prev) =>
-      prev.map((t) =>
-        t.id === ticket.id
-          ? {
-              ...t,
-              responses: [...t.responses, message],
-              messages: t.messages + 1,
-              status: "In-progress",
-            }
-          : t,
-      ),
-    );
+    try {
+      await createSupportMessage({
+        support_id: ticket.id,
+        text: message,
+      }).unwrap();
 
-    setMessage("");
-    setOpenTicketDetails(false);
+      await fetchTickets();
+      setMessage("");
+      setOpenTicketDetails(false);
+    } catch (error) {
+      console.error("Failed to send message:", error);
+    }
   };
 
   return (
@@ -356,30 +387,42 @@ const TicketDetails = ({ ticket, setOpenTicketDetails, setTickets }) => {
 
         <div className="flex flex-col gap-[1.5rem]">
           <h3 className="text-Semi-bold-Title-Medium text-primary-70">
-            Subject: {ticket.title}
+            Subject: {ticket.subject}
           </h3>
           <div className="flex flex-col gap-[0.5rem]">
             <p className="text-Regular-Body-Large text-neutral-40">
-              {ticket.content}
+              {ticket.description}
             </p>
             <p className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Large text-neutral-50">
-              <span>From: {ticket.from}</span>
-              <span>({ticket.email})</span>
+              <span>From: {ticket.user?.company_name}</span>
+              <span>({ticket.user?.email})</span>
               <Dot />
               <span>employer</span>
             </p>
           </div>
         </div>
 
-        {/* Responses */}
-        <div className="my-4">
+        <div className="my-4 flex flex-col gap-[2rem]">
           <h4 className="mb-2 text-Medium-Body-Large text-white">Responses:</h4>
-          {ticket.responses.map((response, index) => (
+          {ticket.messages?.map((message) => (
             <div
-              key={index}
-              className="mb-2 rounded bg-primary-30 p-3 text-white"
+              key={message.id}
+              className="my-4 mb-2 flex flex-col gap-[2rem] rounded bg-primary-30 p-3 text-white"
             >
-              {response}
+              <div className="flex items-center gap-2">
+                <img
+                  src={message.user?.photo || "/images/avatar-placeholder.png"}
+                  alt={message.user?.name}
+                  className="h-6 w-6 rounded-full"
+                />
+                <div>
+                  <p className="text-Medium-Body-Small">{message.user?.name}</p>
+                  <p className="text-Regular-Body-Small text-neutral-40">
+                    {new Date(message.created_at).toLocaleString()}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-2 text-Regular-Body-Medium">{message.message}</p>
             </div>
           ))}
         </div>
