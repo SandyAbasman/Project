@@ -3,16 +3,20 @@ import { DashboardCard } from "../employer/DashboardCard";
 import {
   useGetDashboardStatsQuery,
   useGetJobsAllMutation,
+  useUpdateJobsMutation
 } from "../../redux/adminSlice";
 import DashboardBarChart from "./admin-dashboard-graph";
+import { toast } from "react-toastify";
+import Loading from "../../components/Loading";
 
 // Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
   const [page] = useState(0);
+  const [updateJobs] = useUpdateJobsMutation();
 
   // Fetch dashboard statistics (like active jobs, applicants, etc.)
-  const { data: dashboardData } = useGetDashboardStatsQuery();
-  
+  const { data: dashboardData, isLoading } = useGetDashboardStatsQuery();
+
 
   // Mutation to fetch all jobs with the current page info
   const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation({ page });
@@ -29,6 +33,40 @@ const AdminDashboard = () => {
     getUserJobs();
   }, [getAllJobs, page]);
 
+  const handleReject = async (job) => {
+    try {
+      await updateJobs({
+        user_id: job.id,
+        status: "closed"
+      }).unwrap();
+      toast.success("Job application rejected successfully!");
+      await getAllJobs(page).unwrap();
+    } catch (error) {
+      console.error("Error deactivating user:", error);
+      toast.error("Error rejecting job application!");
+    }
+  };
+
+
+  const handleReview = async (job) => {
+    try {
+      await updateJobs({
+        user_id: job.id,
+        status: "review",
+      }).unwrap();
+      await getAllJobs(page).unwrap();
+      toast.success("Job application reviewed successfully!");
+    } catch (error) {
+      console.error("Error activating user:", error);
+      toast.error("Error reviewing job application!");
+    }
+  };
+
+  if (isLoading) {
+    return <div className="min-h-screen grid place-items-center w-full">
+            <Loading />
+        </div> 
+  }
   return (
     <div className="flex h-screen w-full flex-col gap-4">
       {/* Dashboard Cards Section */}
@@ -38,7 +76,7 @@ const AdminDashboard = () => {
 
       <DashboardBarChart percent={dashboardData.applicants_change} />
       {/* Recent Applications Section */}
-      <RecentApplications allJobs={allJobs} />
+      <RecentApplications allJobs={allJobs} handleReject={handleReject} handleReview={handleReview} />
     </div>
   );
 };
@@ -50,8 +88,8 @@ const DashboardStatsCards = ({ dashboardData }) => {
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Active Jobs"
-        number={`${dashboardData.active_jobs}`}
-        percent={`${dashboardData.active_jobs_change}`}
+        number={`${dashboardData?.active_jobs}`}
+        percent={`${dashboardData?.active_jobs_change}`}
         icon="/images/dashboardsuitcase.svg"
         numberColor="text-[#466804]"
         percentColor="text-[#007128]"
@@ -60,8 +98,8 @@ const DashboardStatsCards = ({ dashboardData }) => {
       <DashboardCard
         bg="bg-[#D7E6E6]"
         title="Total Applicants"
-        number={`${dashboardData.applicants}`}
-        percent={`${dashboardData.applicants_change}`}
+        number={`${dashboardData?.applicants}`}
+        percent={`${dashboardData?.applicants_change}`}
         icon="/images/trade.png"
         numberColor="text-[#3B6768]"
         percentColor="text-[#007128]"
@@ -70,8 +108,8 @@ const DashboardStatsCards = ({ dashboardData }) => {
       <DashboardCard
         bg="bg-[#FFD8B9]"
         title="Active Projects"
-        number={`${dashboardData.projects}`}
-        percent={`${dashboardData.projects_change}`}
+        number={`${dashboardData?.projects}`}
+        percent={`${dashboardData?.projects_change}`}
         icon="/images/warning.png"
         numberColor="text-[#CA5200]"
         percentColor="text-[#007128]"
@@ -80,8 +118,8 @@ const DashboardStatsCards = ({ dashboardData }) => {
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Registered Users"
-        number={`${dashboardData.users}`}
-        percent={`${dashboardData.users_change}`}
+        number={`${dashboardData?.users}`}
+        percent={`${dashboardData?.users_change}`}
         icon="/images/danger.png"
         numberColor="text-[#008C3C]"
         percentColor="text-[#E52A25]"
@@ -92,7 +130,7 @@ const DashboardStatsCards = ({ dashboardData }) => {
 };
 
 // Component for rendering the recent applications section
-const RecentApplications = ({ allJobs }) => {
+const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Header with title and a "View All" button */}
@@ -109,7 +147,12 @@ const RecentApplications = ({ allJobs }) => {
       {allJobs && (
         <div className="flex flex-col gap-4">
           {allJobs.map((application) => (
-            <ApplicationItem key={application.id} application={application} />
+             <ApplicationItem
+             key={application.id}
+             application={application}
+             handleReject={handleReject}
+             handleReview={handleReview}
+           />
           ))}
         </div>
       )}
@@ -118,7 +161,7 @@ const RecentApplications = ({ allJobs }) => {
 };
 
 // Component for each individual application item with review/reject buttons
-const ApplicationItem = ({ application }) => {
+const ApplicationItem = ({ application, handleReject, handleReview }) => {
   return (
     <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
@@ -134,10 +177,10 @@ const ApplicationItem = ({ application }) => {
 
       {/* Review and Reject action buttons */}
       <div className="flex gap-3">
-        <button className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32">
+        <button onClick={() => handleReview(application)} className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32">
           Review
         </button>
-        <button className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32">
+        <button onClick={() => handleReject(application)} className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32">
           Reject
         </button>
       </div>

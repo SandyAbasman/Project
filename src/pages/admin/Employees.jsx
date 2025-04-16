@@ -236,11 +236,10 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
         </div>
         <div className="flex flex-nowrap items-center gap-1 md:gap-2">
           <span
-            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
-              status === "Active"
+            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${status === "Active"
                 ? "bg-[#E5F7E9] text-success-30"
                 : "bg-neutral-50 text-neutral-60"
-            }`}
+              }`}
           >
             {status}
           </span>
