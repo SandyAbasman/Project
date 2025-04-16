@@ -26,6 +26,14 @@ export const adminSlice = createApi({
       invalidatesTags: ["Dashboard"],
     }),
 
+    getDashboardGraph: builder.query({
+      query: () => ({
+        url: `/admin/get-dashboard-graph/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["Dashboard"],
+    }),
+
     getJobsAll: builder.mutation({
       query: (payload) => ({
         url: `/admin/get-jobs-all/${payload}/`,
@@ -64,6 +72,7 @@ export const adminSlice = createApi({
 export const {
   useAcceptJobApplicationMutation,
   useGetDashboardStatsQuery,
+  useGetDashboardGraphQuery,
   useGetJobsAllMutation,
   useGetEmployeesMutation,
   useUpdateUsersMutation,
