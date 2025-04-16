@@ -150,8 +150,32 @@ export const profileSlice = createApi({
 
     createSupport: builder.mutation({
       query: (payload) => ({
-        url: ` /profile/create-support-item/`,
+        url: `/profile/create-support-item/`,
         method: "POST",
+        data: payload,
+      }),
+      providesTags: ["support"],
+    }),
+    getSupport: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/get-support-items/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["user"],
+    }),
+    createSupportMessage: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/send-support-message/${payload.support_id}/`,
+        method: "POST",
+        data: payload,
+      }),
+      providesTags: ["support"],
+    }),
+    updateSupport: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/update-support-item/${payload.support_id}/`,
+        method: "PUT",
         data: payload,
       }),
       providesTags: ["support"],
@@ -176,5 +200,8 @@ export const {
   useUpdateBlogPostMutation,
   useDeleteBlogPostMutation,
   useCreateSupportMutation,
+  useGetSupportMutation,
   useGetBlogTagsQuery,
+  useCreateSupportMessageMutation,
+  useUpdateSupportMutation,
 } = profileSlice;
