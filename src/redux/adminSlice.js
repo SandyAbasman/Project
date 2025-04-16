@@ -48,7 +48,7 @@ export const adminSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["jobs"],
+      invalidatesTags: ["Jobs"],
     }),
     getEmployers: builder.mutation({
       query: (payload) => ({
@@ -57,6 +57,22 @@ export const adminSlice = createApi({
         data: payload,
       }),
       invalidatesTags: ["user"],
+    }),
+    getJobApplicants: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-job-applications/${payload.job_id}/${payload.page}/`,
+        method: "GET",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+    getAllAdminJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-jobs-all/${payload}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
     }),
     updateUsers: builder.mutation({
       query: (payload) => ({
@@ -83,6 +99,8 @@ export const {
   useGetDashboardGraphQuery,
   useGetJobsAllMutation,
   useGetEmployeesMutation,
+  useGetAllAdminJobsMutation,
+  useGetJobApplicantsMutation,
   useUpdateUsersMutation,
   useUpdateJobsMutation,
   useGetEmployersMutation,
