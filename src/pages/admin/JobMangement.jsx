@@ -1,13 +1,4 @@
-import {
-  Calendar,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Mail,
-  Phone,
-  Video,
-  X,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, Mail, Phone, X } from "lucide-react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
 import { useState, useEffect } from "react";
@@ -15,11 +6,12 @@ import SuccessModal from "../employer/SuccessModal";
 import {
   useGetJobApplicantsMutation,
   useGetAllAdminJobsMutation,
+  useUpdateApplicationMutation,
 } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
-import { Select } from "antd";
+// import { Select } from "antd";
 
 const JobManagement = () => {
   const [page] = useState(0);
@@ -34,7 +26,10 @@ const JobManagement = () => {
     const fetchJobs = async () => {
       setIsLoading(true);
       try {
-        const response = await getAllAdminJobs(page).unwrap();
+        const response = await getAllAdminJobs({
+          page,
+          status: "active",
+        }).unwrap();
         setJobs(response || []);
         console.log(response);
       } catch (error) {
@@ -45,7 +40,6 @@ const JobManagement = () => {
     fetchJobs();
   }, [getAllAdminJobs, page]);
 
-  // Fetch candidates when a job is selected
   const fetchCandidates = async (jobId) => {
     setIsLoading(true);
     try {
@@ -68,6 +62,7 @@ const JobManagement = () => {
       fetchCandidates(job.id);
     }
   };
+
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -94,7 +89,6 @@ const JobManagement = () => {
           </p>
         </div>
 
-        {/* Table head */}
         <div className="w-full">
           <table className="h-auto w-full">
             <thead className="w-full">
@@ -118,7 +112,6 @@ const JobManagement = () => {
           </table>
         </div>
 
-        {/* Job Rows - Mapped from API data */}
         {jobs.map((job) => (
           <JobRow
             key={job.id}
@@ -134,6 +127,8 @@ const JobManagement = () => {
 };
 
 const JobRow = ({ job, isOpen, onClick, candidates }) => {
+  const shortTitle = job.title.split(" ").slice(0, 3).join(" ");
+
   return (
     <div className="w-full border-gray-200">
       <table className="h-auto w-full">
@@ -161,7 +156,7 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
             </td>
             <td className="hidden text-center text-Regular-Body-Small sm:table-cell sm:w-1/6 sm:text-Regular-Body-Medium">
               <span className="rounded-[6.25rem] text-center text-Medium-Body-Small">
-                {job.title || "N/A"}
+                {shortTitle || "N/A"}
               </span>
             </td>
             <td className="hidden text-center sm:table-cell sm:w-1/6">
@@ -205,53 +200,61 @@ const CandidateTable = ({ candidates }) => {
             </th>
             <th className="w-1/2 text-center sm:w-1/3 md:w-1/5">ACTIONS</th>
           </tr>
-          {candidates.map((candidate) => (
-            <tr
-              key={candidate.id}
-              className="h-auto w-full border-b text-Medium-Body-Small text-[#777]"
-            >
-              <td className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={candidate.user?.photo || "/images/candidatephoto.svg"}
-                    className="hidden h-11 w-11 rounded-[6.25rem] sm:block"
-                    alt="Candidate"
-                  />
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-Medium-Title-Small text-primary-10">
-                      {candidate.user?.name || "N/A"}
-                    </h3>
-                    <p className="flex flex-row text-Regular-Body-Small text-neutral-40">
-                      {candidate.job?.title || "N/A"}{" "}
-                      <span className="mx-1 border-l border-neutral-40 px-1">
-                        {candidate.job?.salary
-                          ? `N${candidate.job.salary}/Month`
-                          : "N/A"}
-                      </span>
-                    </p>
+          {candidates.map((candidate) => {
+            const shortTitle = candidate.job?.title
+              .split(" ")
+              .slice(0, 3)
+              .join(" ");
+            return (
+              <tr
+                key={candidate.id}
+                className="h-auto w-full border-b text-Medium-Body-Small text-[#777]"
+              >
+                <td className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={
+                        candidate.user?.photo || "/images/candidatephoto.svg"
+                      }
+                      className="hidden h-11 w-11 rounded-[6.25rem] sm:block"
+                      alt="Candidate"
+                    />
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-Medium-Title-Small text-primary-10">
+                        {candidate.user?.name || "N/A"}
+                      </h3>
+                      <p className="flex flex-row text-Regular-Body-Small text-neutral-40">
+                        {shortTitle || "N/A"}{" "}
+                        <span className="mx-1 border-l border-neutral-40 px-1">
+                          {candidate.job?.salary
+                            ? `₦${candidate.job.salary.toLocaleString() || "---"}/Month`
+                            : "N/A"}
+                        </span>
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </td>
-              <td className="hidden text-center sm:table-cell sm:w-1/6">
-                {candidate.status || "N/A"}
-              </td>
-              <td className="hidden text-center sm:table-cell sm:w-1/6">
-                <span className="rounded-full px-4 py-2 text-sm font-semibold">
-                  {candidate.created_at
-                    ? new Date(candidate.created_at).toLocaleDateString()
-                    : "N/A"}
-                </span>
-              </td>
-              <td className="w-1/2 text-center sm:w-1/3 md:w-1/5">
-                <button
-                  onClick={() => setSelectedCandidate(candidate)}
-                  className="w-24 text-nowrap rounded-full bg-primary-40 py-1.5 text-white sm:w-36"
-                >
-                  View Profile
-                </button>
-              </td>
-            </tr>
-          ))}
+                </td>
+                <td className="hidden text-center sm:table-cell sm:w-1/6">
+                  {candidate.status || "N/A"}
+                </td>
+                <td className="hidden text-center sm:table-cell sm:w-1/6">
+                  <span className="rounded-full px-4 py-2 text-sm font-semibold">
+                    {candidate.created_at
+                      ? new Date(candidate.created_at).toLocaleDateString()
+                      : "N/A"}
+                  </span>
+                </td>
+                <td className="w-1/2 text-center sm:w-1/3 md:w-1/5">
+                  <button
+                    onClick={() => setSelectedCandidate(candidate)}
+                    className="w-24 text-nowrap rounded-full bg-primary-40 py-1.5 text-white sm:w-36"
+                  >
+                    View Profile
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
         {selectedCandidate && (
           <ViewProfileModel
@@ -267,6 +270,59 @@ const CandidateTable = ({ candidates }) => {
 const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const [sheduleInterview, setSheduleInterview] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [updateApplication] = useUpdateApplicationMutation();
+
+  const shortTitle = candidate?.job.title.split(" ").slice(0, 3).join(" ");
+
+  console.log(candidate);
+
+  const handleScheduleInterview = async (data) => {
+    const { date, time, interviewType, interviewLink, message } = data;
+    const interviewDate = new Date(`${date}T${time}:00`).toISOString();
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "shortlisted",
+        interview_date: interviewDate,
+        interview_link: interviewType === "virtual" ? interviewLink : "",
+        message,
+      }).unwrap();
+      toast.success(`${res.status}`);
+
+      setSheduleInterview(false);
+      setSuccess(true);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+      console.log(error.message);
+    }
+  };
+
+  const handleHire = async () => {
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "hired",
+        message: "You have been hired!",
+      }).unwrap();
+      toast.success(`${res.status}`);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+      console.log();
+    }
+  };
+
+  const handleReject = async () => {
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "rejected",
+        message: "Unfortunately, you have not been selected.",
+      }).unwrap();
+      toast.success(`${res.status}`);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+    }
+  };
 
   return (
     <>
@@ -294,7 +350,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
                 {candidate.user?.name || "N/A"}
               </h3>
               <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
-                {candidate.job?.title || "N/A"}
+                {shortTitle || "N/A"}
               </p>
             </div>
           </div>
@@ -318,10 +374,16 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
             >
               Schedule Interview
             </button>
-            <button className="w-[8.875rem] text-nowrap rounded-full bg-primary-40 px-[0.5rem] py-1.5 text-Medium-Body-Small text-white sm:w-36">
+            <button
+              onClick={handleHire}
+              className="w-[8.875rem] text-nowrap rounded-full bg-primary-40 px-[0.5rem] py-1.5 text-Medium-Body-Small text-white sm:w-36"
+            >
               Hire
             </button>
-            <button className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36">
+            <button
+              onClick={handleReject}
+              className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36"
+            >
               Reject
             </button>
           </div>
@@ -335,6 +397,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
             name: candidate.user?.name || "Candidate",
             position: candidate.job?.title || "Position",
           }}
+          onScheduleInterview={handleScheduleInterview}
         />
       )}
       {success && (
@@ -351,16 +414,27 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
 const InterviewInviteModal = ({
   candidate,
   setSheduleInterview,
-  setSuccess,
+  // setSuccess,
+  onScheduleInterview,
 }) => {
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [interviewType, setInterviewType] = useState("virtual");
+  const [interviewLink, setInterviewLink] = useState("");
   const [message, setMessage] = useState(
     `Hello!\n\nI'd like to invite you for an interview for the position of ${candidate.position}.`,
   );
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSuccess(true);
-    setSheduleInterview(false);
+    const interviewData = {
+      date,
+      time,
+      interviewType,
+      interviewLink,
+      message,
+    };
+    onScheduleInterview(interviewData);
   };
 
   return (
@@ -396,7 +470,7 @@ const InterviewInviteModal = ({
 
         <hr className="my-4" />
 
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="mb-4 flex flex-col gap-[1.5rem]">
             <div>
               <label className="mb-2 block text-Medium-Body-Large text-white">
@@ -409,54 +483,60 @@ const InterviewInviteModal = ({
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
-                <h2 className="text-Medium-Body-Large text-white">Date</h2>
-
-                <div className="flex gap-[0.5rem]">
-                  <Calendar className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
-
-                  <textarea
-                    rows="1"
-                    className="flex items-center bg-inherit text-Regular-Body-Medium text-white"
-                    placeholder="November 26th, 2024"
+            <div className="flex flex-col gap-[1rem]">
+              <div className="flex flex-col gap-[0.5rem]">
+                <label className="text-Medium-Body-Large text-white">
+                  Date
+                </label>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                />
+              </div>
+              <div className="flex flex-col gap-[0.5rem]">
+                <label className="text-Medium-Body-Large text-white">
+                  Time
+                </label>
+                <input
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                />
+              </div>
+              <div className="flex flex-col gap-[0.5rem]">
+                <label className="text-Medium-Body-Large text-white">
+                  Interview Type
+                </label>
+                <select
+                  value={interviewType}
+                  onChange={(e) => setInterviewType(e.target.value)}
+                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                >
+                  <option value="virtual">Virtual</option>
+                  <option value="onsite">Onsite</option>
+                </select>
+              </div>
+              {interviewType === "virtual" && (
+                <div className="flex flex-col gap-[0.5rem]">
+                  <label className="text-Medium-Body-Large text-white">
+                    Interview Link
+                  </label>
+                  <input
+                    type="text"
+                    value={interviewLink}
+                    onChange={(e) => setInterviewLink(e.target.value)}
+                    placeholder="Interview Link"
+                    className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
                   />
                 </div>
-              </div>
-              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
-                <h2 className="text-Medium-Body-Large text-white">Time</h2>
-
-                <div className="flex gap-[0.5rem]">
-                  <Clock className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
-
-                  <textarea
-                    rows="1"
-                    className="flex items-center bg-inherit text-Regular-Body-Medium text-white"
-                    placeholder="2:00PM WAT"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
-                <h2 className="text-Medium-Body-Large text-white">Interview</h2>
-
-                <div className="flex w-full gap-[0.5rem]">
-                  <Video className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
-
-                  <Select
-                    rows="1"
-                    className="flex w-[4rem] items-center bg-primary-40 text-Regular-Body-Medium text-white"
-                  >
-                    <option value="Virtual"> Virtual Interview</option>
-                    <option value="onsite">Onsite</option>
-                  </Select>
-                </div>
-              </div>
+              )}
             </div>
           </div>
           <div className="flex justify-end">
-            <Button type="button" onClick={handleSubmit}>
-              Schedule Interview
-            </Button>
+            <Button type="submit">Schedule Interview</Button>
           </div>
         </form>
       </div>

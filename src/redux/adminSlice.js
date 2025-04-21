@@ -68,7 +68,7 @@ export const adminSlice = createApi({
     }),
     getAllAdminJobs: builder.mutation({
       query: (payload) => ({
-        url: `/admin/get-jobs-all/${payload}/`,
+        url: `/admin/get-jobs-all/${payload.page}/`,
         method: "POST",
         data: payload,
       }),
@@ -90,6 +90,14 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    updateApplication: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/update-application/${payload.application_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
   }),
 });
 
@@ -104,4 +112,5 @@ export const {
   useUpdateUsersMutation,
   useUpdateJobsMutation,
   useGetEmployersMutation,
+  useUpdateApplicationMutation,
 } = adminSlice;

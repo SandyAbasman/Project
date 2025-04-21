@@ -198,10 +198,10 @@ export const profileSlice = createApi({
       invalidatesTags: ["project"],
     }),
     updateProject: builder.mutation({
-      query: (payload) => ({
-        url: `/profile/add-project-updates/${payload.project_id}/`,
+      query: ({ project_id, formData }) => ({
+        url: `/profile/add-project-updates/${project_id}/`,
         method: "POST",
-        data: payload,
+        data: formData,
       }),
       invalidatesTags: ["project"],
     }),
