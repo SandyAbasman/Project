@@ -30,7 +30,7 @@ export const employeeSlice = createApi({
 
     getEmployeeUserJobs: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/get-jobs-all/${payload}/`,
+        url: `/jobs/get-jobs-all/${payload.page}/`,
         method: "POST",
         data: payload,
       }),

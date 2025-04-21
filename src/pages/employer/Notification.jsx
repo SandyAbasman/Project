@@ -21,8 +21,9 @@ const Notification = () => {
 
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[2rem]">
         <PageTitle
-          tittle="Notifications"
-          subTitle={`You have ${notificationData?.unread_count || "0"} unread notifications`}
+          title="Notifications"
+          subTitle={`Unread Notification `}
+          number={`${notificationData?.unread_count}`}
         />
 
         {/* Notification cards list */}
@@ -67,18 +68,26 @@ const Notification = () => {
 
 // Style configurations for different notification types
 const notificationStyles = {
-  job_application: "bg-[#E8F1F1] border-secondary-40 text-secondary-40",
-  job_approved: "bg-[#E5F7E9] border-[#007128] text-[#007128]",
-  account_update: "bg-[#FFEBDB] border-[#CA5200] text-[#CA5200]",
+  job_application: "bg-secondary-90/50  ",
+  job_approved: "bg-success-20/50  text-[#007128]",
+  account_update: "bg-[#E8F1F1] border-secondary-40 text-secondary-40",
+  application_status: "bg-[#ECF1DF] border-[#466804]",
+  job_status: "bg-success-90/50 border-success-40/50 text-secondary-40",
+  new_job: "bg-[#ECF1DF] border-[#466804]",
+  application_deadline: "",
 };
 
 const NotificationCard = ({ notification_data, onViewDetails }) => {
   const colorClasses =
-    notificationStyles[notification_data.key] || "bg-gray-500 text-black";
+    notificationStyles[notification_data.key] || "bg-white text-black";
+  const words = notification_data?.title.trim().split(/\s+/);
+  const truncatedTitle =
+    words.slice(0, 8).join(" ") + (words.length > 8 ? " .." : "");
+  console.log(notification_data);
 
   return (
     <div
-      className={`flex w-full cursor-pointer flex-row items-start justify-start gap-[0.5rem] self-stretch rounded-[0.5rem] border transition-all hover:opacity-90 md:h-[9.0625rem] md:gap-[1rem] ${colorClasses} px-[0.4rem] py-[1rem] md:pb-[1rem] md:pl-[1.5rem] md:pr-[1.5rem] md:pt-[1.5rem]`}
+      className={`md:hauto flex h-auto w-full cursor-pointer flex-row items-start justify-start gap-[0.5rem] self-stretch rounded-[0.5rem] border transition-all hover:opacity-90 md:gap-[1rem] ${colorClasses} px-[0.4rem] py-[1rem] md:pb-[1rem] md:pl-[1.5rem] md:pr-[1.5rem] md:pt-[1.5rem]`}
     >
       {/* Notification icon */}
       {notification_data.key === "account_update" ? (
@@ -88,11 +97,12 @@ const NotificationCard = ({ notification_data, onViewDetails }) => {
       )}
 
       {/* Notification content */}
+
       <div className="flex h-auto w-full flex-col gap-[1rem]">
         <div className="flex h-auto w-full flex-col gap-[0.25rem]">
           <div className="flex h-auto w-full flex-row items-start justify-between">
             <p className="text-Semi-bold-Body-Medium text-primary-10 md:text-Semi-bold-Body-Large">
-              {notification_data.title}
+              {truncatedTitle}
             </p>
             <p className="text-nowrap text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
               {formatDate(notification_data.created_at)}
@@ -106,7 +116,7 @@ const NotificationCard = ({ notification_data, onViewDetails }) => {
         {/* View details link */}
         <p
           onClick={onViewDetails}
-          className={`cursor-pointer text-Medium-Body-Large ${colorClasses} hover:underline`}
+          className={`cursor-pointer text-Medium-Body-Large hover:underline`}
         >
           View Details
         </p>

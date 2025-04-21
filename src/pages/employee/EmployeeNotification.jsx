@@ -61,7 +61,8 @@ const EmployeeNotification = () => {
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[0.5rem]">
         <PageTitle
           title="Notifications"
-          subTitle={`You have ${notificationsData?.unread_count || "0"} unread notifications`}
+          subTitle={`Unread Notification `}
+          number={`${notificationsData?.unread_count}`}
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
@@ -90,6 +91,9 @@ const notificationStyles = {
   job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
   account_update: "bg-[#FFEAE4] border border-[#C10012]",
   new_job: "bg-[#FFEAE4] border border-[#C10012]",
+  application_status: "bg-[#ECF1DF] border border-[#466804]",
+  job_status: "bg-[#FFEBDB] border border-[#A83A00]",
+  application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
 };
 
 const iconStyles = {
@@ -97,9 +101,11 @@ const iconStyles = {
   job_approved: "bg-[#A83A00]",
   account_update: "bg-[#C10012]",
   new_job: "bg-[#C10012]",
+  job_status: "bg-[#A83A00]",
 };
 
 const NotificationCard = ({ notification, onClick }) => {
+  console.log(notification);
   return (
     <div
       className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${notificationStyles[notification.key]}`}

@@ -92,40 +92,54 @@ const DashboardStatsCards = ({ dashboardData }) => {
         bg="bg-[#DDE7C7]"
         title="Active Jobs"
         number={`${dashboardData?.active_jobs}`}
-        percent={`${dashboardData?.active_jobs_change}`}
+        percent={`${dashboardData?.active_jobs_change >= 0 ? "+" : ""}${dashboardData?.active_jobs_change}%`}
         icon="/images/dashboardsuitcase.svg"
         numberColor="text-[#466804]"
-        percentColor="text-[#007128]"
+        percentColor={
+          dashboardData?.active_jobs_change >= 0
+            ? "text-[#007128]"
+            : "text-[#E52A25]"
+        }
         iconColor="bg-primary-40"
       />
       <DashboardCard
         bg="bg-[#D7E6E6]"
         title="Total Applicants"
         number={`${dashboardData?.applicants}`}
-        percent={`${dashboardData?.applicants_change}`}
+        percent={`${dashboardData?.applicants_change >= 0 ? "+" : ""}${dashboardData?.applicants_change}%`}
         icon="/images/trade.png"
         numberColor="text-[#3B6768]"
-        percentColor="text-[#007128]"
+        percentColor={
+          dashboardData?.applicants_change >= 0
+            ? "text-[#007128]"
+            : "text-[#E52A25]"
+        }
         iconColor="bg-secondary-50"
       />
       <DashboardCard
         bg="bg-[#FFD8B9]"
         title="Active Projects"
         number={`${dashboardData?.projects}`}
-        percent={`${dashboardData?.projects_change}`}
+        percent={`${dashboardData?.projects_change >= 0 ? "+" : ""}${dashboardData?.projects_change}%`}
         icon="/images/warning.png"
         numberColor="text-[#CA5200]"
-        percentColor="text-[#007128]"
+        percentColor={
+          dashboardData?.projects_change >= 0
+            ? "text-[#007128]"
+            : "text-[#E52A25]"
+        }
         iconColor="bg-accent-30"
       />
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Registered Users"
         number={`${dashboardData?.users}`}
-        percent={`${dashboardData?.users_change}`}
+        percent={`${dashboardData?.users_change >= 0 ? "+" : ""}${dashboardData?.users_change}%`}
         icon="/images/danger.png"
         numberColor="text-[#008C3C]"
-        percentColor="text-[#E52A25]"
+        percentColor={
+          dashboardData?.users_change >= 0 ? "text-[#007128]" : "text-[#E52A25]"
+        }
         iconColor="bg-success-30"
       />
     </div>
@@ -137,13 +151,10 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Header with title and a "View All" button */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center px-[1rem] justify-between">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications
         </h3>
-        <button className="text-Regular-Body-Medium text-neutral-40 hover:text-primary-40 md:text-Regular-Body-Large">
-          View All
-        </button>
       </div>
 
       {/* If jobs data exists, map each job to an ApplicationItem */}

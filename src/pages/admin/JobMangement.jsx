@@ -145,8 +145,13 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
                   <h3 className="text-Medium-Title-Small text-primary-10 sm:text-Medium-Title-Medium">
                     {job.user?.company_name || "N/A"}
                   </h3>
-                  <p className="text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium">
-                    {job.user?.email || "N/A"}
+                  <p className="flex flex-col gap-1 text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium">
+                    <span>{job.user?.email || "N/A"}</span>
+                    <span className="">
+                      {job?.salary
+                        ? `₦${job.salary.toLocaleString() || "---"}/Month`
+                        : "N/A"}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -201,7 +206,7 @@ const CandidateTable = ({ candidates }) => {
             <th className="w-1/2 text-center sm:w-1/3 md:w-1/5">ACTIONS</th>
           </tr>
           {candidates.map((candidate) => {
-            const shortTitle = candidate.job?.title
+            const shortTitle = candidate.user?.email
               .split(" ")
               .slice(0, 3)
               .join(" ");
@@ -224,12 +229,7 @@ const CandidateTable = ({ candidates }) => {
                         {candidate.user?.name || "N/A"}
                       </h3>
                       <p className="flex flex-row text-Regular-Body-Small text-neutral-40">
-                        {shortTitle || "N/A"}{" "}
-                        <span className="mx-1 border-l border-neutral-40 px-1">
-                          {candidate.job?.salary
-                            ? `₦${candidate.job.salary.toLocaleString() || "---"}/Month`
-                            : "N/A"}
-                        </span>
+                        {shortTitle || "N/A"}
                       </p>
                     </div>
                   </div>
@@ -272,9 +272,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const [success, setSuccess] = useState(false);
   const [updateApplication] = useUpdateApplicationMutation();
 
-  const shortTitle = candidate?.job.title.split(" ").slice(0, 3).join(" ");
-
-  console.log(candidate);
+  // const shortTitle = candidate?.user.title.split(" ").slice(0, 3).join(" ");
 
   const handleScheduleInterview = async (data) => {
     const { date, time, interviewType, interviewLink, message } = data;
@@ -302,9 +300,9 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
       const res = await updateApplication({
         application_id: candidate.id,
         status: "hired",
-        message: "You have been hired!",
+        message: "Candidate hired!",
       }).unwrap();
-      toast.success(`${res.status}`);
+      toast.success(`${res.message}`);
     } catch (error) {
       toast.error(`${error.detail}`);
       console.log();
@@ -316,9 +314,9 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
       const res = await updateApplication({
         application_id: candidate.id,
         status: "rejected",
-        message: "Unfortunately, you have not been selected.",
+        message: "Candidate rejected .",
       }).unwrap();
-      toast.success(`${res.status}`);
+      toast.success(`${res.message}`);
     } catch (error) {
       toast.error(`${error.detail}`);
     }
@@ -345,15 +343,17 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
               className="h-11 w-11 rounded-[6.25rem] sm:block"
               alt="Candidate"
             />
+
             <div className="flex flex-col gap-[0.5rem]">
               <h3 className="text-Medium-Title-Small text-primary-100">
-                {candidate.user?.name || "N/A"}
+                {candidate?.user.name}
               </h3>
               <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
-                {shortTitle || "N/A"}
+                {candidate.user.email}
               </p>
             </div>
           </div>
+
           <div className="flex flex-col items-start gap-[1rem] self-stretch">
             <h3 className="text-Medium-Body-Large text-neutral-80">
               Contact Information
@@ -393,10 +393,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         <InterviewInviteModal
           setSuccess={setSuccess}
           setSheduleInterview={setSheduleInterview}
-          candidate={{
-            name: candidate.user?.name || "Candidate",
-            position: candidate.job?.title || "Position",
-          }}
+          candidate={candidate}
           onScheduleInterview={handleScheduleInterview}
         />
       )}
@@ -420,9 +417,9 @@ const InterviewInviteModal = ({
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [interviewType, setInterviewType] = useState("virtual");
-  const [interviewLink, setInterviewLink] = useState("");
+  // const [interviewLink, setInterviewLink] = useState("");
   const [message, setMessage] = useState(
-    `Hello!\n\nI'd like to invite you for an interview for the position of ${candidate.position}.`,
+    `Hello!\n\nI'd like to invite you for an interview for the position of ${candidate?.job?.title}.`,
   );
 
   const handleSubmit = (e) => {
@@ -431,12 +428,13 @@ const InterviewInviteModal = ({
       date,
       time,
       interviewType,
-      interviewLink,
+      // interviewLink,
       message,
     };
     onScheduleInterview(interviewData);
   };
 
+  console.log(candidate);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
@@ -454,16 +452,16 @@ const InterviewInviteModal = ({
 
         <div className="flex items-center gap-3">
           <img
-            src="/images/candidatephoto.svg"
-            className="h-11 w-11 sm:block"
+            src={candidate?.user?.photo}
+            className="h-11 w-11 rounded-[6.25rem] sm:block"
             alt="Candidate"
           />
           <div className="flex flex-col gap-[0.5rem]">
             <h3 className="text-Medium-Title-Small text-primary-100">
-              {candidate.name}
+              {candidate?.user.name}
             </h3>
             <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
-              {candidate.position}
+              {candidate.user.email}
             </p>
           </div>
         </div>
@@ -483,8 +481,8 @@ const InterviewInviteModal = ({
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
-            <div className="flex flex-col gap-[1rem]">
-              <div className="flex flex-col gap-[0.5rem]">
+            <div className="flex w-full items-center justify-between gap-[0.5rem]">
+              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
                 <label className="text-Medium-Body-Large text-white">
                   Date
                 </label>
@@ -492,10 +490,10 @@ const InterviewInviteModal = ({
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
                 />
               </div>
-              <div className="flex flex-col gap-[0.5rem]">
+              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
                 <label className="text-Medium-Body-Large text-white">
                   Time
                 </label>
@@ -503,23 +501,27 @@ const InterviewInviteModal = ({
                   type="time"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
                 />
               </div>
-              <div className="flex flex-col gap-[0.5rem]">
+              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
                 <label className="text-Medium-Body-Large text-white">
                   Interview Type
                 </label>
                 <select
                   value={interviewType}
                   onChange={(e) => setInterviewType(e.target.value)}
-                  className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-black/80"
                 >
-                  <option value="virtual">Virtual</option>
-                  <option value="onsite">Onsite</option>
+                  <option value="virtual">
+                    <span className="text-black/50">Virtual</span>
+                  </option>
+                  <option value="onsite">
+                    <span className="text-black/50">Onsite</span>
+                  </option>
                 </select>
               </div>
-              {interviewType === "virtual" && (
+              {/* {interviewType === "virtual" && (
                 <div className="flex flex-col gap-[0.5rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Interview Link
@@ -532,7 +534,7 @@ const InterviewInviteModal = ({
                     className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
                   />
                 </div>
-              )}
+              )} */}
             </div>
           </div>
           <div className="flex justify-end">
