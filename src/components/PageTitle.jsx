@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 
-const PageTitle = ({ tittle, subTitle, children, titleClassName }) => {
+const PageTitle = ({ tittle, subTitle, children, titleClassName, number }) => {
   return (
-    <div className="flex h-auto w-full flex-col md:flex-row gap-4 md:gap-0 justify-start md:items-center md:justify-between">
+    <div className="flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
       <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
         <h2
           className={` ${titleClassName} text-Semi-bold-Title-Large text-primary-10`}
@@ -10,7 +10,10 @@ const PageTitle = ({ tittle, subTitle, children, titleClassName }) => {
           {tittle}
         </h2>
         <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          {subTitle}
+          {subTitle}{" "}
+          <span className="text-Semi-bold-Body-Medium text-primary-40">
+            {number}
+          </span>
         </p>
       </div>
       {children}

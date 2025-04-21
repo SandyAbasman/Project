@@ -18,10 +18,8 @@ import { toast, ToastContainer } from "react-toastify";
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [selectedTab, setSelectedTab] = useState(0);
-  const [
-    getManageJobsData,
-    { data: userJobs, isLoading },
-  ] = useManageEmployeeJobsMutation();
+  const [getManageJobsData, { data: userJobs, isLoading }] =
+    useManageEmployeeJobsMutation();
 
   const { data: savedJobs, refetch: refetchSavedJobs } = useGetSavedJobsQuery();
 
@@ -46,7 +44,7 @@ const ManageJobs = () => {
         You have no {title} {title === "saved" ? "jobs" : "job applications"}
       </p>
       <a
-        href="/employee/dashboard"
+        href="/employee/searchjobs"
         className="rounded-full bg-primary-40 px-6 py-2 text-lg text-white transition-colors hover:bg-primary-30"
       >
         Browse Jobs

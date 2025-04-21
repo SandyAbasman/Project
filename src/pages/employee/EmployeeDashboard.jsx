@@ -36,7 +36,9 @@ export default function EmployeeDashboard() {
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getUserJobsData(page).unwrap();
+        await getUserJobsData({
+          page: page,
+        }).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -57,13 +59,15 @@ export default function EmployeeDashboard() {
 
   const transformedInterviews = mockInterviews;
 
+  console.log(dashboardData);
+
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
 
       {!isOverlay ? (
         <div>
-          {isLoading ||isUserJobsLoading ? (
+          {isLoading || isUserJobsLoading ? (
             <div className="flex h-screen w-full items-center justify-center">
               <Loading />
             </div>
@@ -74,54 +78,80 @@ export default function EmployeeDashboard() {
                 <DashboardCard
                   bg="bg-[#DDE7C7]"
                   title="Applied Jobs"
-                  number={dashboardData?.applicants}
-                  percent={dashboardData?.applicants_change || "+12.5%"}
+                  number={dashboardData?.applied_jobs}
+                  percent={`${dashboardData?.applicants_change >= 0 ? "+" : ""}${dashboardData?.applicants_change}%`}
                   icon="/images/dashboardsuitcase.svg"
                   numberColor="text-[#466804]"
-                  percentColor="text-[#007128]"
+                  percentColor={
+                    dashboardData?.applicants_change >= 0
+                      ? "text-[#007128]"
+                      : "text-[#E52A25]"
+                  }
                 />
                 <DashboardCard
                   bg="bg-[#D7E6E6]"
                   title="Profile Views"
                   number={dashboardData?.profile_views}
-                  percent={dashboardData?.profile_views_change || "+20%"}
+                  percent={`${dashboardData?.profile_views_change >= 0 ? "+" : ""}${dashboardData?.profile_views_change}%`}
                   icon="/images/eyeIcon.svg"
                   numberColor="text-[#3B6768]"
-                  percentColor="text-[#007128]"
+                  percentColor={
+                    dashboardData?.profile_views_change >= 0
+                      ? "text-[#007128]"
+                      : "text-[#E52A25]"
+                  }
                 />
                 <DashboardCard
                   bg="bg-[#FFD8B9]"
                   title="Shortlisted"
                   number={dashboardData?.shortlisted}
-                  percent={dashboardData?.shortlisted_change || "+5%"}
+                  percent={`${dashboardData?.shortlisted_change >= 0 ? "+" : ""}${dashboardData?.shortlisted_change}%`}
                   icon="/images/dashboardStar.svg"
                   numberColor="text-[#CA5200]"
-                  percentColor="text-[#007128]"
+                  percentColor={
+                    dashboardData?.shortlisted_change >= 0
+                      ? "text-[#007128]"
+                      : "text-[#E52A25]"
+                  }
                 />
                 <DashboardCard
                   bg="bg-[#C6ECCF]"
                   title="Messages"
-                  number={dashboardData?.messages || 0}
-                  percent={dashboardData?.messages_change || "+5%"}
+                  number={dashboardData?.review || 0}
+                  percent={`${dashboardData?.review_change >= 0 ? "+" : ""}${dashboardData?.review_change}%`}
                   icon="/images/chatdashboard.png"
                   numberColor="text-[#008C3C]"
-                  percentColor="text-[#E52A25]"
+                  percentColor={
+                    dashboardData?.review_change >= 0
+                      ? "text-[#007128]"
+                      : "text-[#E52A25]"
+                  }
                 />
               </div>
 
               {/* Job Matches */}
               <div className="flex flex-col gap-[0.5rem]">
-                <div className="flex justify-between">
-
-                <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
-                  Top Job Matches
-                </h2>
-                <Link to={"/employee/searchjobs"}>See more</Link>
+                <div className="flex justify-between px-[2rem]">
+                  <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
+                    Top Job Matches
+                  </h2>
+                  <Link
+                    className="hover:text-primary-40 hover:underline"
+                    to={"/employee/searchjobs"}
+                  >
+                    See more
+                  </Link>
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {transformedJobs.slice(0, 4).map((job, index) => (
-                    <JobCard key={index} {...job} setIsOverlay={setIsOverlay} />
-                  ))}
+                  {transformedJobs.slice(0, 4).map((job, index) => {
+                    return (
+                      <JobCard
+                        key={index}
+                        {...job}
+                        setIsOverlay={setIsOverlay}
+                      />
+                    );
+                  })}
                 </div>
               </div>
 
@@ -146,14 +176,7 @@ export default function EmployeeDashboard() {
   );
 }
 
-export const JobCard = ({
-  title,
-  company,
-  location,
-  match,
-  posted,
-  id
-}) => {
+export const JobCard = ({ title, company, location, match, posted, id }) => {
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
@@ -178,7 +201,12 @@ export const JobCard = ({
       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
         posted {posted}
       </p>
-      <Link className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] md:py-[0.75rem] lg:py-[0.625rem] py-[0.375rem]  text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:text-Medium-Body-Large" to={`/employee/jobs/${id}`}> Apply Now</Link>
+      <Link
+        className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] py-[0.375rem] text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]"
+        to={`/employee/jobs/${id}`}
+      >
+        Apply Now
+      </Link>
     </div>
   );
 };

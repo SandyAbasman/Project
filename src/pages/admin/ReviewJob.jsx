@@ -41,6 +41,7 @@ const ReviewJob = ({ setIsOverlay }) => {
       }).unwrap();
       toast.success("Job application rejected successfully!");
       await getAllJobs(0).unwrap();
+      navigate("/admin/dashboard");
     } catch (error) {
       console.error("Error deactivating job application:", error);
       toast.error("Error rejecting job application!");
@@ -55,6 +56,7 @@ const ReviewJob = ({ setIsOverlay }) => {
       }).unwrap();
       await getAllJobs(0).unwrap();
       toast.success("Job application acceepted successfully!");
+      navigate("/admin/dashboard");
     } catch (error) {
       console.error("Error activating job application:", error);
       toast.error("Error accepting job application!");

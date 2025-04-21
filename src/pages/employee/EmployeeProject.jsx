@@ -29,7 +29,7 @@ const EmployeeProject = () => {
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
       <EmployeeUpperLayout />
       <PageTitle
-        title="My Projects"
+        tittle="My Projects"
         subTitle="Showcase your projects to attract the right clients"
       />
 
@@ -202,7 +202,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
         formData,
         project_id: projectId,
       }).unwrap();
-      toast.success(`${res.status} successfully`);
+      toast.success(`${res.status}`);
       onUpdateSuccess();
       onClose();
     } catch (error) {

@@ -440,18 +440,48 @@ const FilterComponent = ({
         <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400 md:left-3 md:h-5 md:w-5" />
       </div>
 
-      {/* Filter Dropdowns Container: Stacks on mobile, row on medium+ */}
-      {/* Using flex-wrap allows dropdowns to wrap if needed on medium screens */}
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-        {/* Each Dropdown takes necessary width */}
         <DropDown
           selected={selectedLocation}
           setSelected={setSelectedLocation}
           options={[
-            "All Location",
-            "Lagos, Nigeria",
-            "Abuja, Nigeria",
-            "Remote",
+            "Abia",
+            "Adamawa",
+            "Akwa Ibom",
+            "Anambra",
+            "Bauchi",
+            "Bayelsa",
+            "Benue",
+            "Borno",
+            "Cross River",
+            "Delta",
+            "Ebonyi",
+            "Edo",
+            "Ekiti",
+            "Enugu",
+            "Federal Capital Territory",
+            "Gombe",
+            "Imo",
+            "Jigawa",
+            "Kaduna",
+            "Kano",
+            "Katsina",
+            "Kebbi",
+            "Kogi",
+            "Kwara",
+            "Lagos",
+            "Nasarawa",
+            "Niger",
+            "Ogun",
+            "Ondo",
+            "Osun",
+            "Oyo",
+            "Plateau",
+            "Rivers",
+            "Sokoto",
+            "Taraba",
+            "Yobe",
+            "Zamfara",
           ]}
         />
         <DropDown
@@ -461,14 +491,14 @@ const FilterComponent = ({
         />
       </div>
     </div>
-    {/* Search Button: Full width on mobile, auto on medium+, aligned to right */}
+
     <div className="flex w-full justify-end">
       <Button
         onClick={onSearch}
         // Adjusted padding/text size, added icon next to text
         className="flex w-full items-center justify-center gap-2 px-4 py-2 text-sm md:w-auto md:px-5 md:py-2.5 md:text-base"
       >
-        <Search className="h-4 w-4 md:h-5 md:w-5" /> {/* Icon size */}
+        <Search className="h-4 w-4 md:h-5 md:w-5" />
         <span>Find Jobs</span>
       </Button>
     </div>

@@ -35,17 +35,21 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
 
       const response = await submitApplication(payload).unwrap();
       console.log(response);
-      toast.success(`You have successfully applied for the ${jobData.title} role`)
+      toast.success(
+        `You have successfully applied for the ${jobData.title} role`,
+      );
       setIsSuccess(true);
       setTimeout(() => {
         navigate(`/employee/dashboard`);
       }, 3000);
     } catch (error) {
       console.error("Submission error:", error);
-      toast.error('Application was not successful. Please reload the page and try again')
+      toast.error(
+        "Application was not successful. Please reload the page and try again",
+      );
     }
   };
-  
+
   return (
     <div className="flex h-auto w-full flex-col gap-4 md:gap-6 md:p-6">
       {!isSuccess ? (
@@ -88,15 +92,9 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
                       <TextInput
                         label="Preferred Location*"
                         name="location"
-                        as="select"
                         className="w-full py-[0.5rem]"
                         error={touched.location && errors.location}
-                      >
-                        <option value="">Select Location</option>
-                        <option value="lagos">Lagos</option>
-                        <option value="abuja">Abuja</option>
-                        <option value="remote">Remote</option>
-                      </TextInput>
+                      />
 
                       <TextInput
                         label="Willing to relocate?*"
