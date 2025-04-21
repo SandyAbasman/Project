@@ -57,12 +57,9 @@ const JobCard = ({ job }) => {
       .join(" ");
   };
 
-  const formatSalary = (min, max) => {
-    if (min === 0 && max === 0) return "Salary negotiable";
-    const minSalary = min?.toLocaleString() || "---";
-    const maxSalary = max?.toLocaleString() || "---";
-    return `₦${minSalary} - ₦${maxSalary}/month`;
-  };
+  // const formatSalary = (min, max) => {
+  //   const salary = salary?.toLocaleString() || "---";
+  // };
 
   const timeAgo = (dateString) => {
     if (!dateString) return "Date unavailable";
@@ -95,6 +92,15 @@ const JobCard = ({ job }) => {
       console.error("Error parsing date in timeAgo:", error);
       return "Date error";
     }
+  };
+
+  // Helper function to return first 3 sentences of job.description
+  const getShortDescription = (text) => {
+    if (!text) return "No description provided";
+    // Split description based on period and a space to get sentences.
+    const sentences = text.split(". ");
+    if (sentences.length <= 3) return text;
+    return sentences.slice(0, 3).join(". ") + " ........";
   };
 
   return (
@@ -140,7 +146,7 @@ const JobCard = ({ job }) => {
         <h2 className="w-[90%] text-Semi-bold-Title-Medium text-primary-10 lg:w-full lg:text-Semi-bold-Title-Large">
           Description:
           <p className="w-full text-Regular-Body-Medium text-neutral-40 lg:w-4/5 lg:text-Regular-Body-Large">
-            {job?.description || "No description provided"}
+            {getShortDescription(job?.description)}
           </p>
         </h2>
       </div>
@@ -149,9 +155,7 @@ const JobCard = ({ job }) => {
         <div className="flex flex-col gap-[0.25rem]">
           <div className="flex flex-col gap-[0.5rem] lg:flex-row lg:items-center lg:justify-start">
             <div className="flex flex-row gap-[0.1rem] text-Semi-bold-Body-Medium text-primary-10 lg:text-Semi-bold-Body-Large">
-              <p className="">
-                {formatSalary(job?.salary_range_min, job?.salary_range_max)}
-              </p>
+              <p className="">₦{job.salary.toLocaleString() || "---"}</p>
             </div>
             <img
               className="hidden lg:block"

@@ -3,11 +3,12 @@ import { DashboardCard } from "../employer/DashboardCard";
 import {
   useGetDashboardStatsQuery,
   useGetJobsAllMutation,
-  useUpdateJobsMutation
+  useUpdateJobsMutation,
 } from "../../redux/adminSlice";
 import DashboardBarChart from "./admin-dashboard-graph";
 import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
+import { Link } from "react-router";
 
 // Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
@@ -16,7 +17,6 @@ const AdminDashboard = () => {
 
   // Fetch dashboard statistics (like active jobs, applicants, etc.)
   const { data: dashboardData, isLoading } = useGetDashboardStatsQuery();
-
 
   // Mutation to fetch all jobs with the current page info
   const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation({ page });
@@ -37,7 +37,7 @@ const AdminDashboard = () => {
     try {
       await updateJobs({
         job_id: job.id,
-        status: "closed"
+        status: "closed",
       }).unwrap();
       toast.success("Job application rejected successfully!");
       await getAllJobs(page).unwrap();
@@ -47,11 +47,10 @@ const AdminDashboard = () => {
     }
   };
 
-
   const handleReview = async (job) => {
     try {
       await updateJobs({
-       job_id: job.id,
+        job_id: job.id,
         status: "review",
       }).unwrap();
       await getAllJobs(page).unwrap();
@@ -63,20 +62,24 @@ const AdminDashboard = () => {
   };
 
   if (isLoading) {
-    return <div className="min-h-screen grid place-items-center w-full">
-            <Loading />
-        </div> 
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   }
   return (
-    <div className="flex h-screen w-full flex-col gap-4 mb-[20rem]">
+    <div className="mb-[20rem] flex h-screen w-full flex-col gap-4">
       {/* Dashboard Cards Section */}
-      {dashboardData && (
-        <DashboardStatsCards dashboardData={dashboardData} />
-      )}
+      {dashboardData && <DashboardStatsCards dashboardData={dashboardData} />}
 
       <DashboardBarChart percent={dashboardData.applicants_change} />
       {/* Recent Applications Section */}
-      <RecentApplications allJobs={allJobs} handleReject={handleReject} handleReview={handleReview} />
+      <RecentApplications
+        allJobs={allJobs}
+        handleReject={handleReject}
+        handleReview={handleReview}
+      />
     </div>
   );
 };
@@ -147,12 +150,12 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
       {allJobs && (
         <div className="flex flex-col gap-4">
           {allJobs.map((application) => (
-             <ApplicationItem
-             key={application.id}
-             application={application}
-             handleReject={handleReject}
-             handleReview={handleReview}
-           />
+            <ApplicationItem
+              key={application.id}
+              application={application}
+              handleReject={handleReject}
+              handleReview={handleReview}
+            />
           ))}
         </div>
       )}
@@ -161,7 +164,8 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
 };
 
 // Component for each individual application item with review/reject buttons
-const ApplicationItem = ({ application, handleReject, handleReview }) => {
+const ApplicationItem = ({ application, handleReject }) => {
+  // const navigate = useNavigate();
   return (
     <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
@@ -177,15 +181,26 @@ const ApplicationItem = ({ application, handleReject, handleReview }) => {
 
       {/* Review and Reject action buttons */}
       <div className="flex gap-3">
-        <button onClick={() => handleReview(application)} className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32">
-          Review
-        </button>
-        <button onClick={() => handleReject(application)} className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32">
+        <Link to={`/admin/reviewJob/${application.id}`}>
+          <button
+            // onClick={navigate(`admin/reviewJob/${application.id}`)}
+            className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32"
+          >
+            Review
+          </button>
+        </Link>
+
+        <button
+          onClick={() => handleReject(application)}
+          className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32"
+        >
           Reject
         </button>
       </div>
     </div>
   );
 };
+
+// onClick={() => handleReview(application)}
 
 export default AdminDashboard;

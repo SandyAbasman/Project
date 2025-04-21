@@ -13,6 +13,7 @@ export const profileSlice = createApi({
     "job-experience",
     "experience",
     "support",
+    "project",
   ],
 
   endpoints: (builder) => ({
@@ -188,8 +189,30 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["notifications"],
     }),
+    getProject: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/get-projects/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["project"],
+    }),
+    updateProject: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/add-project-updates/${payload.project_id}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["project"],
+    }),
+    getProjectById: builder.query({
+      query: (project_id) => ({
+        url: `/profile/get-project-item/${project_id}/`,
+        method: "GET",
+      }),
+      providesTags: ["project"],
+    }),
   }),
-
 });
 
 export const {
@@ -214,4 +237,7 @@ export const {
   useGetBlogTagsQuery,
   useCreateSupportMessageMutation,
   useUpdateSupportMutation,
+  useGetProjectMutation,
+  useUpdateProjectMutation,
+  useGetProjectByIdQuery,
 } = profileSlice;

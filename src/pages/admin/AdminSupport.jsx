@@ -125,12 +125,18 @@ const FilterComponent = ({
           <DropDown
             selected={selectedStatus}
             setSelected={setSelectedStatus}
-            options={["All Statuses", "open", "resolved", "pending"]}
+            options={[
+              "All Statuses",
+              "open",
+              "resolved",
+              "in_progress",
+              "pending",
+            ]}
           />
           <DropDown
             selected={selectedPriority}
             setSelected={setSelectedPriority}
-            options={["All Priorities", "urgent", "high", "normal"]}
+            options={["All Priorities", "urgent", "high", "medium", "low"]}
           />
         </div>
       </div>
@@ -179,6 +185,38 @@ const SupportCard = ({ ticket, fetchTickets }) => {
   const statusOptions = ["open", "resolved", "in_progress", "closed"];
   const priorityOptions = ["urgent", "high", "medium", "low"];
 
+  // Helper to return bg color class based on status
+  const getStatusBgColor = (status) => {
+    switch (status.toLowerCase()) {
+      case "open":
+        return "bg-green-200";
+      case "resolved":
+        return "bg-indigo-200";
+      case "in_progress":
+        return "bg-blue-200";
+      case "closed":
+        return "bg-gray-300";
+      default:
+        return "bg-[#FFEE97]";
+    }
+  };
+
+  // Helper to return bg color class based on priority
+  const getPriorityBgColor = (priority) => {
+    switch (priority?.toLowerCase()) {
+      case "urgent":
+        return "bg-red-200";
+      case "high":
+        return "bg-orange-200";
+      case "medium":
+        return "bg-yellow-200";
+      case "low":
+        return "bg-green-200";
+      default:
+        return "bg-gray-300";
+    }
+  };
+
   const handleStatusChange = async (newStatus) => {
     try {
       await updateSupport({
@@ -219,7 +257,11 @@ const SupportCard = ({ ticket, fetchTickets }) => {
         <div className="flex flex-col gap-[0.5rem]">
           <div className="flex flex-wrap items-center gap-[0.5rem]">
             <h2 className="text-Semi-bold-Title-Medium">{ticket.subject}</h2>
-            <span className="rounded-[6.25rem] bg-error-95 px-[1rem] py-[0.25rem] text-error-20">
+            <span
+              className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] text-white ${getPriorityBgColor(
+                ticket.priority,
+              )}`}
+            >
               {ticket.priority}
             </span>
           </div>
@@ -238,7 +280,11 @@ const SupportCard = ({ ticket, fetchTickets }) => {
           </div>
         </div>
         <div className="mt-[0.5rem] md:mt-0">
-          <span className="rounded-[6.25rem] bg-[#FFEE97] px-[1rem] py-[0.25rem] text-secondary-10">
+          <span
+            className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] text-secondary-10 ${getStatusBgColor(
+              ticket.status,
+            )}`}
+          >
             {ticket.status}
           </span>
         </div>

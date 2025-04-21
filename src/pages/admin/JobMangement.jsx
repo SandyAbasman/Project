@@ -1,12 +1,25 @@
-import { ChevronDown, ChevronUp, Mail, Phone, X } from "lucide-react";
+import {
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Mail,
+  Phone,
+  Video,
+  X,
+} from "lucide-react";
 import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
 import { useState, useEffect } from "react";
 import SuccessModal from "../employer/SuccessModal";
-import { useGetJobApplicantsMutation, useGetAllAdminJobsMutation } from "../../redux/adminSlice";
+import {
+  useGetJobApplicantsMutation,
+  useGetAllAdminJobsMutation,
+} from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
+import { Select } from "antd";
 
 const JobManagement = () => {
   const [page] = useState(0);
@@ -17,16 +30,13 @@ const JobManagement = () => {
   const [getAllAdminJobs] = useGetAllAdminJobsMutation();
   const [getJobApplicants] = useGetJobApplicantsMutation();
 
-
-
   useEffect(() => {
     const fetchJobs = async () => {
       setIsLoading(true);
       try {
         const response = await getAllAdminJobs(page).unwrap();
         setJobs(response || []);
-        console.log(response)
-
+        console.log(response);
       } catch (error) {
         console.error("Error fetching jobs:", error);
       }
@@ -41,11 +51,9 @@ const JobManagement = () => {
     try {
       const response = await getJobApplicants({ job_id: jobId, page }).unwrap();
       setCandidates(response || []);
-      if(response.length === 0) {
+      if (response.length === 0) {
         toast.error("No candidates found for this job.");
       }
-     
-
     } catch (error) {
       console.error("Error fetching candidates:", error);
     }
@@ -61,11 +69,12 @@ const JobManagement = () => {
     }
   };
   if (isLoading) {
-    return <div className="min-h-screen grid place-items-center w-full">
-      <Loading />
-    </div>
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   }
-
 
   return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
@@ -134,7 +143,7 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
               <div className="flex items-center gap-3">
                 <img
                   src={job.user?.photo || "/images/avatar.svg"}
-                  className="hidden h-[2.75rem] w-[2.75rem] sm:block"
+                  className="hidden h-[2.75rem] w-[2.75rem] rounded-[6.25rem] sm:block"
                   alt="Company logo"
                 />
                 <div className="flex flex-col gap-1">
@@ -147,7 +156,7 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
                 </div>
               </div>
             </td>
-            <td className="w-1/4 text-center text-Regular-Body-Small sm:w-1/6 sm:text-Regular-Body-Medium capitalize">
+            <td className="w-1/4 text-center text-Regular-Body-Small capitalize sm:w-1/6 sm:text-Regular-Body-Medium">
               {job.status || "N/A"}
             </td>
             <td className="hidden text-center text-Regular-Body-Small sm:table-cell sm:w-1/6 sm:text-Regular-Body-Medium">
@@ -181,7 +190,7 @@ const CandidateTable = ({ candidates }) => {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
 
   return (
-    <div className="relative w-full border-gray-200 px-4 mt-6">
+    <div className="relative mt-6 w-full border-gray-200 px-4">
       <table className="h-auto w-full">
         <tbody>
           <tr className="h-auto w-full bg-white text-Semi-bold-Title-Small text-[#5F5F5F]">
@@ -205,7 +214,7 @@ const CandidateTable = ({ candidates }) => {
                 <div className="flex items-center gap-3">
                   <img
                     src={candidate.user?.photo || "/images/candidatephoto.svg"}
-                    className="hidden h-11 w-11 sm:block"
+                    className="hidden h-11 w-11 rounded-[6.25rem] sm:block"
                     alt="Candidate"
                   />
                   <div className="flex flex-col gap-1">
@@ -215,8 +224,8 @@ const CandidateTable = ({ candidates }) => {
                     <p className="flex flex-row text-Regular-Body-Small text-neutral-40">
                       {candidate.job?.title || "N/A"}{" "}
                       <span className="mx-1 border-l border-neutral-40 px-1">
-                        {candidate.job?.salary_range_min
-                          ? `N${candidate.job.salary_range_min}/Month`
+                        {candidate.job?.salary
+                          ? `N${candidate.job.salary}/Month`
                           : "N/A"}
                       </span>
                     </p>
@@ -228,7 +237,9 @@ const CandidateTable = ({ candidates }) => {
               </td>
               <td className="hidden text-center sm:table-cell sm:w-1/6">
                 <span className="rounded-full px-4 py-2 text-sm font-semibold">
-                  {candidate.created_at ? new Date(candidate.created_at).toLocaleDateString() : "N/A"}
+                  {candidate.created_at
+                    ? new Date(candidate.created_at).toLocaleDateString()
+                    : "N/A"}
                 </span>
               </td>
               <td className="w-1/2 text-center sm:w-1/3 md:w-1/5">
@@ -275,7 +286,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
           <div className="flex items-center gap-3">
             <img
               src={candidate.user?.photo || "/images/candidatephoto.svg"}
-              className="h-11 w-11 sm:block"
+              className="h-11 w-11 rounded-[6.25rem] sm:block"
               alt="Candidate"
             />
             <div className="flex flex-col gap-[0.5rem]">
@@ -322,7 +333,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
           setSheduleInterview={setSheduleInterview}
           candidate={{
             name: candidate.user?.name || "Candidate",
-            position: candidate.job?.title || "Position"
+            position: candidate.job?.title || "Position",
           }}
         />
       )}
@@ -386,16 +397,61 @@ const InterviewInviteModal = ({
         <hr className="my-4" />
 
         <form>
-          <div className="mb-4">
-            <label className="mb-2 block text-Medium-Body-Large text-white">
-              Message
-            </label>
-            <textarea
-              className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
-              rows="5"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-            />
+          <div className="mb-4 flex flex-col gap-[1.5rem]">
+            <div>
+              <label className="mb-2 block text-Medium-Body-Large text-white">
+                Message
+              </label>
+              <textarea
+                className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                rows="5"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
+                <h2 className="text-Medium-Body-Large text-white">Date</h2>
+
+                <div className="flex gap-[0.5rem]">
+                  <Calendar className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
+
+                  <textarea
+                    rows="1"
+                    className="flex items-center bg-inherit text-Regular-Body-Medium text-white"
+                    placeholder="November 26th, 2024"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
+                <h2 className="text-Medium-Body-Large text-white">Time</h2>
+
+                <div className="flex gap-[0.5rem]">
+                  <Clock className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
+
+                  <textarea
+                    rows="1"
+                    className="flex items-center bg-inherit text-Regular-Body-Medium text-white"
+                    placeholder="2:00PM WAT"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-[0.5rem] rounded-[0.5rem] border border-primary-70 p-[1rem]">
+                <h2 className="text-Medium-Body-Large text-white">Interview</h2>
+
+                <div className="flex w-full gap-[0.5rem]">
+                  <Video className="flex items-center gap-[0.4rem] text-Regular-Body-Medium text-white" />
+
+                  <Select
+                    rows="1"
+                    className="flex w-[4rem] items-center bg-primary-40 text-Regular-Body-Medium text-white"
+                  >
+                    <option value="Virtual"> Virtual Interview</option>
+                    <option value="onsite">Onsite</option>
+                  </Select>
+                </div>
+              </div>
+            </div>
           </div>
           <div className="flex justify-end">
             <Button type="button" onClick={handleSubmit}>
