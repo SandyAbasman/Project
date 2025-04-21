@@ -158,12 +158,8 @@ const CreateJobs = () => {
     title: Yup.string().required("Job title is required"),
     location: Yup.string().required("Location is required"),
     type: Yup.string().required("Job type is required"),
-    salary_range_min: Yup.number()
-      .min(1, "Minimum salary required")
-      .typeError("Must be a number"),
-    salary_range_max: Yup.number()
-      .min(1, "Maximum salary required")
-      .typeError("Must be a number"),
+    salary: Yup.number(),
+
     description: Yup.string().required("Description is required"),
     responsibilities: Yup.string().required("Required"),
     requirements: Yup.string().required("Required"),
@@ -223,9 +219,8 @@ const CreateJobs = () => {
     try {
       const formattedData = {
         ...values,
-        salary_range_min: Number(values.salary_range_min),
-        salary_range_max: Number(values.salary_range_max),
-        status: "draft",
+        salary: values.salary,
+        status: "review",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
       await createJob(formattedData).unwrap();
@@ -239,8 +234,7 @@ const CreateJobs = () => {
     try {
       const formattedData = {
         ...values,
-        salary_range_min: Number(values.salary_range_min),
-        salary_range_max: Number(values.salary_range_max),
+        salary: values.salary,
         status: "draft",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
@@ -262,8 +256,7 @@ const CreateJobs = () => {
             title: "",
             location: "",
             type: "",
-            salary_range_min: "",
-            salary_range_max: "",
+            salary: "",
             description: "",
             responsibilities: "",
             requirements: "",
@@ -323,16 +316,10 @@ const CreateJobs = () => {
 
               <div className="flex flex-col gap-4 md:flex-row md:gap-8">
                 <TextInput
-                  label="Minimum Salary (₦)"
-                  name="salary_range_min"
+                  label=" Salary (₦)"
+                  name="salary"
                   type="number"
-                  error={touched.salary_range_min && errors.salary_range_min}
-                />
-                <TextInput
-                  label="Maximum Salary (₦)"
-                  name="salary_range_max"
-                  type="number"
-                  error={touched.salary_range_max && errors.salary_range_max}
+                  error={touched.salary && errors.salary}
                 />
               </div>
 

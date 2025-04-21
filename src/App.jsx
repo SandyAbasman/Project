@@ -51,8 +51,8 @@ const EmployeeSettings = React.lazy(
 const EmployeeSupport = React.lazy(
   () => import("./pages/employee/EmployeeSupport"),
 );
-const EmployerProject = React.lazy(
-  () => import("./pages/employee/EmployerProject"),
+const EmployeeProject = React.lazy(
+  () => import("./pages/employee/EmployeeProject"),
 );
 const EmployeePayment = React.lazy(
   () => import("./pages/employee/EmployeePayment"),
@@ -64,7 +64,9 @@ const JobCandidates = React.lazy(
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
 const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
 const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
-const AdminDashboard = React.lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminDashboard = React.lazy(
+  () => import("./pages/admin/adminDashboard.jsx"),
+);
 const AdminNotification = React.lazy(
   () => import("./pages/admin/AdminNotification.jsx"),
 );
@@ -82,6 +84,7 @@ const EmployeeProfile = React.lazy(
 );
 const JobDetails = React.lazy(() => import("./pages/employee/JobDetails"));
 const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
+const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -132,7 +135,7 @@ function App() {
             element={<EmployeeNotification />}
           />
           <Route path="employee/managejobs" element={<ManageJobs />} />
-          <Route path="employee/portfolio" element={<EmployerProject />} />
+          <Route path="employee/portfolio" element={<EmployeeProject />} />
           <Route path="employee/payment" element={<EmployeePayment />} />
           <Route path="employee/profile" element={<EmployeeProfile />} />
           <Route path="employee/support" element={<EmployeeSupport />} />
@@ -191,6 +194,7 @@ function App() {
           />
           <Route path="admin/support" element={<AdminSupport />} />
           <Route path="admin/payment" element={<AdminPayment />} />
+          <Route path="admin/reviewJob/:id" element={<ReviewJob />} />
         </Route>
       </Route>,
     ),

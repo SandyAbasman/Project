@@ -104,11 +104,13 @@ const Jobcard = ({ job }) => {
       return "Date error";
     }
   };
+
+  const shortTitle = job.title.split(" ").slice(0, 3).join(" ");
   return (
     <div className="item-center my-[0.5rem] flex h-[12rem] w-[90%] cursor-pointer flex-row justify-between gap-[1rem] rounded-[1rem] border-[0.5px] bg-white px-[1.8rem] py-[3rem]">
       <div className="flex h-auto w-[80%] flex-col items-start justify-start gap-[1rem]">
         <h2 className="text-nowrap text-Semi-bold-Title-Medium text-primary-10">
-          {job.title.toUpperCase()}
+          {shortTitle.toUpperCase()}
         </h2>
         <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
           {job?.user?.company_name}

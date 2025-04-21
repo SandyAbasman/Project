@@ -22,16 +22,16 @@ import { formatDate } from "../../utils/date-formatter";
 const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [supports, setSupports] = useState([]);
-  const [searchText, setSearchText] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All Statuses");
+  // const [searchText, setSearchText] = useState("");
+  // const [statusFilter, setStatusFilter] = useState("All Statuses");
 
   const [getSupports] = useGetSupportMutation();
 
   const fetchSupports = useCallback(async () => {
     try {
       const params = {
-        text: searchText,
-        status: statusFilter !== "All Statuses" ? statusFilter : undefined,
+        // text: searchText,
+        // status: statusFilter !== "All Statuses" ? statusFilter : undefined,
         priority: null,
         category: null,
       };
@@ -41,7 +41,8 @@ const Support = () => {
     } catch (error) {
       console.error("Error fetching supports:", error);
     }
-  }, [searchText, statusFilter, getSupports]);
+  }, [getSupports]);
+  // }, [searchText, statusFilter, getSupports]);
 
   useEffect(() => {
     fetchSupports();
@@ -65,7 +66,7 @@ const Support = () => {
         </div>
 
         {/* Filter Section */}
-        <div className="w-full p-4">
+        {/* <div className="w-full p-4">
           <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full">
               <input
@@ -83,13 +84,13 @@ const Support = () => {
             </div>
             <div className="flex w-full gap-4">
               <DropDown
-                options={["All Statuses", "open", "pending", "resolved"]}
+                options={["All Statuses", "open", "pending", "resolved", "in_progress", "closed"]}
                 selected={statusFilter}
                 setSelected={setStatusFilter}
               />
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
@@ -109,6 +110,24 @@ const Support = () => {
 const SupportCard = ({ ticket }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const messageCount = ticket.messages?.length || 0;
+
+  // Helper function to return background color class based on ticket.status
+  const getStatusBgColor = (status) => {
+    switch (status.toLowerCase()) {
+      case "pending":
+        return "bg-yellow-200";
+      case "in_progress":
+        return "bg-blue-200";
+      case "closed":
+        return "bg-gray-300";
+      case "open":
+        return "bg-green-200";
+      case "resolved":
+        return "bg-indigo-200";
+      default:
+        return "bg-[#FFEE97]";
+    }
+  };
 
   return (
     <div className="flex w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-4 shadow-md md:p-[1.5rem]">
@@ -144,7 +163,7 @@ const SupportCard = ({ ticket }) => {
                 <Dot className="text-[#B3B3B3]" />
               </div>
               <div className="flex flex-row items-center">
-                <p className="flex items-center gap-1 text-nowrap text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                <p className="flex items-center gap-1 whitespace-nowrap text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
                   <Clock size={16} />
                   <span>{formatDate(ticket.created_at)}</span>
                 </p>
@@ -153,7 +172,11 @@ const SupportCard = ({ ticket }) => {
           </div>
 
           <div className="flex w-[40%] flex-col items-end gap-2 md:w-fit">
-            <div className="flex w-fit items-center justify-center rounded-[6.25rem] bg-[#FFEE97] px-3 py-1 md:p-[0.625rem]">
+            <div
+              className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
+                ticket.status,
+              )}`}
+            >
               <p className="text-xs text-secondary-10 md:text-Medium-Body-Small">
                 {ticket.status}
               </p>
@@ -192,7 +215,7 @@ const SupportCard = ({ ticket }) => {
                     </div>
                   </div>
                   <p className="text-Regular-Body-Medium text-neutral-40">
-                    Support Message:{message.message}
+                    Support Message: {message.message}
                   </p>
                 </div>
               ))}
@@ -297,36 +320,36 @@ const CreateNewSupport = ({ setIsOverlay, refetch }) => {
   );
 };
 
-const DropDown = ({ options, selected, setSelected }) => {
-  const [open, setOpen] = useState(false);
+// const DropDown = ({ options, selected, setSelected }) => {
+//   const [open, setOpen] = useState(false);
 
-  return (
-    <div className="relative w-full">
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
-      >
-        {selected}
-        <ChevronDown className="h-5 w-5" />
-      </button>
-      {open && (
-        <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white shadow-lg">
-          {options.map((option) => (
-            <li
-              key={option}
-              className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
-              onClick={() => {
-                setSelected(option);
-                setOpen(false);
-              }}
-            >
-              {option}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-};
+//   return (
+//     <div className="relative w-full">
+//       <button
+//         onClick={() => setOpen(!open)}
+//         className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
+//       >
+//         {selected}
+//         <ChevronDown className="h-5 w-5" />
+//       </button>
+//       {open && (
+//         <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white shadow-lg">
+//           {options.map((option) => (
+//             <li
+//               key={option}
+//               className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
+//               onClick={() => {
+//                 setSelected(option);
+//                 setOpen(false);
+//               }}
+//             >
+//               {option}
+//             </li>
+//           ))}
+//         </ul>
+//       )}
+//     </div>
+//   );
+// };
 
 export default Support;
