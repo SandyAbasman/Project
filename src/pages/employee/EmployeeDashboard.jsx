@@ -47,15 +47,17 @@ export default function EmployeeDashboard() {
   }, [getUserJobsData, page]);
 
   const transformedJobs =
-    userJobs?.map((job) => ({
-      id: job?.id,
-      title: job?.title,
-      company: job?.user?.company_name,
-      location: job?.location,
-      match: calculateMatchPercentage(job),
-      posted: formatTimeSinceCreation(job?.created_at),
-      jobData: job,
-    })) || [];
+    userJobs
+      ?.filter((job) => job?.user !== null)
+      .map((job) => ({
+        id: job?.id,
+        title: job?.title,
+        company: job?.user?.company_name,
+        location: job?.location,
+        match: calculateMatchPercentage(job),
+        posted: formatTimeSinceCreation(job?.created_at),
+        jobData: job,
+      })) || [];
 
   const transformedInterviews = mockInterviews;
 

@@ -36,10 +36,10 @@ const JobDetails = ({ setIsOverlay }) => {
     if (!jobId || isSaving) return;
     try {
       await triggerSaveJob(jobId).unwrap();
-      toast.success(`Job ${isSaved? 'unsaved ': 'saved '} successfully`)
+      toast.success(`Job ${isSaved ? "unsaved " : "saved "} successfully`);
     } catch (err) {
       console.error("Failed to save/unsave job:", err);
-      toast.error(`Failed to ${isSaved? 'unsave ': 'save '} job`)
+      toast.error(`Failed to ${isSaved ? "unsave " : "save "} job`);
     }
   };
 
@@ -58,7 +58,7 @@ const JobDetails = ({ setIsOverlay }) => {
 
   if (error) {
     return (
-      <div className="flex min-h-[50vh] w-full items-center justify-center p-8">
+      <div className="flex w-full items-center justify-center md:min-h-[50vh] md:p-8">
         <p className="text-center text-red-500">
           Error loading job details. Please try again later.
         </p>
@@ -75,9 +75,9 @@ const JobDetails = ({ setIsOverlay }) => {
   }
 
   return (
-    <div className="h-auto w-full p-4 sm:p-6 lg:p-8">
+    <div className="h-auto w-full p-0 md:p-2 lg:p-8">
       {!isApplyForJob ? (
-        <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl sm:p-6 lg:p-8">
+        <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl lg:p-8">
           {/* Header Section */}
           <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
             <div className="flex w-full items-start justify-between gap-4">

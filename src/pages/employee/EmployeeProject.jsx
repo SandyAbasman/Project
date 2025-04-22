@@ -3,7 +3,7 @@ import { Pen } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { Calendar, X, Briefcase, MapPin } from "lucide-react";
 import { TextArea } from "../../components/InputField";
 import { Form, Formik } from "formik";
@@ -27,7 +27,7 @@ const EmployeeProject = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
-      <EmployeeUpperLayout />
+      {/* <EmployeeUpperLayout /> */}
       <PageTitle
         tittle="My Projects"
         subTitle="Showcase your projects to attract the right clients"

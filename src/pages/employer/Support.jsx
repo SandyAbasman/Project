@@ -289,7 +289,7 @@ const CreateNewSupport = ({ setIsOverlay, refetch }) => {
                 <option value="technical">Technical</option>
                 <option value="billing">Billing</option>
                 <option value="account">Account</option>
-                <option value="job_related">Job Related</option>
+                <option value="job">Job Related</option>
                 <option value="other">Other</option>
               </TextInput>
 

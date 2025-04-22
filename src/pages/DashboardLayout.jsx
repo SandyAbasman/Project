@@ -88,11 +88,6 @@ export default function Index() {
       icon: "/images/fileText.svg",
     },
     {
-      name: "Find Jobs",
-      link: "employee/searchjobs",
-      icon: "/images/search.svg",
-    },
-    {
       name: "Notification",
       link: "employee/notification",
       icon: "/images/notifications.svg",
@@ -211,7 +206,7 @@ export default function Index() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#FAFAFA] px-4 pt-[6rem] md:pt-[1.31rem]">
+        <div className="flex-1 overflow-y-auto bg-[#FAFAFA] px-4 pt-[6rem] md:px-[1.5rem] md:pt-[1.31rem]">
           <Outlet />
         </div>
       </div>

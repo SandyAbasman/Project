@@ -63,6 +63,8 @@ const JobManagement = () => {
     }
   };
 
+  console.log(jobs);
+
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -112,15 +114,17 @@ const JobManagement = () => {
           </table>
         </div>
 
-        {jobs.map((job) => (
-          <JobRow
-            key={job.id}
-            job={job}
-            isOpen={selectedJob?.id === job.id}
-            onClick={() => handleJobClick(job)}
-            candidates={selectedJob?.id === job.id ? candidates : []}
-          />
-        ))}
+        {jobs
+          .filter((job) => job.user !== null)
+          .map((job) => (
+            <JobRow
+              key={job.id}
+              job={job}
+              isOpen={selectedJob?.id === job.id}
+              onClick={() => handleJobClick(job)}
+              candidates={selectedJob?.id === job.id ? candidates : []}
+            />
+          ))}
       </div>
     </div>
   );
@@ -137,7 +141,7 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
             <td className="w-2/5 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
               <div className="flex items-center gap-3">
                 <img
-                  src={job.user?.photo || "/images/avatar.svg"}
+                  src={job.user?.photo}
                   className="hidden h-[2.75rem] w-[2.75rem] rounded-[6.25rem] sm:block"
                   alt="Company logo"
                 />

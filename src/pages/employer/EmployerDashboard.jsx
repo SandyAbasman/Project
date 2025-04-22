@@ -39,9 +39,10 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0">
+        {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Applicants"

@@ -10,45 +10,45 @@ import * as Yup from "yup";
 import { useCreateJobMutation } from "../../redux/employerSlice";
 import { jobsSkill } from "../../utils/constant";
 
-const nigerianStates = [
-  "Abia",
-  "Adamawa",
-  "Akwa Ibom",
-  "Anambra",
-  "Bauchi",
-  "Bayelsa",
-  "Benue",
-  "Borno",
-  "Cross River",
-  "Delta",
-  "Ebonyi",
-  "Edo",
-  "Ekiti",
-  "Enugu",
-  "Federal Capital Territory",
-  "Gombe",
-  "Imo",
-  "Jigawa",
-  "Kaduna",
-  "Kano",
-  "Katsina",
-  "Kebbi",
-  "Kogi",
-  "Kwara",
-  "Lagos",
-  "Nasarawa",
-  "Niger",
-  "Ogun",
-  "Ondo",
-  "Osun",
-  "Oyo",
-  "Plateau",
-  "Rivers",
-  "Sokoto",
-  "Taraba",
-  "Yobe",
-  "Zamfara",
-];
+// const nigerianStates = [
+//   "Abia",
+//   "Adamawa",
+//   "Akwa Ibom",
+//   "Anambra",
+//   "Bauchi",
+//   "Bayelsa",
+//   "Benue",
+//   "Borno",
+//   "Cross River",
+//   "Delta",
+//   "Ebonyi",
+//   "Edo",
+//   "Ekiti",
+//   "Enugu",
+//   "Federal Capital Territory",
+//   "Gombe",
+//   "Imo",
+//   "Jigawa",
+//   "Kaduna",
+//   "Kano",
+//   "Katsina",
+//   "Kebbi",
+//   "Kogi",
+//   "Kwara",
+//   "Lagos",
+//   "Nasarawa",
+//   "Niger",
+//   "Ogun",
+//   "Ondo",
+//   "Osun",
+//   "Oyo",
+//   "Plateau",
+//   "Rivers",
+//   "Sokoto",
+//   "Taraba",
+//   "Yobe",
+//   "Zamfara",
+// ];
 
 const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
   const [inputValue, setInputValue] = useState("");
@@ -293,12 +293,50 @@ const CreateJobs = () => {
                   as="select"
                   error={touched.location && errors.location}
                 >
-                  <option value="">Select Location</option>
-                  {nigerianStates.map((state) => (
+                  {/* <option value="">Select Location</option> */}
+
+                  <option value="abia">Abia</option>
+                  <option value="adamawa">Adamawa</option>
+                  <option value="akwa_ibom">Akwa Ibom</option>
+                  <option value="anambra">Anambra</option>
+                  <option value="bauchi">Bauchi</option>
+                  <option value="bayelsa">Bayelsa</option>
+                  <option value="benue">Benue</option>
+                  <option value="borno">Borno</option>
+                  <option value="cross_river">Cross River</option>
+                  <option value="delta">Delta</option>
+                  <option value="ebonyi">Ebonyi</option>
+                  <option value="edo">Edo</option>
+                  <option value="ekiti">Ekiti</option>
+                  <option value="enugu">Enugu</option>
+                  <option value="gombe">Gombe</option>
+                  <option value="imo">Imo</option>
+                  <option value="jigawa">Jigawa</option>
+                  <option value="kaduna">Kaduna</option>
+                  <option value="kano">Kano</option>
+                  <option value="katsina">Katsina</option>
+                  <option value="kebbi">Kebbi</option>
+                  <option value="kogi">Kogi</option>
+                  <option value="kwara">Kwara</option>
+                  <option value="lagos">Lagos</option>
+                  <option value="nasarawa">Nasarawa</option>
+                  <option value="niger">Niger</option>
+                  <option value="ogun">Ogun</option>
+                  <option value="ondo">Ondo</option>
+                  <option value="osun">Osun</option>
+                  <option value="oyo">Oyo</option>
+                  <option value="plateau">Plateau</option>
+                  <option value="rivers">Rivers</option>
+                  <option value="sokoto">Sokoto</option>
+                  <option value="taraba">Taraba</option>
+                  <option value="yobe">Yobe</option>
+                  <option value="zamfara">Zamfara</option>
+
+                  {/* {nigerianStates.map((state) => (
                     <option key={state} value={state}>
                       {state}
                     </option>
-                  ))}
+                  ))} */}
                 </TextInput>
 
                 <TextInput
