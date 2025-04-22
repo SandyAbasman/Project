@@ -1,133 +1,469 @@
-// import { Link } from "react-router";
+import PageTitle from "../../components/PageTitle";
 
-import Upperlayout from "../../components/Upperlayout";
-import { EllipsisVertical } from "lucide-react";
-import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import { useState, useEffect } from "react";
+import { Calendar, X, Briefcase, MapPin } from "lucide-react";
 
-// Mock data for projects
-const projects = [
-  {
-    id: 1,
-    title: "Modern Residential Complex",
-    description:
-      "A contemporary residential project featuring sustainable materials and energy-efficient design.",
-    progress: 100,
-    image: "/images/projectImage.svg",
-  },
-  {
-    id: 2,
-    title: "Urban Office Tower",
-    description:
-      "A 50-story commercial building with smart office solutions and green spaces.",
-    progress: 75,
-    image: "/images/projectImage.svg",
-  },
-  {
-    id: 3,
-    title: "Community Hospital",
-    description:
-      "State-of-the-art medical facility with emergency and specialty care units.",
-    progress: 90,
-    image: "/images/projectImage.svg",
-  },
-];
+import {
+  useGetProjectMutation,
+  useGetProjectByIdQuery,
+} from "../../redux/profileSlice";
 
-const Projects = () => {
+const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) {
+      setMatches(media.matches);
+    }
+    const listener = () => setMatches(media.matches);
+    window.addEventListener("resize", listener);
+    return () => window.removeEventListener("resize", listener);
+  }, [matches, query]);
+
+  return matches;
+};
+
+const Project = () => {
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [mode, setMode] = useState(null);
+  const [selectedStatus, setSelectedStatus] = useState("ongoing");
+  const [getProjects, { data: projects = [], isLoading }] =
+    useGetProjectMutation();
+
+  useEffect(() => {
+    getProjects({ text: "", status: selectedStatus });
+  }, [selectedStatus, getProjects]);
+
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-[0px]">
-      <Upperlayout />
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
+      <PageTitle tittle="My Projects" />
 
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-[100%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className={`text-Semi-bold-Title-Large text-primary-10`}>
-            My Projects
-          </h2>
-          <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-            Showcase your projects to attract the right clients
-          </p>
-        </div>
-      </div>
-
-      <Tabs defaultIndex={0} className="w-full">
-        <TabList className="flex w-full flex-row gap-[1rem] text-nowrap md:flex-row md:gap-4">
+      <Tabs
+        defaultIndex={0}
+        className="w-full"
+        onSelect={(index) =>
+          setSelectedStatus(index === 0 ? "ongoing" : "completed")
+        }
+      >
+        <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {["Ongoing Projects", "Completed Projects"].map((tab) => (
-            <Tab
-              key={tab}
-              selectedClassName="bg-[#466804] text-white"
-              className="flex-1 cursor-pointer rounded-full border border-primary-40 px-4 py-2 text-center text-Medium-Body-Small text-primary-40 transition-colors md:text-Medium-Body-Large"
-            >
-              {tab}
-            </Tab>
+            <>
+              <Tab
+                key={tab}
+                selectedClassName="rounded-full bg-[#466804] text-white"
+                className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
+              >
+                {tab}
+              </Tab>
+            </>
           ))}
         </TabList>
 
-        <TabPanel>
-          <OngoingProjects projects={projects} />
-        </TabPanel>
-
-        <TabPanel>
-          <OngoingProjects
-            projects={projects.filter((project) => project.progress === 100)}
-          />
-        </TabPanel>
+        {["ongoing", "completed"].map((_, idx) => (
+          <TabPanel key={idx}>
+            <div className="mt-4 w-full">
+              {mode === "view" ? (
+                <ViewProject
+                  projectId={selectedProjectId}
+                  onClose={() => setMode(null)}
+                />
+              ) : mode === "update" ? null : (
+                <ProjectList
+                  projects={projects}
+                  isLoading={isLoading}
+                  onView={(id) => {
+                    setSelectedProjectId(id);
+                    setMode("view");
+                  }}
+                  onUpdate={(id) => {
+                    setSelectedProjectId(id);
+                    setMode("update");
+                  }}
+                />
+              )}
+            </div>
+          </TabPanel>
+        ))}
       </Tabs>
     </div>
   );
 };
 
-const OngoingProjects = ({ projects }) => {
+const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
+  if (isLoading)
+    return <div className="mt-4 text-center">Loading projects...</div>;
+
   return (
-    <div className="mt-6 flex flex-col gap-6">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
+    <div className="mt-4 flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
         {projects.map((project) => (
-          <ProjectCard key={project.id} {...project} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onView={onView}
+            onUpdate={onUpdate}
+          />
         ))}
       </div>
-
-      {projects.length > 3 && (
-        <div className="flex justify-end">
-          <Button className="border border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white">
-            See More
-          </Button>
-        </div>
-      )}
     </div>
   );
 };
 
-const ProjectCard = ({ title, description, progress, image }) => {
+const ProjectCard = ({ project, onView }) => {
+  const imageUrl =
+    project.updates[0]?.media[0]?.url || "/images/projectImage.svg";
+  const startDate = new Date(project.created_at).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+  // const progress = project.status === "completed" ? 100 : 50;
+
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105">
-      <img src={image} alt={title} className="h-48 w-full object-cover" />
+    <div className="flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[28.75rem]">
+      <div className="relative w-full">
+        {/* <div className="absolute flex h-full w-full items-center justify-center gap-1  px-[2rem] py-[2rem] text-Semi-bold-Title-Medium text-sm text-white hover:bg-transparent/5 hover:text-Semi-bold-Title-Large">
+          <button
+            className="rounded-[6.25rem] px-[4rem] py-[2rem] hover:bg-primary-80/80"
+            onClick={() => onView(project.id)}
+          >
+            View Details
+          </button>
+        </div> */}
+        <img
+          src={imageUrl}
+          alt={project.job.title}
+          className="h-[17.75rem] w-full object-cover"
+          onClick={() => onView(project.id)}
+        />
+      </div>
 
-      <div className="flex flex-col gap-3 p-4">
-        <h3 className="text-xl font-semibold text-gray-800">{title}</h3>
-        <p className="line-clamp-2 text-gray-600">{description}</p>
-
-        <div className="space-y-2">
-          <div className="flex justify-between text-sm text-gray-500">
-            <span>Progress</span>
-            <span>{progress}%</span>
-          </div>
-          <div className="h-2 rounded-full bg-gray-200">
-            <div
-              className="h-full rounded-full bg-primary-40 transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            />
+      <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
+        <div className="flex w-full items-center justify-between">
+          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold text-gray-800">
+            {project.job.title}
+          </h3>
+          <div
+            className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+          >
+            {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
           </div>
         </div>
 
-        <div className="mt-2 flex items-center justify-between">
-          <Button className="px-[1.5rem] py-2 text-white">View Details</Button>
-          {/* <p className="flex items-center gap-[0.5rem] text-Medium-Body-Medium text-neutral-40 md:text-Medium-Body-Large">
-            <Calendar /> Ongoing since {date}
-          </p> */}
-          <EllipsisVertical className="cursor-pointer text-gray-500" />
+        <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+          <p className="flex items-center gap-[0.2rem]">
+            <Briefcase className="size-[1rem]" />{" "}
+            {project.job.user.company_name}
+          </p>
+          <p className="flex items-center gap-[0.2rem]">
+            <MapPin className="size-[1rem]" /> {project.job.location}
+          </p>
+          <p className="flex items-center gap-[0.2rem]">
+            <Calendar className="size-[1rem]" />{" "}
+            {new Date(project.created_at).toLocaleDateString()}
+          </p>
+        </div>
+        <div className="flex justify-between text-sm text-gray-500">
+          <span>Started {startDate}</span>
+
+          <button
+            className="flex w-[8.875rem] items-center justify-center gap-1 rounded-full bg-primary-40 px-3 py-1 text-sm text-white"
+            onClick={() => onView(project.id)}
+          >
+            View Details
+          </button>
         </div>
       </div>
     </div>
   );
 };
 
-export default Projects;
+// const ViewProject = ({ projectId, onClose }) => {
+//   const { data: project, isLoading } = useGetProjectByIdQuery(projectId);
+//   if (isLoading)
+//     return <div className="text-center">Loading project details...</div>;
+//   if (!project) return <div className="text-center">Project not found</div>;
+
+//   return (
+//     <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] p-[1.5rem]">
+//       <div className="flex flex-col gap-[0.5rem] self-stretch">
+//         <h2 className="text-Medium-Headline-Medium text-black">
+//           Project History
+//         </h2>
+//         <p className="text-Medium-Headline-Small text-[#817B7B]">
+//           Log of all your project updates
+//         </p>
+//       </div>
+
+//       <div className="flex flex-col items-center gap-[2rem] self-stretch rounded-[1.5rem] bg-white px-[1rem]">
+//         <div className="flex flex-col items-center gap-[1.5rem] self-stretch p-[1.5rem]">
+//           <div onClick={onClose} className="flex w-full justify-end">
+//             <X className="text-neutral-40" />
+//           </div>
+//           <div className="flex items-center justify-between self-stretch">
+//             <h2 className="text-Regular-Headline-Medium text-black">
+//               {project.job.title}
+//             </h2>
+//             <div
+//               className={`flex w-fit items-center justify-center rounded-[6.25rem] bg-success-90 px-3 py-1`}
+//             >
+//               <p className="text-xs text-success-40 md:text-Medium-Body-Small">
+//                 {project.status}
+//               </p>
+//             </div>
+//           </div>
+//           <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+//             <p className="flex items-center gap-[0.2rem]">
+//               <Briefcase className="size-[1rem]" />{" "}
+//               {project.job.user.company_name}
+//             </p>
+//             <p className="flex items-center gap-[0.2rem]">
+//               <MapPin className="size-[1rem]" /> {project.job.location}
+//             </p>
+//             <p className="flex items-center gap-[0.2rem]">
+//               <Calendar className="size-[1rem]" />{" "}
+//               {new Date(project.created_at).toLocaleDateString()}
+//             </p>
+//           </div>
+//         </div>
+
+//         {project.updates.map((update, index) => {
+//           const count = update.media.length;
+//           return (
+//             <div
+//               key={update.id}
+//               className="flex w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem]"
+//             >
+//               <div className="flex w-full items-start gap-[0.5rem]">
+//                 <div className="flex flex-col items-center justify-start gap-[0.2rem]">
+//                   <div className="h-[1rem] w-[1rem] rounded-[6.25rem] bg-[#008000]"></div>
+//                   {index !== project.updates.length - 1 && (
+//                     <div className="h-[28.6875rem] w-[0.0625rem] bg-[#CBCED2]" />
+//                   )}
+//                 </div>
+//                 <div className="flex flex-1 flex-col gap-[1.125rem]">
+//                   <div className="flex items-center justify-between">
+//                     <h2 className="text-Regular-Body-Medium text-[#79818B]">
+//                       {new Date(update.created_at).toLocaleDateString()}
+//                     </h2>
+//                     <div className="flex w-fit items-center justify-center rounded-[6.25rem] bg-success-90 px-3 py-1">
+//                       <p className="text-xs text-success-40">
+//                         {project.status}
+//                       </p>
+//                     </div>
+//                   </div>
+//                   <p className="text-Regular-Body-Large text-neutral-40">
+//                     {update.description}
+//                   </p>
+
+//                   {/* Adaptive media layout */}
+//                   {count === 1 && (
+//                     <img
+//                       src={update.media[0].url || "images/projectImage.svg"}
+//                       alt="Project update"
+//                       className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+//                     />
+//                   )}
+//                   {count === 2 && (
+//                     <div className="grid grid-cols-2 gap-4">
+//                       {update.media.map((m) => (
+//                         <img
+//                           key={m.id}
+//                           src={m.url || "images/projectImage.svg"}
+//                           alt="Project update"
+//                           className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+//                         />
+//                       ))}
+//                     </div>
+//                   )}
+//                   {count >= 3 && (
+//                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+//                       <img
+//                         src={update.media[0].url || "images/projectImage.svg"}
+//                         alt="Project update main"
+//                         className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+//                       />
+//                       <div className="flex flex-col gap-4">
+//                         <img
+//                           src={update.media[1].url || "images/projectImage.svg"}
+//                           alt="Project update"
+//                           className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
+//                         />
+//                         <img
+//                           src={update.media[2].url || "images/projectImage.svg"}
+//                           alt="Project update"
+//                           className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
+//                         />
+//                       </div>
+//                     </div>
+//                   )}
+//                 </div>
+//               </div>
+//             </div>
+//           );
+//         })}
+//       </div>
+//     </div>
+//   );
+// };
+
+const ViewProject = ({ projectId, onClose }) => {
+  const { data: project, isLoading } = useGetProjectByIdQuery(projectId);
+  const isMobile = useMediaQuery("(max-width: 768px)");
+
+  if (isLoading)
+    return <div className="text-center">Loading project details...</div>;
+  if (!project) return <div className="text-center">Project not found</div>;
+
+  return (
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] md:p-[1.5rem]">
+      <div className="flex flex-col gap-[0.5rem] self-stretch">
+        <h2 className="text-Medium-Headline-Medium text-black">
+          Project History
+        </h2>
+        <p className="text-Medium-Headline-Small text-[#817B7B]">
+          Log of all your project updates
+        </p>
+      </div>
+
+      <div className="flex flex-col items-center gap-[2rem] self-stretch rounded-[1.5rem] bg-white md:px-[1rem]">
+        <div className="flex flex-col items-center gap-[1.5rem] self-stretch p-[1.5rem]">
+          <div
+            onClick={onClose}
+            className="flex w-full cursor-pointer justify-end"
+          >
+            <X className="text-neutral-40" />
+          </div>
+          <div className="flex items-center justify-between self-stretch">
+            <h2 className="text-Regular-Headline-Medium text-black">
+              {project.job.title}
+            </h2>
+
+            <div
+              className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+            >
+              {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
+            </div>
+          </div>
+          <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+            <p className="flex items-center gap-[0.2rem]">
+              <Briefcase className="size-[1rem]" />{" "}
+              {project.job.user.company_name}
+            </p>
+            <p className="flex items-center gap-[0.2rem]">
+              <MapPin className="size-[1rem]" /> {project.job.location}
+            </p>
+            <p className="flex items-center gap-[0.2rem]">
+              <Calendar className="size-[1rem]" />{" "}
+              {new Date(project.created_at).toLocaleDateString()}
+            </p>
+          </div>
+        </div>
+
+        {project.updates.map((update, index) => {
+          const count = update.media.length;
+          return (
+            <div
+              key={update.id}
+              className="flex w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem]"
+            >
+              {/* Media section */}
+              {isMobile ? (
+                <div className="scrollbar-hide flex w-full gap-4 overflow-x-auto pb-4">
+                  {update.media.map((m) => (
+                    <img
+                      key={m.id}
+                      src={m.url || "images/projectImage.svg"}
+                      alt="Project update"
+                      className="h-48 min-w-[85vw] flex-shrink-0 rounded-xl object-cover"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex w-full items-start gap-[0.5rem]">
+                  <div className="flex flex-col items-center justify-start gap-[0.2rem]">
+                    <div className="h-[1rem] w-[1rem] rounded-[6.25rem] bg-[#008000]"></div>
+                    {index !== project.updates.length - 1 && (
+                      <div className="h-[28.6875rem] w-[0.0625rem] bg-[#CBCED2]" />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col gap-[1.125rem]">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-Regular-Body-Medium text-[#79818B]">
+                        {new Date(update.created_at).toLocaleDateString()}
+                      </h2>
+                      {/* <div className="flex w-fit items-center justify-center rounded-[6.25rem] bg-success-90 px-3 py-1">
+                     <p className="text-xs text-success-40">
+                       {project.status}
+                     </p>
+                   </div> */}
+
+                      <div
+                        className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+                      >
+                        {project.status.charAt(0).toUpperCase() +
+                          project.status.slice(1)}
+                      </div>
+                    </div>
+                    <p className="text-Regular-Body-Large text-neutral-40">
+                      {update.description}
+                    </p>
+
+                    {/* Adaptive media layout */}
+                    {count === 1 && (
+                      <img
+                        src={update.media[0].url || "images/projectImage.svg"}
+                        alt="Project update"
+                        className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+                      />
+                    )}
+                    {count === 2 && (
+                      <div className="grid grid-cols-2 gap-4">
+                        {update.media.map((m) => (
+                          <img
+                            key={m.id}
+                            src={m.url || "images/projectImage.svg"}
+                            alt="Project update"
+                            className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+                          />
+                        ))}
+                      </div>
+                    )}
+                    {count >= 3 && (
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <img
+                          src={update.media[0].url || "images/projectImage.svg"}
+                          alt="Project update main"
+                          className="h-[20.375rem] w-full rounded-[1rem] object-cover"
+                        />
+                        <div className="flex flex-col gap-4">
+                          <img
+                            src={
+                              update.media[1].url || "images/projectImage.svg"
+                            }
+                            alt="Project update"
+                            className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
+                          />
+                          <img
+                            src={
+                              update.media[2].url || "images/projectImage.svg"
+                            }
+                            alt="Project update"
+                            className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default Project;

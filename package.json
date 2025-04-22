@@ -28,7 +28,9 @@
     "react-tabs": "^6.1.0",
     "react-toastify": "^11.0.5",
     "reactjs-social-login": "^2.6.3",
+    "recharts": "^2.15.2",
     "slick-carousel": "^1.8.1",
+    "uuid": "^11.1.0",
     "yup": "^1.6.1"
   },
   "devDependencies": {

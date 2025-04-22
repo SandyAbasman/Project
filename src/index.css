@@ -29,8 +29,6 @@
   content: none !important;
 }
 
-
-
 /* .active:hover {
   color: #fff;
   opacity: 50%;
@@ -134,4 +132,23 @@ background-color: #FFF;
 
 .animate-fade-in {
   animation: fadeIn 0.2s ease-out forwards;
+}
+@layer {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

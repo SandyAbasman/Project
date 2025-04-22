@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const adminSlice = createApi({
   reducerPath: "adminApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["Admin", "Dashboard", "Jobs"],
+  tagTypes: ["Admin", "Dashboard", "Jobs", "project"],
 
   endpoints: (builder) => ({
     AcceptJobApplication: builder.mutation({
@@ -26,6 +26,14 @@ export const adminSlice = createApi({
       invalidatesTags: ["Dashboard"],
     }),
 
+    getDashboardGraph: builder.query({
+      query: () => ({
+        url: `/admin/get-dashboard-graph/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["Dashboard"],
+    }),
+
     getJobsAll: builder.mutation({
       query: (payload) => ({
         url: `/admin/get-jobs-all/${payload}/`,
@@ -34,11 +42,84 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    getEmployees: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-users/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+    getEmployers: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-users-employers/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["user"],
+    }),
+    getJobApplicants: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-job-applications/${payload.job_id}/${payload.page}/`,
+        method: "GET",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+    getAllAdminJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-jobs-all/${payload.page}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
+    }),
+    updateUsers: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/update-user/${payload.user_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["user"],
+    }),
+    updateJobs: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/update-job-item/${payload.job_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+    updateApplication: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/update-application/${payload.application_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
+    getAdminProject: builder.mutation({
+      query: (payload) => ({
+        url: `/admin/get-projects/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["project"],
+    }),
   }),
 });
 
 export const {
   useAcceptJobApplicationMutation,
   useGetDashboardStatsQuery,
+  useGetDashboardGraphQuery,
   useGetJobsAllMutation,
+  useGetEmployeesMutation,
+  useGetAllAdminJobsMutation,
+  useGetJobApplicantsMutation,
+  useUpdateUsersMutation,
+  useUpdateJobsMutation,
+  useGetEmployersMutation,
+  useUpdateApplicationMutation,
+  useGetAdminProjectMutation,
 } = adminSlice;

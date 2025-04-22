@@ -17,6 +17,7 @@ import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
+import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
 
 // Lazy-loaded components
 const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
@@ -24,6 +25,12 @@ const EmployerJobs = React.lazy(() => import("./pages/employer/Jobs"));
 const EmployeeResume = React.lazy(() => import("./pages/employee/Resume"));
 const EmployerDashboard = React.lazy(
   () => import("./pages/employer/EmployerDashboard"),
+);
+const EmployeeBlog = React.lazy(
+  () => import("./pages/employee/EmployeeBlog.jsx"),
+);
+const EmployeeBlogID = React.lazy(
+  () => import("./pages/employee/EmployeeBlogID.jsx"),
 );
 const Profile = React.lazy(() => import("./pages/employer/Profile"));
 const Settings = React.lazy(() => import("./pages/employer/Settings"));
@@ -45,8 +52,8 @@ const EmployeeSettings = React.lazy(
 const EmployeeSupport = React.lazy(
   () => import("./pages/employee/EmployeeSupport"),
 );
-const EmployerProject = React.lazy(
-  () => import("./pages/employee/EmployerProject"),
+const EmployeeProject = React.lazy(
+  () => import("./pages/employee/EmployeeProject"),
 );
 const EmployeePayment = React.lazy(
   () => import("./pages/employee/EmployeePayment"),
@@ -54,9 +61,13 @@ const EmployeePayment = React.lazy(
 const JobCandidates = React.lazy(
   () => import("./pages/employer/JobCandidates"),
 );
+
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
+const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
 const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
-const AdminDashboard = React.lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminDashboard = React.lazy(
+  () => import("./pages/admin/adminDashboard.jsx"),
+);
 const AdminNotification = React.lazy(
   () => import("./pages/admin/AdminNotification.jsx"),
 );
@@ -67,13 +78,14 @@ const ProjectManagement = React.lazy(
   () => import("./pages/admin/ProjectManagement"),
 );
 const AdminBlog = React.lazy(() => import("./pages/admin/Blog"));
-const AdminSupport = React.lazy(() => import("./pages/admin/AdminSupport"));
+const AdminSupport = React.lazy(() => import("./pages/admin/AdminSupport.jsx"));
 const SearchJobs = React.lazy(() => import("./pages/employee/SearchJobs"));
 const EmployeeProfile = React.lazy(
   () => import("./pages/employee/EmployeeProfile"),
 );
 const JobDetails = React.lazy(() => import("./pages/employee/JobDetails"));
 const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
+const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -97,8 +109,10 @@ function App() {
           }
         >
           <Route index element={<LandingPage />} />
-          <Route path="signup" element={<Signup />} />
-          <Route path="login" element={<Login />} />
+          <Route path="signup" element={<RedirectIfAuthenticated><Signup /></RedirectIfAuthenticated>} />
+          <Route path="login" element={<RedirectIfAuthenticated>
+            <Login />
+          </RedirectIfAuthenticated>} />
           <Route path="checkemail" element={<CheckEmail />} />
           <Route path="forgotpassword" element={<ForgotPassword />} />
           <Route path="changepassword" element={<ChangePassword />} />
@@ -124,15 +138,16 @@ function App() {
             element={<EmployeeNotification />}
           />
           <Route path="employee/managejobs" element={<ManageJobs />} />
-          <Route path="employee/portfolio" element={<EmployerProject />} />
+          <Route path="employee/portfolio" element={<EmployeeProject />} />
           <Route path="employee/payment" element={<EmployeePayment />} />
           <Route path="employee/profile" element={<EmployeeProfile />} />
           <Route path="employee/support" element={<EmployeeSupport />} />
           <Route path="employee/settings" element={<EmployeeSettings />} />
           <Route path="employee/projects/:id" element={<ViewProject />} />
           <Route path="employee/jobs/:id" element={<JobDetails />} />
-          <Route path="employee/blog" element={<Blog />} />
+          <Route path="employee/blog" element={<EmployeeBlog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
+          <Route path="employee/singleblog/:id" element={<EmployeeBlogID />} />
         </Route>
 
         {/* Employer Routes */}
@@ -158,6 +173,7 @@ function App() {
             element={<JobCandidates />}
           />
           <Route path="employer/blog" element={<Blog />} />
+          <Route path="employer/singleblog/:id" element={<BlogID />} />
         </Route>
 
         {/* Admin Routes */}
@@ -181,6 +197,7 @@ function App() {
           />
           <Route path="admin/support" element={<AdminSupport />} />
           <Route path="admin/payment" element={<AdminPayment />} />
+          <Route path="admin/reviewJob/:id" element={<ReviewJob />} />
         </Route>
       </Route>,
     ),

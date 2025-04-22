@@ -70,7 +70,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[1rem] md:p-[2rem]">
-      <div className="mb-8 flex flex-col gap-6 md:flex-row">
+      {/* <div className="mb-8 flex flex-col gap-6 md:flex-row">
         <div className="relative flex-shrink-0">
           <img
             src={
@@ -86,7 +86,16 @@ const EditProfile = ({ setEditprofile, profileData }) => {
             <input
               type="file"
               className="hidden"
-              onChange={(e) => setSelectedFile(e.target.files[0])}
+              size={100000}
+              onChange={(e) => {
+                if (e.currentTarget.files) {
+                  if (e.currentTarget.files[0].size > 100000) {
+                    toast.error("Image too large");
+                  } else {
+                    setSelectedFile(e.target.files[0]);
+                  }
+                }
+              }}
               accept="image/*"
             />
           </label>
@@ -98,6 +107,49 @@ const EditProfile = ({ setEditprofile, profileData }) => {
           </p>
           {selectedFile && (
             <p className="text-sm text-primary-40">
+              Selected: {selectedFile.name}
+            </p>
+          )}
+        </div>
+      </div> */}
+      <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:gap-6">
+        <div className="relative flex-shrink-0 md:self-start">
+          <img
+            src={
+              selectedFile
+                ? URL.createObjectURL(selectedFile)
+                : profileData.photo
+            }
+            className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
+            alt="Profile"
+          />
+          <label className="absolute -bottom-2 right-0 cursor-pointer rounded-full bg-white p-1.5 shadow-md sm:p-2">
+            <Upload className="h-5 w-5 text-primary-40 sm:h-6 sm:w-6" />
+            <input
+              type="file"
+              className="hidden"
+              onChange={(e) => {
+                if (e.currentTarget.files) {
+                  if (e.currentTarget.files[0].size > 100000) {
+                    toast.error("Image too large");
+                  } else {
+                    setSelectedFile(e.target.files[0]);
+                  }
+                }
+              }}
+              accept="image/*"
+            />
+          </label>
+        </div>
+        <div className="text-center md:text-left">
+          <h2 className="mb-1 text-lg font-semibold sm:mb-2 sm:text-xl">
+            Profile Photo
+          </h2>
+          <p className="mb-3 text-sm text-gray-500 sm:mb-4 sm:text-base">
+            Add a professional profile photo to stand out.
+          </p>
+          {selectedFile && (
+            <p className="max-w-[200px] truncate text-xs text-primary-40 sm:text-sm md:max-w-none">
               Selected: {selectedFile.name}
             </p>
           )}
@@ -151,11 +203,59 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   type="text"
                 >
                   <option>Select size</option>
-                  <option value="21-50">21-50 employees</option>
-                  <option value="50-100">50-100 employees</option>
+                  <option value="1-10">1–10 employees</option>
+                  <option value="11-20">11–20 employees</option>
+                  <option value="21-50">21–50 employees</option>
+                  <option value="51-100">51–100 employees</option>
+                  <option value="101-200">101–200 employees</option>
+                  <option value="201-500">201–500 employees</option>
+                  <option value="501-1,000+">501+ employees</option>
                 </TextInput>
               </div>
-              <TextInput label="Location" name="location" type="text" />
+              <TextInput
+                label="Location"
+                as="select"
+                name="location"
+                type="text"
+              >
+                <option value="abia">Abia</option>
+                <option value="adamawa">Adamawa</option>
+                <option value="akwa_ibom">Akwa Ibom</option>
+                <option value="anambra">Anambra</option>
+                <option value="bauchi">Bauchi</option>
+                <option value="bayelsa">Bayelsa</option>
+                <option value="benue">Benue</option>
+                <option value="borno">Borno</option>
+                <option value="cross_river">Cross River</option>
+                <option value="delta">Delta</option>
+                <option value="ebonyi">Ebonyi</option>
+                <option value="edo">Edo</option>
+                <option value="ekiti">Ekiti</option>
+                <option value="enugu">Enugu</option>
+                <option value="gombe">Gombe</option>
+                <option value="imo">Imo</option>
+                <option value="jigawa">Jigawa</option>
+                <option value="kaduna">Kaduna</option>
+                <option value="kano">Kano</option>
+                <option value="katsina">Katsina</option>
+                <option value="kebbi">Kebbi</option>
+                <option value="kogi">Kogi</option>
+                <option value="kwara">Kwara</option>
+                <option value="lagos">Lagos</option>
+                <option value="nasarawa">Nasarawa</option>
+                <option value="niger">Niger</option>
+                <option value="ogun">Ogun</option>
+                <option value="ondo">Ondo</option>
+                <option value="osun">Osun</option>
+                <option value="oyo">Oyo</option>
+                <option value="plateau">Plateau</option>
+                <option value="rivers">Rivers</option>
+                <option value="sokoto">Sokoto</option>
+                <option value="taraba">Taraba</option>
+                <option value="yobe">Yobe</option>
+                <option value="zamfara">Zamfara</option>
+              </TextInput>
+
               <TextInput label="Linkedin" name="linkedin" type="text" />
               <TextInput label="Twitter" name="twitter" type="text" />
               <TextInput label="Facebook" name="facebook" type="text" />

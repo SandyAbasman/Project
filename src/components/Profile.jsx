@@ -1,29 +1,34 @@
 import { useGetProfileQuery } from "../redux/profileSlice";
 
 export default function Profile() {
-  const { data: profileData } = useGetProfileQuery();
+  // Force refetch on every mount (page reload) and on focus/reconnect as needed
+  const { data: profileData } = useGetProfileQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+    refetchOnFocus: true,
+    refetchOnReconnect: true,
+  });
 
-  // console.log(profileData);
+  // If you need to manually trigger a refetch at any point, just call refetch()
+
+  const avatarSrc =
+    profileData?.photo ||
+    "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png";
 
   return (
-    <div className="flex w-full flex-row items-center justify-start gap-[0.75rem] self-start text-white">
-      <div className="h-auto w-fit">
+    <div className="flex w-full items-center gap-3 text-white">
+      <div className="flex-shrink-0">
         <img
-          src={
-            profileData?.photo
-              ? profileData?.photo
-              : "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
-          }
-          className="h-[2.75rem] w-[2.75rem] rounded-[2.26381rem]"
+          src={avatarSrc}
+          alt="User avatar"
+          className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12"
         />
       </div>
-
-      <div className="flex flex-1 flex-col items-start justify-start">
+      <div className="flex flex-1 flex-col">
         <p className="text-Regular-Body-Medium text-[#B3B3B3]">
           {profileData?.user_class}
         </p>
-        <p className="text-Regular-Title-Medium text-white">
-          {profileData?.name}
+        <p className="text-Regular-Title-Medium">
+          {profileData?.name} {profileData?.last_name}
         </p>
       </div>
     </div>

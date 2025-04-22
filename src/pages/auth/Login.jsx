@@ -55,11 +55,11 @@ export default function Login() {
       );
 
       if (user_class == "employee") {
-        navigate("/employee/dashboard");
+        navigate("/employee/dashboard", { replace: true });
       } else if (user_class == "employer") {
-        navigate("/employer/dashboard");
+        navigate("/employer/dashboard", { replace: true });
       } else {
-        navigate("/admin/dashboard");
+        navigate("/admin/dashboard", { replace: true });
       }
 
       // Handle successful login as needed
@@ -136,19 +136,20 @@ export default function Login() {
                     toggleShowpassword={() => setShowpassword(!showpassword)}
                   />
                 </div>
-                <div className="flex h-auto w-full flex-row items-center justify-between">
-                  <div className="flex w-1/2 cursor-pointer flex-row items-center justify-start gap-[0.5rem]">
-                    <input
+                <div className="flex h-auto w-full flex-row items-center justify-end">
+                  {/* <div className="flex w-1/2 cursor-pointer flex-row items-center justify-start gap-[0.5rem]"> */}
+                  {/* <input
                       className="h-[1rem] w-[1rem] rounded-[0.25rem] border border-[#D0D5DD] bg-[#fff]"
                       type="checkbox"
-                    />
-                    <label
+                    /> */}
+                  {/* <label
                       htmlFor=""
                       className="text-[0.75rem] font-normal leading-[1.25rem] text-neutral-40"
                     >
                       Remember for 30 days
-                    </label>
-                  </div>
+                    </label> */}
+                  {/* </div> */}
+
                   <div className="flex h-auto w-1/2 flex-row justify-end">
                     <p
                       onClick={() => navigate("/forgotpassword")}

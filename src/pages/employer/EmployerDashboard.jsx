@@ -39,44 +39,61 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      <div className="flex w-full flex-col items-center justify-between gap-[1.1rem] self-stretch md:flex-row">
+      <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0">
+        {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Applicants"
           number={dashboardData?.applicants}
-          percent={dashboardData?.applicants_change}
+          percent={`${dashboardData?.applicants_change >= 0 ? "+" : ""}${dashboardData?.applicants_change}%`}
           icon="/images/userIcon.svg"
           numberColor="text-[#466804]"
-          percentColor="text-[#007128]"
+          percentColor={
+            dashboardData?.applicants_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
         <DashboardCard
           bg="bg-[#D7E6E6]"
           title="Profile Views"
           number={dashboardData?.profile_views}
-          percent={dashboardData?.profile_views_change}
+          percent={`${dashboardData?.profile_views_change >= 0 ? "+" : ""}${dashboardData?.profile_views_change}%`}
           icon="/images/eyeIcon.svg"
           numberColor="text-[#3B6768]"
-          percentColor="text-[#007128]"
+          percentColor={
+            dashboardData?.profile_views_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
         <DashboardCard
           bg="bg-[#FFD8B9]"
           title="Jobs Posted"
           number={dashboardData?.jobs_posted}
-          percent={dashboardData?.profile_views_change}
+          percent={`${dashboardData?.profile_views_change >= 0 ? "+" : ""}${dashboardData?.profile_views_change}%`}
           icon="/images/fileIcon.svg"
           numberColor="text-[#CA5200]"
-          percentColor="text-[#007128]"
+          percentColor={
+            dashboardData?.profile_views_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
         <DashboardCard
           bg="bg-[#C6ECCF]"
           title="Shortlisted"
           number={dashboardData?.shortlisted}
-          percent={dashboardData?.shortlisted_change}
+          percent={`${dashboardData?.shortlisted_change >= 0 ? "+" : ""}${dashboardData?.shortlisted_change}%`}
           icon="/images/user-plus.svg"
           numberColor="text-[#008C3C]"
-          percentColor="text-[#E52A25]"
+          percentColor={
+            dashboardData?.shortlisted_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
       </div>
       {userJobs?.length > 0 && (

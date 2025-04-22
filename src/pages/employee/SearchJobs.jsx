@@ -55,11 +55,11 @@ const typeMapping = {
 };
 
 // Mapping from API response values to user-facing display values
-const typeDisplay = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-};
+// const typeDisplay = {
+//   full_time: "Full-time",
+//   part_time: "Part-time",
+//   contract: "Contract",
+// };
 
 // --- Main Search Component ---
 const SearchJobs = () => {
@@ -83,7 +83,8 @@ const SearchJobs = () => {
     };
     console.log("Triggering search with payload:", payload);
     try {
-      await triggerSearch(payload).unwrap();
+      const res = await triggerSearch(payload).unwrap();
+      console.log(res);
       console.log("Search successful");
     } catch (err) {
       console.error("Search error caught:", err);
@@ -221,23 +222,25 @@ const JobCard = ({ job }) => {
   const companyName = job?.user?.company_name || "Company name not available";
   const jobLocation = job?.location || "Location not specified";
   const jobDesc = job?.description || "No description provided.";
-  const displayType =
-    typeDisplay[job?.type] || job?.type || "Type not specified";
-  const salaryMin = job?.salary_range_min;
-  const salaryMax = job?.salary_range_max;
-  let salaryDisplay = "Salary not specified";
-  if (
-    typeof salaryMin === "number" &&
-    typeof salaryMax === "number" &&
-    salaryMin > 0 &&
-    salaryMax > 0
-  ) {
-    salaryDisplay = `N${salaryMin.toLocaleString()} - N${salaryMax.toLocaleString()}`;
-  } else if (typeof salaryMin === "number" && salaryMin > 0) {
-    salaryDisplay = `From N${salaryMin.toLocaleString()}`;
-  } else if (typeof salaryMax === "number" && salaryMax > 0) {
-    salaryDisplay = `Up to N${salaryMax.toLocaleString()}`;
-  }
+  const salary = job?.salary || "Salary not specified";
+
+  // const displayType =
+  //   typeDisplay[job?.type] || job?.type || "Type not specified";
+  // const salaryMin = job?.salary_range_min;
+  // const salaryMax = job?.salary_range_max;
+  // let salaryDisplay = "Salary not specified";
+  // if (
+  //   typeof salaryMin === "number" &&
+  //   typeof salaryMax === "number" &&
+  //   salaryMin > 0 &&
+  //   salaryMax > 0
+  // ) {
+  //   salaryDisplay = `N${salaryMin.toLocaleString()} - N${salaryMax.toLocaleString()}`;
+  // } else if (typeof salaryMin === "number" && salaryMin > 0) {
+  //   salaryDisplay = `From N${salaryMin.toLocaleString()}`;
+  // } else if (typeof salaryMax === "number" && salaryMax > 0) {
+  //   salaryDisplay = `Up to N${salaryMax.toLocaleString()}`;
+  // }
   const applicants = job?.applicants_count ?? 0;
 
   const navigate = useNavigate();
@@ -290,7 +293,7 @@ const JobCard = ({ job }) => {
                 alt="type"
                 className="h-4 w-4 flex-shrink-0"
               />
-              <span>{displayType}</span>
+              <span> {`₦${salary.toLocaleString()}`}</span>
             </span>
           </div>
         </div>
@@ -326,7 +329,7 @@ const JobCard = ({ job }) => {
         {/* Salary & Applicants - Adjusted sizes/colors */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:gap-x-4">
           <p className="text-sm font-medium text-primary-10 md:text-base">
-            {salaryDisplay}/month
+            {`₦${salary.toLocaleString()}`}/month
           </p>
           <img
             src={dotIcon}
@@ -335,7 +338,7 @@ const JobCard = ({ job }) => {
           />{" "}
           {/* Smaller dot */}
           <p className="text-xs text-neutral-400 md:text-sm">
-            {applicants} People Applied
+            Applicant : {applicants}
           </p>
         </div>
         {/* Apply & Save Buttons */}
@@ -440,18 +443,48 @@ const FilterComponent = ({
         <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400 md:left-3 md:h-5 md:w-5" />
       </div>
 
-      {/* Filter Dropdowns Container: Stacks on mobile, row on medium+ */}
-      {/* Using flex-wrap allows dropdowns to wrap if needed on medium screens */}
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-        {/* Each Dropdown takes necessary width */}
         <DropDown
           selected={selectedLocation}
           setSelected={setSelectedLocation}
           options={[
-            "All Location",
-            "Lagos, Nigeria",
-            "Abuja, Nigeria",
-            "Remote",
+            "Abia",
+            "Adamawa",
+            "Akwa Ibom",
+            "Anambra",
+            "Bauchi",
+            "Bayelsa",
+            "Benue",
+            "Borno",
+            "Cross River",
+            "Delta",
+            "Ebonyi",
+            "Edo",
+            "Ekiti",
+            "Enugu",
+            "Federal Capital Territory",
+            "Gombe",
+            "Imo",
+            "Jigawa",
+            "Kaduna",
+            "Kano",
+            "Katsina",
+            "Kebbi",
+            "Kogi",
+            "Kwara",
+            "Lagos",
+            "Nasarawa",
+            "Niger",
+            "Ogun",
+            "Ondo",
+            "Osun",
+            "Oyo",
+            "Plateau",
+            "Rivers",
+            "Sokoto",
+            "Taraba",
+            "Yobe",
+            "Zamfara",
           ]}
         />
         <DropDown
@@ -461,14 +494,14 @@ const FilterComponent = ({
         />
       </div>
     </div>
-    {/* Search Button: Full width on mobile, auto on medium+, aligned to right */}
+
     <div className="flex w-full justify-end">
       <Button
         onClick={onSearch}
         // Adjusted padding/text size, added icon next to text
         className="flex w-full items-center justify-center gap-2 px-4 py-2 text-sm md:w-auto md:px-5 md:py-2.5 md:text-base"
       >
-        <Search className="h-4 w-4 md:h-5 md:w-5" /> {/* Icon size */}
+        <Search className="h-4 w-4 md:h-5 md:w-5" />
         <span>Find Jobs</span>
       </Button>
     </div>

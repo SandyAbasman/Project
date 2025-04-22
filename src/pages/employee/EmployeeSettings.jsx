@@ -27,7 +27,6 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { useNavigate } from "react-router";
 
 const EmployeeSettings = () => {
@@ -36,7 +35,6 @@ const EmployeeSettings = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <EmployeeUpperLayout />
       <ToastContainer
         position="top-center"
         autoClose={3000}
@@ -349,18 +347,20 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
-            Delete Profile
+            Deactivate Account
           </h4>
         </div>
-        <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-          Deleting your profile will permanently remove all associated data.
+        <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+          Deactivating your profile will permanently remove your account and all
+          associated data after 30 days. <br /> Are you sure you want to
+          continue?
         </p>
         <div className="flex w-full justify-start">
           <button
             onClick={() => setIsProfileOverlay(true)}
             className="rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-auto"
           >
-            Delete Profile
+            Deactivate Account
           </button>
         </div>
       </div>
@@ -381,7 +381,7 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
         className: "bg-green-100 text-green-800",
       });
       if (response) {
-        navigate("/employer/profile");
+        navigate("/login");
       }
       setIsProfileOverlay(false);
     } catch (err) {
@@ -399,10 +399,10 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <div className="flex flex-col gap-[0.5rem]">
             <h3 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
-              Delete Profile
+              Deactivate Account
             </h3>
             <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-              Are you sure you want to delete your profile?
+              Are you sure you want to deactivate your Account?
             </p>
           </div>
         </div>
@@ -417,7 +417,7 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
             onClick={handleDelete}
             className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
           >
-            Delete Profile
+            Deactivate Account
           </button>
         </div>
       </div>
@@ -587,7 +587,6 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
   );
 };
 
-
 const Accordion = ({ title, answer }) => {
   const [accordionOpen, setAccordionOpen] = useState(false);
 
@@ -631,16 +630,17 @@ const Faq = () => {
       </div>
       <div className="flex flex-col gap-[1rem]">
         <Accordion
-          title="How do I post a new job?"
-          answer="Click the 'Post a Job' button to create a new listing."
+          title="How can find Jobs ?"
+          answer={`Navigate to the "Find Jobs" on the sidebar to find latest Jobs.`}
         />
-        <Accordion
-          title="How can I manage applicants?"
-          answer="Navigate to the Candidates section to manage applicants."
-        />
+        {/* <Accordion
+          title="How do I save a Job"
+          answer={``}
+        /> */}
+
         <Accordion
           title="Forgot password?"
-          answer="Use the 'Forgot Password' link on the login page."
+          answer={`If you forget your password, click "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password.`}
         />
       </div>
     </div>

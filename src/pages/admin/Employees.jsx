@@ -1,30 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Button from "../../components/Button";
-// import Search from "../../components/Search";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
-
-// Mock data`
-const mockEmployees = [
-  {
-    id: 1,
-    name: "John Smith",
-    email: "johnsmith@gmail.com",
-    phone: "+234 708 000 0000",
-    status: "Active",
-    type: "Unskilled",
-    image: "/images/candidatephoto.svg",
-  },
-  {
-    id: 2,
-    name: "Sarah Johnson",
-    email: "sarahj@example.com",
-    phone: "+234 809 111 2222",
-    status: "Inactive",
-    type: "Skilled",
-    image: "/images/candidatephoto.svg",
-  },
-  // Add more mock data as needed
-];
+import {
+  useGetEmployeesMutation,
+  useUpdateUsersMutation,
+} from "../../redux/adminSlice";
 
 function Employees() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -32,49 +12,97 @@ function Employees() {
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [deleteEmployeeId, setDeleteEmployeeId] = useState(null);
 
-  const filteredEmployees = mockEmployees.filter((employee) => {
+  const [getEmployees, { data: employees }] = useGetEmployeesMutation();
+  const [updateUsers] = useUpdateUsersMutation();
+
+  const fetchEmployees = useCallback(async () => {
+    try {
+      const body = {
+        text: searchQuery,
+        role:
+          selectedCategory !== "All Categories"
+            ? selectedCategory.toLowerCase()
+            : undefined,
+      };
+      await getEmployees(body).unwrap();
+    } catch (error) {
+      console.error("Error fetching employees:", error);
+    }
+  }, [searchQuery, selectedCategory, getEmployees]);
+
+  useEffect(() => {
+    fetchEmployees();
+  }, [fetchEmployees]);
+
+  // Function to deactivate an employee
+  const handleDeactivate = async (employee) => {
+    try {
+      await updateUsers({
+        user_id: employee.id,
+        delete: false,
+        deactivate: true, // Set to true to deactivate user
+      }).unwrap();
+      await fetchEmployees(); // Refetch after update
+    } catch (error) {
+      console.error("Error deactivating user:", error);
+    }
+  };
+
+  // Function to activate an employee
+  const handleActivate = async (employee) => {
+    try {
+      await updateUsers({
+        user_id: employee.id,
+        delete: false,
+        deactivate: false, // Set to false to activate user
+      }).unwrap();
+      await fetchEmployees(); // Refetch after update
+    } catch (error) {
+      console.error("Error activating user:", error);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteEmployeeId) return;
+    try {
+      await updateUsers({
+        user_id: deleteEmployeeId,
+        delete: true,
+        deactivate: false,
+      }).unwrap();
+      await fetchEmployees(); // Refetch updated employees list
+    } catch (error) {
+      console.error("Error deleting user:", error);
+    } finally {
+      setDeleteEmployeeId(null);
+    }
+  };
+
+  console.log(employees);
+
+  // Filter employees based on search text, category and status
+  const filteredEmployees = employees?.filter((employee) => {
+    const fullName = `${employee.name} ${employee.last_name}`.toLowerCase();
     const matchesSearch =
-      employee.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      fullName.includes(searchQuery.toLowerCase()) ||
       employee.email.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory =
       selectedCategory === "All Categories" ||
-      employee.type === selectedCategory;
+      employee.employee_skill_category === selectedCategory;
     const matchesStatus =
-      selectedStatus === "All Statuses" || employee.status === selectedStatus;
+      selectedStatus === "All Statuses" ||
+      (selectedStatus === "Active" && !employee.disabled) ||
+      (selectedStatus === "Inactive" && employee.disabled);
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
-      {/* Search Header */}
-      {/* <div className="hidden w-full flex-col items-start justify-between bg-white p-4 md:flex md:flex-row md:items-center">
-        <div className="w-full lg:w-2/3">
-          <Search
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-        <div className="mt-4 flex w-full items-center justify-end gap-4 md:mt-0 lg:w-1/3">
-          <p className="text-Medium-Body-Large text-primary-10">Blog</p>
-          <div className="relative">
-            <img
-              src="/images/bell.svg"
-              alt="Notifications"
-              className="h-6 w-6"
-            />
-            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
-              0
-            </span>
-          </div>
-        </div>
-      </div> */}
-
+      {/* Header Section */}
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2
-            className={`text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large`}
-          >
-            User Management
+          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+            Employees Management
           </h2>
           <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
             Manage all the employees on Uwa here
@@ -102,7 +130,7 @@ function Employees() {
           </div>
           <div className="flex w-full gap-4">
             <DropDown
-              options={["All Categories", "Unskilled", "Skilled"]}
+              options={["All Categories", "skilled", "unskilled"]}
               selected={selectedCategory}
               setSelected={setSelectedCategory}
             />
@@ -117,10 +145,12 @@ function Employees() {
 
       {/* Employee Cards */}
       <div className="flex w-full flex-col gap-4">
-        {filteredEmployees.map((employee) => (
+        {filteredEmployees?.map((employee) => (
           <EmployeeCard
             key={employee.id}
             employee={employee}
+            onActivate={() => handleActivate(employee)}
+            onDeactivate={() => handleDeactivate(employee)}
             onDelete={() => setDeleteEmployeeId(employee.id)}
           />
         ))}
@@ -130,10 +160,7 @@ function Employees() {
       {deleteEmployeeId && (
         <DeleteOverlay
           onCancel={() => setDeleteEmployeeId(null)}
-          onConfirm={() => {
-            // Add delete logic here
-            setDeleteEmployeeId(null);
-          }}
+          onConfirm={handleConfirmDelete}
         />
       )}
     </div>
@@ -142,7 +169,6 @@ function Employees() {
 
 const DropDown = ({ options, selected, setSelected }) => {
   const [open, setOpen] = useState(false);
-
   return (
     <div className="relative w-full">
       <button
@@ -172,53 +198,73 @@ const DropDown = ({ options, selected, setSelected }) => {
   );
 };
 
-const EmployeeCard = ({ employee, onDelete }) => {
+const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
+  // Determine status text based on employee.disabled.
+  const status = employee.disabled ? "Inactive" : "Active";
+  const fullName = `${employee.name} ${employee.last_name || ""}`.trim();
+
   return (
     <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
       <div className="flex flex-row items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <img
-            src={employee.image}
-            alt={employee.name}
-            className="hidden h-12 w-12 sm:block"
+            src={employee.photo || "/no_photo.jpg"}
+            alt={fullName}
+            className="hidden h-12 w-12 rounded-full sm:block"
           />
           <div className="flex flex-col gap-1">
             <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-              {employee.name}
+              {fullName}
             </h3>
             <div className="flex flex-col gap-2 md:flex-row md:gap-4">
               <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
                 <Mail className="h-4 w-4" />
                 {employee.email}
+                {employee.email_verified && (
+                  <span className="text-success-30">✓</span>
+                )}
               </p>
               <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
                 <Phone className="h-4 w-4" />
                 {employee.phone}
+                {employee.phone_verified && (
+                  <span className="text-success-30">✓</span>
+                )}
               </p>
             </div>
           </div>
         </div>
-
         <div className="flex flex-nowrap items-center gap-1 md:gap-2">
           <span
-            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
-              employee.status === "Active"
+            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${status === "Active"
                 ? "bg-[#E5F7E9] text-success-30"
                 : "bg-neutral-50 text-neutral-60"
-            }`}
+              }`}
           >
-            {employee.status}
+            {status}
           </span>
           <span className="rounded-full bg-success-90 px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
-            {employee.type}
+            {employee.employee_skill_category || "N/A"}
           </span>
         </div>
       </div>
-
       <div className="flex w-full flex-row items-center justify-between gap-2 md:justify-end">
-        <button className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large">
-          Deactivate
-        </button>
+        {/* Conditionally render Activate or Deactivate button */}
+        {employee.disabled ? (
+          <button
+            onClick={onActivate}
+            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large"
+          >
+            Activate
+          </button>
+        ) : (
+          <button
+            onClick={onDeactivate}
+            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large"
+          >
+            Deactivate
+          </button>
+        )}
         <button
           onClick={onDelete}
           className="rounded-full border border-error-50 px-4 py-2 text-Medium-Body-Small text-error-50 hover:bg-error-50/10 md:text-Medium-Body-Large"

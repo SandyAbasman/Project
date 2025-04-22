@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import {
+  ChevronDown,
   CircleAlert,
   Clock,
   Dot,
@@ -7,18 +8,49 @@ import {
   SendHorizonal,
 } from "lucide-react";
 import Button from "../../components/Button";
-import { useState } from "react";
+// import Upperlayout from "../../components/Upperlayout";
+import { useState, useEffect, useCallback } from "react";
 import * as Yup from "yup";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import {
+  useCreateSupportMutation,
+  useGetSupportMutation,
+} from "../../redux/profileSlice";
+import { formatDate } from "../../utils/date-formatter";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
+  const [supports, setSupports] = useState([]);
+  // const [searchText, setSearchText] = useState("");
+  // const [statusFilter, setStatusFilter] = useState("All Statuses");
+
+  const [getSupports] = useGetSupportMutation();
+
+  const fetchSupports = useCallback(async () => {
+    try {
+      const params = {
+        // text: searchText,
+        // status: statusFilter !== "All Statuses" ? statusFilter : undefined,
+        priority: null,
+        category: null,
+      };
+
+      const response = await getSupports(params).unwrap();
+      setSupports(response);
+    } catch (error) {
+      console.error("Error fetching supports:", error);
+    }
+  }, [getSupports]);
+  // }, [searchText, statusFilter, getSupports]);
+
+  useEffect(() => {
+    fetchSupports();
+  }, [fetchSupports]);
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
-      <EmployeeUpperLayout />
+      {/* <Upperlayout /> */}
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
@@ -33,76 +65,190 @@ const EmployeeSupport = () => {
           </Button>
         </div>
 
+        {/* Filter Section */}
+        {/* <div className="w-full p-4">
+          <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="relative w-full">
+              <input
+                type="text"
+                placeholder="Search tickets"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                className="w-full rounded border border-neutral-90 bg-white p-2 pr-10"
+              />
+              <img
+                src="/images/search.svg"
+                className="absolute right-3 top-3 h-5 w-5 cursor-pointer"
+                alt="Search"
+              />
+            </div>
+            <div className="flex w-full gap-4">
+              <DropDown
+                options={["All Statuses", "open", "pending", "resolved", "in_progress", "closed"]}
+                selected={statusFilter}
+                setSelected={setStatusFilter}
+              />
+            </div>
+          </div>
+        </div> */}
+
+        {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
-          <SupportCard />
-          <SupportCard />
-          <SupportCard />
+          {supports?.map((ticket) => (
+            <SupportCard key={ticket.id} ticket={ticket} />
+          ))}
         </div>
       </div>
 
-      {isOverlay && <CreateNewSupport setIsOverlay={setIsOverlay} />}
+      {isOverlay && (
+        <CreateNewSupport setIsOverlay={setIsOverlay} refetch={fetchSupports} />
+      )}
     </div>
   );
 };
 
-const SupportCard = () => {
+const SupportCard = ({ ticket }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const messageCount = ticket.messages?.length || 0;
+
+  // Helper function to return background color class based on ticket.status
+  const getStatusBgColor = (status) => {
+    switch (status.toLowerCase()) {
+      case "pending":
+        return "bg-yellow-200";
+      case "in_progress":
+        return "bg-blue-200";
+      case "closed":
+        return "bg-gray-300";
+      case "open":
+        return "bg-green-200";
+      case "resolved":
+        return "bg-indigo-200";
+      default:
+        return "bg-[#FFEE97]";
+    }
+  };
+
   return (
     <div className="flex w-full flex-col items-center justify-center self-stretch rounded-[0.5rem] bg-white p-4 shadow-md md:p-[1.5rem]">
-      <div className="flex w-full flex-row items-start justify-between gap-4">
-        <div className="flex w-[60%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
-          <h3 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
-            Payment not received
-          </h3>
+      <div className="flex w-full flex-col gap-4">
+        <button
+          className="flex w-full flex-row items-start justify-between gap-4"
+          onClick={() => setIsExpanded(!isExpanded)}
+        >
+          <div className="flex w-[60%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
+            <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
+              {ticket.subject}
+            </h3>
 
-          <div className="flex w-full flex-row items-center justify-start gap-[0.1px] md:items-center md:gap-0">
-            <div className="hidden flex-row items-center md:flex">
-              <p className="flex items-center gap-1 text-sm text-neutral-30 md:text-Regular-Body-Medium">
-                <MessageSquare size={16} />
-                <span>1 message</span>
-              </p>
-              <Dot className="text-[#B3B3B3]" />
-            </div>
-            <div className="flex flex-row items-center">
-              <p className="flex items-center gap-1 text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
-                <CircleAlert size={16} />
-                <span>Billing</span>
-              </p>
-              <Dot className="text-[#B3B3B3]" />
-            </div>
-            <div className="flex flex-row items-center">
-              <p className="flex items-center gap-1 text-nowrap text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
-                <Clock size={16} />
-                <span>About 2 hours ago</span>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex w-[40%] justify-end md:w-fit">
-          <div className="flex w-fit items-center justify-center rounded-[6.25rem] bg-[#FFEE97] px-3 py-1 md:p-[0.625rem]">
-            <p className="text-xs text-secondary-10 md:text-Medium-Body-Small">
-              In-progress
+            <p className="text-left text-neutral-60 md:text-Regular-Body-Medium">
+              {ticket.description}
             </p>
+
+            <div className="flex w-full flex-row items-center justify-start gap-[0.1px] md:items-center md:gap-0">
+              <div className="hidden flex-row items-center md:flex">
+                <p className="flex items-center gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
+                  <MessageSquare size={16} />
+                  <span>
+                    {messageCount} {messageCount === 1 ? "message" : "messages"}
+                  </span>
+                </p>
+                <Dot className="text-[#B3B3B3]" />
+              </div>
+              <div className="flex flex-row items-center">
+                <p className="flex items-center gap-1 text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                  <CircleAlert size={16} />
+                  <span>{ticket.category}</span>
+                </p>
+                <Dot className="text-[#B3B3B3]" />
+              </div>
+              <div className="flex flex-row items-center">
+                <p className="flex items-center gap-1 whitespace-nowrap text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                  <Clock size={16} />
+                  <span>{formatDate(ticket.created_at)}</span>
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
+
+          <div className="flex w-[40%] flex-col items-end gap-2 md:w-fit">
+            <div
+              className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
+                ticket.status,
+              )}`}
+            >
+              <p className="text-xs text-secondary-10 md:text-Medium-Body-Small">
+                {ticket.status}
+              </p>
+            </div>
+            <ChevronDown
+              className={`h-[2rem] w-[2rem] text-neutral-30 transition-transform ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </div>
+        </button>
+
+        {isExpanded && (
+          <div className="mt-4 border-t border-neutral-90 pt-4">
+            <div className="flex max-h-[400px] flex-col gap-4 overflow-y-auto">
+              {ticket.messages?.map((message) => (
+                <div
+                  key={message.id}
+                  className="flex flex-col gap-2 rounded-lg bg-neutral-95 p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={
+                        message.user?.photo || "/images/avatar-placeholder.png"
+                      }
+                      alt={message.user?.name}
+                      className="h-8 w-8 rounded-full"
+                    />
+                    <div>
+                      <p className="text-Medium-Body-Small">
+                        {message.user?.name} {message.user?.last_name}
+                      </p>
+                      <p className="text-Regular-Body-Small text-neutral-60">
+                        {formatDate(message.created_at)}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-Regular-Body-Medium text-neutral-40">
+                    Support Message: {message.message}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
-const CreateNewSupport = ({ setIsOverlay }) => {
+const CreateNewSupport = ({ setIsOverlay, refetch }) => {
+  const [createSupport] = useCreateSupportMutation();
+
   const validationSchema = Yup.object().shape({
-    subject: Yup.string().required("Job title is required"),
-    category: Yup.string().required("Location is required"),
-    message: Yup.string().required("Job type is required"),
+    subject: Yup.string().required("Subject is required"),
+    category: Yup.string().required("Category is required"),
+    description: Yup.string().required("Description is required"),
   });
 
-  const handleSubmit = async (values) => {
+  const handleSubmit = async (values, { resetForm }) => {
     try {
-      console.log(values);
-      setIsOverlay(true);
+      await createSupport({
+        subject: values.subject,
+        description: values.description,
+        category: values.category,
+      }).unwrap();
+
+      setIsOverlay(false);
+      resetForm();
+      refetch();
     } catch (error) {
-      console.log("Submission error:", error);
+      console.error("Submission error:", error);
     }
   };
 
@@ -120,7 +266,7 @@ const CreateNewSupport = ({ setIsOverlay }) => {
           initialValues={{
             subject: "",
             category: "",
-            message: "",
+            description: "",
           }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
@@ -143,14 +289,14 @@ const CreateNewSupport = ({ setIsOverlay }) => {
                 <option value="technical">Technical</option>
                 <option value="billing">Billing</option>
                 <option value="account">Account</option>
-                <option value="job_related">Job Related</option>
+                <option value="job">Job Related</option>
                 <option value="other">Other</option>
               </TextInput>
 
               <TextArea
-                label="Message"
-                name="message"
-                error={touched.message && errors.message}
+                label="Description"
+                name="description"
+                error={touched.description && errors.description}
               />
 
               <div className="flex flex-col-reverse items-center justify-end gap-3 md:flex-row md:gap-[1.5rem]">
@@ -173,5 +319,37 @@ const CreateNewSupport = ({ setIsOverlay }) => {
     </div>
   );
 };
+
+// const DropDown = ({ options, selected, setSelected }) => {
+//   const [open, setOpen] = useState(false);
+
+//   return (
+//     <div className="relative w-full">
+//       <button
+//         onClick={() => setOpen(!open)}
+//         className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
+//       >
+//         {selected}
+//         <ChevronDown className="h-5 w-5" />
+//       </button>
+//       {open && (
+//         <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white shadow-lg">
+//           {options.map((option) => (
+//             <li
+//               key={option}
+//               className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
+//               onClick={() => {
+//                 setSelected(option);
+//                 setOpen(false);
+//               }}
+//             >
+//               {option}
+//             </li>
+//           ))}
+//         </ul>
+//       )}
+//     </div>
+//   );
+// };
 
 export default EmployeeSupport;

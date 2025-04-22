@@ -1,46 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../../components/Button";
-// import Layout from "./Layout";
 import { NavLink } from "react-router";
-import { Menu } from "lucide-react";
-import { X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "../../assets/UwaLogo.png";
+import { getToken, removeToken } from "../../utils/token";
 
 const navbarData = [
-  {
-    title: "Home",
-    href: "#home", //
-    cname: "",
-  },
-  {
-    title: "About",
-    href: "#about",
-    cname: "",
-  },
-  {
-    title: "Testimonials",
-    href: "#testimonials",
-    cname: "",
-  },
-  {
-    title: "Contact Us",
-    href: "#contact",
-    cname: "",
-  },
+  { title: "Home", href: "#home", cname: "" },
+  { title: "About", href: "#about", cname: "" },
+  { title: "Testimonials", href: "#testimonials", cname: "" },
+  { title: "Contact Us", href: "#contact", cname: "" },
 ];
 
 export default function MobileNavbar() {
   const [toggle, setToggle] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
 
   const showNav = () => {
     setToggle(!toggle);
+  };
+
+  useEffect(() => {
+    setIsAuthenticated(!!getToken());
+  }, []);
+
+  const handleLogout = () => {
+    removeToken();
+    window.location.reload()
   };
 
   return (
     <nav className="fixed top-0 z-20 w-full bg-white/20 px-[1rem] py-4 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg lg:hidden">
       <div className="flex items-center justify-between">
         <img src={Logo} className="h-[2.125rem] w-[6rem]" alt="logo" />
-
         <button onClick={showNav} className="text-primary-40">
           {toggle ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -53,12 +46,8 @@ export default function MobileNavbar() {
             <li key={index}>
               <a
                 href={link.href}
-                // spy={true}
-                // smooth={true}
-                offset={-70} // Adjust this based on your header height
-                // duration={500}
                 className="cursor-pointer text-lg text-primary-40 hover:opacity-90"
-                onClick={showNav} // Close menu when clicking a link
+                onClick={showNav}
               >
                 {link.title}
               </a>
@@ -67,14 +56,25 @@ export default function MobileNavbar() {
         </ul>
 
         <div className="mt-6 flex justify-center gap-4">
-          <NavLink to="signup">
-            <Button className="px-6 py-2">Sign Up</Button>
-          </NavLink>
-          <NavLink to="/login">
-            <button className="rounded-full bg-white px-6 py-2 font-bold text-[#0A2923]">
-              Login
-            </button>
-          </NavLink>
+          {!isAuthenticated ? (
+            <>
+              <NavLink to="signup" onClick={showNav}>
+                <Button className="px-6 py-2">Sign Up</Button>
+              </NavLink>
+              <NavLink to="/login" onClick={showNav}>
+                <button className="rounded-full bg-white px-6 py-2 font-bold text-[#0A2923]">
+                  Login
+                </button>
+              </NavLink>
+            </>
+          ) : (
+            <Button
+              onClick={handleLogout}
+              className="rounded-full bg-white px-6 py-2 font-bold text-[#0A2923]"
+            >
+              Logout
+            </Button>
+          )}
         </div>
       </div>
     </nav>

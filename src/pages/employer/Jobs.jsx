@@ -4,16 +4,13 @@ import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import { useState, useEffect } from "react";
-
 import Loading from "../../components/Loading";
 import { Table } from "antd";
 import { NavLink } from "react-router";
-
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 
 export default function Jobs() {
   const [page] = useState(0);
-
   const [currentPage, setCurrentPage] = useState(1);
   const [getUserJobsData, { data: userJobs, isLoading }] =
     useGetUserJobsMutation();
@@ -42,6 +39,13 @@ export default function Jobs() {
       title: "Job Title",
       dataIndex: "title",
       className: "text-sm md:text-Medium-Body-Large text-nowrap text-[#777]",
+      responsive: ["md"],
+      render: (_, record) => {
+        const words = record.title.trim().split(/\s+/);
+        const truncatedTitle =
+          words.slice(0, 8).join(" ") + (words.length > 8 ? " .." : "");
+        return <p className="w-auto text-wrap">{truncatedTitle}</p>;
+      },
     },
     {
       title: "Applicant",
@@ -102,22 +106,18 @@ export default function Jobs() {
 
   return (
     <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
-      {/* upper level */}
       <Upperlayout />
       <PageTitle tittle="My Jobs">
         <div>
           <Link to={"/employer/createjobs"}>
-            <Button className="flex px-2 py-1 text-sm md:px-[0.4rem] md:py-[0.4rem] md:text-base">
-              <span className="mr-1">
-                <Plus size={16} />
-              </span>
+            <Button className="flex px-2 py-1 text-sm md:px-[0.7rem] md:py-[0.4rem] md:text-base">
+              <Plus />
               Create New Job
             </Button>
           </Link>
         </div>
       </PageTitle>
 
-      {/* job table */}
       {!isLoading ? (
         <div className="w-full rounded-lg bg-white px-2 py-2 md:rounded-[1rem] md:px-[1rem] md:py-[1rem]">
           <div className="w-full overflow-x-auto">
@@ -127,7 +127,7 @@ export default function Jobs() {
               dataSource={userJobs}
               pagination={{
                 current: currentPage,
-                pageSize: 4,
+                pageSize: 10,
                 responsive: true,
                 total: userJobs?.length,
                 onChange: (page) => setCurrentPage(page),

@@ -1,32 +1,24 @@
 /* eslint-disable react/prop-types */
+import { useState } from "react";
+import { Formik, Form, Field } from "formik";
+import * as Yup from "yup";
+import { toast } from "react-toastify";
 import Button from "../../components/Button";
 import { TextInput } from "../../components/InputField";
-import { Formik, Form } from "formik";
+import { Upload, Plus, Info, X } from "lucide-react";
 import {
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
-import * as Yup from "yup";
-import { useState } from "react";
-import { Upload, Plus, Info, X } from "lucide-react";
 
-// Mock data for employer profile
-const mockProfileData = {
-  first_name: "last_name",
-  last_name: "sandy",
-  email: "contact@techcorp.com",
-  website: "https://techcorp.com",
-  years_of_experience: "5",
-  available_to_start_immediately: "Yes",
-  skills: ["React", "Node.js", "AWS"],
-  certifications: ["AWS Certified", "Google Cloud Professional"],
-  photo: "https://via.placeholder.com/150",
-};
-
-// Reusable Chip Input Component
-const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
+// ------------------------------------------------------------------------
+// ChipInput component handles the addition and removal of skill and certification
+// items. It enforces a maximum number of items (maxItems) and updates the Formik field value.
+// ------------------------------------------------------------------------
+export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
   const [inputValue, setInputValue] = useState("");
 
+  // Handle adding a new chip; only add if trimmed value exists and maxItems not exceeded.
   const handleAdd = (e) => {
     e.preventDefault();
     if (inputValue.trim() && values.length < maxItems) {
@@ -35,6 +27,7 @@ const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
     }
   };
 
+  // Handle removing a chip by filtering the array.
   const handleRemove = (index) => {
     const updatedItems = values.filter((_, i) => i !== index);
     setFieldValue(name, updatedItems);
@@ -44,111 +37,87 @@ const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
     <div className="w-full">
       <label className="text-md flex gap-1 font-semibold text-black/50">
         {label}
-        <span className="flex items-center gap-1 text-sm font-medium text-black/20">
-          (max.{maxItems})
-          <Info size={16} className="inline-block" />
-        </span>
+        {maxItems && (
+          <span className="flex items-center gap-1 text-sm font-medium text-black/20">
+            (max.{maxItems})
+            <Info size={16} className="inline-block" />
+          </span>
+        )}
       </label>
-      <div className="relative">
+      <div className="mt-1 flex flex-col gap-2 md:flex-row">
         <input
+          type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          className="w-full rounded-xl border-2 border-black/10 p-3 pr-12"
-          placeholder={`Add ${label.toLowerCase()}...`}
+          placeholder={`Add ${label.toLowerCase()}`}
+          className="flex-grow rounded border border-gray-300 px-3 py-2"
         />
         <button
           type="button"
           onClick={handleAdd}
-          className="absolute right-3 top-3.5 p-1 hover:text-primary-40"
+          className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white"
         >
-          <Plus size={20} />
+          Add {label} <Plus size={16} />
         </button>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        {values.map((item, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-[0.625rem] rounded-[6.25rem] bg-secondary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Medium text-white hover:border hover:border-secondary-40 hover:bg-white hover:text-secondary-40 md:text-Medium-Body-Small"
-          >
-            {item}
-            <X
-              className="h-[1.25rem] w-[1.25rem]"
-              onClick={() => handleRemove(index)}
-            />
-          </div>
-        ))}
+        {values.length > 0 ? (
+          values.map((item, index) => (
+            <span
+              key={index}
+              className="flex items-center gap-1 rounded-full bg-secondary-40 px-4 py-2 text-sm text-white"
+            >
+              {item}
+              <X
+                size={16}
+                className="cursor-pointer"
+                onClick={() => handleRemove(index)}
+              />
+            </span>
+          ))
+        ) : (
+          <p className="mt-2 text-sm italic text-neutral-400">
+            No {label.toLowerCase()} added yet.
+          </p>
+        )}
       </div>
     </div>
   );
 };
 
-const EditEmployerprofile = ({
-  setEditprofile,
-  profileData = mockProfileData,
-}) => {
+// ------------------------------------------------------------------------
+// EditEmployerProfile component displays the form for updating the employer's
+// profile, including profile photo, personal details and dynamic chip inputs for
+// skills and certifications.
+// ------------------------------------------------------------------------
+const EditEmployerprofile = ({ setEditprofile, profileData }) => {
+  // Set up Redux mutations for profile update and profile photo upload.
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
+  // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
-  const [isSuccess, setIsSuccess] = useState(false);
 
+  // Validation schema for the fields that are present in the form.
+  // Note: Only validate the fields that the user can update via this form.
   const validationSchema = Yup.object().shape({
-    first_name: Yup.string().required("first name is required"),
-    last_name: Yup.string().required("last name is required"),
+    name: Yup.string().required("First name is required"),
+    last_name: Yup.string().required("Last name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
-    website: Yup.string().url("Invalid URL"),
-    years_of_experience: Yup.string().required("Years of experience required"),
-    available_to_start: Yup.string().required("This field is required"),
-    skills: Yup.array()
-      .max(5, "Maximum 5 skills allowed")
-      .required("At least one skill is required"),
-    certifications: Yup.array()
-      .max(3, "Maximum 3 certifications allowed")
-      .required("At least one certification is required"),
+    phone: Yup.string().required("Phone number is required"),
+    current_role: Yup.string().required("Current role is required"),
+    can_start_immediately: Yup.string().required("This field is required"),
+    years_of_experience: Yup.number().required("This field is required"),
+    skill_items: Yup.array()
+      .max(5, "Max 5 skills allowed")
+      .min(1, "Add at least 1 skill"),
+    certification_items: Yup.array()
+      .max(3, "Max 3 certifications allowed")
+      .min(1, "Add at least 1 certification"),
   });
-
-  const handleSubmit = async (values) => {
-    try {
-      const formattedData = {
-        first_name: values.first_name,
-        last_name: values.last_name,
-        email: values.email,
-        website: values.website,
-        years_of_experience: values.years_of_experience,
-        available_to_start_immediately: values.available_to_start === "Yes",
-        skills: values.skills.join(","),
-        certifications: values.certifications.join(","),
-        // Other required backend fields
-        employee_skill_category: "",
-        job: "",
-        get_interview_reminders: true,
-        get_job_alerts: true,
-        get_application_updates: true,
-        visible_profile: true,
-      };
-
-      await updateProfile(formattedData).unwrap();
-
-      if (selectedFile) {
-        const formData = new FormData();
-        formData.append("photo", selectedFile);
-        await uploadProfilePhoto(formData).unwrap();
-      }
-
-      setIsSuccess(true);
-      setTimeout(() => setIsSuccess(false), 3000);
-    } catch (error) {
-      console.error("Update failed:", error);
-    }
-  };
 
   return (
     <div className="mx-auto w-full rounded-2xl bg-white p-6 shadow-lg">
-      {isSuccess && (
-        <div className="mb-4 rounded-lg bg-green-100 p-3 text-green-600">
-          Profile updated successfully!
-        </div>
-      )}
-
+      {/* Profile photo section */}
       <div className="mb-8 flex flex-col gap-6 md:flex-row">
         <div className="relative flex-shrink-0">
           <img
@@ -160,12 +129,22 @@ const EditEmployerprofile = ({
             className="h-32 w-32 rounded-full object-cover"
             alt="Profile"
           />
+          {/* File input overlay */}
           <label className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-white p-2 shadow-md">
             <Upload className="text-primary-40" />
             <input
               type="file"
               className="hidden"
-              onChange={(e) => setSelectedFile(e.target.files[0])}
+           
+              onChange={(e) => {
+                if (e.currentTarget.files) {
+                  if (e.currentTarget.files[0].size > 100000) {
+                    toast.error("Image too large");
+                  } else {
+                    setSelectedFile(e.target.files[0])
+                  }
+                }
+              }}
               accept="image/*"
             />
           </label>
@@ -183,99 +162,180 @@ const EditEmployerprofile = ({
         </div>
       </div>
 
+      {/* Formik form for updating profile details */}
       <Formik
+        // Set initial values for all the fields as required by the API.
         initialValues={{
-          first_name: profileData.first_name,
-          email: profileData.email,
-          website: profileData.website,
-          last_name: profileData.last_name,
+          name: profileData.name || "",
+          last_name: profileData.last_name || "",
+          email: profileData.email || "",
+          phone: profileData.phone || "",
+          employee_skill_category: profileData.employee_skill_category || "",
+          job: profileData.job || "",
+          industry: profileData.industry || "",
+          company_name: profileData.company_name || "",
+          company_description: profileData.company_description || "",
+          website: profileData.website || "",
+          company_size: profileData.company_size || "",
+          location: profileData.location || "",
+          linkedin: profileData.linkedin || "",
+          twitter: profileData.twitter || "",
+          facebook: profileData.facebook || "",
+          get_interview_reminders: profileData.get_interview_reminders,
+          get_job_alerts: profileData.get_job_alerts,
+          get_application_updates: profileData.get_application_updates,
+          visible_profile: profileData.visible_profile,
+          bio: profileData.bio || "",
           years_of_experience: profileData.years_of_experience || "",
-          available_to_start:
-            profileData.available_to_start_immediately || "Yes",
-          skills: profileData.skills || [],
-          certifications: profileData.certifications || [],
+          cv: profileData.cv || "",
+          current_role: profileData.current_role || "",
+          // Convert the boolean for can_start_immediately to a "Yes" or "No" string.
+          can_start_immediately: profileData.can_start_immediately
+            ? "Yes"
+            : "No",
+          // Map the initial skills array (stored as objects) to an array of string names.
+          skill_items: profileData.skills
+            ? profileData.skills.map((skill) => skill.name)
+            : [],
+          // Likewise, map certification objects to strings if provided.
+          certification_items: profileData.certifications
+            ? profileData.certifications.map((cert) => cert.name)
+            : [],
         }}
         validationSchema={validationSchema}
-        onSubmit={handleSubmit}
+        onSubmit={async (values) => {
+          // Prepare the data to match the expected request body.
+          // For fields that are not updated via the form (like employee_skill_category, job, etc.),
+          // we use the values from the profileData.
+          const formattedData = {
+            name: values.name,
+            last_name: values.last_name,
+            email: values.email,
+            phone: values.phone,
+            employee_skill_category: profileData.employee_skill_category || "",
+            job: profileData.job || "",
+            industry: profileData.industry || "",
+            company_name: profileData.company_name || "",
+            company_description: profileData.company_description || "",
+            website: values.website || profileData.website || "",
+            company_size: profileData.company_size || "",
+            location: profileData.location || "",
+            linkedin: profileData.linkedin || "",
+            twitter: profileData.twitter || "",
+            facebook: profileData.facebook || "",
+            get_interview_reminders: profileData.get_interview_reminders,
+            get_job_alerts: profileData.get_job_alerts,
+            get_application_updates: profileData.get_application_updates,
+            visible_profile: profileData.visible_profile,
+            bio: profileData.bio || "",
+            cv: profileData.cv || "",
+            current_role: values.current_role,
+            // Convert the select value to a boolean.
+            can_start_immediately: values.can_start_immediately === "Yes",
+            // Use the chip input values for skills and certifications.
+            certification_items: values.certification_items,
+            skill_items: values.skill_items,
+            years_of_experience: values.years_of_experience,
+          };
+
+          try {
+            // Call the updateProfile mutation with the correctly formatted data.
+            await updateProfile(formattedData).unwrap();
+
+            // If a new profile photo was selected, upload it.
+            if (selectedFile) {
+              const formData = new FormData();
+              formData.append("photo", selectedFile);
+              await uploadProfilePhoto(formData).unwrap();
+            }
+
+            toast.success("Profile updated successfully!");
+            setEditprofile(false);
+          } catch (error) {
+            console.error("Update failed:", error);
+            toast.error("Failed to update profile. Please try again.");
+          }
+        }}
       >
         {({ values, setFieldValue, errors, touched }) => (
           <Form className="space-y-6">
+            {/* Render inputs for the basic profile fields */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <TextInput
-                label="first_name"
-                name="first_name"
-                error={touched.first_name && errors.first_name}
+                label="First Name"
+                name="name"
+                error={touched.name && errors.name}
               />
               <TextInput
-                label="last_name"
+                label="Last Name"
                 name="last_name"
                 error={touched.last_name && errors.last_name}
               />
-
               <TextInput
                 label="Email"
                 name="email"
                 type="email"
                 error={touched.email && errors.email}
               />
-
+              <TextInput
+                label="Phone Number"
+                name="phone"
+                error={touched.phone && errors.phone}
+              />
+              <TextInput
+                label="Current Role"
+                name="current_role"
+                error={touched.current_role && errors.current_role}
+              />
+              {/* Additional fields such as website (or other company details) can be added here if desired */}
               <TextInput
                 label="Website"
                 name="website"
-                type="url"
                 error={touched.website && errors.website}
               />
-
-              <TextInput
-                label="Years of Experience"
-                name="years_of_experience"
-                type="number"
-                error={
-                  touched.years_of_experience && errors.years_of_experience
-                }
-              />
-
-              <div className="w-full">
-                <ChipInput
-                  label="Skills"
-                  name="skills"
-                  values={values.skills}
-                  setFieldValue={setFieldValue}
-                  maxItems={5}
-                />
-              </div>
-
-              <div className="w-full">
-                <ChipInput
-                  label="Certifications"
-                  name="certifications"
-                  values={values.certifications}
-                  setFieldValue={setFieldValue}
-                  maxItems={3}
-                />
-              </div>
             </div>
+            <TextInput
+              label="Years of experience"
+              name="years_of_experience"
+              error={touched.years_of_experience && errors.years_of_experience}
+            />
 
+            {/* Chip input for skills */}
+            <ChipInput
+              label="Skills"
+              name="skill_items"
+              values={values.skill_items}
+              setFieldValue={setFieldValue}
+              maxItems={5}
+            />
+
+            {/* Chip input for certifications */}
+            <ChipInput
+              label="Certifications"
+              name="certification_items"
+              values={values.certification_items}
+              setFieldValue={setFieldValue}
+              maxItems={3}
+            />
+
+            {/* Field for converting the boolean to a select with "Yes" or "No" */}
             <div className="flex w-fit flex-col items-start">
               <div className="flex w-fit justify-center gap-[1rem]">
-                <label className="mb-1 block flex-wrap text-wrap text-sm font-medium text-gray-700">
-                  Available to <br />
-                  Start Immediately
+                <label className="mb-1 block text-sm font-medium text-gray-700">
+                  Available to <br /> Start Immediately
                 </label>
-                <select
-                  name="available_to_start"
+                <Field
+                  as="select"
+                  name="can_start_immediately"
                   className="w-fit rounded-lg border px-1 py-3"
-                  onChange={(e) =>
-                    setFieldValue("available_to_start", e.target.value)
-                  }
-                  value={values.available_to_start}
                 >
                   <option value="Yes">Yes</option>
                   <option value="No">No</option>
-                </select>
+                </Field>
               </div>
             </div>
 
+            {/* Action buttons */}
             <div className="mt-8 flex justify-end gap-4">
               <Button
                 type="button"
