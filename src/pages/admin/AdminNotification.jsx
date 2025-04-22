@@ -150,7 +150,9 @@ const AdminNotification = () => {
 
   const allNotifications = notificationData?.notifications || [];
 
-  console.log(allNotifications);
+  // const allNotifications = notifications.filter((n) => n.job?.user);
+
+  // console.log(allNotifications);
 
   const jobsNotifications = allNotifications.filter((n) =>
     ["job_application", "job_approved", "new_job", "job_status"].includes(
