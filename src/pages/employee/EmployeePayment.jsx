@@ -4,7 +4,7 @@ import { Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 import EmployeePaymentModal from "../../components/employee/request-payment-modal";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -54,12 +54,8 @@ const Payment = () => {
     setShowModal(false);
   };
   return (
-    <div className="w-[95%] mx-auto">
-      <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row">
-        {/* Search bar */}
-        <EmployeeUpperLayout />
-
-      </div>
+    <div className="mx-auto w-[95%]">
+      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row"></div> */}
       <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
         <DashboardCard
           bg="bg-[#DDE7C7]"

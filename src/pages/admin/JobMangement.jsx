@@ -11,7 +11,6 @@ import {
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
-// import { Select } from "antd";
 
 const JobManagement = () => {
   const [page] = useState(0);
@@ -22,13 +21,16 @@ const JobManagement = () => {
   const [getAllAdminJobs] = useGetAllAdminJobsMutation();
   const [getJobApplicants] = useGetJobApplicantsMutation();
 
+  // Define the allowed status as a string value (choose one of "review", "active", "closed", or "completed")
+  // const defaultStatus = "review || active ";
+
   useEffect(() => {
     const fetchJobs = async () => {
       setIsLoading(true);
       try {
         const response = await getAllAdminJobs({
           page,
-          status: "active",
+          // status: defaultStatus,
         }).unwrap();
         setJobs(response || []);
         console.log(response);
@@ -76,7 +78,7 @@ const JobManagement = () => {
   return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <PageTitle
-        subTitle="Receive and manage applications posted by talents seekers with ease"
+        subTitle="Receive and manage applications posted by talent seekers with ease"
         tittle="All Applications"
       >
         <Button className="flex">Export Data</Button>
@@ -129,7 +131,6 @@ const JobManagement = () => {
     </div>
   );
 };
-
 const JobRow = ({ job, isOpen, onClick, candidates }) => {
   const shortTitle = job.title.split(" ").slice(0, 3).join(" ");
 

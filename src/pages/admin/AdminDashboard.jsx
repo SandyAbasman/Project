@@ -84,7 +84,7 @@ const AdminDashboard = () => {
   );
 };
 
-// Component for rendering the dashboard statistics cards
+
 const DashboardStatsCards = ({ dashboardData }) => {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -146,12 +146,12 @@ const DashboardStatsCards = ({ dashboardData }) => {
   );
 };
 
-// Component for rendering the recent applications section
 const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
+  console.log(allJobs);
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Header with title and a "View All" button */}
-      <div className="flex items-center px-[1rem] justify-between">
+      <div className="flex items-center justify-between px-[1rem]">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications
         </h3>
@@ -160,21 +160,23 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
       {/* If jobs data exists, map each job to an ApplicationItem */}
       {allJobs && (
         <div className="flex flex-col gap-4">
-          {allJobs.map((application) => (
-            <ApplicationItem
-              key={application.id}
-              application={application}
-              handleReject={handleReject}
-              handleReview={handleReview}
-            />
-          ))}
+          {allJobs
+            .filter((n) => n.user)
+            .map((application) => (
+              <ApplicationItem
+                key={application.id}
+                application={application}
+                handleReject={handleReject}
+                handleReview={handleReview}
+              />
+            ))}
         </div>
       )}
     </div>
   );
 };
 
-// Component for each individual application item with review/reject buttons
+
 const ApplicationItem = ({ application, handleReject }) => {
   // const navigate = useNavigate();
   return (
@@ -212,6 +214,6 @@ const ApplicationItem = ({ application, handleReject }) => {
   );
 };
 
-// onClick={() => handleReview(application)}
+
 
 export default AdminDashboard;

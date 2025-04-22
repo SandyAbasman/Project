@@ -55,11 +55,11 @@ const typeMapping = {
 };
 
 // Mapping from API response values to user-facing display values
-const typeDisplay = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-};
+// const typeDisplay = {
+//   full_time: "Full-time",
+//   part_time: "Part-time",
+//   contract: "Contract",
+// };
 
 // --- Main Search Component ---
 const SearchJobs = () => {
@@ -83,7 +83,8 @@ const SearchJobs = () => {
     };
     console.log("Triggering search with payload:", payload);
     try {
-      await triggerSearch(payload).unwrap();
+      const res = await triggerSearch(payload).unwrap();
+      console.log(res);
       console.log("Search successful");
     } catch (err) {
       console.error("Search error caught:", err);
@@ -221,23 +222,25 @@ const JobCard = ({ job }) => {
   const companyName = job?.user?.company_name || "Company name not available";
   const jobLocation = job?.location || "Location not specified";
   const jobDesc = job?.description || "No description provided.";
-  const displayType =
-    typeDisplay[job?.type] || job?.type || "Type not specified";
-  const salaryMin = job?.salary_range_min;
-  const salaryMax = job?.salary_range_max;
-  let salaryDisplay = "Salary not specified";
-  if (
-    typeof salaryMin === "number" &&
-    typeof salaryMax === "number" &&
-    salaryMin > 0 &&
-    salaryMax > 0
-  ) {
-    salaryDisplay = `N${salaryMin.toLocaleString()} - N${salaryMax.toLocaleString()}`;
-  } else if (typeof salaryMin === "number" && salaryMin > 0) {
-    salaryDisplay = `From N${salaryMin.toLocaleString()}`;
-  } else if (typeof salaryMax === "number" && salaryMax > 0) {
-    salaryDisplay = `Up to N${salaryMax.toLocaleString()}`;
-  }
+  const salary = job?.salary || "Salary not specified";
+
+  // const displayType =
+  //   typeDisplay[job?.type] || job?.type || "Type not specified";
+  // const salaryMin = job?.salary_range_min;
+  // const salaryMax = job?.salary_range_max;
+  // let salaryDisplay = "Salary not specified";
+  // if (
+  //   typeof salaryMin === "number" &&
+  //   typeof salaryMax === "number" &&
+  //   salaryMin > 0 &&
+  //   salaryMax > 0
+  // ) {
+  //   salaryDisplay = `N${salaryMin.toLocaleString()} - N${salaryMax.toLocaleString()}`;
+  // } else if (typeof salaryMin === "number" && salaryMin > 0) {
+  //   salaryDisplay = `From N${salaryMin.toLocaleString()}`;
+  // } else if (typeof salaryMax === "number" && salaryMax > 0) {
+  //   salaryDisplay = `Up to N${salaryMax.toLocaleString()}`;
+  // }
   const applicants = job?.applicants_count ?? 0;
 
   const navigate = useNavigate();
@@ -290,7 +293,7 @@ const JobCard = ({ job }) => {
                 alt="type"
                 className="h-4 w-4 flex-shrink-0"
               />
-              <span>{displayType}</span>
+              <span> {`₦${salary.toLocaleString()}`}</span>
             </span>
           </div>
         </div>
@@ -326,7 +329,7 @@ const JobCard = ({ job }) => {
         {/* Salary & Applicants - Adjusted sizes/colors */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:gap-x-4">
           <p className="text-sm font-medium text-primary-10 md:text-base">
-            {salaryDisplay}/month
+            {`₦${salary.toLocaleString()}`}/month
           </p>
           <img
             src={dotIcon}
@@ -335,7 +338,7 @@ const JobCard = ({ job }) => {
           />{" "}
           {/* Smaller dot */}
           <p className="text-xs text-neutral-400 md:text-sm">
-            {applicants} People Applied
+            Applicant : {applicants}
           </p>
         </div>
         {/* Apply & Save Buttons */}
