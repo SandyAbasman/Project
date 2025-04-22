@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import Upperlayout from "../../components/Upperlayout";
+
 import Button from "../../components/Button";
 import { Check, Edit } from "lucide-react";
 import EditProfile from "./EditProfile";
@@ -12,8 +12,6 @@ const Profile = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <Upperlayout />
-
       {/* edit profile */}
       <div className="flex h-auto w-full items-center justify-between md:px-[2rem]">
         <h2 className="text-Semi-bold-Title-Large text-primary-10">

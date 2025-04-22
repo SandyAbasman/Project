@@ -10,7 +10,7 @@ const PageTitle = ({ tittle, subTitle, children, titleClassName, number }) => {
           {tittle}
         </h2>
         <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          {subTitle}{" "}
+          {subTitle}
           <span className="text-Semi-bold-Body-Medium text-primary-40">
             {number}
           </span>

@@ -4,7 +4,6 @@ import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import { useEffect, useState } from "react";
-import Upperlayout from "../../components/Upperlayout";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
 import { useCreateJobMutation } from "../../redux/employerSlice";
@@ -248,7 +247,6 @@ const CreateJobs = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit p-4 md:p-0">
-      <Upperlayout />
       <PageTitle subTitle="Create a new job posting" title="Create New Job" />
 
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">

@@ -12,7 +12,7 @@ import PageTitle from "../../components/PageTitle";
 import EmptyState from "../../components/EmptyState";
 import Button from "../../components/Button";
 import { useState } from "react";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import {
@@ -61,12 +61,10 @@ const Notification = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <EmployeeUpperLayout />
-
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[0.5rem]">
         <PageTitle
-          title="Notifications"
-          subTitle={`Unread Notifications`}
+          tittle="Notifications"
+          subTitle={`Unread Notifications `}
           number={`${notificationsData.unread_count}`}
         />
 

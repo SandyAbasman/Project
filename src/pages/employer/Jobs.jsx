@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import Button from "../../components/Button";
-import Upperlayout from "../../components/Upperlayout";
+
 import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import { useState, useEffect } from "react";
@@ -106,7 +106,6 @@ export default function Jobs() {
 
   return (
     <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
-      <Upperlayout />
       <PageTitle tittle="My Jobs">
         <div>
           <Link to={"/employer/createjobs"}>
