@@ -151,7 +151,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 alt="company"
               />
               <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                {notification.job.user.company_name}
+                {notification?.job?.user?.company_name}
               </p>
             </div>
             <div className="flex items-center gap-[0.1rem] text-nowrap">

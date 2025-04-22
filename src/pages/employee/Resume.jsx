@@ -5,7 +5,12 @@ import { Edit, FileText, Upload, UploadIcon } from "lucide-react";
 import Button from "../../components/Button";
 import EditResume from "./EditResume";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { useGetProfileQuery, useUploadProfilePhotoMutation, useGetJobExperienceQuery, useGetEducationQuery } from "../../redux/profileSlice";
+import {
+  useGetProfileQuery,
+  useUploadProfilePhotoMutation,
+  useGetJobExperienceQuery,
+  useGetEducationQuery,
+} from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
@@ -54,10 +59,12 @@ const ResumeDetails = () => {
   const { data: profileData } = useGetProfileQuery();
   const { data: experienceData } = useGetJobExperienceQuery();
   const { data: educationData } = useGetEducationQuery();
-  if (!profileData ||!experienceData || !educationData) {
-    return <div className="min-h-screen grid place-items-center w-full">
-      <Loading />
-    </div>
+  if (!profileData || !experienceData || !educationData) {
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   }
   return (
     <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-2 md:flex-row">
@@ -101,9 +108,9 @@ const ResumeDetails = () => {
                   {exp.currently_working_here
                     ? "Present"
                     : new Date(exp.end_date).toLocaleString("default", {
-                      month: "short",
-                      year: "numeric",
-                    })}
+                        month: "short",
+                        year: "numeric",
+                      })}
                 </p>
               </div>
               <ul className="space-y-2 text-Regular-Body-Large text-neutral-40">
@@ -133,7 +140,6 @@ const ResumeDetails = () => {
             </div>
           ))}
         </div>
-
       </div>
 
       {/* Sidebar */}
@@ -143,8 +149,14 @@ const ResumeDetails = () => {
             Contact
           </h2>
           <div className="space-y-4">
-            <ContactItem label="Email address" value={profileData.email || "N/A"} />
-            <ContactItem label="Phone Number" value={profileData.phone || "N/A"} />
+            <ContactItem
+              label="Email address"
+              value={profileData.email || "N/A"}
+            />
+            <ContactItem
+              label="Phone Number"
+              value={profileData.phone || "N/A"}
+            />
             <ContactItem
               label="Portfolio Website"
               value={profileData.website}
@@ -156,7 +168,7 @@ const ResumeDetails = () => {
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Skills
           </h2>
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-row flex-wrap items-start gap-2">
             {profileData?.skills?.length > 0 ? (
               profileData.skills.map((skill) => (
                 <div
@@ -167,7 +179,8 @@ const ResumeDetails = () => {
                 </div>
               ))
             ) : (
-              <p className="text-sm text-neutral-60">No skills added yet.</p>)}
+              <p className="text-sm text-neutral-60">No skills added yet.</p>
+            )}
           </div>
         </div>
 
@@ -177,8 +190,9 @@ const ResumeDetails = () => {
           </h2>
           <a
             href={profileData.cv}
+            target="_blank"
             download
-            className="flex w-full items-center justify-center gap-2 border border-primary-40 bg-white px-4 py-2 text-primary-40 hover:bg-primary-40/10 rounded-full"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-primary-40 bg-white px-4 py-2 text-primary-40 hover:bg-primary-40/10"
           >
             Download Resume
             <UploadIcon className="h-5 w-5" />
@@ -195,7 +209,6 @@ const ContactItem = ({ label, value }) => (
     <p className="text-Medium-Body-Large text-primary-10">{value}</p>
   </div>
 );
-
 
 const UploadCV = () => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -220,15 +233,10 @@ const UploadCV = () => {
   };
 
   return (
-    <div className="mt-4 flex flex-col items-center justify-center p-4 w-full">
+    <div className="mt-4 flex w-full flex-col items-center justify-center p-4">
       <div className="flex w-full max-w-[35.6875rem] flex-col items-center gap-4 rounded-xl border-2 border-dashed border-neutral-60 bg-white p-8 md:p-16">
         <img
-          src={
-            selectedFile
-              ? URL.createObjectURL(selectedFile)
-              : "/images/uploadcv.svg"
-          }
-
+          src={selectedFile ? "/images/uploadcv.svg" : "/images/uploadcv.svg"}
           className="md:h-15 md:w-15 h-12 w-12"
           alt="Upload CV"
         />
@@ -247,19 +255,19 @@ const UploadCV = () => {
           className="hidden"
           onChange={handleFileChange}
         />
-        <Button className="flex gap-2" onClick={() => fileInputRef.current.click()}>
+        <Button
+          className="flex gap-2"
+          onClick={() => fileInputRef.current.click()}
+        >
           <Upload className="h-5 w-5" />
           Browse Files
         </Button>
         {selectedFile && (
-          <p className="text-sm text-primary-40">
-            CV: {selectedFile.name}
-          </p>
+          <p className="text-sm text-primary-40">CV: {selectedFile.name}</p>
         )}
       </div>
     </div>
   );
 };
-
 
 export default Resume;

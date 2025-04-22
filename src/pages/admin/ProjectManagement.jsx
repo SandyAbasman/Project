@@ -6,7 +6,6 @@ import { Calendar, X, Briefcase, MapPin } from "lucide-react";
 
 import { useGetProjectByIdQuery } from "../../redux/profileSlice";
 
-import Upperlayout from "../../components/Upperlayout";
 import { useGetAdminProjectMutation } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 
@@ -25,7 +24,6 @@ const ProjectManagement = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
-      <Upperlayout />
       <PageTitle tittle="My Projects" />
 
       <Tabs

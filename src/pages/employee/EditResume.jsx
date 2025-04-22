@@ -8,11 +8,15 @@ import {
   useUpdateExperienceMutation,
   useUpdateEducationMutation,
   useGetEducationQuery,
-  useUpdateProfileMutation
+  useUpdateProfileMutation,
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { ChipInput } from "./EditEmployeeprofile";
 import { toast } from "react-toastify";
+
+
+
+//todo : make the save to handle removed experience and educations 
 
 const EditResume = ({ profileData }) => {
   const { data: experienceData, isLoading } = useGetJobExperienceQuery();
@@ -21,10 +25,9 @@ const EditResume = ({ profileData }) => {
   const [updateEducation] = useUpdateEducationMutation();
   const [updateProfile] = useUpdateProfileMutation();
 
-
   if (isLoading) {
     return (
-      <div className="min-h-screen grid place-items-center w-full">
+      <div className="grid min-h-screen w-full place-items-center">
         <Loading />
       </div>
     );
@@ -48,7 +51,7 @@ const EditResume = ({ profileData }) => {
         end_date: Yup.date().nullable(),
         job_description: Yup.string().required("Job description is required"),
         currently_working_here: Yup.boolean(),
-      })
+      }),
     ),
 
     education: Yup.array().of(
@@ -58,17 +61,20 @@ const EditResume = ({ profileData }) => {
         field_of_study: Yup.string().required("Field of study is required"),
         end_date: Yup.date().nullable(),
         currently_in_school: Yup.boolean(),
-      })
+      }),
     ),
   });
 
-
   return (
-    <div className="flex flex-col gap-4 py-4 md:gap-5 w-full">
-      <div className="flex flex-col md:w-fit gap-2">
-        <h2 className="text-primary-10 text-Semi-bold-Title-Large">Edit Profile</h2>
-        <p className="text-neutral-40 text-Regular-Body-Small md:text-Regular-Body-Large">
-          Your profile is the first thing employers see.<br />Keep it up-to-date to increase your chance of being hired.
+    <div className="flex w-full flex-col gap-4 py-4 md:gap-5">
+      <div className="flex flex-col gap-2 md:w-fit">
+        <h2 className="text-Semi-bold-Title-Large text-primary-10">
+          Edit Profile
+        </h2>
+        <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+          Your profile is the first thing employers see.
+          <br />
+          Keep it up-to-date to increase your chance of being hired.
         </p>
       </div>
 
@@ -82,55 +88,52 @@ const EditResume = ({ profileData }) => {
           bio: profileData.bio || "",
           job_experience: experienceData?.length
             ? experienceData.map((exp) => ({
-              ...exp,
-              currently_working: exp.currently_working ?? false
-            }))
+                ...exp,
+                currently_working: exp.currently_working ?? false,
+              }))
             : [
-              {
-                job_title: "",
-                employment_type: "",
-                company: "",
-                location: "",
-                start_date: "",
-                end_date: "",
-                job_description: "",
-                skills: "",
-                currently_working: false,
-              },
-            ],
+                {
+                  job_title: "",
+                  employment_type: "",
+                  company: "",
+                  location: "",
+                  start_date: "",
+                  end_date: "",
+                  job_description: "",
+                  skills: "",
+                  currently_working: false,
+                },
+              ],
 
           education: educationData?.length
             ? educationData.map((edu) => ({
-              university: edu.university,
-              degree: edu.degree,
-              field_of_study: edu.field_of_study,
-              grade: edu.grade,
-              currently_in_school: edu.currently_in_school ?? false,
-              start_date: edu.start_date,
-              end_date: edu.end_date,
-            }))
-
+                university: edu.university,
+                degree: edu.degree,
+                field_of_study: edu.field_of_study,
+                grade: edu.grade,
+                currently_in_school: edu.currently_in_school ?? false,
+                start_date: edu.start_date,
+                end_date: edu.end_date,
+              }))
             : [
-              {
-                university: "",
-                degree: "",
-                field_of_study: "",
-                grade: "",
-                currently_in_school: false,
-                start_date: "",
-                end_date: "",
-              },
-            ],
+                {
+                  university: "",
+                  degree: "",
+                  field_of_study: "",
+                  grade: "",
+                  currently_in_school: false,
+                  start_date: "",
+                  end_date: "",
+                },
+              ],
         }}
         validationSchema={validationSchema}
         onSubmit={async (values, { setSubmitting }) => {
-
           const formattedSkills = Array.isArray(values.skills)
             ? values.skills.join(", ")
             : values.skills;
 
           try {
-
             await updateProfile({
               name: values.name,
               last_name: values.last_name,
@@ -139,96 +142,161 @@ const EditResume = ({ profileData }) => {
               current_role: values.current_role || null,
               bio: values.bio || null,
             }).unwrap();
+            //refecth the preview resume
+            //add a navigation to preview resume
 
-
-            const experiences = values.job_experience.map(exp => ({
+            const experiences = values.job_experience.map((exp) => ({
               ...exp,
-              skills: formattedSkills
+              skills: formattedSkills,
             }));
-
 
             for (const exp of experiences) {
               await updateExperience(exp).unwrap();
             }
 
-
             for (const edu of values.education) {
               await updateEducation(edu).unwrap();
             }
 
-
             toast.success("Resume updated successfully!");
           } catch (error) {
             console.error("Error updating resume:", error);
-            toast.error(error.data?.message || "An error occurred while updating your resume. Please try again.");
+            toast.error(
+              error.data?.message ||
+                "An error occurred while updating your resume. Please try again.",
+            );
           } finally {
             setSubmitting(false);
           }
         }}
-
       >
         {({ values, errors, touched, setFieldValue }) => (
-          <Form className="space-y-6 w-full">
+          <Form className="w-full space-y-6">
             {/* Personal Info */}
-            <div className="p-4 md:p-6 bg-white border border-primary-40 rounded-2xl">
-              <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">Personal Information</h3>
+            <div className="rounded-2xl border border-primary-40 bg-white p-4 md:p-6">
+              <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">
+                Personal Information
+              </h3>
               <div className="space-y-4">
-                <div className="flex flex-col md:flex-row gap-4">
-                  <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="First Name" name="name" placeholder="Andrew" error={touched.name && errors.name} />
-                  <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="Last Name" name="last_name" placeholder="Smith" error={touched.last_name && errors.last_name} />
+                <div className="flex flex-col gap-4 md:flex-row">
+                  <TextInput
+                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    label="First Name"
+                    name="name"
+                    placeholder="Andrew"
+                    error={touched.name && errors.name}
+                  />
+                  <TextInput
+                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    label="Last Name"
+                    name="last_name"
+                    placeholder="Smith"
+                    error={touched.last_name && errors.last_name}
+                  />
                 </div>
-                <div className="flex flex-col md:flex-row gap-4">
-                  <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="Email" name="email" placeholder="email@example.com" error={touched.email && errors.email} />
-                  <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="Phone" name="phone" placeholder="+123 456 7890" error={touched.phone && errors.phone} />
+                <div className="flex flex-col gap-4 md:flex-row">
+                  <TextInput
+                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    label="Email"
+                    name="email"
+                    placeholder="email@example.com"
+                    error={touched.email && errors.email}
+                  />
+                  <TextInput
+                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    label="Phone"
+                    name="phone"
+                    placeholder="+123 456 7890"
+                    error={touched.phone && errors.phone}
+                  />
                 </div>
-                <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="Current Role" name="current_role" error={touched.current_role && errors.current_role} />
-                <TextArea className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" label="Bio" name="bio" error={touched.bio && errors.bio} />
+                <TextInput
+                  className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                  label="Current Role"
+                  name="current_role"
+                  error={touched.current_role && errors.current_role}
+                />
+                <TextArea
+                  className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                  label="Bio"
+                  name="bio"
+                  error={touched.bio && errors.bio}
+                />
               </div>
             </div>
 
             {/* Job Experience */}
             <FieldArray name="job_experience">
               {({ push, remove }) => (
-                <div className="p-4 md:p-6 bg-white border border-primary-40 rounded-2xl">
-                  <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">Job Experience</h3>
+                <div className="rounded-2xl border border-primary-40 bg-white p-4 md:p-6">
+                  <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">
+                    Job Experience
+                  </h3>
                   {values.job_experience.map((exp, index) => (
-                    <div key={index} className="space-y-4 border-b pb-4 mb-4">
-                      <div className="flex flex-col md:flex-row gap-4">
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`job_experience[${index}].job_title`} label="Job Title" />
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`job_experience[${index}].employment_type`} label="Employment Type" as="select">
+                    <div key={index} className="mb-4 space-y-4 border-b pb-4">
+                      <div className="flex flex-col gap-4 md:flex-row">
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`job_experience[${index}].job_title`}
+                          label="Job Title"
+                        />
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`job_experience[${index}].employment_type`}
+                          label="Employment Type"
+                          as="select"
+                        >
                           <option value="">Select Type</option>
                           <option value="full_time">Full-time</option>
                           <option value="part_time">Part-time</option>
                           <option value="contract">Contract</option>
                         </TextInput>
                       </div>
-                      <div className="flex flex-col md:flex-row gap-4">
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`job_experience[${index}].company`} label="Company" />
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`job_experience[${index}].location`} label="Location" />
+                      <div className="flex flex-col gap-4 md:flex-row">
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`job_experience[${index}].company`}
+                          label="Company"
+                        />
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`job_experience[${index}].location`}
+                          label="Location"
+                        />
                       </div>
-                      <div className="flex flex-col md:flex-row gap-4">
+                      <div className="flex flex-col gap-4 md:flex-row">
                         <TextInput
                           type="date"
                           name={`job_experience[${index}].start_date`}
                           label="Start Date"
-                          error={touched?.job_experience?.[index]?.start_date && errors?.job_experience?.[index]?.start_date}
+                          error={
+                            touched?.job_experience?.[index]?.start_date &&
+                            errors?.job_experience?.[index]?.start_date
+                          }
                         />
 
                         <TextInput
                           type="date"
                           name={`job_experience[${index}].end_date`}
                           label="End Date"
-                          error={touched?.job_experience?.[index]?.end_date && errors?.job_experience?.[index]?.end_date}
+                          error={
+                            touched?.job_experience?.[index]?.end_date &&
+                            errors?.job_experience?.[index]?.end_date
+                          }
                         />
                       </div>
                       <ChipInput
                         label="Skills"
                         name={`job_experience[${index}].skills`}
-                        values={exp.skills || []}  
+                        values={exp.skills || []}
                         setFieldValue={setFieldValue}
                         maxItems={5}
                       />
-                      <TextArea className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`job_experience[${index}].job_description`} label="Job Description" />
+                      <TextArea
+                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        name={`job_experience[${index}].job_description`}
+                        label="Job Description"
+                      />
                       <label className="inline-flex items-center space-x-2">
                         <input
                           type="checkbox"
@@ -237,14 +305,18 @@ const EditResume = ({ profileData }) => {
                           onChange={(e) =>
                             setFieldValue(
                               `job_experience[${index}].currently_working`,
-                              e.target.checked
+                              e.target.checked,
                             )
                           }
                         />
                         <span>Currently working here</span>
                       </label>
                       {index > 0 && (
-                        <button type="button" onClick={() => remove(index)} className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white">
+                        <button
+                          type="button"
+                          onClick={() => remove(index)}
+                          className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white"
+                        >
                           Remove Experience
                         </button>
                       )}
@@ -277,31 +349,54 @@ const EditResume = ({ profileData }) => {
             {/* Education */}
             <FieldArray name="education">
               {({ push, remove }) => (
-                <div className="p-4 md:p-6 bg-white border border-primary-40 rounded-2xl">
-                  <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">Education</h3>
+                <div className="rounded-2xl border border-primary-40 bg-white p-4 md:p-6">
+                  <h3 className="mb-4 text-Medium-Title-Large text-neutral-40">
+                    Education
+                  </h3>
                   {values.education.map((edu, index) => (
-                    <div key={index} className="space-y-4 border-b pb-4 mb-4">
-                      <div className="flex flex-col md:flex-row gap-4">
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`education[${index}].university`} label="University" />
-                        <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`education[${index}].degree`} label="Degree" />
+                    <div key={index} className="mb-4 space-y-4 border-b pb-4">
+                      <div className="flex flex-col gap-4 md:flex-row">
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`education[${index}].university`}
+                          label="University"
+                        />
+                        <TextInput
+                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          name={`education[${index}].degree`}
+                          label="Degree"
+                        />
                       </div>
-                      <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`education[${index}].field_of_study`} label="Field of Study" />
-                      <TextInput className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]" name={`education[${index}].grade`} label="Grade" />
-                      <div className="flex flex-col md:flex-row gap-4">
+                      <TextInput
+                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        name={`education[${index}].field_of_study`}
+                        label="Field of Study"
+                      />
+                      <TextInput
+                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        name={`education[${index}].grade`}
+                        label="Grade"
+                      />
+                      <div className="flex flex-col gap-4 md:flex-row">
                         <TextInput
                           type="date"
                           name={`education[${index}].start_date`}
                           label="Start Date"
-                          error={touched?.education?.[index]?.start_date && errors?.education?.[index]?.start_date}
+                          error={
+                            touched?.education?.[index]?.start_date &&
+                            errors?.education?.[index]?.start_date
+                          }
                         />
 
                         <TextInput
                           type="date"
                           name={`education[${index}].end_date`}
                           label="End Date"
-                          error={touched?.education?.[index]?.end_date && errors?.education?.[index]?.end_date}
+                          error={
+                            touched?.education?.[index]?.end_date &&
+                            errors?.education?.[index]?.end_date
+                          }
                         />
-
                       </div>
                       <label className="inline-flex items-center space-x-2">
                         <input
@@ -311,7 +406,7 @@ const EditResume = ({ profileData }) => {
                           onChange={(e) =>
                             setFieldValue(
                               `education[${index}].currently_in_school`,
-                              e.target.checked
+                              e.target.checked,
                             )
                           }
                         />
@@ -319,7 +414,11 @@ const EditResume = ({ profileData }) => {
                       </label>
 
                       {index > 0 && (
-                        <button type="button" onClick={() => remove(index)} className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white">
+                        <button
+                          type="button"
+                          onClick={() => remove(index)}
+                          className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white"
+                        >
                           Remove Education
                         </button>
                       )}
