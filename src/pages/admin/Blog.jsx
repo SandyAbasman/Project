@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import Search from "../../components/Search";
+// import Search from "../../components/Search";
 import BlogPostEmptyState from "../../components/admin-blogpost/blog-post-empty-state";
 import CreateBlogPost from "../../components/admin-blogpost/create-blog-post";
 import { Pencil, Trash2, X, Check, Plus } from "lucide-react";
@@ -14,23 +14,23 @@ import Loading from "../../components/Loading";
 // Component: BlogHeader
 // This shows the search bar and the notification bell at the top of the page.
 // ----------------------------------------------------------------------------
-const BlogHeader = () => {
-  return (
-    <div className="flex h-auto w-full flex-col items-center justify-between gap-4 bg-white p-4 md:flex-row">
-      {/* Search Bar */}
-      <div className="lg:w-11/12">
-        <Search placeholder="Search" />
-      </div>
-      {/* Notification Icon */}
-      <div className="relative h-fit w-fit">
-        <img src="/images/bell.svg" alt="Notifications" className="h-6 w-6" />
-        <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
-          0
-        </span>
-      </div>
-    </div>
-  );
-};
+// const BlogHeader = () => {
+//   return (
+//     <div className="flex h-auto w-full flex-col items-center justify-between gap-4 bg-white p-4 md:flex-row">
+//       {/* Search Bar */}
+//       <div className="lg:w-11/12">
+//         <Search placeholder="Search" />
+//       </div>
+//       {/* Notification Icon */}
+//       <div className="relative h-fit w-fit">
+//         <img src="/images/bell.svg" alt="Notifications" className="h-6 w-6" />
+//         <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
+//           0
+//         </span>
+//       </div>
+//     </div>
+//   );
+// };
 
 // ----------------------------------------------------------------------------
 // Component: BlogTabs
@@ -391,7 +391,7 @@ const Blog = () => {
 
   return (
     <div>
-      <BlogHeader />
+      {/* <BlogHeader /> */}
       <div className="mb-6 flex flex-col items-start justify-between p-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-semibold text-primary-10">Blog Posts</h1>

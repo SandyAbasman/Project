@@ -7,9 +7,6 @@ import { useEffect } from "react";
 import { useGetLandingPageJobsMutation } from "../../redux/authSlice";
 import { Link } from "react-router";
 
-// Todo
-// remove arrow from carosel
-
 function DiscoverNewJobs() {
   const [getJobsData, { data: userJobs }] = useGetLandingPageJobsMutation();
 
@@ -37,13 +34,11 @@ function DiscoverNewJobs() {
     cssEase: "linear",
     pauseOnHover: true,
   };
+
+  console.log(userJobs);
   return (
-    userJobs && (
-      <Layout
-        // Dynamically apply the background class based on current slide
-        //
-        className="hidden h-auto w-full items-center justify-center gap-[3rem] border-[0.5px] border-primary-40 bg-primary-40 pb-[1.5rem] pt-[0.1rem] lg:mb-[9rem] lg:block lg:gap-[0rem] lg:px-[0]"
-      >
+    userJobs >= 2 && (
+      <Layout className="hidden h-auto w-full items-center justify-center gap-[3rem] border-[0.5px] border-primary-40 bg-primary-40 pb-[1.5rem] pt-[0.1rem] lg:mb-[9rem] lg:block lg:gap-[0rem] lg:px-[0]">
         <div className="flex h-auto w-full flex-row justify-center py-[1rem]">
           <h1 className="text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
             Discover New Jobs
