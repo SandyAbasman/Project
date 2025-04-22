@@ -17,6 +17,7 @@ import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
+import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
 
 // Lazy-loaded components
 const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
@@ -108,8 +109,10 @@ function App() {
           }
         >
           <Route index element={<LandingPage />} />
-          <Route path="signup" element={<Signup />} />
-          <Route path="login" element={<Login />} />
+          <Route path="signup" element={<RedirectIfAuthenticated><Signup /></RedirectIfAuthenticated>} />
+          <Route path="login" element={<RedirectIfAuthenticated>
+            <Login />
+          </RedirectIfAuthenticated>} />
           <Route path="checkemail" element={<CheckEmail />} />
           <Route path="forgotpassword" element={<ForgotPassword />} />
           <Route path="changepassword" element={<ChangePassword />} />

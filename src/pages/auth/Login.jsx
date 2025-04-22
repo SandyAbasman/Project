@@ -55,11 +55,11 @@ export default function Login() {
       );
 
       if (user_class == "employee") {
-        navigate("/employee/dashboard");
+        navigate("/employee/dashboard", { replace: true });
       } else if (user_class == "employer") {
-        navigate("/employer/dashboard");
+        navigate("/employer/dashboard", { replace: true });
       } else {
-        navigate("/admin/dashboard");
+        navigate("/admin/dashboard", { replace: true });
       }
 
       // Handle successful login as needed
