@@ -215,7 +215,7 @@ const CreateJobs = () => {
     </div>
   );
 
-  const handleSubmit = async (values) => {
+  const handleSubmit = async (values, { resetForm }) => {
     try {
       const formattedData = {
         ...values,
@@ -225,6 +225,7 @@ const CreateJobs = () => {
       };
       await createJob(formattedData).unwrap();
       setIsOverlay(true);
+      resetForm(); // Reset the form after successful submission
     } catch (error) {
       console.error("Submission error:", error);
     }

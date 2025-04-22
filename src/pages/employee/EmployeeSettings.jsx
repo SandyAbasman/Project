@@ -27,7 +27,6 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { useNavigate } from "react-router";
 
 const EmployeeSettings = () => {
@@ -36,7 +35,6 @@ const EmployeeSettings = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <EmployeeUpperLayout />
       <ToastContainer
         position="top-center"
         autoClose={3000}

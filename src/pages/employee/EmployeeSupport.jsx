@@ -8,7 +8,7 @@ import {
   SendHorizonal,
 } from "lucide-react";
 import Button from "../../components/Button";
-import Upperlayout from "../../components/Upperlayout";
+// import Upperlayout from "../../components/Upperlayout";
 import { useState, useEffect, useCallback } from "react";
 import * as Yup from "yup";
 import { TextArea, TextInput } from "../../components/InputField";
@@ -50,7 +50,7 @@ const EmployeeSupport = () => {
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
-      <Upperlayout />
+      {/* <Upperlayout /> */}
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
