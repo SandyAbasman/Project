@@ -41,13 +41,9 @@ const EmployeeNotification = () => {
       </div>
     );
   }
+  
 
-  // filter out any notification whose user is null
-  const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null
-  );
-
-  if (!notificationsData?.unread_count || validNotifications.length === 0) {
+  if (!notificationsData?.unread_count) {
     return (
       <EmptyState
         title="Notifications"
@@ -66,12 +62,12 @@ const EmployeeNotification = () => {
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[0.5rem]">
         <PageTitle
           title="Notifications"
-          subTitle={`Unread Notifications`}
-          number={`${notificationsData.unread_count}`}
+          subTitle={`Unread Notification `}
+          number={`${notificationsData?.unread_count}`}
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
-          {validNotifications.map((notification) => (
+          {notificationsData?.notifications.map((notification) => (
             <NotificationCard
               key={notification.id}
               notification={notification}
@@ -110,18 +106,15 @@ const iconStyles = {
 };
 
 const NotificationCard = ({ notification, onClick }) => {
+  console.log(notification);
   return (
     <div
-      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
-        notificationStyles[notification.key] || ""
-      }`}
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${notificationStyles[notification.key]}`}
       onClick={onClick}
     >
       <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
         <span
-          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
-            iconStyles[notification.key] || ""
-          }`}
+          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyles[notification.key]}`}
         >
           {notification.key === "account_update" ? (
             <CircleAlert className="h-[2rem] w-[2rem] text-white" />
@@ -151,7 +144,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 alt="company"
               />
               <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                {notification?.job?.user?.company_name}
+                {notification.job.user?.company_name}
               </p>
             </div>
             <div className="flex items-center gap-[0.1rem] text-nowrap">
@@ -184,18 +177,14 @@ const NotificationCard = ({ notification, onClick }) => {
 
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
-  const [triggerSaveJob, { data, isLoading }] =
-    useLazySaveEmployeeJobsQuery();
+  const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
   const navigate = useNavigate();
 
+  console.log(notification);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
       <div
-        className={`flex ${
-          displayCheckList
-            ? "max-h-[95vh] overflow-y-scroll"
-            : "h-auto"
-        } w-full max-w-4xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
+        className={`flex ${displayCheckList ? "max-h-[95vh] overflow-y-scroll" : "h-auot"} w-full max-w-4xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
       >
         <div className="border-b border-b-primary-70 pb-[2rem]">
           <div className="flex items-center justify-between">
@@ -216,7 +205,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 alt="company"
               />
               <p className="text-Regular-Body-Medium text-neutral-90">
-                {notification.job.user.company_name}
+                {notification?.job.user?.company_name}
               </p>
             </div>
             <div className="flex items-center gap-[0.1rem]">
@@ -225,6 +214,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
+
               <p className="text-Regular-Body-Medium text-neutral-90">
                 {notification.job.location}
               </p>
@@ -246,7 +236,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
           {displayCheckList ? (
             <>
               <CheckListSection
-                title="Responsibilities"
+                title="Responsibiities"
                 items={notification.job.responsibilities}
               />
               <CheckListSection
@@ -273,14 +263,14 @@ const NotificationOverlay = ({ notification, onClose }) => {
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large text-neutral-40">
-                <p>POSITION: {notification.job.title.toUpperCase()}</p>
+                <p>POSITION: {notification?.job?.title.toUpperCase()}</p>
                 <p>
                   TYPE:
-                  {notification.job.type === "part_time"
+                  {notification?.job?.type === "part_time"
                     ? " PART TIME"
-                    : notification.job.type === "full_time"
-                    ? " FULL TIME"
-                    : " CONTRACT"}{" "}
+                    : notification?.job?.type === "full_time"
+                      ? " FULL TIME"
+                      : " CONTRACT"}{" "}
                 </p>
               </div>
             </div>
@@ -290,7 +280,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             <Button
               className="flex border border-primary-40 bg-white text-primary-40"
               onClick={() => {
-                navigate(`/employee/jobs/${notification.job.id}`);
+                navigate(`/employee/jobs/${notification?.job?.id}`);
               }}
             >
               <Send className="h-[1.25rem] w-[1.25rem]" />
@@ -300,11 +290,12 @@ const NotificationOverlay = ({ notification, onClose }) => {
               disabled={isLoading}
               className="flex"
               onClick={() => {
-                triggerSaveJob(notification.job.id);
+                triggerSaveJob(notification?.job?.id);
+                console.log("saved");
               }}
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {data?.saved ? "Unsave Job" : "Save for later"}
+              {data?.saved ? " Unsave Job" : "Save for later"}
             </Button>
           </div>
         </div>

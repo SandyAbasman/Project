@@ -1,5 +1,5 @@
 import PageTitle from "../../components/PageTitle";
-import Button from "../../components/Button";
+
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
 import { Calendar, X, Briefcase, MapPin } from "lucide-react";
@@ -107,13 +107,6 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
             />
           ))}
       </div>
-      {projects.length > 0 && (
-        <div className="flex justify-end py-2">
-          <Button className="border border-primary-40 bg-white text-primary-40 hover:bg-primary-40/10">
-            See More
-          </Button>
-        </div>
-      )}
     </div>
   );
 };
