@@ -20,7 +20,7 @@ const ProjectManagement = () => {
   console.log(projects);
 
   useEffect(() => {
-    getProjects();
+    getProjects({ text: "", status: selectedStatus });
   }, [selectedStatus, getProjects]);
 
   return (
@@ -96,9 +96,11 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
 
   return (
     <div className="mt-4 flex flex-col gap-4">
-      {!projects?.job?.user ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
-          {projects.map((project) => (
+      {/* {projects?.job?.user ? ( */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
+        {projects
+          .filter((n) => n.job?.user)
+          .map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -106,9 +108,7 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
               onUpdate={onUpdate}
             />
           ))}
-        </div>
-      ) : null}
-
+      </div>
       {projects.length > 0 && (
         <div className="flex justify-end py-2">
           <Button className="border border-primary-40 bg-white text-primary-40 hover:bg-primary-40/10">
@@ -142,7 +142,7 @@ const ProjectCard = ({ project, onView }) => {
         </div> */}
         <img
           src={imageUrl}
-          alt={project.job.title}
+          alt={project?.job?.title}
           className="h-[17.75rem] w-full object-cover"
           onClick={() => onView(project.id)}
         />
@@ -151,7 +151,7 @@ const ProjectCard = ({ project, onView }) => {
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
         <div className="flex w-full items-center justify-between">
           <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold text-gray-800">
-            {project.job.title}
+            {project?.job?.title}
           </h3>
           <div
             className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
@@ -214,7 +214,7 @@ const ViewProject = ({ projectId, onClose }) => {
           </div>
           <div className="flex items-center justify-between self-stretch">
             <h2 className="text-Regular-Headline-Medium text-black">
-              {project.job.title}
+              {project?.job?.title}
             </h2>
             <div
               className={`flex w-fit items-center justify-center rounded-[6.25rem] bg-success-90 px-3 py-1`}
