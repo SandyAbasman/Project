@@ -10,6 +10,5 @@ export function getToken() {
 
 export function removeToken() {
   localStorage.removeItem("userData");
-  window.location.reload()
  
 }

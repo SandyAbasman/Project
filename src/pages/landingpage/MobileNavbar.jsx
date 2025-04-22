@@ -27,6 +27,7 @@ export default function MobileNavbar() {
 
   const handleLogout = () => {
     removeToken();
+    window.location.reload()
   };
 
   return (
