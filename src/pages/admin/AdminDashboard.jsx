@@ -148,10 +148,12 @@ const DashboardStatsCards = ({ dashboardData }) => {
 
 // Component for rendering the recent applications section
 const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
+
+  
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Header with title and a "View All" button */}
-      <div className="flex items-center px-[1rem] justify-between">
+      <div className="flex items-center justify-between px-[1rem]">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications
         </h3>
@@ -160,41 +162,43 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
       {/* If jobs data exists, map each job to an ApplicationItem */}
       {allJobs && (
         <div className="flex flex-col gap-4">
-          {allJobs.map((application) => (
-            <ApplicationItem
-              key={application.id}
-              application={application}
-              handleReject={handleReject}
-              handleReview={handleReview}
-            />
-          ))}
+          {allJobs
+            .filter((n) => n.user)
+            .map((application) => (
+              <ApplicationItem
+                key={application.id}
+                application={application}
+                handleReject={handleReject}
+                handleReview={handleReview}
+              />
+            ))}
         </div>
       )}
     </div>
   );
 };
 
-// Component for each individual application item with review/reject buttons
+
 const ApplicationItem = ({ application, handleReject }) => {
-  // const navigate = useNavigate();
+ 
   return (
     <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
-        {/* Application title */}
+     
         <h3 className="text-Semi-bold-Title-Small text-neutral-20 md:text-Semi-bold-Title-Medium">
           {application.title}
         </h3>
-        {/* Company name from the user object */}
+    
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
           {application?.user?.company_name}
         </p>
       </div>
 
-      {/* Review and Reject action buttons */}
+    
       <div className="flex gap-3">
         <Link to={`/admin/reviewJob/${application.id}`}>
           <button
-            // onClick={navigate(`admin/reviewJob/${application.id}`)}
+          
             className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32"
           >
             Review
@@ -212,6 +216,6 @@ const ApplicationItem = ({ application, handleReject }) => {
   );
 };
 
-// onClick={() => handleReview(application)}
+
 
 export default AdminDashboard;

@@ -37,7 +37,7 @@ function DiscoverNewJobs() {
 
   console.log(userJobs);
   return (
-    userJobs >= 2 && (
+    userJobs?.length >= 2 && (
       <Layout className="hidden h-auto w-full items-center justify-center gap-[3rem] border-[0.5px] border-primary-40 bg-primary-40 pb-[1.5rem] pt-[0.1rem] lg:mb-[9rem] lg:block lg:gap-[0rem] lg:px-[0]">
         <div className="flex h-auto w-full flex-row justify-center py-[1rem]">
           <h1 className="text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
