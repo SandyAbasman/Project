@@ -340,9 +340,6 @@ const JobCard = ({ job }) => {
         </div>
         {/* Apply & Save Buttons */}
         <div className="flex flex-col gap-2 md:flex-row">
-          {" "}
-          {/* Ensure buttons don't shrink excessively */}
-          {/* Reduced padding slightly on mobile, adjusted font size */}
           <Button
             onClick={() => {
               navigate(`/employee/jobs/${job?.id}`);
