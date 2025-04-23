@@ -118,20 +118,19 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   return (
     <div className="mx-auto w-full rounded-2xl bg-white p-6 shadow-lg">
       {/* Profile photo section */}
-      <div className="mb-8 flex flex-col gap-6 md:flex-row">
-        <div className="relative flex-shrink-0">
+      <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:gap-6">
+        <div className="relative flex-shrink-0 md:self-start">
           <img
             src={
               selectedFile
                 ? URL.createObjectURL(selectedFile)
                 : profileData.photo
             }
-            className="h-32 w-32 rounded-full object-cover"
+            className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
             alt="Profile"
           />
-          {/* File input overlay */}
-          <label className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-white p-2 shadow-md">
-            <Upload className="text-primary-40" />
+          <label className="absolute -bottom-2 right-0 cursor-pointer rounded-full bg-white p-1.5 shadow-md sm:p-2">
+            <Upload className="h-5 w-5 text-primary-40 sm:h-6 sm:w-6" />
             <input
               type="file"
               className="hidden"
@@ -148,13 +147,15 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             />
           </label>
         </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold">Profile Photo</h2>
-          <p className="mb-4 text-gray-500">
+        <div className="text-center md:text-left">
+          <h2 className="mb-1 text-lg font-semibold sm:mb-2 sm:text-xl">
+            Profile Photo
+          </h2>
+          <p className="mb-3 text-sm text-gray-500 sm:mb-4 sm:text-base">
             Add a professional profile photo to stand out.
           </p>
           {selectedFile && (
-            <p className="text-sm text-primary-40">
+            <p className="max-w-[200px] truncate text-xs text-primary-40 sm:text-sm md:max-w-none">
               Selected: {selectedFile.name}
             </p>
           )}
