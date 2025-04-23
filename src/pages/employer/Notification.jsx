@@ -48,6 +48,8 @@ const Notification = () => {
     (n) => n.user != null,
   );
 
+  console.log(validNotifications);
+
   if (!notificationsData?.unread_count || validNotifications.length === 0) {
     return (
       <EmptyState

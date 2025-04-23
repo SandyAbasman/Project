@@ -50,6 +50,11 @@ export default function Index() {
       icon: "/images/notifications.svg",
     },
     {
+      name: "Blog",
+      link: "/employer/blog",
+      icon: "/images/newspaper.svg",
+    },
+    {
       name: "Projects",
       link: "/employer/projects",
       icon: "/images/projects.svg",
@@ -83,6 +88,11 @@ export default function Index() {
       icon: "/images/dashboard.svg",
     },
     {
+      name: "Find Jobs",
+      link: "/employee/searchjobs",
+      icon: "/images/MagnifyingGlass.svg",
+    },
+    {
       name: "Resume",
       link: "/employee/resume",
       icon: "/images/fileText.svg",
@@ -91,6 +101,11 @@ export default function Index() {
       name: "Notification",
       link: "employee/notification",
       icon: "/images/notifications.svg",
+    },
+    {
+      name: "Blog",
+      link: "/employee/blog",
+      icon: "/images/newspaper.svg",
     },
     {
       name: "Manage Jobs",
@@ -198,6 +213,7 @@ export default function Index() {
       <div className="flex h-full flex-1 flex-col overflow-hidden">
         <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between bg-primary-10 px-4 py-3 shadow-md md:hidden">
           <Profile />
+
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="rounded-md p-2 text-primary-100 transition hover:bg-gray-100 hover:text-primary-10"

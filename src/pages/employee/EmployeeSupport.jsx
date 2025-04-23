@@ -110,7 +110,7 @@ const SupportCard = ({ ticket }) => {
           className="flex w-full flex-row items-start justify-between gap-4"
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          <div className="flex w-[100%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
+          <div className="flex w-[100%] flex-col items-start justify-center gap-2 md:gap-[1rem]">
             <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
               {ticket.subject}
             </h3>
@@ -189,7 +189,10 @@ const SupportCard = ({ ticket }) => {
                     </div>
                   </div>
                   <p className="text-Regular-Body-Medium text-neutral-40">
-                    Support Message: {message.message}
+                    <span className="text-Semi-bold-Body-Medium">
+                      Support Response:
+                    </span>
+                    {message.message}
                   </p>
                 </div>
               ))}

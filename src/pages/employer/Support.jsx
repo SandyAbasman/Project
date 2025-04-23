@@ -137,16 +137,16 @@ const SupportCard = ({ ticket }) => {
           className="flex w-full flex-row items-start justify-between gap-4"
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          <div className="flex w-[60%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
+          <div className="flex w-[100%] flex-col items-start justify-center gap-2 md:gap-[1rem]">
             <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
               {ticket.subject}
             </h3>
 
-            <p className="text-left text-neutral-60 md:text-Regular-Body-Medium">
+            <p className="w-full flex-wrap text-left text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
               {ticket.description}
             </p>
 
-            <div className="flex w-full flex-row items-center justify-start gap-[0.1px] md:items-center md:gap-0">
+            <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
                 <p className="flex items-center gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
                   <MessageSquare size={16} />
@@ -172,7 +172,7 @@ const SupportCard = ({ ticket }) => {
             </div>
           </div>
 
-          <div className="flex w-[40%] flex-col items-end gap-2 md:w-fit">
+          <div className="flex flex-col items-end gap-2 md:w-fit">
             <div
               className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
                 ticket.status,
@@ -216,7 +216,10 @@ const SupportCard = ({ ticket }) => {
                     </div>
                   </div>
                   <p className="text-Regular-Body-Medium text-neutral-40">
-                    Support Message: {message.message}
+                    <span className="text-Semi-bold-Body-Medium">
+                      Support Response:
+                    </span>
+                    {message.message}
                   </p>
                 </div>
               ))}
