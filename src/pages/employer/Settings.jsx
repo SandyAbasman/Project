@@ -29,14 +29,15 @@ import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
 
 import { useNavigate } from "react-router";
+import Upperlayout from "../../components/Upperlayout";
 
 const Settings = () => {
   const { data: profileData } = useGetProfileQuery();
   const [updateProfile] = useUpdateProfileMutation();
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      {/* <EmployeeUpperLayout /> */}
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[2rem]">
+      <Upperlayout />
       <ToastContainer
         position="top-center"
         autoClose={3000}
@@ -517,7 +518,8 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
           Notification Preferences
         </h2>
         <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-          Choose how you’d like to receive updates
+          Choose how you’d like to receive updates about your applications and
+          messages
         </p>
       </div>
 

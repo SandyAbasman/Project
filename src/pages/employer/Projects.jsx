@@ -8,6 +8,7 @@ import {
   useGetProjectMutation,
   useGetProjectByIdQuery,
 } from "../../redux/profileSlice";
+import Upperlayout from "../../components/Upperlayout";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -37,56 +38,58 @@ const Project = () => {
   }, [selectedStatus, getProjects]);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
-      <PageTitle tittle="My Projects" />
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:px-[2rem]">
+      <Upperlayout />
+      <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
+        <PageTitle tittle="My Projects" />
+        <Tabs
+          defaultIndex={0}
+          className="w-full"
+          onSelect={(index) =>
+            setSelectedStatus(index === 0 ? "ongoing" : "completed")
+          }
+        >
+          <TabList className="flex w-full flex-row gap-3 md:gap-4">
+            {["Ongoing Projects", "Completed Projects"].map((tab) => (
+              <>
+                <Tab
+                  key={tab}
+                  selectedClassName="rounded-full bg-[#466804] text-white"
+                  className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
+                >
+                  {tab}
+                </Tab>
+              </>
+            ))}
+          </TabList>
 
-      <Tabs
-        defaultIndex={0}
-        className="w-full"
-        onSelect={(index) =>
-          setSelectedStatus(index === 0 ? "ongoing" : "completed")
-        }
-      >
-        <TabList className="flex w-full flex-row gap-3 md:gap-4">
-          {["Ongoing Projects", "Completed Projects"].map((tab) => (
-            <>
-              <Tab
-                key={tab}
-                selectedClassName="rounded-full bg-[#466804] text-white"
-                className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
-              >
-                {tab}
-              </Tab>
-            </>
+          {["ongoing", "completed"].map((_, idx) => (
+            <TabPanel key={idx}>
+              <div className="mt-4 w-full">
+                {mode === "view" ? (
+                  <ViewProject
+                    projectId={selectedProjectId}
+                    onClose={() => setMode(null)}
+                  />
+                ) : mode === "update" ? null : (
+                  <ProjectList
+                    projects={projects}
+                    isLoading={isLoading}
+                    onView={(id) => {
+                      setSelectedProjectId(id);
+                      setMode("view");
+                    }}
+                    onUpdate={(id) => {
+                      setSelectedProjectId(id);
+                      setMode("update");
+                    }}
+                  />
+                )}
+              </div>
+            </TabPanel>
           ))}
-        </TabList>
-
-        {["ongoing", "completed"].map((_, idx) => (
-          <TabPanel key={idx}>
-            <div className="mt-4 w-full">
-              {mode === "view" ? (
-                <ViewProject
-                  projectId={selectedProjectId}
-                  onClose={() => setMode(null)}
-                />
-              ) : mode === "update" ? null : (
-                <ProjectList
-                  projects={projects}
-                  isLoading={isLoading}
-                  onView={(id) => {
-                    setSelectedProjectId(id);
-                    setMode("view");
-                  }}
-                  onUpdate={(id) => {
-                    setSelectedProjectId(id);
-                    setMode("update");
-                  }}
-                />
-              )}
-            </div>
-          </TabPanel>
-        ))}
-      </Tabs>
+        </Tabs>
+      </div>
     </div>
   );
 };

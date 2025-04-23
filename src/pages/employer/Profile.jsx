@@ -1,32 +1,31 @@
-import { Link } from "react-router";
-
 import Button from "../../components/Button";
 import { Check, Edit } from "lucide-react";
 import EditProfile from "./EditProfile";
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
+import Upperlayout from "../../components/Upperlayout";
 
 const Profile = () => {
   const [editProfile, setEditprofile] = useState(false);
   const { data: profileData } = useGetProfileQuery();
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[2rem]">
       {/* edit profile */}
-      <div className="flex h-auto w-full items-center justify-between md:px-[2rem]">
-        <h2 className="text-Semi-bold-Title-Large text-primary-10">
+      <Upperlayout />
+      <div className="flex h-auto w-full items-center justify-between md:px-[1rem]">
+        <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
           My Profile
         </h2>
 
-        <Link to={"#"}>
-          <Button
-            onClick={() => setEditprofile(!editProfile)}
-            className="flex bg-transparent text-primary-40"
-          >
-            <span>{editProfile ? <Check /> : <Edit />}</span>
-            {editProfile ? "Done" : "Edit Profile "}
-          </Button>
-        </Link>
+        <Button
+          onClick={() => setEditprofile(!editProfile)}
+          className="flex bg-transparent text-primary-40"
+          disabled={editProfile}
+        >
+          <span>{editProfile ? <Check /> : <Edit />}</span>
+          {editProfile ? "Edit Mode" : "Edit Profile "}
+        </Button>
       </div>
 
       {editProfile ? (

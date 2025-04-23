@@ -1,27 +1,17 @@
 /* eslint-disable react/prop-types */
-import { useNavigate } from "react-router";
-import {
-  Bell,
-  Bookmark,
-  ChevronRight,
-  CircleAlert,
-  Send,
-  X,
-} from "lucide-react";
+
+import { Bell, ChevronRight, CircleAlert, X } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import EmptyState from "../../components/EmptyState";
 import Button from "../../components/Button";
 import { useState } from "react";
-
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
-import {
-  useGetEmployeeNotificationsQuery,
-  useLazySaveEmployeeJobsQuery,
-} from "../../redux/employeeSlice";
+import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import CheckListSection from "../../components/employee/notification-checklist";
+import Upperlayout from "../../components/Upperlayout";
 
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -60,8 +50,9 @@ const Notification = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 md:p-[0.5rem]">
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[2rem]">
+      <Upperlayout />
+      <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
         <PageTitle
           tittle="Notifications"
           subTitle={`Unread Notifications `}
@@ -182,8 +173,8 @@ const NotificationCard = ({ notification, onClick }) => {
 
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
-  const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
-  const navigate = useNavigate();
+  // const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
+  // const navigate = useNavigate();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
@@ -282,7 +273,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
           )}
 
           <div className="flex flex-col gap-3 md:flex-row md:justify-between">
-            <Button
+            {/* <Button
               className="flex border border-primary-40 bg-white text-primary-40"
               onClick={() => {
                 navigate(`/employee/jobs/${notification.job.id}`);
@@ -300,7 +291,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
               {data?.saved ? "Unsave Job" : "Save for later"}
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>

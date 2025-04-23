@@ -8,46 +8,7 @@ import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
 import { useCreateJobMutation } from "../../redux/employerSlice";
 import { jobsSkill } from "../../utils/constant";
-
-// const nigerianStates = [
-//   "Abia",
-//   "Adamawa",
-//   "Akwa Ibom",
-//   "Anambra",
-//   "Bauchi",
-//   "Bayelsa",
-//   "Benue",
-//   "Borno",
-//   "Cross River",
-//   "Delta",
-//   "Ebonyi",
-//   "Edo",
-//   "Ekiti",
-//   "Enugu",
-//   "Federal Capital Territory",
-//   "Gombe",
-//   "Imo",
-//   "Jigawa",
-//   "Kaduna",
-//   "Kano",
-//   "Katsina",
-//   "Kebbi",
-//   "Kogi",
-//   "Kwara",
-//   "Lagos",
-//   "Nasarawa",
-//   "Niger",
-//   "Ogun",
-//   "Ondo",
-//   "Osun",
-//   "Oyo",
-//   "Plateau",
-//   "Rivers",
-//   "Sokoto",
-//   "Taraba",
-//   "Yobe",
-//   "Zamfara",
-// ];
+import Upperlayout from "../../components/Upperlayout";
 
 const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
   const [inputValue, setInputValue] = useState("");
@@ -157,14 +118,14 @@ const CreateJobs = () => {
     title: Yup.string().required("Job title is required"),
     location: Yup.string().required("Location is required"),
     type: Yup.string().required("Job type is required"),
-    salary: Yup.number(),
+    salary: Yup.number().required("Salary is required"),
 
     description: Yup.string().required("Description is required"),
-    responsibilities: Yup.string().required("Required"),
-    requirements: Yup.string().required("Required"),
-    qualifications: Yup.string().required("Required"),
+    responsibilities: Yup.string(),
+    requirements: Yup.string(),
+    qualifications: Yup.string(),
     skills: Yup.array()
-      .of(Yup.string().required("Skills are needed"))
+      .of(Yup.string())
       .min(1, "At least one skill is required"),
     compensation: Yup.string(),
   });
@@ -230,7 +191,7 @@ const CreateJobs = () => {
     }
   };
 
-  const handleSubmitDraft = async (values) => {
+  const handleSubmitDraft = async (values, { resetForm }) => {
     try {
       const formattedData = {
         ...values,
@@ -239,6 +200,7 @@ const CreateJobs = () => {
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
       await createJob(formattedData).unwrap();
+      resetForm();
       navigate("/employer/dashboard");
     } catch (error) {
       console.error("Submission error:", error);
@@ -246,8 +208,9 @@ const CreateJobs = () => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit p-4 md:p-0">
-      <PageTitle subTitle="Create a new job posting" title="Create New Job" />
+    <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit p-4 md:px-[2rem]">
+      <Upperlayout />
+      <PageTitle subTitle="Create a new job posting" tittle="Create New Job" />
 
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik
@@ -268,14 +231,14 @@ const CreateJobs = () => {
         >
           {({ errors, touched, setFieldValue, values }) => (
             <Form className="flex w-full flex-col gap-6">
-              <TextInput label="Job Title" name="title" type="text" />
+              <TextInput label="Job Title*" name="title" type="text" />
 
-              <TextArea label="Job Description" name="description" />
+              <TextArea label="Job Description*" name="description" />
 
               <TextArea label="Responsibilities" name="responsibilities" />
 
               <ChipInput
-                label="Required Skills"
+                label="Required Skills*"
                 value={values.skills}
                 onChange={(newSkills) => setFieldValue("skills", newSkills)}
                 suggestions={jobsSkill}
@@ -287,7 +250,7 @@ const CreateJobs = () => {
 
               <div className="flex flex-col gap-4 md:flex-row md:gap-8">
                 <TextInput
-                  label="Location"
+                  label="Location*"
                   name="location"
                   as="select"
                   error={touched.location && errors.location}
@@ -339,7 +302,7 @@ const CreateJobs = () => {
                 </TextInput>
 
                 <TextInput
-                  label="Job Type"
+                  label="Job Type*"
                   name="type"
                   as="select"
                   error={touched.type && errors.type}
@@ -353,7 +316,7 @@ const CreateJobs = () => {
 
               <div className="flex flex-col gap-4 md:flex-row md:gap-8">
                 <TextInput
-                  label=" Salary (₦)"
+                  label=" Salary(₦)*"
                   name="salary"
                   type="number"
                   error={touched.salary && errors.salary}

@@ -8,6 +8,7 @@ import Loading from "../../components/Loading";
 import { Table } from "antd";
 import { NavLink } from "react-router";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
+import Upperlayout from "../../components/Upperlayout";
 
 export default function Jobs() {
   const [page] = useState(0);
@@ -105,8 +106,12 @@ export default function Jobs() {
   ];
 
   return (
-    <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
-      <PageTitle tittle="My Jobs">
+    <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem] md:px-[2rem]">
+      <Upperlayout />
+      <PageTitle
+        tittle="My Jobs"
+        subTitle={"Manage your job postings and create new opportunies"}
+      >
         <div>
           <Link to={"/employer/createjobs"}>
             <Button className="flex px-2 py-1 text-sm md:px-[0.7rem] md:py-[0.4rem] md:text-base">

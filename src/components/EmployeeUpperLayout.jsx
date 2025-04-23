@@ -1,16 +1,16 @@
 import { useGetEmployeeNotificationsQuery } from "../redux/employeeSlice";
 import Button from "./Button";
-import Search from "./Search";
+// import Search from "./Search";
 import { Link } from "react-router";
 
 const EmployeeUpperLayout = () => {
   const { data: notificationData } = useGetEmployeeNotificationsQuery();
   return (
-    <div className="hidden h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem] md:flex">
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white p-[1rem] md:flex">
       {/* search bar */}
-      <div className="md:w-2/3">
+      {/* <div className="md:w-2/3">
         <Search />
-      </div>
+      </div> */}
 
       <div className="mt-5 flex h-auto flex-row items-center justify-center gap-[1.5rem] md:mt-0 md:w-1/3">
         <Link to={"/employee/searchjobs"}>

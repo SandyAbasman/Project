@@ -5,6 +5,7 @@ import { Info, Check } from "lucide-react";
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import AddFundsModal from "./AddFundsModal";
+import Upperlayout from "../../components/Upperlayout";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -40,7 +41,8 @@ const Payment = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full md:px-[2rem]">
+      <Upperlayout />
       <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
         <DashboardCard
           bg="bg-[#DDE7C7]"
@@ -83,8 +85,8 @@ const Payment = () => {
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4">
-        <div className="mb-6">
+      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[1rem]">
+        <div className="mb-6 md:px-[1rem]">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
           </h1>
@@ -93,7 +95,7 @@ const Payment = () => {
           </p>
         </div>
 
-        <div className="mb-8 flex flex-col gap-4 md:flex-row">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:px-[1rem]">
           <button className="flex-1 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large text-white">
             Pending Payment Approvals
           </button>
@@ -105,7 +107,7 @@ const Payment = () => {
           </button>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 md:px-[1rem]">
           {payments.map((payment) => (
             <div key={payment.id} className="rounded-xl bg-white p-6 shadow-lg">
               <div className="flex items-start justify-between">

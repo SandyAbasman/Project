@@ -27,9 +27,10 @@ const EmployeeProfile = () => {
           <Button
             onClick={() => setEditprofile(!editProfile)}
             className="flex bg-transparent text-primary-40"
+            disabled={editProfile}
           >
             <span>{editProfile ? <Check /> : <Edit />}</span>
-            {editProfile ? "Done" : "Edit Profile "}
+            {editProfile ? "Edit Mode" : "Edit Profile "}
           </Button>
         </Link>
       </div>

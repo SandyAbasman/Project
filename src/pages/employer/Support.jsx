@@ -18,6 +18,7 @@ import {
   useGetSupportMutation,
 } from "../../redux/profileSlice";
 import { formatDate } from "../../utils/date-formatter";
+import Upperlayout from "../../components/Upperlayout";
 
 const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -49,12 +50,12 @@ const Support = () => {
   }, [fetchSupports]);
 
   return (
-    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
-      {/* <Upperlayout /> */}
+    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-[2rem]">
+      <Upperlayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
+          <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
             Contact Support
           </h2>
           <Button

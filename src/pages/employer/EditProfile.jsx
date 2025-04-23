@@ -70,48 +70,6 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[1rem] md:p-[2rem]">
-      {/* <div className="mb-8 flex flex-col gap-6 md:flex-row">
-        <div className="relative flex-shrink-0">
-          <img
-            src={
-              selectedFile
-                ? URL.createObjectURL(selectedFile)
-                : profileData.photo
-            }
-            className="h-32 w-32 rounded-full object-cover"
-            alt="Profile"
-          />
-          <label className="absolute bottom-0 right-0 cursor-pointer rounded-full bg-white p-2 shadow-md">
-            <Upload className="text-primary-40" />
-            <input
-              type="file"
-              className="hidden"
-              size={100000}
-              onChange={(e) => {
-                if (e.currentTarget.files) {
-                  if (e.currentTarget.files[0].size > 100000) {
-                    toast.error("Image too large");
-                  } else {
-                    setSelectedFile(e.target.files[0]);
-                  }
-                }
-              }}
-              accept="image/*"
-            />
-          </label>
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold">Profile Photo</h2>
-          <p className="mb-4 text-gray-500">
-            Add a professional profile photo to stand out.
-          </p>
-          {selectedFile && (
-            <p className="text-sm text-primary-40">
-              Selected: {selectedFile.name}
-            </p>
-          )}
-        </div>
-      </div> */}
       <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:gap-6">
         <div className="relative flex-shrink-0 md:self-start">
           <img
@@ -130,7 +88,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
               className="hidden"
               onChange={(e) => {
                 if (e.currentTarget.files) {
-                  if (e.currentTarget.files[0].size > 100000) {
+                  if (e.currentTarget.files[0].size > 1000000) {
                     toast.error("Image too large");
                   } else {
                     setSelectedFile(e.target.files[0]);

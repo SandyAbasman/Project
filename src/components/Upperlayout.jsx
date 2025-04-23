@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import Button from "./Button";
-import Search from "./Search";
+// import Search from "./Search";
 import { Link } from "react-router";
 import { useGetNotificationQuery } from "../redux/employerSlice";
 
@@ -8,12 +8,8 @@ const Upperlayout = () => {
   const { data: notificationData } = useGetNotificationQuery();
 
   return (
-    <div className="hidden h-auto w-full flex-row items-center justify-between self-stretch bg-white p-[1rem] md:flex">
-      {/* search bar */}
-      <div className="w-2/3">
-        <Search placeholder={"Search"} />
-      </div>
-
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white p-[1rem] md:flex">
+     
       <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
         <Link to={"/employer/createjobs"}>
           <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
