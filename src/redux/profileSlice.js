@@ -14,6 +14,7 @@ export const profileSlice = createApi({
     "experience",
     "support",
     "project",
+    "Education"
   ],
 
   endpoints: (builder) => ({
@@ -32,6 +33,7 @@ export const profileSlice = createApi({
       }),
       providesTags: ["Profile"],
     }),
+
     getJobExperience: builder.query({
       query: () => ({
         url: `/profile/get-experience/`,
@@ -39,6 +41,7 @@ export const profileSlice = createApi({
       }),
       providesTags: ["job-experience"],
     }),
+
     getEducation: builder.query({
       query: () => ({
         url: `/profile/get-education/`,
@@ -55,21 +58,57 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["Profile"],
     }),
-    updateExperience: builder.mutation({
+
+    createExperience: builder.mutation({
       query: (payload) => ({
         url: `/profile/create-experience/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["experience"],
+      invalidatesTags: ["Experience"],
     }),
-    updateEducation: builder.mutation({
+
+    updateExperience: builder.mutation({
+      query: ({ id, ...payload }) => ({
+        url: `/profile/update-experience/${id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Experience"],
+    }),
+
+    deleteExperience: builder.mutation({
+      query: (id) => ({
+        url: `/profile/delete-experience/${id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Experience"],
+    }),
+
+    createEducation: builder.mutation({
       query: (payload) => ({
         url: `/profile/create-education/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["experience"],
+      invalidatesTags: ["Education"],
+    }),
+
+    updateEducation: builder.mutation({
+      query: ({ id, ...payload }) => ({
+        url: `/profile/update-education/${id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Education"],
+    }),
+
+    deleteEducation: builder.mutation({
+      query: (id) => ({
+        url: `/profile/delete-education/${id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Education"],
     }),
 
     uploadProfilePhoto: builder.mutation({
@@ -219,12 +258,16 @@ export const {
   useGetDashboardDataQuery,
   useGetProfileQuery,
   useGetJobExperienceQuery,
-  useGetNotificationsQuery,
-  useGetEducationQuery,
-  useDeleteProfileMutation,
-  useUpdateProfileMutation,
+  useCreateExperienceMutation,
   useUpdateExperienceMutation,
+  useDeleteExperienceMutation,
+  useGetEducationQuery,
+  useCreateEducationMutation,
   useUpdateEducationMutation,
+  useDeleteEducationMutation,
+  useGetNotificationsQuery,
+   useDeleteProfileMutation,
+  useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
   useGetBlogAdminMutation,
