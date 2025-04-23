@@ -19,12 +19,9 @@ import { ChipInput } from "./EditEmployeeprofile";
 import { toast } from "react-toastify";
 
 
-
-//todo : make the save to handle removed experience and educations 
-
 const EditResume = ({ profileData }) => {
-  const { data: experienceData, isLoading: isExpLoading } = useGetJobExperienceQuery();
-  const { data: educationData, isLoading: isEduLoading } = useGetEducationQuery();
+  const { data: experienceData, isLoading: isExpLoading, refetch: refetchExperiences } = useGetJobExperienceQuery();
+  const { data: educationData, isLoading: isEduLoading, refetch: refetchEducation  } = useGetEducationQuery();
   const [createExperience] = useCreateExperienceMutation();
   const [updateExperience] = useUpdateExperienceMutation();
   const [deleteExperience] = useDeleteExperienceMutation();
@@ -206,7 +203,11 @@ const EditResume = ({ profileData }) => {
             }
 
             toast.success("Profile updated successfully!");
-            // Optional: You might want to navigate away or refresh data instead
+            await Promise.all([
+              refetchExperiences(),
+              refetchEducation()
+            ]);
+
             window.location.reload();
           } catch (error) {
             console.error("Error updating resume:", error);
