@@ -59,6 +59,9 @@ const ResumeDetails = () => {
   const { data: profileData } = useGetProfileQuery();
   const { data: experienceData } = useGetJobExperienceQuery();
   const { data: educationData } = useGetEducationQuery();
+
+  const getFileNameFromURL = (url) => url.split("_").pop();
+
   if (!profileData || !experienceData || !educationData) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -188,6 +191,16 @@ const ResumeDetails = () => {
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Document
           </h2>
+          <div>
+            <h2 className="text-Semi-bold-Body-Medium text-neutral-20">
+              Uploaded CV:
+            </h2>
+            <p className="text-Regular-Body-Medium text-neutral-60">
+              {" "}
+              {getFileNameFromURL(profileData.cv)}
+            </p>
+          </div>
+
           <a
             href={profileData.cv}
             target="_blank"

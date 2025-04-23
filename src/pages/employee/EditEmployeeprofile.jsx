@@ -11,10 +11,6 @@ import {
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
 
-// ------------------------------------------------------------------------
-// ChipInput component handles the addition and removal of skill and certification
-// items. It enforces a maximum number of items (maxItems) and updates the Formik field value.
-// ------------------------------------------------------------------------
 export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
   const [inputValue, setInputValue] = useState("");
 
@@ -85,20 +81,12 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
   );
 };
 
-// ------------------------------------------------------------------------
-// EditEmployerProfile component displays the form for updating the employer's
-// profile, including profile photo, personal details and dynamic chip inputs for
-// skills and certifications.
-// ------------------------------------------------------------------------
 const EditEmployerprofile = ({ setEditprofile, profileData }) => {
-  // Set up Redux mutations for profile update and profile photo upload.
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
   // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
 
-  // Validation schema for the fields that are present in the form.
-  // Note: Only validate the fields that the user can update via this form.
   const validationSchema = Yup.object().shape({
     name: Yup.string().required("First name is required"),
     last_name: Yup.string().required("Last name is required"),
