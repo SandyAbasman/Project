@@ -168,7 +168,7 @@ export default function Index() {
     {
       name: "Blog",
       link: "/admin/blog",
-      icon: "/images/projects.svg",
+      icon: "/images/newspaper.svg",
     },
     {
       name: "Project",
