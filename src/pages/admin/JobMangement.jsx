@@ -66,8 +66,6 @@ const JobManagement = () => {
     }
   };
 
-  console.log(jobs);
-
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -90,9 +88,6 @@ const JobManagement = () => {
           <h2 className="text-Medium-Title-Medium text-neutral-20">
             Manage Applications
           </h2>
-          {/* <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
-            View All
-          </p> */}
         </div>
 
         <div className="w-full">
@@ -144,7 +139,7 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
             <td className="w-2/5 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
               <div className="flex items-center gap-3">
                 <img
-                  src={job.user?.photo}
+                  src={job.user?.photo || "/no_photo.jpg"}
                   className="hidden h-[2.75rem] w-[2.75rem] rounded-[6.25rem] sm:block"
                   alt="Company logo"
                 />
@@ -225,9 +220,7 @@ const CandidateTable = ({ candidates }) => {
                 <td className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
                   <div className="flex items-center gap-3">
                     <img
-                      src={
-                        candidate.user?.photo || "/images/candidatephoto.svg"
-                      }
+                      src={candidate.user?.photo || "/no_photo.jpg"}
                       className="hidden h-11 w-11 rounded-[6.25rem] sm:block"
                       alt="Candidate"
                     />
