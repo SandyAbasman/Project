@@ -9,6 +9,10 @@ import {
   useUpdateEducationMutation,
   useGetEducationQuery,
   useUpdateProfileMutation,
+  useCreateExperienceMutation,
+  useDeleteExperienceMutation,
+  useDeleteEducationMutation,
+  useCreateEducationMutation
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { ChipInput } from "./EditEmployeeprofile";
@@ -19,13 +23,17 @@ import { toast } from "react-toastify";
 //todo : make the save to handle removed experience and educations 
 
 const EditResume = ({ profileData }) => {
-  const { data: experienceData, isLoading } = useGetJobExperienceQuery();
-  const { data: educationData } = useGetEducationQuery();
+  const { data: experienceData, isLoading: isExpLoading } = useGetJobExperienceQuery();
+  const { data: educationData, isLoading: isEduLoading } = useGetEducationQuery();
+  const [createExperience] = useCreateExperienceMutation();
   const [updateExperience] = useUpdateExperienceMutation();
+  const [deleteExperience] = useDeleteExperienceMutation();
+  const [createEducation] = useCreateEducationMutation();
   const [updateEducation] = useUpdateEducationMutation();
+  const [deleteEducation] = useDeleteEducationMutation();
   const [updateProfile] = useUpdateProfileMutation();
 
-  if (isLoading) {
+  if (isExpLoading || isEduLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
@@ -88,52 +96,52 @@ const EditResume = ({ profileData }) => {
           bio: profileData.bio || "",
           job_experience: experienceData?.length
             ? experienceData.map((exp) => ({
-                ...exp,
-                currently_working: exp.currently_working ?? false,
-              }))
+              ...exp,
+              currently_working: exp.currently_working ?? false,
+            }))
             : [
-                {
-                  job_title: "",
-                  employment_type: "",
-                  company: "",
-                  location: "",
-                  start_date: "",
-                  end_date: "",
-                  job_description: "",
-                  skills: "",
-                  currently_working: false,
-                },
-              ],
+              {
+                job_title: "",
+                employment_type: "",
+                company: "",
+                location: "",
+                start_date: "",
+                end_date: "",
+                job_description: "",
+                skills: "",
+                currently_working: false,
+              },
+            ],
 
           education: educationData?.length
             ? educationData.map((edu) => ({
-                university: edu.university,
-                degree: edu.degree,
-                field_of_study: edu.field_of_study,
-                grade: edu.grade,
-                currently_in_school: edu.currently_in_school ?? false,
-                start_date: edu.start_date,
-                end_date: edu.end_date,
-              }))
+              university: edu.university,
+              degree: edu.degree,
+              field_of_study: edu.field_of_study,
+              grade: edu.grade,
+              currently_in_school: edu.currently_in_school ?? false,
+              start_date: edu.start_date,
+              end_date: edu.end_date,
+            }))
             : [
-                {
-                  university: "",
-                  degree: "",
-                  field_of_study: "",
-                  grade: "",
-                  currently_in_school: false,
-                  start_date: "",
-                  end_date: "",
-                },
-              ],
+              {
+                university: "",
+                degree: "",
+                field_of_study: "",
+                grade: "",
+                currently_in_school: false,
+                start_date: "",
+                end_date: "",
+              },
+            ],
         }}
         validationSchema={validationSchema}
         onSubmit={async (values, { setSubmitting }) => {
           const formattedSkills = Array.isArray(values.skills)
             ? values.skills.join(", ")
             : values.skills;
-
           try {
+            // 1. Update basic profile info
             await updateProfile({
               name: values.name,
               last_name: values.last_name,
@@ -142,28 +150,69 @@ const EditResume = ({ profileData }) => {
               current_role: values.current_role || null,
               bio: values.bio || null,
             }).unwrap();
-            //refecth the preview resume
-            //add a navigation to preview resume
+            // 2. Handle Job Experiences
+            const originalExpIds = experienceData?.map(exp => exp.id) || [];
+            const currentExpIds = values.job_experience
+              .map(exp => exp.id)
+              .filter(Boolean);
 
-            const experiences = values.job_experience.map((exp) => ({
-              ...exp,
-              skills: formattedSkills,
-            }));
+            // Find experiences that were deleted
+            const deletedExpIds = originalExpIds.filter(id => !currentExpIds.includes(id));
 
-            for (const exp of experiences) {
-              await updateExperience(exp).unwrap();
+            // Delete removed experiences
+            for (const id of deletedExpIds) {
+              await deleteExperience(id).unwrap();
+            }
+            // Create/Update remaining experiences
+            for (const exp of values.job_experience) {
+              const payload = {
+                ...exp,
+                skills: formattedSkills,
+              };
+
+              if (exp.id) {
+                // Update existing experience
+                await updateExperience({ id: exp.id, ...payload }).unwrap();
+              } else {
+                // Create new experience
+                await createExperience(payload).unwrap();
+              }
+
             }
 
+            // 3. Handle Education
+            const originalEduIds = educationData?.map(edu => edu.id) || [];
+            const currentEduIds = values.education
+              .map(edu => edu.id)
+              .filter(Boolean);
+
+            // Find education entries that were deleted
+            const deletedEduIds = originalEduIds.filter(id => !currentEduIds.includes(id));
+
+            // Delete removed education
+            for (const id of deletedEduIds) {
+              await deleteEducation(id).unwrap();
+            }
+
+            // Create/Update remaining education
             for (const edu of values.education) {
-              await updateEducation(edu).unwrap();
+              if (edu.id) {
+                // Update existing education
+                await updateEducation({ id: edu.id, ...edu }).unwrap();
+              } else {
+                // Create new education
+                await createEducation(edu).unwrap();
+              }
             }
 
-            toast.success("Resume updated successfully!");
+            toast.success("Profile updated successfully!");
+            // Optional: You might want to navigate away or refresh data instead
+            window.location.reload();
           } catch (error) {
             console.error("Error updating resume:", error);
             toast.error(
               error.data?.message ||
-                "An error occurred while updating your resume. Please try again.",
+              "An error occurred while updating your resume. Please try again.",
             );
           } finally {
             setSubmitting(false);
