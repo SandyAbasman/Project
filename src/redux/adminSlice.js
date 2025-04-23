@@ -106,6 +106,14 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["project"],
     }),
+
+    deleteProject: builder.mutation({
+      query: (project_id) => ({
+        url: `/admin/delete-projects/${project_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["project"],
+    }),
   }),
 });
 
@@ -122,4 +130,5 @@ export const {
   useGetEmployersMutation,
   useUpdateApplicationMutation,
   useGetAdminProjectMutation,
+  useDeleteProjectMutation,
 } = adminSlice;

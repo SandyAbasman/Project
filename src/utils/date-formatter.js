@@ -8,3 +8,14 @@ export function formatDate(isoString, locale = 'en-US') {
     });
 }
 
+export function formatNigeriaTime(isoString) {
+    const date = new Date(isoString);
+    
+    return date.toLocaleTimeString('en-US', {
+        timeZone: 'Africa/Lagos',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+    });
+}
+

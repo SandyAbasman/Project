@@ -107,7 +107,13 @@ export const employeeSlice = createApi({
       invalidatesTags: ["Search"],
     }),
 
- 
+    getUpcomingInterview: builder.query({
+      query: (payload = 0) => ({
+        url: `/jobs/upcoming-interviews/${payload}/`,
+        method: "GET",
+      }),
+      providesTags: ["user"],
+    }),
   }),
 });
 
@@ -122,4 +128,5 @@ export const {
   useSubmitEmployeeJobApplicationMutation,
   useWithdrawApplicationMutation,
   useGetSearchJobsMutation,
+  useGetUpcomingInterviewQuery,
 } = employeeSlice;

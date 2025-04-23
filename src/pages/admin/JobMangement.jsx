@@ -417,7 +417,7 @@ const InterviewInviteModal = ({
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [interviewType, setInterviewType] = useState("virtual");
-  // const [interviewLink, setInterviewLink] = useState("");
+  const [interviewLink, setInterviewLink] = useState("");
   const [message, setMessage] = useState(
     `Hello!\n\nI'd like to invite you for an interview for the position of ${candidate?.job?.title}.`,
   );
@@ -428,13 +428,13 @@ const InterviewInviteModal = ({
       date,
       time,
       interviewType,
-      // interviewLink,
+      interviewLink,
       message,
     };
     onScheduleInterview(interviewData);
   };
 
-  console.log(candidate);
+  // console.log(candidate);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
@@ -469,7 +469,7 @@ const InterviewInviteModal = ({
         <hr className="my-4" />
 
         <form onSubmit={handleSubmit}>
-          <div className="mb-4 flex flex-col gap-[1.5rem]">
+          <div className="mb-2 flex flex-col gap-[1.5rem]">
             <div>
               <label className="mb-2 block text-Medium-Body-Large text-white">
                 Message
@@ -481,47 +481,50 @@ const InterviewInviteModal = ({
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
-            <div className="flex w-full items-center justify-between gap-[0.5rem]">
-              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
-                <label className="text-Medium-Body-Large text-white">
-                  Date
-                </label>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
-                />
+
+            <div className="mb-2 flex flex-col">
+              <div className="flex w-full items-center justify-between gap-[0.5rem]">
+                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+                  <label className="text-Medium-Body-Large text-white">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                  />
+                </div>
+                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+                  <label className="text-Medium-Body-Large text-white">
+                    Time
+                  </label>
+                  <input
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                  />
+                </div>
+                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+                  <label className="text-Medium-Body-Large text-white">
+                    Interview Type
+                  </label>
+                  <select
+                    value={interviewType}
+                    onChange={(e) => setInterviewType(e.target.value)}
+                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-black/80"
+                  >
+                    <option value="virtual">
+                      <span className="text-black/50">Virtual</span>
+                    </option>
+                    <option value="onsite">
+                      <span className="text-black/50">Onsite</span>
+                    </option>
+                  </select>
+                </div>
               </div>
-              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
-                <label className="text-Medium-Body-Large text-white">
-                  Time
-                </label>
-                <input
-                  type="time"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
-                />
-              </div>
-              <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
-                <label className="text-Medium-Body-Large text-white">
-                  Interview Type
-                </label>
-                <select
-                  value={interviewType}
-                  onChange={(e) => setInterviewType(e.target.value)}
-                  className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-black/80"
-                >
-                  <option value="virtual">
-                    <span className="text-black/50">Virtual</span>
-                  </option>
-                  <option value="onsite">
-                    <span className="text-black/50">Onsite</span>
-                  </option>
-                </select>
-              </div>
-              {/* {interviewType === "virtual" && (
+              {interviewType === "virtual" && (
                 <div className="flex flex-col gap-[0.5rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Interview Link
@@ -534,7 +537,7 @@ const InterviewInviteModal = ({
                     className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
                   />
                 </div>
-              )} */}
+              )}
             </div>
           </div>
           <div className="flex justify-end">
