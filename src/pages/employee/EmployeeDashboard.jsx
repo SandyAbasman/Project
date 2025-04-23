@@ -61,10 +61,8 @@ export default function EmployeeDashboard() {
 
   const transformedInterviews = mockInterviews;
 
-  console.log(dashboardData);
-
   return (
-    <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
+    <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
 
       {!isOverlay ? (

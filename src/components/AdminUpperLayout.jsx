@@ -1,0 +1,33 @@
+// import Search from "./Search";
+import { Link } from "react-router";
+import { useGetNotificationQuery } from "../redux/employerSlice";
+
+const AdminUpperLayout = () => {
+  const { data: notificationData } = useGetNotificationQuery();
+
+  return (
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white py-[1rem] md:flex md:px-[2rem]">
+      <div className="flex h-auto w-full flex-row items-center justify-end gap-[1.5rem]">
+        <div>
+          <Link
+            to={"/admin/blogpreview"}
+            className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline"
+          >
+            Blog Preview
+          </Link>
+        </div>
+
+        <div className="relative h-fit w-fit cursor-pointer">
+          <Link to={"/admin/notification"}>
+            <img src="/images/bell.svg" className="h-[1.5rem] w-[1.55563rem]" />
+            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
+              {notificationData?.unread_count}
+            </span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminUpperLayout;

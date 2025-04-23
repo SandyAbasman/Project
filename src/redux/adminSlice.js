@@ -36,7 +36,7 @@ export const adminSlice = createApi({
 
     getJobsAll: builder.mutation({
       query: (payload) => ({
-        url: `/admin/get-jobs-all/${payload}/`,
+        url: `/admin/get-jobs-all/${payload.page}/`,
         method: "POST",
         data: payload,
       }),

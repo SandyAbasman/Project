@@ -9,6 +9,7 @@ import {
   useDeleteBlogPostMutation,
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 // ----------------------------------------------------------------------------
 // Component: BlogHeader
@@ -391,10 +392,13 @@ const Blog = () => {
 
   return (
     <div>
+      <AdminUpperLayout />
       {/* <BlogHeader /> */}
       <div className="mb-6 flex flex-col items-start justify-between p-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-semibold text-primary-10">Blog Posts</h1>
+          <h1 className="text-Semi-bold-Headline-Small font-semibold text-primary-10 md:text-Semi-bold-Headline-Large">
+            Blog Posts
+          </h1>
           <p className="text-base text-neutral-40">
             View and manage blog posts
           </p>

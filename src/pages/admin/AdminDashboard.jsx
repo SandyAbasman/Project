@@ -9,6 +9,7 @@ import DashboardBarChart from "./admin-dashboard-graph";
 import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
 import { Link } from "react-router";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 // Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
@@ -25,7 +26,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getAllJobs(page).unwrap();
+        await getAllJobs({ page, status: "review" }).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -70,6 +71,7 @@ const AdminDashboard = () => {
   }
   return (
     <div className="mb-[20rem] flex h-screen w-full flex-col gap-4">
+      <AdminUpperLayout />
       {/* Dashboard Cards Section */}
       {dashboardData && <DashboardStatsCards dashboardData={dashboardData} />}
 
@@ -83,7 +85,6 @@ const AdminDashboard = () => {
     </div>
   );
 };
-
 
 const DashboardStatsCards = ({ dashboardData }) => {
   return (
@@ -147,8 +148,6 @@ const DashboardStatsCards = ({ dashboardData }) => {
 };
 
 const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
-
-  
   return (
     <div className="flex w-full flex-col gap-4">
       {/* Header with title and a "View All" button */}
@@ -177,29 +176,22 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
   );
 };
 
-
 const ApplicationItem = ({ application, handleReject }) => {
- 
   return (
     <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
-     
         <h3 className="text-Semi-bold-Title-Small text-neutral-20 md:text-Semi-bold-Title-Medium">
           {application.title}
         </h3>
-    
+
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
           {application?.user?.company_name}
         </p>
       </div>
 
-    
       <div className="flex gap-3">
         <Link to={`/admin/reviewJob/${application.id}`}>
-          <button
-          
-            className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32"
-          >
+          <button className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32">
             Review
           </button>
         </Link>
@@ -214,7 +206,5 @@ const ApplicationItem = ({ application, handleReject }) => {
     </div>
   );
 };
-
-
 
 export default AdminDashboard;

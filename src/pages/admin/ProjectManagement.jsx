@@ -8,6 +8,7 @@ import { useGetProjectByIdQuery } from "../../redux/profileSlice";
 
 import { useGetAdminProjectMutation } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -25,7 +26,7 @@ const useMediaQuery = (query) => {
   return matches;
 };
 
-//add delete 
+//add delete
 
 const ProjectManagement = () => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
@@ -41,7 +42,8 @@ const ProjectManagement = () => {
   }, [selectedStatus, getProjects]);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6">
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6 md:py-[0.5rem]">
+      <AdminUpperLayout />
       <PageTitle tittle="My Projects" />
 
       <Tabs

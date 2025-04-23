@@ -9,32 +9,6 @@ import {
   useGetBlogPostByIdQuery,
 } from "../../redux/profileSlice";
 
-// Mock data for single blog post
-// const mockBlog = {
-//   id: 1,
-//   title: "The Future of Construction Hiring",
-//   content: `The construction industry is undergoing significant changes in hiring practices. With the advent of new technologies and changing workforce demographics, employers need to adapt to stay competitive.
-
-//   In recent years, we've seen a marked shift towards digital platforms for recruitment. Mobile-friendly applications, video interviews, and AI-powered candidate screening are becoming standard practices. These technologies not only streamline the hiring process but also help reach a wider pool of qualified candidates.
-
-//   Another critical development is the growing emphasis on skills-based hiring. Traditional credentials are being supplemented with practical skill assessments. Many firms are now using virtual reality simulations to test candidates' abilities in realistic job scenarios before making hiring decisions.
-
-//   Workforce development programs are also playing a crucial role. Partnerships between construction companies and vocational schools are helping to bridge the skills gap. These programs often include:
-//   - Apprenticeship opportunities
-//   - Certification courses
-//   - Safety training modules
-//   - Leadership development tracks
-
-//   The industry is also seeing increased diversity initiatives. Companies that prioritize inclusive hiring practices are reporting better team performance and innovation. This includes targeted outreach programs and mentorship opportunities for underrepresented groups in construction.
-
-//   As we look to the future, sustainability skills will become increasingly important. With green building practices and renewable energy projects on the rise, workers with LEED certifications and experience in eco-friendly construction methods will be in high demand.
-
-//   Employers who embrace these changes and invest in both technology and human capital will be best positioned for success in the coming decade. The key will be finding the right balance between technological efficiency and maintaining the human touch that's so crucial in our industry.`,
-//   image: "/images/blogImage.svg",
-//   tags: [{ id: 1, text: "Hiring Trends" }],
-//   created_at: "2024-03-15T08:00:00Z",
-// };
-
 const BlogID = () => {
   const { id } = useParams();
   const { data: blog, isLoading } = useGetBlogPostByIdQuery(id);

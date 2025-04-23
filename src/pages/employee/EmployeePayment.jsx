@@ -4,6 +4,7 @@ import { Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 import EmployeePaymentModal from "../../components/employee/request-payment-modal";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 // import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Payment = () => {
@@ -54,8 +55,9 @@ const Payment = () => {
     setShowModal(false);
   };
   return (
-    <div className="mx-auto w-[95%]">
+    <div className="mx-auto w-[100%] md:px-[1rem]">
       {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row"></div> */}
+      <EmployeeUpperLayout />
       <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
         <DashboardCard
           bg="bg-[#DDE7C7]"
@@ -98,7 +100,7 @@ const Payment = () => {
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:p-4">
+      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:p-4 md:px-[2rem]">
         <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments

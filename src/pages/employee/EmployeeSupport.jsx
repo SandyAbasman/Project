@@ -18,6 +18,7 @@ import {
   useGetSupportMutation,
 } from "../../redux/profileSlice";
 import { formatDate } from "../../utils/date-formatter";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -50,11 +51,11 @@ const EmployeeSupport = () => {
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
-      {/* <Upperlayout /> */}
+      <EmployeeUpperLayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
+          <h2 className="text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Large">
             Contact Support
           </h2>
           <Button
@@ -64,33 +65,6 @@ const EmployeeSupport = () => {
             New Support Ticket
           </Button>
         </div>
-
-        {/* Filter Section */}
-        {/* <div className="w-full p-4">
-          <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="relative w-full">
-              <input
-                type="text"
-                placeholder="Search tickets"
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                className="w-full rounded border border-neutral-90 bg-white p-2 pr-10"
-              />
-              <img
-                src="/images/search.svg"
-                className="absolute right-3 top-3 h-5 w-5 cursor-pointer"
-                alt="Search"
-              />
-            </div>
-            <div className="flex w-full gap-4">
-              <DropDown
-                options={["All Statuses", "open", "pending", "resolved", "in_progress", "closed"]}
-                selected={statusFilter}
-                setSelected={setStatusFilter}
-              />
-            </div>
-          </div>
-        </div> */}
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
@@ -136,16 +110,16 @@ const SupportCard = ({ ticket }) => {
           className="flex w-full flex-row items-start justify-between gap-4"
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          <div className="flex w-[60%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
+          <div className="flex w-[100%] flex-col items-start justify-center gap-2 md:w-1/2 md:gap-[1rem]">
             <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
               {ticket.subject}
             </h3>
 
-            <p className="text-left text-neutral-60 md:text-Regular-Body-Medium">
+            <p className="w-full flex-wrap text-left text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
               {ticket.description}
             </p>
 
-            <div className="flex w-full flex-row items-center justify-start gap-[0.1px] md:items-center md:gap-0">
+            <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
                 <p className="flex items-center gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
                   <MessageSquare size={16} />
@@ -171,7 +145,7 @@ const SupportCard = ({ ticket }) => {
             </div>
           </div>
 
-          <div className="flex w-[40%] flex-col items-end gap-2 md:w-fit">
+          <div className="flex flex-col items-end gap-2 md:w-fit">
             <div
               className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
                 ticket.status,

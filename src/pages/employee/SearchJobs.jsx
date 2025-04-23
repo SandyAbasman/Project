@@ -10,6 +10,7 @@ import {
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice"; // Assuming redux slice path is correct
 import { useNavigate } from "react-router";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 /**
  * Utility function to format a date string into a relative time string (e.g., "2 days ago").
@@ -115,9 +116,8 @@ const SearchJobs = () => {
 
   // --- Rendering ---
   return (
-    // Added consistent padding 'px-4' for all screen sizes
-    // Added vertical padding 'py-6' or 'py-8' for overall spacing
-    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit px-4 py-6 md:gap-8 md:py-8">
+    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit px-4 py-6 md:gap-8 md:py-2">
+      <EmployeeUpperLayout />
       {/* Header Section - Title and Date */}
       <div className="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center md:gap-4">
         <h1 className="text-xl font-bold text-primary-10 md:text-2xl lg:text-3xl">

@@ -13,6 +13,7 @@ import {
   useGetProjectByIdQuery,
 } from "../../redux/profileSlice";
 import { toast } from "react-toastify";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -42,8 +43,8 @@ const EmployeeProject = () => {
   }, [selectedStatus, getProjects]);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
-      {/* <EmployeeUpperLayout /> */}
+    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+      <EmployeeUpperLayout />
       <PageTitle
         tittle="My Projects"
         subTitle="Showcase your projects to attract the right clients"
@@ -233,11 +234,9 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
             {project.job.title}
           </h2>
           <div
-            className={`flex w-fit items-center justify-center rounded-[6.25rem] bg-success-90 py-1 md:p-[0.625rem]`}
+            className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
           >
-            <p className="text-xs text-success-40 md:text-Medium-Body-Small">
-              {project.status}
-            </p>
+            {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
           </div>
         </div>
         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">

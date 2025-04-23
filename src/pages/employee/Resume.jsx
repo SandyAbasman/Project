@@ -14,11 +14,13 @@ import {
 import Loading from "../../components/Loading";
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
+    <div className="flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+      <EmployeeUpperLayout />
       <Tabs defaultIndex={0} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
           {[

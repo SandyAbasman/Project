@@ -5,6 +5,7 @@ import {
   useGetEmployeesMutation,
   useUpdateUsersMutation,
 } from "../../redux/adminSlice";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 function Employees() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -98,10 +99,11 @@ function Employees() {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
+      <AdminUpperLayout />
       {/* Header Section */}
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+          <h2 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Small">
             Employees Management
           </h2>
           <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
@@ -236,10 +238,11 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
         </div>
         <div className="flex flex-nowrap items-center gap-1 md:gap-2">
           <span
-            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${status === "Active"
+            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
+              status === "Active"
                 ? "bg-[#E5F7E9] text-success-30"
                 : "bg-neutral-50 text-neutral-60"
-              }`}
+            }`}
           >
             {status}
           </span>

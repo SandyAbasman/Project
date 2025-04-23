@@ -3,7 +3,7 @@ import { Clock, CircleCheck, CheckCircle, X } from "lucide-react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Button from "../../components/Button";
 import { useEffect, useState } from "react";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import {
   useManageEmployeeJobsMutation,
   useGetSavedJobsQuery,
@@ -53,12 +53,12 @@ const ManageJobs = () => {
   );
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem] md:p-6">
-      {/* <EmployeeUpperLayout /> */}
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem] md:px-[1rem]">
+      <EmployeeUpperLayout />
 
       <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
         <h2
-          className={`text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large`}
+          className={`text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large`}
         >
           Manage Your Applications
         </h2>

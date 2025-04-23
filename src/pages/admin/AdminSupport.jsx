@@ -14,6 +14,7 @@ import {
   useGetSupportMutation,
   useUpdateSupportMutation,
 } from "../../redux/profileSlice";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const AdminSupport = () => {
   const [tickets, setTickets] = useState([]);
@@ -60,6 +61,7 @@ const AdminSupport = () => {
 
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
+      <AdminUpperLayout />
       <PageTitle tittle="Support Management">
         <Button className="flex">Export Data</Button>
       </PageTitle>

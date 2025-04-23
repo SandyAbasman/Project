@@ -9,6 +9,7 @@ import EmptyState from "../../components/EmptyState";
 import { useState } from "react";
 import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const formatDate = (isoString) => {
   if (!isoString) return "N/A";
@@ -190,6 +191,7 @@ const AdminNotification = () => {
 
   return (
     <div className="mb-[4rem] flex min-h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+      <AdminUpperLayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] px-[0.5rem]">
         <PageTitle
           tittle="Notifications"

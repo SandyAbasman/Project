@@ -11,6 +11,7 @@ import {
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const JobManagement = () => {
   const [page] = useState(0);
@@ -22,7 +23,7 @@ const JobManagement = () => {
   const [getJobApplicants] = useGetJobApplicantsMutation();
 
   // Define the allowed status as a string value (choose one of "review", "active", "closed", or "completed")
-  // const defaultStatus = "review || active ";
+  const defaultStatus = "active";
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -30,7 +31,7 @@ const JobManagement = () => {
       try {
         const response = await getAllAdminJobs({
           page,
-          // status: defaultStatus,
+          status: defaultStatus,
         }).unwrap();
         setJobs(response || []);
         console.log(response);
@@ -77,6 +78,7 @@ const JobManagement = () => {
 
   return (
     <div className="flex h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+      <AdminUpperLayout />
       <PageTitle
         subTitle="Receive and manage applications posted by talent seekers with ease"
         tittle="All Applications"
@@ -88,9 +90,9 @@ const JobManagement = () => {
           <h2 className="text-Medium-Title-Medium text-neutral-20">
             Manage Applications
           </h2>
-          <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
+          {/* <p className="text-center text-Regular-Body-Large text-primary-40 hover:underline hover:opacity-80">
             View All
-          </p>
+          </p> */}
         </div>
 
         <div className="w-full">

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployeeprofile";
 import Loading from "../../components/Loading";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
@@ -14,12 +14,12 @@ const EmployeeProfile = () => {
   //   console.log(profileData);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      {/* <EmployeeUpperLayout /> */}
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
+      <EmployeeUpperLayout />
 
       {/* Edit profile toggle */}
       <div className="flex h-auto w-full items-center justify-between">
-        <h2 className="text-Semi-bold-Title-Large text-primary-10">
+        <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
           My Profile
         </h2>
 

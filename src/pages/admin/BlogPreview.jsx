@@ -1,0 +1,372 @@
+import { useEffect, useState } from "react";
+
+import { ArrowRight, ChevronDown, Mail } from "lucide-react";
+import Button from "../../components/Button";
+import {
+  useGetBlogMutation,
+  useGetBlogTagsQuery,
+} from "../../redux/profileSlice";
+import Loading from "../../components/Loading";
+import { Link } from "react-router";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
+
+const BlogPreview = () => {
+  const { data: tags = [], isLoading: isTagsLoading } = useGetBlogTagsQuery();
+  const [getBlog] = useGetBlogMutation();
+
+  const [blogPosts, setBlogPosts] = useState([]);
+  const [filteredPosts, setFilteredPosts] = useState([]);
+  const [page] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTag, setSelectedTag] = useState(null);
+  const [lowerBlogVisiblePosts, setLowerBlogVisiblePosts] = useState(3);
+
+  useEffect(() => {
+    if (tags.length > 0 && !selectedTag) {
+      setSelectedTag({ id: "all", text: "All Categories" });
+    }
+  }, [tags, selectedTag]);
+
+  useEffect(() => {
+    const fetchBlogPosts = async () => {
+      setLoading(true);
+      try {
+        const res = await getBlog(page).unwrap();
+        setBlogPosts((prev) => [...prev, ...res]);
+      } catch (error) {
+        console.error("Error fetching blog posts:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogPosts();
+  }, [page, getBlog]);
+
+  useEffect(() => {
+    const mainPost = blogPosts[0];
+    const otherPosts = blogPosts.slice(1);
+
+    // Filter other posts based on selected tag
+    let filteredOther = otherPosts;
+    if (selectedTag && selectedTag.id !== "all") {
+      filteredOther = otherPosts.filter((post) =>
+        post.tags.some(
+          (tag) => tag.id === selectedTag.id || tag.text === selectedTag.text,
+        ),
+      );
+    }
+
+    // Handle search query for main post
+    let filteredMain = mainPost;
+    if (searchQuery.trim() !== "") {
+      const lowerCaseQuery = searchQuery.toLowerCase();
+      if (
+        !mainPost?.title.toLowerCase().includes(lowerCaseQuery) &&
+        !mainPost?.content.toLowerCase().includes(lowerCaseQuery)
+      ) {
+        filteredMain = null;
+      }
+    }
+
+    // Combine results
+    const combined = [];
+    if (filteredMain) combined.push(filteredMain);
+    combined.push(...filteredOther);
+
+    setFilteredPosts(combined);
+  }, [blogPosts, searchQuery, selectedTag]);
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
+  // const handleLoadMore = () => setPage((prev) => prev + 1);
+  const handleShowMore = () => setLowerBlogVisiblePosts((prev) => prev + 3);
+
+  if (loading || isTagsLoading) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <Loading />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[1rem] md:px-[2rem]">
+      <AdminUpperLayout />
+      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
+        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
+          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
+            Stay Ahead with Expert Insights
+          </h2>
+          <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+            Explore our curated articles on hiring, managing construction
+            projects, and industry updates tailored for you.
+          </p>
+        </div>
+      </div>
+
+      <Filter
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        selectedTag={selectedTag}
+        setSelectedTag={setSelectedTag}
+        tags={tags}
+      />
+
+      {filteredPosts.length > 0 ? (
+        <>
+          <UpperBlog
+            posts={filteredPosts}
+            formatDate={formatDate}
+            searchQuery={searchQuery}
+          />
+          <LowerBlog
+            posts={filteredPosts.slice(3)}
+            formatDate={formatDate}
+            handleShowMore={handleShowMore}
+            visiblePosts={lowerBlogVisiblePosts}
+          />
+        </>
+      ) : (
+        <div className="flex h-64 w-full items-center justify-center text-primary-40">
+          No articles found matching your criteria
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Filter = ({
+  searchQuery,
+  setSearchQuery,
+  selectedTag,
+  setSelectedTag,
+  tags,
+}) => (
+  <div className="flex h-auto w-full flex-col items-center justify-between gap-4 md:flex-row md:gap-[3rem]">
+    <div className="relative w-full">
+      <input
+        type="text"
+        placeholder="Search main article"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="flex w-full items-center self-stretch rounded-[0.25rem] border border-neutral-90 bg-white px-[1rem] py-[0.9125rem]"
+      />
+      <img
+        src="/images/search.svg"
+        className="absolute right-4 top-4 h-5 w-5 cursor-pointer"
+        alt="Search"
+      />
+    </div>
+    <DropDown
+      selectedTag={selectedTag}
+      setSelectedTag={setSelectedTag}
+      tags={tags}
+    />
+  </div>
+);
+
+const DropDown = ({ selectedTag, setSelectedTag, tags }) => {
+  const [open, setOpen] = useState(false);
+  const allTag = { id: "all", text: "All Categories" };
+  const options = [allTag, ...tags];
+
+  return (
+    <div className="relative w-full md:w-[30%]">
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between border border-neutral-80 bg-white px-[1.5rem] py-[0.75rem] text-Medium-Body-Medium text-neutral-20"
+      >
+        {selectedTag?.text || "Select Category"}
+        <ChevronDown
+          className={`h-[1.25rem] w-[1.25rem] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      {open && (
+        <ul className="absolute left-0 z-10 mt-2 w-full border border-neutral-80 bg-white text-Regular-Body-Medium shadow-lg">
+          {options.map((tag) => (
+            <li
+              key={tag.id}
+              className="cursor-pointer px-4 py-2 hover:bg-neutral-40 hover:text-white"
+              onClick={() => {
+                setSelectedTag(tag);
+                setOpen(false);
+              }}
+            >
+              {tag.text}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+const UpperBlog = ({ posts, formatDate, searchQuery }) => {
+  const mainPost = posts[0];
+  const sidebarPosts = posts.slice(1, 3);
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    console.log("Subscribed with email:", email);
+    setEmail("");
+  };
+
+  return (
+    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row">
+      {mainPost && (
+        <div className="flex w-full flex-col items-start rounded-[1.5rem] md:w-[60%]">
+          <img
+            src={mainPost?.image || "/images/blogImage.svg"}
+            className="w-full rounded-t-[1.5rem] object-cover"
+            alt="Main blog"
+          />
+          <div className="flex w-full flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
+            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-[1.875rem]">
+              <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
+                {mainPost?.tags[0]?.text || "Hiring Tips"}
+              </p>
+              <p className="text-Regular-Body-Medium text-primary-10">
+                {formatDate(mainPost?.created_at)}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
+              <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+                {mainPost?.title}
+              </h2>
+              <p
+                className={`text-Regular-Body-Large text-neutral-40 ${
+                  searchQuery ? "line-clamp-4" : ""
+                }`}
+              >
+                {mainPost?.content}
+              </p>
+              <Link to={`/admin/singleblog/${mainPost.id}`}>
+                <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
+                  Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
+                </p>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
+        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem] md:flex">
+          <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+            Hot Reads for Employers
+          </h2>
+          <div className="flex w-full flex-col items-start gap-[1rem]">
+            {sidebarPosts.map((post) => (
+              <Link
+                className="w-full"
+                key={post.id}
+                to={`/employer/singleblog/${post.id}`}
+              >
+                <div className="flex w-full flex-col items-start gap-[1rem] rounded-[0.5rem] bg-primary-98 p-[1rem] md:flex-row">
+                  <img
+                    src={post.image || "/images/Imageblogsmall.svg"}
+                    className="h-auto w-full rounded-[0.5rem] md:h-[5rem] md:w-[5rem]"
+                    alt={post.title}
+                  />
+                  <div className="flex flex-col items-start gap-[0.5rem]">
+                    <h3 className="text-lg text-primary-10 md:text-Semi-bold-Body-Large">
+                      {post.title}
+                    </h3>
+                    <p className="text-Regular-Body-Large text-neutral-40">
+                      {formatDate(post.created_at)}
+                    </p>
+                    <p className="line-clamp-2 text-Regular-Body-Large text-neutral-40">
+                      {post.content}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem]">
+          <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+            <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
+          </h3>
+          <div className="flex w-full flex-col gap-[1rem]">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="flex h-[2.9375rem] w-full items-center rounded border border-neutral-80 px-[1rem] py-[0.8125rem] outline-none"
+            />
+            <Button className="w-full" onClick={handleSubscribe}>
+              Subscribe
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
+  <div className="flex w-full flex-col items-start gap-[1.5rem]">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.slice(0, visiblePosts).map((post) => (
+        <div
+          key={post.id}
+          className="flex w-full flex-col items-start rounded-[1.5rem] bg-white p-[1.5rem]"
+        >
+          <img
+            src={post.image || "/images/industryTrends.svg"}
+            className="w-full rounded-[1.5rem] md:h-[13.5rem]"
+            alt={post.title}
+          />
+          <div className="mt-4 flex w-full flex-col items-start gap-[1rem]">
+            <div className="flex w-full items-center justify-between">
+              <p className="flex items-center gap-2 rounded-full bg-primary-98 px-3 py-1 text-Regular-Body-Medium text-primary-20">
+                {post.tags[0]?.text || "Industry Trends"}
+              </p>
+              <p className="text-Regular-Body-Medium text-primary-10">
+                {formatDate(post.created_at)}
+              </p>
+            </div>
+            <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+              {post.title}
+            </h2>
+            <p className="line-clamp-3 text-Regular-Body-Large text-neutral-40">
+              {post.content}
+            </p>
+            <Link to={`/employer/singleblog/${post.id}`}>
+              <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
+                Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
+              </p>
+            </Link>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {posts.length > visiblePosts && (
+      <div className="flex w-full justify-center md:justify-end">
+        <Button
+          className="w-full border border-primary-40 bg-white text-primary-40 md:w-64"
+          onClick={handleShowMore}
+        >
+          Load More
+        </Button>
+      </div>
+    )}
+  </div>
+);
+
+export default BlogPreview;

@@ -64,9 +64,10 @@ const JobCandidates = React.lazy(
 
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
 const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
+const AdminBlogID = React.lazy(() => import("./pages/admin/AdminBlogID.jsx"));
 const ViewProject = React.lazy(() => import("./pages/employee/ViewProject"));
 const AdminDashboard = React.lazy(
-  () => import("./pages/admin/adminDashboard.jsx"),
+  () => import("./pages/admin/AdminDashboard.jsx"),
 );
 const AdminNotification = React.lazy(
   () => import("./pages/admin/AdminNotification.jsx"),
@@ -86,6 +87,7 @@ const EmployeeProfile = React.lazy(
 const JobDetails = React.lazy(() => import("./pages/employee/JobDetails"));
 const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
 const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
+const BlogPreview = React.lazy(() => import("./pages/admin/BlogPreview.jsx"));
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -109,10 +111,22 @@ function App() {
           }
         >
           <Route index element={<LandingPage />} />
-          <Route path="signup" element={<RedirectIfAuthenticated><Signup /></RedirectIfAuthenticated>} />
-          <Route path="login" element={<RedirectIfAuthenticated>
-            <Login />
-          </RedirectIfAuthenticated>} />
+          <Route
+            path="signup"
+            element={
+              <RedirectIfAuthenticated>
+                <Signup />
+              </RedirectIfAuthenticated>
+            }
+          />
+          <Route
+            path="login"
+            element={
+              <RedirectIfAuthenticated>
+                <Login />
+              </RedirectIfAuthenticated>
+            }
+          />
           <Route path="checkemail" element={<CheckEmail />} />
           <Route path="forgotpassword" element={<ForgotPassword />} />
           <Route path="changepassword" element={<ChangePassword />} />
@@ -198,6 +212,8 @@ function App() {
           <Route path="admin/support" element={<AdminSupport />} />
           <Route path="admin/payment" element={<AdminPayment />} />
           <Route path="admin/reviewJob/:id" element={<ReviewJob />} />
+          <Route path="admin/blogpreview" element={<BlogPreview />} />
+          <Route path="admin/singleblog/:id" element={<AdminBlogID />} />
         </Route>
       </Route>,
     ),

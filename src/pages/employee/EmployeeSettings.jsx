@@ -28,13 +28,15 @@ import * as Yup from "yup";
 import { EyeOff } from "lucide-react";
 import { useChangeEmployerPasswordMutation } from "../../redux/employerSlice";
 import { useNavigate } from "react-router";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const EmployeeSettings = () => {
   const { data: profileData } = useGetProfileQuery();
   const [updateProfile] = useUpdateProfileMutation();
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
+      <EmployeeUpperLayout />
       <ToastContainer
         position="top-center"
         autoClose={3000}
