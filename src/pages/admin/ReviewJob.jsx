@@ -16,10 +16,7 @@ import Loading from "../../components/Loading"; // Assuming path is correct
 // Import RTK Query Hooks & Utils
 import { useGetEmployeeJobByIdQuery } from "../../redux/employeeSlice";
 import { formatDate } from "../../utils/date-formatter";
-import {
-  useGetJobsAllMutation,
-  useUpdateJobsMutation,
-} from "../../redux/adminSlice";
+import { useUpdateJobsMutation } from "../../redux/adminSlice";
 import { toast } from "react-toastify";
 
 const ReviewJob = ({ setIsOverlay }) => {
@@ -29,8 +26,6 @@ const ReviewJob = ({ setIsOverlay }) => {
   const { data: job, isLoading, error } = useGetEmployeeJobByIdQuery(id);
   const [updateJobs] = useUpdateJobsMutation();
 
-  const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation(0);
-  console.log(allJobs);
   const [isApplyForJob] = useState(false);
 
   const handleReject = async (job) => {
@@ -40,7 +35,6 @@ const ReviewJob = ({ setIsOverlay }) => {
         status: "closed",
       }).unwrap();
       toast.success("Job application rejected successfully!");
-      await getAllJobs(0).unwrap();
       navigate("/admin/dashboard");
     } catch (error) {
       console.error("Error deactivating job application:", error);
@@ -54,7 +48,6 @@ const ReviewJob = ({ setIsOverlay }) => {
         job_id: job.id,
         status: "active",
       }).unwrap();
-      await getAllJobs(0).unwrap();
       toast.success("Job application acceepted successfully!");
       navigate("/admin/dashboard");
     } catch (error) {
@@ -63,16 +56,7 @@ const ReviewJob = ({ setIsOverlay }) => {
     }
   };
 
-  //   const handleSaveJob = async (jobId) => {
-  //     if (!jobId || isSaving) return;
-  //     try {
-  //       await triggerSaveJob(jobId).unwrap();
-  //       toast.success(`Job ${isSaved ? "unsaved " : "saved "} successfully`);
-  //     } catch (err) {
-  //       console.error("Failed to save/unsave job:", err);
-  //       toast.error(`Failed to ${isSaved ? "unsave " : "save "} job`);
-  //     }
-  //   };
+  
 
   const handleClose = () => {
     navigate(`/admin/dashboard`);
