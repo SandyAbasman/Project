@@ -11,22 +11,7 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 
-// const mockInterviews = [
-//   {
-//     title: "Senior Constructions Manager",
-//     company: "Zenith Corporations Ltd",
-//     date: "November 26th, 2024",
-//     time: "2:00PM WAT",
-//     type: "Virtual Interview",
-//   },
-//   {
-//     title: "Site Supervisor",
-//     company: "Urban Development Inc",
-//     date: "December 1st, 2024",
-//     time: "10:00AM WAT",
-//     type: "In-person Interview",
-//   },
-// ];
+
 
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
@@ -38,82 +23,7 @@ export default function EmployeeDashboard() {
   const { data: interview } = useGetUpcomingInterviewQuery(0);
 
   console.log(interview);
-
-  // [
-  //   {
-  //     status: "shortlisted",
-  //     cover_letter: "ijsns",
-  //     can_relocate: true,
-  //     location: "ojsoj",
-  //     id: "7e82aee9-498d-4b25-bef0-9b799fa2222c",
-  //     reference: null,
-  //     created_at: "2025-04-23T05:33:21.171559Z",
-  //     updated_at: "2025-04-23T13:49:16.182742Z",
-  //     interview_date: "2025-06-19T15:53:00Z",
-  //     interview_link: "",
-  //     message:
-  //       "Hello!\n\nI'd like to invite you for an interview for the position of A fighter pilot.",
-  //     job: {
-  //       title: "A fighter pilot",
-  //       location: "string",
-  //       type: "full_time",
-  //       status: "active",
-  //       salary: 1000,
-  //       description: "string",
-  //       responsibilities: "string",
-  //       requirements: "string",
-  //       qualifications: "string",
-  //       compensation: "string",
-  //       skills: "string",
-  //       id: "5ad23d9f-844f-415a-aae7-16e0c09d3ae7",
-  //       reference: null,
-  //       created_at: "2025-04-22T20:15:44.871933Z",
-  //       updated_at: "2025-04-23T13:44:33.627541Z",
-  //       user: {
-  //         id: "caaa4ee1-7f1a-440c-9513-2dcca4f68bb5",
-  //         reference: "MsuMSWPxJL",
-  //         created_at: "2025-04-22T20:13:47.662413Z",
-  //         updated_at: "2025-04-22T20:14:37.493510Z",
-  //         photo: null,
-  //         name: "Unyime Etim",
-  //         last_name: null,
-  //         company_name: null,
-  //         email: "lordunyime@gmail.com",
-  //         phone: null,
-  //         years_of_experience: null,
-  //       },
-  //       applicants_count: 1,
-  //       shortlisted_count: 0,
-  //       saved: false,
-  //       payment_complete: true,
-  //       candidate_hired: false,
-  //     },
-  //     logs: [
-  //       {
-  //         id: "f5e48aa3-189c-4b1b-9c36-2dadc1edf5bf",
-  //         reference: null,
-  //         created_at: "2025-04-23T05:33:21.184092Z",
-  //         updated_at: "2025-04-23T05:33:21.184111Z",
-  //         text: "Application successfully submitted.",
-  //       },
-  //     ],
-  //     user: {
-  //       id: "4c8cf403-9b24-4809-8e27-c2609e2ab995",
-  //       reference: "qbZaHseM4v",
-  //       created_at: "2025-04-22T01:28:13.842658Z",
-  //       updated_at: "2025-04-23T13:49:43.586112Z",
-  //       photo:
-  //         "https://file.uwa.ng/profile_photo/56d75f4a-f1f6-446d-b0ca-ccc03bb0e5f7_Screenshot 2024-10-25 145731.png",
-  //       name: "Abasman",
-  //       last_name: "Sandy",
-  //       company_name: "",
-  //       email: "abasmansandy3@gmail.com",
-  //       phone: "08028316677",
-  //       years_of_experience: 10,
-  //     },
-  //   },
-  // ];
-
+  
   useEffect(() => {
     const getUserJobs = async () => {
       try {

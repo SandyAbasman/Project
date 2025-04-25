@@ -6,11 +6,21 @@ import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import AddFundsModal from "./AddFundsModal";
 import Upperlayout from "../../components/Upperlayout";
+import { useGetEmployerDashboardQuery } from "../../redux/employerSlice";
+import Loading from "../../components/Loading";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [showAddFundsModal, setShowAddFundsModal] = useState(false);
+  const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
+
   const payments = [
     {
       id: "1",
@@ -47,8 +57,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"
-          number="2,000,000"
-          percent="3%"
+          number={dashboardData.balance}
+          percent={`+${dashboardData.balance_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
           percentColor="text-[#007128]"
@@ -57,8 +67,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#D7E6E6]"
           title="Pending Approvals"
-          number="500k"
-          percent="+22%"
+          number={dashboardData.pending_approvals}
+          percent={`+${dashboardData.pending_approvals}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"
           percentColor="text-[#007128]"
@@ -67,8 +77,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#FFD8B9]"
           title="Ongoing Projects"
-          number="5"
-          percent="+5%"
+          number={dashboardData.ongoing_projects}
+          percent={`+${dashboardData.ongoing_projects_change}%`}
           icon="/images/warning.png"
           numberColor="text-[#CA5200]"
           percentColor="text-[#007128]"
@@ -77,8 +87,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#C6ECCF]"
           title="Disputed Payments"
-          number="0"
-          percent="0%"
+          number={dashboardData.disputed_payments}
+          percent={`+${dashboardData.disputed_payments_change}%`}
           icon="/images/danger.png"
           numberColor="text-[#008C3C]"
           percentColor="text-[#E52A25]"
@@ -148,11 +158,10 @@ const Payment = () => {
               </div>
               <div className="mt-4 flex justify-end">
                 <button
-                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
-                    payment.status === "Ongoing"
+                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing"
                       ? "bg-neutral-80"
                       : "bg-primary-40"
-                  }`}
+                    }`}
                   onClick={() =>
                     payment.status === "Completed" &&
                     handleReviewPayment(payment)
