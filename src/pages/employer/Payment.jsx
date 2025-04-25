@@ -6,7 +6,7 @@ import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import AddFundsModal from "./AddFundsModal";
 import Upperlayout from "../../components/Upperlayout";
-import { useGetEmployerDashboardQuery } from "../../redux/employerSlice";
+import { useGetEmployerDashboardQuery, useGetPaymentRequestsQuery } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 
 const Payment = () => {
@@ -14,7 +14,10 @@ const Payment = () => {
   const [showModal, setShowModal] = useState(false);
   const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
-  if (isLoading)
+  const { data: paymentRequests, isLoading: isPaymentLoading } = useGetPaymentRequestsQuery();
+  console.log(paymentRequests, "paymentRequests");
+
+  if (isLoading || isPaymentLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
@@ -159,8 +162,8 @@ const Payment = () => {
               <div className="mt-4 flex justify-end">
                 <button
                   className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing"
-                      ? "bg-neutral-80"
-                      : "bg-primary-40"
+                    ? "bg-neutral-80"
+                    : "bg-primary-40"
                     }`}
                   onClick={() =>
                     payment.status === "Completed" &&
