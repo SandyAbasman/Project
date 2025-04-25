@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employer, Jobs, Password", "Profile", "JobItem"],
+  tagTypes: ["employer, Jobs, Password", "Profile", "JobItem", "Payments"],
 
   endpoints: (builder) => ({
     createJob: builder.mutation({
@@ -16,6 +16,14 @@ export const employerSlice = createApi({
         data: payload,
       }),
       invalidatesTags: ["Jobs"],
+    }),
+
+    getEmployerDashboard: builder.query({
+      query: () => ({
+        url: `/payments/employer-dashboard/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
     }),
 
     getUserJobs: builder.mutation({
@@ -75,6 +83,7 @@ export const {
   useGetUserJobsMutation,
   useChangeEmployerPasswordMutation,
   useLazyMakePaymentForJobQuery,
+  useGetEmployerDashboardQuery,
   useMakePaymentForJobQuery,
   useGetJobItemQuery,
   useGetNotificationQuery,
