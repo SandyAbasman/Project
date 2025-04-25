@@ -113,7 +113,7 @@ const BlogPostCard = ({
               name="content"
               value={editFormData.content || ""}
               onChange={handleInputChange}
-              rows={3}
+              rows={10}
               className="w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
             />
           </div>

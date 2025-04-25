@@ -244,7 +244,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
                 {mainPost?.title}
               </h2>
               <p
-                className={`text-Regular-Body-Large text-neutral-40 ${
+                className={`line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
                   searchQuery ? "line-clamp-4" : ""
                 }`}
               >
