@@ -34,6 +34,14 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+    
+    makePaymentForJob: builder.query({
+      query: (payload) => ({
+        url: `/payments/make-job-payment/${payload.job_id}/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["Jobs"],
+    }),
 
     getJobItem: builder.query({
       query: (payload) => ({
@@ -66,7 +74,8 @@ export const {
   useCreateJobMutation,
   useGetUserJobsMutation,
   useChangeEmployerPasswordMutation,
-  useGetJobApplicationQuery,
+  useLazyMakePaymentForJobQuery,
+  useMakePaymentForJobQuery,
   useGetJobItemQuery,
   useGetNotificationQuery,
 } = employerSlice;

@@ -6,9 +6,10 @@ import { Formik, Form } from "formik";
 import { useEffect, useState } from "react";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
-import { useCreateJobMutation } from "../../redux/employerSlice";
+import { useCreateJobMutation, useLazyMakePaymentForJobQuery } from "../../redux/employerSlice";
 import { jobsSkill } from "../../utils/constant";
 import Upperlayout from "../../components/Upperlayout";
+import { toast } from "react-toastify";
 
 const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
   const [inputValue, setInputValue] = useState("");
@@ -19,7 +20,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
     setInputValue(val);
     if (val) {
       const filtered = suggestions.filter((skill) =>
-        skill.toLowerCase().includes(val.toLowerCase()),
+        skill.toLowerCase().includes(val.toLowerCase())
       );
       setFilteredSuggestions(filtered);
     } else {
@@ -33,7 +34,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
 
     const isDuplicate = value.some(
       (existingSkill) =>
-        existingSkill.toLowerCase() === trimmedSkill.toLowerCase(),
+        existingSkill.toLowerCase() === trimmedSkill.toLowerCase()
     );
 
     if (!isDuplicate) {
@@ -77,7 +78,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
                 type="button"
                 onClick={() => handleRemoveSkill(skill)}
                 className="h-[1.25rem] w-[1.25rem] hover:text-primary-40"
-              ></X>
+              />
             </div>
           ))}
         </div>
@@ -100,17 +101,54 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
   );
 };
 
+const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
+  <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-4 backdrop-blur-sm md:pl-20">
+    <div className="flex w-full flex-col items-center gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:p-12">
+      <div className="flex w-full flex-col items-center gap-8">
+        <img src="/images/warning-circle.svg" alt="Warning" className="h-16 w-16" />
+        <h2 className="text-center text-2xl font-medium text-primary-10">
+          Important Notice Before Posting Your Job
+        </h2>
+      </div>
+
+      <div className="flex w-full flex-col items-center gap-8">
+        <div className="flex w-full flex-col gap-6">
+          <div className="rounded-xl bg-accent-95 p-4">
+            <p className="text-lg font-medium text-accent-20">
+              Once a job is posted, you cannot edit or modify it. Ensure all details are correct before submission.
+            </p>
+          </div>
+          <div className="rounded-xl bg-secondary-95 p-4">
+            <p className="text-lg font-medium text-secondary-20">
+              Payment is required before your job goes live. Your funded account will be used to pay employees after they complete their tasks.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col gap-4">
+          <Button type="submit" onClick={() => handlePayment(jobId)}>
+            Proceed to Payment
+          </Button>
+          <Button
+            onClick={() => setIsOverlay(false)}
+            className="flex items-center justify-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
+          >
+            Go Back & Edit Job Details
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
-
+  const [jobId, setJobId] = useState(null);
+  const [triggerPayment] = useLazyMakePaymentForJobQuery();
   useEffect(() => {
-    if (isOverlay) {
-      document.body.classList.add("overflow-hidden");
-    } else {
-      document.body.classList.remove("overflow-hidden");
-    }
+    document.body.classList.toggle("overflow-hidden", isOverlay);
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOverlay]);
 
@@ -119,61 +157,37 @@ const CreateJobs = () => {
     location: Yup.string().required("Location is required"),
     type: Yup.string().required("Job type is required"),
     salary: Yup.number().required("Salary is required"),
-
     description: Yup.string().required("Description is required"),
     responsibilities: Yup.string(),
     requirements: Yup.string(),
     qualifications: Yup.string(),
-    skills: Yup.array()
-      .of(Yup.string())
-      .min(1, "At least one skill is required"),
+    skills: Yup.array().of(Yup.string()).min(1, "At least one skill is required"),
     compensation: Yup.string(),
   });
 
-  const SubmitForApprovalOverlay = ({ setIsOverlay }) => (
-    <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-4 backdrop-blur-sm md:pl-20">
-      <div className="flex w-full flex-col items-center gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:p-12">
-        <div className="flex w-full flex-col items-center gap-8">
-          <img
-            src="/images/warning-circle.svg"
-            alt="Warning"
-            className="h-16 w-16"
-          />
-          <h2 className="text-center text-2xl font-medium text-primary-10">
-            Important Notice Before Posting Your Job
-          </h2>
-        </div>
+  const handlePayment = async (jobId) => {
+    try {
+      const response = await triggerPayment({ job_id: jobId }).unwrap();
+      // console.log("Payment response:", response);
+  
+      const paystackUrl = response
+      if (paystackUrl) {
+        // Open the Paystack payment link in a new tab
+        window.open(paystackUrl, "_blank");
+      } else {
 
-        <div className="flex w-full flex-col items-center gap-8">
-          <div className="flex w-full flex-col gap-6">
-            <div className="rounded-xl bg-accent-95 p-4">
-              <p className="text-lg font-medium text-accent-20">
-                Once a job is posted, you cannot edit or modify it. Ensure all
-                details are correct before submission.
-              </p>
-            </div>
-            <div className="rounded-xl bg-secondary-95 p-4">
-              <p className="text-lg font-medium text-secondary-20">
-                Payment is required before your job goes live. Your funded
-                account will be used to pay employees after they complete their
-                tasks.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex w-full flex-col gap-4">
-            <Button type="submit">Proceed to Payment</Button>
-            <Button
-              onClick={() => setIsOverlay(false)}
-              className="flex items-center justify-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
-            >
-              Go Back & Edit Job Details
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+        toast.error("No Paystack link found in response.");
+        console.error("No Paystack link found in response.");
+      }
+  
+      setIsOverlay(false);
+    } catch (error) {
+      toast.error("Payment failed. Please try again.");
+      console.error("Payment error:", error);
+      setIsOverlay(false);
+    }
+  };
+  
 
   const handleSubmit = async (values, { resetForm }) => {
     try {
@@ -183,9 +197,11 @@ const CreateJobs = () => {
         status: "review",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
-      await createJob(formattedData).unwrap();
+      const response = await createJob(formattedData).unwrap();
+      setJobId(response.id);
+      console.log("Submission successful:", response);
       setIsOverlay(true);
-      resetForm(); // Reset the form after successful submission
+      resetForm();
     } catch (error) {
       console.error("Submission error:", error);
     }
@@ -199,11 +215,12 @@ const CreateJobs = () => {
         status: "draft",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
-      await createJob(formattedData).unwrap();
+      const response = await createJob(formattedData).unwrap();
+      console.log("Draft saved:", response);
       resetForm();
       navigate("/employer/dashboard");
     } catch (error) {
-      console.error("Submission error:", error);
+      console.error("Draft submission error:", error);
     }
   };
 
@@ -211,7 +228,6 @@ const CreateJobs = () => {
     <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit p-4 md:px-[2rem]">
       <Upperlayout />
       <PageTitle subTitle="Create a new job posting" tittle="Create New Job" />
-
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik
           initialValues={{
@@ -232,18 +248,14 @@ const CreateJobs = () => {
           {({ errors, touched, setFieldValue, values }) => (
             <Form className="flex w-full flex-col gap-6">
               <TextInput label="Job Title*" name="title" type="text" />
-
               <TextArea label="Job Description*" name="description" />
-
               <TextArea label="Responsibilities" name="responsibilities" />
-
               <ChipInput
                 label="Required Skills*"
                 value={values.skills}
                 onChange={(newSkills) => setFieldValue("skills", newSkills)}
                 suggestions={jobsSkill}
               />
-
               <TextArea label="Qualifications" name="qualifications" />
               <TextArea label="Compensation" name="compensation" />
               <TextArea label="Requirements" name="requirements" />
@@ -255,50 +267,18 @@ const CreateJobs = () => {
                   as="select"
                   error={touched.location && errors.location}
                 >
-                  {/* <option value="">Select Location</option> */}
-
-                  <option value="abia">Abia</option>
-                  <option value="adamawa">Adamawa</option>
-                  <option value="akwa_ibom">Akwa Ibom</option>
-                  <option value="anambra">Anambra</option>
-                  <option value="bauchi">Bauchi</option>
-                  <option value="bayelsa">Bayelsa</option>
-                  <option value="benue">Benue</option>
-                  <option value="borno">Borno</option>
-                  <option value="cross_river">Cross River</option>
-                  <option value="delta">Delta</option>
-                  <option value="ebonyi">Ebonyi</option>
-                  <option value="edo">Edo</option>
-                  <option value="ekiti">Ekiti</option>
-                  <option value="enugu">Enugu</option>
-                  <option value="gombe">Gombe</option>
-                  <option value="imo">Imo</option>
-                  <option value="jigawa">Jigawa</option>
-                  <option value="kaduna">Kaduna</option>
-                  <option value="kano">Kano</option>
-                  <option value="katsina">Katsina</option>
-                  <option value="kebbi">Kebbi</option>
-                  <option value="kogi">Kogi</option>
-                  <option value="kwara">Kwara</option>
-                  <option value="lagos">Lagos</option>
-                  <option value="nasarawa">Nasarawa</option>
-                  <option value="niger">Niger</option>
-                  <option value="ogun">Ogun</option>
-                  <option value="ondo">Ondo</option>
-                  <option value="osun">Osun</option>
-                  <option value="oyo">Oyo</option>
-                  <option value="plateau">Plateau</option>
-                  <option value="rivers">Rivers</option>
-                  <option value="sokoto">Sokoto</option>
-                  <option value="taraba">Taraba</option>
-                  <option value="yobe">Yobe</option>
-                  <option value="zamfara">Zamfara</option>
-
-                  {/* {nigerianStates.map((state) => (
+                  <option value="">Select Location</option>
+                  {/* List of Nigerian states */}
+                  {[
+                    "abia", "adamawa", "akwa_ibom", "anambra", "bauchi", "bayelsa", "benue", "borno",
+                    "cross_river", "delta", "ebonyi", "edo", "ekiti", "enugu", "gombe", "imo", "jigawa",
+                    "kaduna", "kano", "katsina", "kebbi", "kogi", "kwara", "lagos", "nasarawa", "niger",
+                    "ogun", "ondo", "osun", "oyo", "plateau", "rivers", "sokoto", "taraba", "yobe", "zamfara"
+                  ].map((state) => (
                     <option key={state} value={state}>
-                      {state}
+                      {state.charAt(0).toUpperCase() + state.slice(1).replace("_", " ")}
                     </option>
-                  ))} */}
+                  ))}
                 </TextInput>
 
                 <TextInput
@@ -326,7 +306,7 @@ const CreateJobs = () => {
               <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-between">
                 <Button
                   type="button"
-                  onClick={() => handleSubmitDraft(values)}
+                  onClick={() => handleSubmitDraft(values, { resetForm: () => {} })}
                   className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
                   disabled={isLoading}
                 >
@@ -343,7 +323,13 @@ const CreateJobs = () => {
         </Formik>
       </div>
 
-      {isOverlay && <SubmitForApprovalOverlay setIsOverlay={setIsOverlay} />}
+      {isOverlay && (
+        <SubmitForApprovalOverlay
+          setIsOverlay={setIsOverlay}
+          jobId={jobId}
+          handlePayment={handlePayment}
+        />
+      )}
     </div>
   );
 };
