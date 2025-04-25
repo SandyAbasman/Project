@@ -71,7 +71,7 @@ const Payment = () => {
           bg="bg-[#D7E6E6]"
           title="Pending Approvals"
           number={dashboardData.pending_approvals}
-          percent={`+${dashboardData.pending_approvals}%`}
+          percent={`+${dashboardData.pending_approvals_change}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"
           percentColor="text-[#007128]"

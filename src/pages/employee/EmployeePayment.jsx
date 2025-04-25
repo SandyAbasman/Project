@@ -5,55 +5,33 @@ import { WithdrawalSettings } from "../../components/employee/withdrawal-setting
 import { useState } from "react";
 import EmployeePaymentModal from "../../components/employee/request-payment-modal";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import Loading from "../../components/Loading";
+import { useGetEmployeeJobsQuery, useGetEmployeePaymentDashboardQuery } from "../../redux/employeeSlice";
+
+
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  const payments = [
-    {
-      id: "1",
-      role: "Carpenter",
-      employee: "Kaye Henry",
-      jobTitle: "Residential Housing Development",
-      status: "Ongoing",
-      payment: "N300,000",
-    },
-    {
-      id: "2",
-      role: "Structural Engineer",
-      employee: "Adam Smith",
-      jobTitle: "Commercial Office Construction",
-      status: "Paid",
-      payment: "N500,000",
-    },
-    {
-      id: "3",
-      role: "Structural Engineer",
-      employee: "Adam Smith",
-      jobTitle: "Commercial Office Construction",
-      status: "Completed",
-      payment: "N500,000",
-    },
-    {
-      id: "4",
-      role: "Structural Engineer",
-      employee: "Adam Smith",
-      jobTitle: "Commercial Office Construction",
-      status: "Completed",
-      payment: "N500,000",
-    },
-  ];
+  const { data: paymentDashboardData, isLoading } = useGetEmployeePaymentDashboardQuery();
+  const { data: employeeJobs } = useGetEmployeeJobsQuery();
+
+
+
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
+
+
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
   };
 
-  const handleApprovePayment = () => {
-    // Add your payment approval logic here
-    console.log("Approving payment for:", selectedPayment);
-    setShowModal(false);
-  };
+
   return (
     <div className="mx-auto w-[100%] md:px-[1rem]">
       {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row"></div> */}
@@ -61,9 +39,9 @@ const Payment = () => {
       <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
         <DashboardCard
           bg="bg-[#DDE7C7]"
-          title="Escrow Balance"
-          number="2,000,000"
-          percent="3%"
+          title="Total Earnings"
+          number={paymentDashboardData.total_earnings}
+          percent={`+${paymentDashboardData.total_earnings_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
           percentColor="text-[#007128]"
@@ -71,9 +49,9 @@ const Payment = () => {
         />
         <DashboardCard
           bg="bg-[#D7E6E6]"
-          title="Pending Approvals"
-          number="500k"
-          percent="+22%"
+          title="Pending Payments"
+          number={paymentDashboardData.pending_payments}
+          percent={`+${paymentDashboardData.pending_payments_change}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"
           percentColor="text-[#007128]"
@@ -82,8 +60,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#FFD8B9]"
           title="Ongoing Projects"
-          number="5"
-          percent="+5%"
+          number={paymentDashboardData.ongoing_projects}
+          percent={`+${paymentDashboardData.ongoing_projects_change}%`}
           icon="/images/warning.png"
           numberColor="text-[#CA5200]"
           percentColor="text-[#007128]"
@@ -91,9 +69,9 @@ const Payment = () => {
         />
         <DashboardCard
           bg="bg-[#C6ECCF]"
-          title="Disputed Payments"
-          number="0"
-          percent="0%"
+          title="Completed Projects"
+          number={paymentDashboardData.completed_projects}
+          percent={`+${paymentDashboardData.completed_projects_change}%`}
           icon="/images/danger.png"
           numberColor="text-[#008C3C]"
           percentColor="text-[#E52A25]"
@@ -128,7 +106,7 @@ const Payment = () => {
             </TabList>
             <TabPanel>
               <div className="grid gap-[2rem] space-y-4 md:grid-cols-2">
-                {payments.map((payment) => (
+                {employeeJobs?.map((payment) => (
                   <div
                     key={payment.id}
                     className="rounded-xl bg-white p-6 shadow-lg"
@@ -136,32 +114,32 @@ const Payment = () => {
                     <div className="flex items-start justify-between">
                       <div className="text-Regular-Body-Large">
                         <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
-                          {payment.role}
+                          {payment.user.role}
                         </h2>
                         <p className="mb-1 text-Regular-Body-Large text-neutral-20">
-                          {payment.employee}
+                          {payment.user.company_name}
                         </p>
                         <p className="mb-1 text-neutral-40">
                           <span className="text-neutral-10">Job Title:</span>{" "}
-                          {payment.jobTitle}
+                          {payment.title}
                         </p>
                         <p className="mb-1">
                           <span className="text-neutral-10">Status:</span>{" "}
                           <span
-                            className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "Completed" ? "text-accent-60" : "text-success-40"} `}
+                            className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
                           >
                             {payment.status}
                           </span>
                         </p>
                         <p className="text-neutral-40">
                           <span className="text-neutral-10">Payment:</span>{" "}
-                          {payment.payment}
+                          {payment.salary}
                         </p>
                       </div>
                       <div
-                        className={`rounded-full p-3 ${payment.status === "Ongoing" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                        className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                       >
-                        {payment.status === "Ongoing" ? (
+                        {payment.status === "active" ? (
                           <Info className="h-5 w-5 text-[#343330]" />
                         ) : (
                           <Check className="h-5 w-5 text-[#343330]" />
@@ -171,12 +149,12 @@ const Payment = () => {
                     <div className="mt-4 flex justify-end">
                       <button
                         onClick={() =>
-                          payment.status === "Completed" &&
+                          payment.status === "active" &&
                           handleReviewPayment(payment)
                         }
-                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
+                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
                       >
-                        {payment.status === "Ongoing"
+                        {payment.status === "active"
                           ? "Request Payment"
                           : payment.status === "Paid"
                             ? "Payment Approved"
@@ -197,7 +175,6 @@ const Payment = () => {
         <EmployeePaymentModal
           payment={selectedPayment}
           onClose={() => setShowModal(false)}
-          onApprove={handleApprovePayment}
         />
       )}
     </div>

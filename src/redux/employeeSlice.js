@@ -17,6 +17,7 @@ export const employeeSlice = createApi({
     "submit-application",
     "withdraw-application",
     "Search",
+    "Payments",
   ],
 
   endpoints: (builder) => ({
@@ -26,6 +27,20 @@ export const employeeSlice = createApi({
         method: "GET",
       }),
       providesTags: ["user"],
+    }),
+    getEmployeePaymentDashboard: builder.query({
+      query: () => ({
+        url: `/payments/employee-dashboard/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
+    }),
+    getEmployeeJobs: builder.query({
+      query: () => ({
+        url: `/payments/get-employee-jobs/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
     }),
 
     getEmployeeUserJobs: builder.mutation({
@@ -97,7 +112,14 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["withdraw-application"],
     }),
-
+    requestPayment: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/request-payment/${payload.job_id}/`,
+        method: "POST",
+        data: payload
+      }),
+      invalidatesTags: ["Payments"],
+    }),
     getSearchJobs: builder.mutation({
       query: (payload) => ({
         url: `/jobs/get-jobs-all/${0}/`,
@@ -119,8 +141,11 @@ export const employeeSlice = createApi({
 
 export const {
   useGetEmployeeDashboardQuery,
+  useGetEmployeePaymentDashboardQuery,
+  useGetEmployeeJobsQuery,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,
+  useRequestPaymentMutation,
   useLazySaveEmployeeJobsQuery,
   useGetSavedJobsQuery,
   useGetEmployeeNotificationsQuery,
