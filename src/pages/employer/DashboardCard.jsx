@@ -12,14 +12,14 @@ export const DashboardCard = ({
     <div
       className={`flex h-[8.625rem] w-full flex-row items-center justify-between rounded-[0.5rem] p-[1rem] md:w-[15.0625rem] ${bg}`}
     >
-      <div className="flex w-2/3 flex-shrink-0 flex-col gap-[0.625rem]">
+      <div className="flex flex-shrink-0 flex-col gap-[0.625rem]">
         <p className="text-nowrap text-Medium-Body-Small text-primary-10 md:text-Medium-Body-Medium">
           {title}
         </p>
-        <p className={`${numberColor} text-[1.5rem] font-bold leading-normal`}>
+        <p className={`${numberColor} text-Semi-bold-Body-Large`}>
           {number}
         </p>
-        <p className="text-Medium-Body-Medium text-[#474545]">
+        <p className="text-Medium-Body-Small text-[#474545]">
           <span className={`${percentColor}`}>{percent} </span> vs last month
         </p>
       </div>

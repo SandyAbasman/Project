@@ -4,15 +4,15 @@ import { DashboardCard } from "./DashboardCard";
 import { Info, Check } from "lucide-react";
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
-import AddFundsModal from "./AddFundsModal";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetEmployerDashboardQuery, useGetPaymentRequestsQuery } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
+import { formatToNaira } from "../../utils/date-formatter";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  const [showAddFundsModal, setShowAddFundsModal] = useState(false);
+  // const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
   const { data: paymentRequests, isLoading: isPaymentLoading } = useGetPaymentRequestsQuery();
   console.log(paymentRequests, "paymentRequests");
@@ -60,7 +60,7 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"
-          number={dashboardData.balance}
+          number={formatToNaira(dashboardData.balance)}
           percent={`+${dashboardData.balance_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
@@ -89,7 +89,7 @@ const Payment = () => {
         />
         <DashboardCard
           bg="bg-[#C6ECCF]"
-          title="Disputed Payments"
+          title="Completed Projects"
           number={dashboardData.disputed_payments}
           percent={`+${dashboardData.disputed_payments_change}%`}
           icon="/images/danger.png"
@@ -112,12 +112,7 @@ const Payment = () => {
           <button className="flex-1 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large text-white">
             Pending Payment Approvals
           </button>
-          <button
-            onClick={() => setShowAddFundsModal(true)}
-            className="flex-1 rounded-full border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large text-primary-40"
-          >
-            Add Funds to your Escrow Wallet
-          </button>
+         
         </div>
 
         <div className="space-y-4 md:px-[1rem]">
@@ -141,12 +136,16 @@ const Payment = () => {
                     <span
                       className={`${payment.status === "Ongoing" ? "text-accent-70" : "text-success-50"} `}
                     >
-                      {payment.status}
+                      {payment.status==="active"? "Ongoing" : payment.status}
                     </span>
                   </p>
                   <p className="text-neutral-40">
                     <span className="text-neutral-10">Payment:</span>{" "}
-                    {payment.payment}
+                    {formatToNaira(payment.payment)}
+                  </p>
+                  <p className="text-neutral-40">
+                    <span className="text-neutral-10">Admin Status:</span>{" "}
+                    Approved
                   </p>
                 </div>
                 <div
@@ -186,15 +185,7 @@ const Payment = () => {
           onApprove={handleApprovePayment}
         />
       )}
-      {showAddFundsModal && (
-        <AddFundsModal
-          onClose={() => setShowAddFundsModal(false)}
-          onAddFunds={() => {
-            // Handle adding funds
-            setShowAddFundsModal(false);
-          }}
-        />
-      )}
+     
     </div>
   );
 };
