@@ -8,6 +8,7 @@ export function formatDate(isoString, locale = 'en-US') {
     });
 }
 
+//Move to another file
 export function formatNigeriaTime(isoString) {
     const date = new Date(isoString);
     
@@ -18,6 +19,13 @@ export function formatNigeriaTime(isoString) {
         hour12: true
     });
 }
+
+export function formatToNaira(amount) {
+    return amount.toLocaleString("en-NG", {
+      style: "currency",
+      currency: "NGN",
+    });
+  }
 
 
 

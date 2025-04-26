@@ -2,6 +2,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
+import { formatToNaira } from "../../utils/date-formatter";
 
 const EmployeePaymentModal = ({ payment, onClose }) => {
     const [requestPayment] = useRequestPaymentMutation();
@@ -49,11 +50,11 @@ const EmployeePaymentModal = ({ payment, onClose }) => {
                         <p className="text-Regular-Body-Small md:text-Regular-Body-Large mb-1 text-neutral-90">
                             <span className="text-neutral-98">Status:</span>{" "}
                             <span className={payment?.status === "active" ? "text-accent-70" : "text-success-50"}>
-                                {payment?.status}
+                                {payment?.status === "active" ? "Ongoing" : payment?.status}
                             </span>
                         </p>
                         <p className="text-Regular-Body-Small md:text-Regular-Body-Large text-neutral-90">
-                            <span className="text-neutral-98">Payment:</span> {payment?.salary}
+                            <span className="text-neutral-98">Payment:</span> {formatToNaira(payment.salary)}
                         </p>
                     </div>
 
