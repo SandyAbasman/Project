@@ -14,6 +14,7 @@ import {
 } from "../../redux/profileSlice";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import Loading from "../../components/Loading";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -109,7 +110,9 @@ const EmployeeProject = () => {
 
 const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
   if (isLoading)
-    return <div className="mt-4 text-center">Loading projects...</div>;
+    return  <div className="grid min-h-screen w-full place-items-center">
+            <Loading />
+          </div>
 
   return (
     <div className="mt-4 flex flex-col gap-4">

@@ -7,6 +7,7 @@ import EmployeePaymentModal from "../../components/employee/request-payment-moda
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
 import { useGetEmployeeJobsQuery, useGetEmployeePaymentDashboardQuery } from "../../redux/employeeSlice";
+import { formatToNaira } from "../../utils/date-formatter";
 
 
 
@@ -113,9 +114,9 @@ const Payment = () => {
                   >
                     <div className="flex items-start justify-between">
                       <div className="text-Regular-Body-Large">
-                        <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
+                        {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
                           {payment.user.role}
-                        </h2>
+                        </h2> */}
                         <p className="mb-1 text-Regular-Body-Large text-neutral-20">
                           {payment.user.company_name}
                         </p>
@@ -128,12 +129,12 @@ const Payment = () => {
                           <span
                             className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
                           >
-                            {payment.status}
+                            {payment.status==="active"? "Ongoing" : payment.status}
                           </span>
                         </p>
                         <p className="text-neutral-40">
                           <span className="text-neutral-10">Payment:</span>{" "}
-                          {payment.salary}
+                         {formatToNaira(payment.salary)}
                         </p>
                       </div>
                       <div
@@ -148,11 +149,12 @@ const Payment = () => {
                     </div>
                     <div className="mt-4 flex justify-end">
                       <button
+                      disabled={payment.status === "active"}
                         onClick={() =>
-                          payment.status === "active" &&
+                          payment.status !== "active" &&
                           handleReviewPayment(payment)
                         }
-                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "ongoing" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
+                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "active" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
                       >
                         {payment.status === "active"
                           ? "Request Payment"

@@ -19,6 +19,7 @@ import {
 } from "../../redux/profileSlice";
 import { formatDate } from "../../utils/date-formatter";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import Loading from "../../components/Loading";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -26,7 +27,7 @@ const EmployeeSupport = () => {
   // const [searchText, setSearchText] = useState("");
   // const [statusFilter, setStatusFilter] = useState("All Statuses");
 
-  const [getSupports] = useGetSupportMutation();
+  const [getSupports, { isLoading }] = useGetSupportMutation();
 
   const fetchSupports = useCallback(async () => {
     try {
@@ -48,6 +49,12 @@ const EmployeeSupport = () => {
   useEffect(() => {
     fetchSupports();
   }, [fetchSupports]);
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
@@ -156,9 +163,8 @@ const SupportCard = ({ ticket }) => {
               </p>
             </div>
             <ChevronDown
-              className={`h-[2rem] w-[2rem] text-neutral-30 transition-transform ${
-                isExpanded ? "rotate-180" : ""
-              }`}
+              className={`h-[2rem] w-[2rem] text-neutral-30 transition-transform ${isExpanded ? "rotate-180" : ""
+                }`}
             />
           </div>
         </button>
