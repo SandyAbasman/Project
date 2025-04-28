@@ -37,7 +37,7 @@ export const employeeSlice = createApi({
     }),
     getEmployeeJobs: builder.query({
       query: () => ({
-        url: `/payments/get-employee-jobs/`,
+        url: `/payments/get-jobs-with-payment-request/${0}/`,
         method: "GET",
       }),
       providesTags: ["Payments"],
@@ -116,7 +116,7 @@ export const employeeSlice = createApi({
       query: (payload) => ({
         url: `/payments/request-payment/${payload.job_id}/`,
         method: "POST",
-        data: payload
+        data: payload,
       }),
       invalidatesTags: ["Payments"],
     }),

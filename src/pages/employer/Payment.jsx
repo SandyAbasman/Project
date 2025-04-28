@@ -5,7 +5,10 @@ import { Info, Check } from "lucide-react";
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
-import { useGetEmployerDashboardQuery, useGetPaymentRequestsQuery } from "../../redux/employerSlice";
+import {
+  useGetEmployerDashboardQuery,
+  useGetPaymentRequestsQuery,
+} from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
 
@@ -14,8 +17,9 @@ const Payment = () => {
   const [showModal, setShowModal] = useState(false);
   // const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
-  const { data: paymentRequests, isLoading: isPaymentLoading } = useGetPaymentRequestsQuery();
-  console.log(paymentRequests, "paymentRequests");
+  const { data: paymentRequests, isLoading: isPaymentLoading } =
+    useGetPaymentRequestsQuery();
+  // console.log(paymentRequests, "paymentRequests");
 
   if (isLoading || isPaymentLoading)
     return (
@@ -24,24 +28,87 @@ const Payment = () => {
       </div>
     );
 
-  const payments = [
-    {
-      id: "1",
-      role: "Carpenter",
-      employee: "Kaye Henry",
-      jobTitle: "Residential Housing Development",
-      status: "Ongoing",
-      payment: "N300,000",
-    },
-    {
-      id: "2",
-      role: "Structural Engineer",
-      employee: "Adam Smith",
-      jobTitle: "Commercial Office Construction",
-      status: "Completed",
-      payment: "N500,000",
-    },
-  ];
+  // console.log(paymentRequests);
+
+  // //   {
+  // //     id: "1",
+  // //     role: "Carpenter",
+  // //     employee: "Kaye Henry",
+  // //     jobTitle: "Residential Housing Development",
+  // //     status: "Ongoing",
+  // //     payment: "N300,000",
+  // //   },
+  // //   {
+  // //     id: "2",
+  // //     role: "Structural Engineer",
+  // //     employee: "Adam Smith",
+  // //     jobTitle: "Commercial Office Construction",
+  // //     status: "Completed",
+  // //     payment: "N500,000",
+  // //   },
+  // // ];
+  // const paymentRequests = [
+  //   {
+  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //     reference: "string",
+  //     created_at: "2025-04-28T13:50:15.119Z",
+  //     updated_at: "2025-04-28T13:50:15.119Z",
+  //     user: {
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-28T13:50:15.119Z",
+  //       updated_at: "2025-04-28T13:50:15.119Z",
+  //       photo: "string",
+  //       name: "string",
+  //       last_name: "string",
+  //       company_name: "string",
+  //       email: "user@example.com",
+  //       phone: "string",
+  //       years_of_experience: 0,
+  //     },
+  //     job: {
+  //       title: "string",
+  //       location: "string",
+  //       type: "full_time",
+  //       status: "active",
+  //       salary: 0,
+  //       description: "string",
+  //       responsibilities: "string",
+  //       requirements: "string",
+  //       qualifications: "string",
+  //       compensation: "string",
+  //       skills: "string",
+  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //       reference: "string",
+  //       created_at: "2025-04-28T13:50:15.119Z",
+  //       updated_at: "2025-04-28T13:50:15.119Z",
+  //       user: {
+  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  //         reference: "string",
+  //         created_at: "2025-04-28T13:50:15.120Z",
+  //         updated_at: "2025-04-28T13:50:15.120Z",
+  //         photo: "string",
+  //         name: "string",
+  //         last_name: "string",
+  //         company_name: "string",
+  //         email: "user@example.com",
+  //         phone: "string",
+  //         years_of_experience: 0,
+  //       },
+  //       applicants_count: 0,
+  //       shortlisted_count: 0,
+  //       saved: false,
+  //       payment_complete: true,
+  //       candidate_hired: true,
+  //     },
+  //     employee_proof_of_work: "string",
+  //     employer_review: "string",
+  //     employer_notes: "string",
+  //     admin_review: "string",
+  //     admin_notes: "string",
+  //   },
+  // ];
+
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
@@ -112,46 +179,47 @@ const Payment = () => {
           <button className="flex-1 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large text-white">
             Pending Payment Approvals
           </button>
-         
         </div>
 
         <div className="space-y-4 md:px-[1rem]">
-          {payments.map((payment) => (
+          {paymentRequests.map((payment) => (
             <div key={payment.id} className="rounded-xl bg-white p-6 shadow-lg">
               <div className="flex items-start justify-between">
                 <div className="text-Regular-Body-Large">
-                  <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
-                    {payment.role}
-                  </h2>
+                  {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
+                    {payment?.user?.company_name}
+                  </h2> */}
                   <p className="mb-1 text-Medium-Body-Large">
                     <span className="text-neutral-20">Employee:</span>{" "}
-                    {payment.employee}
+                    {payment?.user?.company_name}
                   </p>
                   <p className="mb-1 text-neutral-40">
                     <span className="text-neutral-10">Job Title:</span>{" "}
-                    {payment.jobTitle}
+                    {payment?.job?.title}
                   </p>
                   <p className="mb-1">
-                    <span className="text-neutral-10">Status:</span>{" "}
+                    <span className="text-neutral-10"> Job Status:</span>{" "}
                     <span
-                      className={`${payment.status === "Ongoing" ? "text-accent-70" : "text-success-50"} `}
+                      className={`${payment.job.status === "active" ? "text-accent-70" : "text-success-50"} `}
                     >
-                      {payment.status==="active"? "Ongoing" : payment.status}
+                      {payment.job.status === "active"
+                        ? "Ongoing"
+                        : "completed"}
                     </span>
                   </p>
                   <p className="text-neutral-40">
                     <span className="text-neutral-10">Payment:</span>{" "}
-                    {formatToNaira(payment.payment)}
+                    {formatToNaira(payment.job.salary)}
                   </p>
                   <p className="text-neutral-40">
                     <span className="text-neutral-10">Admin Status:</span>{" "}
-                    Approved
+                    {payment.admin_review}
                   </p>
                 </div>
                 <div
-                  className={`rounded-full p-3 ${payment.status === "Ongoing" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                  className={`rounded-full p-3 ${payment.job.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                 >
-                  {payment.status === "Ongoing" ? (
+                  {payment.job.status === "active" ? (
                     <Info className="h-5 w-5 text-[#343330]" />
                   ) : (
                     <Check className="h-5 w-5 text-[#343330]" />
@@ -160,16 +228,17 @@ const Payment = () => {
               </div>
               <div className="mt-4 flex justify-end">
                 <button
-                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "Ongoing"
-                    ? "bg-neutral-80"
-                    : "bg-primary-40"
-                    }`}
+                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                    payment.job.status === "active"
+                      ? "bg-neutral-80"
+                      : "bg-primary-40"
+                  }`}
                   onClick={() =>
-                    payment.status === "Completed" &&
+                    payment.job.status === "completed" &&
                     handleReviewPayment(payment)
                   }
                 >
-                  {payment.status === "Ongoing"
+                  {payment.job.status === "active"
                     ? "Request Payment"
                     : "Review Payment"}
                 </button>
@@ -185,7 +254,6 @@ const Payment = () => {
           onApprove={handleApprovePayment}
         />
       )}
-     
     </div>
   );
 };

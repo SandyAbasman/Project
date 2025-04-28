@@ -8,43 +8,56 @@ import {
   Wallet,
 } from "lucide-react";
 
-const AdminPayment = () => {
-  const payments = [
-    {
-      id: "1",
-      company: "Build Pro Ltd",
-      role: "Carpenter",
-      employee: "Kaye Henry",
-      jobTitle: "Residential Housing Development",
-      status: "Ongoing",
-      payment: "N300,000",
-      date: "3/12/2024",
-      employerStatus: "Approved",
-    },
-    {
-      id: "2",
-      company: "Urban Construct",
-      role: "Electrician",
-      employee: "John Doe",
-      jobTitle: "Commercial Complex Wiring",
-      status: "Completed",
-      payment: "N450,000",
-      date: "4/12/2024",
-      employerStatus: "Pending",
-    },
-    {
-      id: "3",
-      company: "Skyline Builders",
-      role: "Plumber",
-      employee: "Jane Smith",
-      jobTitle: "High-rise Plumbing Installation",
-      status: "Paid",
-      payment: "N200,000",
-      date: "5/12/2024",
-      employerStatus: "Approved",
-    },
-  ];
+import Loading from "../../components/Loading";
+import { useGetEmployeeJobsQuery } from "../../redux/employeeSlice";
 
+const AdminPayment = () => {
+  const { data: payments, isLoading } = useGetEmployeeJobsQuery();
+  // const payments = [
+  //   {
+  //     id: "1",
+  //     company: "Build Pro Ltd",
+  //     role: "Carpenter",
+  //     employee: "Kaye Henry",
+  //     jobTitle: "Residential Housing Development",
+  //     status: "Ongoing",
+  //     payment: "N300,000",
+  //     date: "3/12/2024",
+  //     employerStatus: "Approved",
+  //     adminStatus: "Approved",
+  //   },
+  //   {
+  //     id: "2",
+  //     company: "Urban Construct",
+  //     role: "Electrician",
+  //     employee: "John Doe",
+  //     jobTitle: "Commercial Complex Wiring",
+  //     status: "Completed",
+  //     payment: "N450,000",
+  //     date: "4/12/2024",
+  //     employerStatus: "Pending",
+  //     adminStatus: "Approved",
+  //   },
+  //   {
+  //     id: "3",
+  //     company: "Skyline Builders",
+  //     role: "Plumber",
+  //     employee: "Jane Smith",
+  //     jobTitle: "High-rise Plumbing Installation",
+  //     status: "Paid",
+  //     payment: "N200,000",
+  //     date: "5/12/2024",
+  //     employerStatus: "Approved",
+  //     adminStatus: "Approved",
+  //   },
+  // ];
+
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   return (
     <div className="md:mx-auto md:w-[95%]">
       {/* Header Section */}
@@ -88,12 +101,6 @@ const AdminPayment = () => {
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
                 Payment Requests
-              </Tab>
-              <Tab
-                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white md:px-6 md:py-3"
-                selectedClassName="!bg-primary-40 !text-white"
-              >
-                Disputed Payments
               </Tab>
             </TabList>
 
@@ -149,6 +156,10 @@ const AdminPayment = () => {
                             Employer Status:
                           </span>{" "}
                           {payment.employerStatus}
+                        </p>
+                        <p className="text-Regular-Body-Large">
+                          <span className="text-neutral-10">Admin Status:</span>{" "}
+                          {payment.adminStatus}
                         </p>
                       </div>
 

@@ -6,18 +6,20 @@ import { useState } from "react";
 import EmployeePaymentModal from "../../components/employee/request-payment-modal";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
-import { useGetEmployeeJobsQuery, useGetEmployeePaymentDashboardQuery } from "../../redux/employeeSlice";
+import {
+  useGetEmployeeJobsQuery,
+  useGetEmployeePaymentDashboardQuery,
+} from "../../redux/employeeSlice";
 import { formatToNaira } from "../../utils/date-formatter";
-
-
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  const { data: paymentDashboardData, isLoading } = useGetEmployeePaymentDashboardQuery();
+  const { data: paymentDashboardData, isLoading } =
+    useGetEmployeePaymentDashboardQuery();
   const { data: employeeJobs } = useGetEmployeeJobsQuery();
 
-
+  console.log(employeeJobs);
 
   if (isLoading)
     return (
@@ -26,12 +28,10 @@ const Payment = () => {
       </div>
     );
 
-
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
   };
-
 
   return (
     <div className="mx-auto w-[100%] md:px-[1rem]">
@@ -118,29 +118,41 @@ const Payment = () => {
                           {payment.user.role}
                         </h2> */}
                         <p className="mb-1 text-Regular-Body-Large text-neutral-20">
-                          {payment.user.company_name}
+                          {payment?.user?.company_name}
                         </p>
                         <p className="mb-1 text-neutral-40">
                           <span className="text-neutral-10">Job Title:</span>{" "}
-                          {payment.title}
+                          {payment?.title}
                         </p>
                         <p className="mb-1">
                           <span className="text-neutral-10">Status:</span>{" "}
                           <span
-                            className={`${payment.status === "Ongoing" ? "text-error-60" : payment.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
+                            className={`${payment?.status === "Ongoing" ? "text-error-60" : payment?.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
                           >
-                            {payment.status==="active"? "Ongoing" : payment.status}
+                            {payment?.status === "active"
+                              ? "Ongoing"
+                              : "completed"}
                           </span>
                         </p>
                         <p className="text-neutral-40">
                           <span className="text-neutral-10">Payment:</span>{" "}
-                         {formatToNaira(payment.salary)}
+                          {formatToNaira(payment.salary)}
+                        </p>
+                        <p className="text-neutral-40">
+                          <span className="text-neutral-10">
+                            Employer Status:
+                          </span>{" "}
+                          Approved
+                        </p>
+                        <p className="text-neutral-40">
+                          <span className="text-neutral-10">Admin Status:</span>{" "}
+                          {payment.admin_review}
                         </p>
                       </div>
                       <div
-                        className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                        className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                       >
-                        {payment.status === "active" ? (
+                        {payment?.status === "active" ? (
                           <Info className="h-5 w-5 text-[#343330]" />
                         ) : (
                           <Check className="h-5 w-5 text-[#343330]" />
@@ -149,16 +161,16 @@ const Payment = () => {
                     </div>
                     <div className="mt-4 flex justify-end">
                       <button
-                      disabled={payment.status === "active"}
+                        disabled={payment?.status === "active"}
                         onClick={() =>
-                          payment.status !== "active" &&
+                          payment?.status !== "active" &&
                           handleReviewPayment(payment)
                         }
-                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment.status === "active" ? "bg-neutral-80" : payment.status === "Paid" ? "bg-secondary-40" : "bg-primary-40"}`}
+                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-secondary-40" : "bg-primary-40"}`}
                       >
-                        {payment.status === "active"
+                        {payment?.status === "active"
                           ? "Request Payment"
-                          : payment.status === "Paid"
+                          : payment?.status === "completed"
                             ? "Payment Approved"
                             : "Review Payment"}
                       </button>
