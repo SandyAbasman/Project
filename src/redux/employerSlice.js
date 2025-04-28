@@ -33,6 +33,14 @@ export const employerSlice = createApi({
       providesTags: ["Payments"],
     }),
 
+    getJobsPaymentRequests: builder.query({
+      query: () => ({
+        url: `/payments/get-jobs-with-payment-request/${0}/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
+    }),
+
     getUserJobs: builder.mutation({
       query: (payload) => ({
         url: `/jobs/get-user-jobs/${payload}/`,
@@ -40,6 +48,14 @@ export const employerSlice = createApi({
         data: payload,
       }),
       invalidatesTags: ["Jobs"],
+    }),
+    actOnRequestPayment: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/act-payment-request/${payload.payment_request_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["Payments"],
     }),
 
     getJobApplication: builder.query({
@@ -92,8 +108,10 @@ export const {
   useLazyMakePaymentForJobQuery,
   useGetEmployerDashboardQuery,
   useGetPaymentRequestsQuery,
+  useGetJobsPaymentRequestsQuery,
   useMakePaymentForJobQuery,
   useGetJobItemQuery,
+  useActOnRequestPaymentMutation,
   useGetNotificationQuery,
   useGetJobApplicationQuery,
 } = employerSlice;

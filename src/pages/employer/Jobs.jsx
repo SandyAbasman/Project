@@ -67,9 +67,9 @@ export default function Jobs() {
         const colorStatus = statusStyles[record.status];
         return (
           <span
-            className={`rounded-full ${colorStatus} whitespace-nowrap px-2 py-1 text-xs font-semibold md:px-4 md:py-2 md:text-sm`}
+            className={`rounded-full ${colorStatus} whitespace-nowrap px-2 py-1 text-start text-xs font-semibold md:px-4 md:py-2 md:text-sm`}
           >
-            {record.status}
+            {record.status === "review" ? "under-review" : record.status}
           </span>
         );
       },

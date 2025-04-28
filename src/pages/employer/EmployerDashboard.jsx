@@ -118,7 +118,7 @@ export default function EmployerDashboard() {
                   <th className="hidden text-center sm:table-cell sm:w-1/6">
                     Applicant
                   </th>
-                  <th className="w-1/3 py-4 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/4">
+                  <th className="w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4">
                     Status
                   </th>
                   <th className="hidden text-center sm:table-cell sm:w-1/6">
@@ -145,11 +145,13 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {person.applicants_count}
                       </td>
-                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start sm:w-1/4">
+                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4">
                         <span
-                          className={`rounded-[6.25rem] px-[1rem] py-[0.625rem] text-[0.875rem] ${colorStatus} font-semibold`}
+                          className={`text-Semi-bold-Body-Medium ${colorStatus} `}
                         >
-                          {person.status}
+                          {person.status === "review"
+                            ? "under-review"
+                            : person.status}
                         </span>
                       </td>
                       <td className="hidden w-1/4 text-center sm:table-cell">

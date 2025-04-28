@@ -3,7 +3,7 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
-import EmployeePaymentModal from "../../components/employee/request-payment-modal";
+
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
 import {
@@ -12,14 +12,45 @@ import {
 } from "../../redux/employeeSlice";
 import { formatToNaira } from "../../utils/date-formatter";
 
+import { X } from "lucide-react";
+import { useRequestPaymentMutation } from "../../redux/employeeSlice";
+import { toast } from "react-toastify";
+
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [responseData, setResponseData] = useState([]);
   const { data: paymentDashboardData, isLoading } =
     useGetEmployeePaymentDashboardQuery();
   const { data: employeeJobs } = useGetEmployeeJobsQuery();
 
   console.log(employeeJobs);
+
+  const [requestPayment] = useRequestPaymentMutation();
+  // const [proof, setProof] = useState("");
+
+  const handlePaymentRequest = async (jobId) => {
+    try {
+      const response = await requestPayment({
+        job_id: jobId,
+        status: "approved",
+      }).unwrap();
+      console.log("Payment request response:", response);
+      setResponseData(response);
+      if (response) {
+        toast.success("Payment request submitted successfully!");
+      } else {
+        toast.error("Failed to submit payment request. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error requesting payment:", error);
+      toast.error(
+        error.detail || "Failed to submit payment request. Please try again.",
+      );
+    } finally {
+      setShowModal(false);
+    }
+  };
 
   if (isLoading)
     return (
@@ -33,6 +64,7 @@ const Payment = () => {
     setShowModal(true);
   };
 
+  console.log(responseData);
   return (
     <div className="mx-auto w-[100%] md:px-[1rem]">
       {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row"></div> */}
@@ -138,16 +170,30 @@ const Payment = () => {
                           <span className="text-neutral-10">Payment:</span>{" "}
                           {formatToNaira(payment.salary)}
                         </p>
-                        <p className="text-neutral-40">
-                          <span className="text-neutral-10">
-                            Employer Status:
-                          </span>{" "}
-                          Approved
-                        </p>
-                        <p className="text-neutral-40">
-                          <span className="text-neutral-10">Admin Status:</span>{" "}
-                          {payment.admin_review}
-                        </p>
+                        {payment?.payment_request && (
+                          <>
+                            <p className="text-neutral-40">
+                              <span className="text-neutral-10">
+                                Employer Status:
+                              </span>
+                              <span
+                                className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                              >
+                                {payment?.payment_request?.employer_review}
+                              </span>
+                            </p>
+                            <p className="text-neutral-40">
+                              <span className="text-neutral-10">
+                                Admin Status:
+                              </span>
+                              <span
+                                className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                              >
+                                {payment?.payment_request?.admin_review}
+                              </span>
+                            </p>
+                          </>
+                        )}
                       </div>
                       <div
                         className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
@@ -161,18 +207,27 @@ const Payment = () => {
                     </div>
                     <div className="mt-4 flex justify-end">
                       <button
-                        disabled={payment?.status === "active"}
+                        disabled={
+                          payment?.status === "active" ||
+                          payment.payment_request
+                        }
                         onClick={() =>
                           payment?.status !== "active" &&
                           handleReviewPayment(payment)
                         }
-                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-secondary-40" : "bg-primary-40"}`}
+                        className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
                       >
-                        {payment?.status === "active"
-                          ? "Request Payment"
-                          : payment?.status === "completed"
-                            ? "Payment Approved"
-                            : "Review Payment"}
+                        {!payment.payment_request ? (
+                          <span>
+                            {payment?.status === "completed"
+                              ? "Request Payment"
+                              : payment?.status === "active"
+                                ? "Review Payment"
+                                : ""}
+                          </span>
+                        ) : (
+                          " Requested"
+                        )}
                       </button>
                     </div>
                   </div>
@@ -189,6 +244,7 @@ const Payment = () => {
         <EmployeePaymentModal
           payment={selectedPayment}
           onClose={() => setShowModal(false)}
+          handlePaymentRequest={handlePaymentRequest}
         />
       )}
     </div>
@@ -196,3 +252,73 @@ const Payment = () => {
 };
 
 export default Payment;
+
+const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
+  if (!payment) return null;
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-40 bg-black bg-opacity-50"
+        onClick={onClose}
+      ></div>
+
+      <div className="fixed left-1/2 top-1/2 z-50 mx-auto w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 lg:max-w-[800px] lg:pl-[12rem]">
+        <div className="rounded-xl bg-primary-20 p-4 md:p-6">
+          <div className="mb-6 flex w-full items-start justify-between border-b border-b-[#B3B3B3]">
+            <h1 className="mb-4 text-Semi-bold-Title-Medium text-primary-100 md:text-Semi-bold-Headline-Small">
+              Review Payment Request
+            </h1>
+            <button onClick={onClose}>
+              <X className="text-primary-100" />
+            </button>
+          </div>
+
+          <div className="mb-6">
+            <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
+              <span className="text-neutral-98">Job Title:</span>{" "}
+              {payment?.title}
+            </p>
+            <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
+              <span className="text-neutral-98">Status:</span>{" "}
+              <span
+                className={
+                  payment?.status === "active"
+                    ? "text-accent-70"
+                    : "text-success-50"
+                }
+              >
+                {payment?.status === "active" ? "Ongoing" : payment?.status}
+              </span>
+            </p>
+            <p className="text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
+              <span className="text-neutral-98">Payment:</span>{" "}
+              {formatToNaira(payment.salary)}
+            </p>
+          </div>
+
+          {/* <div className="mb-6">
+                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Proof of Work (URL or Description)</h3>
+                        <textarea
+                            name="proof"
+                            id="proof"
+                            rows={4}
+                            value={proof}
+                            onChange={(e) => setProof(e.target.value)}
+                            className="w-full rounded-lg bg-transparent border border-primary-70 text-primary-100 p-2 focus:outline-none focus:border-primary-40 focus:ring-1 focus:ring-primary-40"
+                        ></textarea>
+                    </div> */}
+
+          <div className="flex justify-center md:justify-end">
+            <button
+              className="rounded-full bg-primary-40 px-6 py-2 text-Medium-Body-Small text-primary-100"
+              onClick={() => handlePaymentRequest(payment?.id)}
+            >
+              Submit Payment Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
