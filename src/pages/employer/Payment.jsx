@@ -7,7 +7,7 @@ import { useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
 import {
   useGetEmployerDashboardQuery,
-  useGetPaymentRequestsQuery,
+  useGetJobsPaymentRequestsQuery,
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
@@ -17,8 +17,9 @@ const Payment = () => {
   const [showModal, setShowModal] = useState(false);
   // const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
+
   const { data: paymentRequests, isLoading: isPaymentLoading } =
-    useGetPaymentRequestsQuery();
+    useGetJobsPaymentRequestsQuery();
   // console.log(paymentRequests, "paymentRequests");
 
   if (isLoading || isPaymentLoading)
@@ -28,7 +29,7 @@ const Payment = () => {
       </div>
     );
 
-  // console.log(paymentRequests);
+  console.log(paymentRequests);
 
   // //   {
   // //     id: "1",
@@ -120,6 +121,12 @@ const Payment = () => {
     setShowModal(false);
   };
 
+  const handleRejectPayment = () => {
+    // Add your payment approval logic here
+    console.log("Approving payment for:", selectedPayment);
+    setShowModal(false);
+  };
+
   return (
     <div className="w-full md:px-[2rem]">
       <Upperlayout />
@@ -195,31 +202,48 @@ const Payment = () => {
                   </p>
                   <p className="mb-1 text-neutral-40">
                     <span className="text-neutral-10">Job Title:</span>{" "}
-                    {payment?.job?.title}
+                    {payment?.title}
                   </p>
                   <p className="mb-1">
                     <span className="text-neutral-10"> Job Status:</span>{" "}
                     <span
-                      className={`${payment.job.status === "active" ? "text-accent-70" : "text-success-50"} `}
+                      className={`${payment.status === "active" ? "text-accent-70" : "text-success-50"} `}
                     >
-                      {payment.job.status === "active"
-                        ? "Ongoing"
-                        : "completed"}
+                      {payment.status === "active" ? "Ongoing" : "completed"}
                     </span>
                   </p>
                   <p className="text-neutral-40">
                     <span className="text-neutral-10">Payment:</span>{" "}
-                    {formatToNaira(payment.job.salary)}
+                    {formatToNaira(payment.salary)}
                   </p>
-                  <p className="text-neutral-40">
-                    <span className="text-neutral-10">Admin Status:</span>{" "}
-                    {payment.admin_review}
-                  </p>
+                  {payment?.payment_request && (
+                    <>
+                      <p className="text-neutral-40">
+                        <span className={`text-neutral-10`}>
+                          {`Employer Status: `}
+                        </span>
+                        <span
+                          className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                        >
+                          {payment?.payment_request?.employer_review}
+                        </span>
+                      </p>
+                      <p className="text-neutral-40">
+                        <span className="text-neutral-10">Admin Status: </span>
+
+                        <span
+                          className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                        >
+                          {payment?.payment_request?.admin_review}
+                        </span>
+                      </p>
+                    </>
+                  )}
                 </div>
                 <div
-                  className={`rounded-full p-3 ${payment.job.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                  className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                 >
-                  {payment.job.status === "active" ? (
+                  {payment.status === "active" ? (
                     <Info className="h-5 w-5 text-[#343330]" />
                   ) : (
                     <Check className="h-5 w-5 text-[#343330]" />
@@ -228,19 +252,38 @@ const Payment = () => {
               </div>
               <div className="mt-4 flex justify-end">
                 <button
-                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
-                    payment.job.status === "active"
-                      ? "bg-neutral-80"
-                      : "bg-primary-40"
-                  }`}
+                  disabled={
+                    payment.status === "active" ||
+                    payment?.payment_request.employer_review !== "pending"
+                  }
+                  // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                  //   payment.status === "active"
+                  //     ? "bg-neutral-80"
+                  //     : "bg-primary-40"
+                  // }`}
+                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.employer_review !== "pending" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                   onClick={() =>
-                    payment.job.status === "completed" &&
-                    handleReviewPayment(payment)
+                    payment.status === "completed"
+                      ? handleReviewPayment(payment)
+                      : null
                   }
                 >
-                  {payment.job.status === "active"
-                    ? "Request Payment"
-                    : "Review Payment"}
+                  {!payment.payment_request ? (
+                    <span>
+                      {payment?.status === "completed"
+                        ? "Request Payment"
+                        : payment?.status === "active"
+                          ? "Review Payment"
+                          : ""}
+                    </span>
+                  ) : (
+                    <span>
+                      {" "}
+                      {payment?.payment_request?.employer_review === "pending"
+                        ? "Review Payment"
+                        : payment?.payment_request?.employer_review.toUpperCase()}
+                    </span>
+                  )}
                 </button>
               </div>
             </div>
@@ -252,6 +295,7 @@ const Payment = () => {
           payment={selectedPayment}
           onClose={() => setShowModal(false)}
           onApprove={handleApprovePayment}
+          onReject={handleRejectPayment}
         />
       )}
     </div>

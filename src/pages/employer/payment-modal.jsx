@@ -1,6 +1,55 @@
 import { X } from "lucide-react";
+import { toast } from "react-toastify";
+import { useActOnRequestPaymentMutation } from "../../redux/employerSlice";
 
-const PaymentModal = ({ payment, onClose, onApprove }) => {
+const PaymentModal = ({ payment, onClose }) => {
+  const [requestPayment] = useActOnRequestPaymentMutation();
+
+  // const [proof, setProof] = useState("");
+
+  const handleApprovePaymentRequest = async (jobId) => {
+    try {
+      const response = await requestPayment({
+        payment_request_id: jobId,
+        status: "approved",
+      }).unwrap();
+      console.log("Payment request response:", response);
+      if (response) {
+        toast.success("Payment request  accpeted successfully!");
+      } else {
+        toast.error("Failed to approve payment. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error requesting payment:", error);
+      toast.error(
+        error.detail || "Failed to approve payment. Please try again.",
+      );
+    } finally {
+      onClose();
+    }
+  };
+
+  const handleRejectPaymentRequest = async (jobId) => {
+    try {
+      const response = await requestPayment({
+        payment_request_id: jobId,
+        status: "rejected",
+      }).unwrap();
+      console.log("Payment request response:", response);
+      if (response) {
+        toast.success("Payment request rejected successfully!");
+      } else {
+        toast.error("Failed to reject payment request. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error requesting payment:", error);
+      toast.error(
+        error.detail || "Failed to reject payment . Please try again.",
+      );
+    } finally {
+      onClose();
+    }
+  };
   return (
     <>
       <div
@@ -26,23 +75,23 @@ const PaymentModal = ({ payment, onClose, onApprove }) => {
             </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Job Title:</span>{" "}
-              {payment?.job?.title}
+              {payment?.title}
             </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Status:</span>{" "}
               <span
                 className={
-                  payment?.job.status === "active"
+                  payment?.status === "active"
                     ? "text-accent-70"
                     : "text-success-50"
                 }
               >
-                {payment?.job.status === "active" ? "Ongoing" : "Completed"}
+                {payment?.status === "active" ? "Ongoing" : "Completed"}
               </span>
             </p>
             <p className="text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Payment:</span>{" "}
-              {payment?.job.salary}
+              {payment?.salary}
             </p>
           </div>
           {/* <div className="mb-6">
@@ -53,13 +102,17 @@ const PaymentModal = ({ payment, onClose, onApprove }) => {
           <div className="flex flex-col gap-4 md:flex-row md:justify-between">
             <button
               className="order-2 flex-1 rounded-full border border-primary-40 bg-primary-100 px-6 py-2 text-Medium-Body-Small text-primary-40 md:order-none"
-              onClick={onClose}
+              onClick={() =>
+                handleRejectPaymentRequest(payment.payment_request?.id)
+              }
             >
               Reject Request
             </button>
             <button
+              onClick={() =>
+                handleApprovePaymentRequest(payment.payment_request?.id)
+              }
               className="flex-1 rounded-full bg-primary-40 px-6 py-2 text-Medium-Body-Small text-primary-100"
-              onClick={onApprove}
             >
               Approve & Release Payment
             </button>

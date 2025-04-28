@@ -9,6 +9,7 @@ import {
   useGetProjectByIdQuery,
 } from "../../redux/profileSlice";
 import Upperlayout from "../../components/Upperlayout";
+import Loading from "../../components/Loading";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -96,20 +97,30 @@ const Project = () => {
 
 const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
   if (isLoading)
-    return <div className="mt-4 text-center">Loading projects...</div>;
+    return (
+      <div className="flex h-auto w-full justify-center">
+        <Loading />
+      </div>
+    );
 
   return (
     <div className="mt-4 flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onView={onView}
-            onUpdate={onUpdate}
-          />
-        ))}
-      </div>
+      {projects.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onView={onView}
+              onUpdate={onUpdate}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="flex h-auto w-full justify-center">
+          <p>No project available</p>
+        </div>
+      )}
     </div>
   );
 };

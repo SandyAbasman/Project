@@ -9,10 +9,11 @@ import {
 } from "lucide-react";
 
 import Loading from "../../components/Loading";
-import { useGetEmployeeJobsQuery } from "../../redux/employeeSlice";
+import { useGetJobsPaymentRequestsQuery } from "../../redux/employerSlice";
 
 const AdminPayment = () => {
-  const { data: payments, isLoading } = useGetEmployeeJobsQuery();
+  const { data: payments, isLoading } = useGetJobsPaymentRequestsQuery();
+
   // const payments = [
   //   {
   //     id: "1",
@@ -58,6 +59,8 @@ const AdminPayment = () => {
         <Loading />
       </div>
     );
+
+  console.log(payments);
   return (
     <div className="md:mx-auto md:w-[95%]">
       {/* Header Section */}
@@ -116,7 +119,7 @@ const AdminPayment = () => {
                       <div className="flex items-start justify-between">
                         <div className="flex flex-col gap-1">
                           <p className="text-Medium-Body-Large">
-                            {payment.company}
+                            {payment.user.current_role}
                           </p>
                           <p className="text-Regular-Body-Small text-neutral-40">
                             Submitted: {payment.date}{" "}
