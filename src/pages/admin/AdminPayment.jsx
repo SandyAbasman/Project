@@ -58,31 +58,19 @@ const AdminPayment = () => {
   //   },
   // ];
 
+  const handleReviewPayment = (payment) => {
+    setSelectedPayment(payment);
+    setShowModal(true);
+  };
+
+  console.log(payments);
+
   if (isLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
       </div>
     );
-
-  const handleReviewPayment = (payment) => {
-    setSelectedPayment(payment);
-    setShowModal(true);
-  };
-
-  // const handleApprovePayment = () => {
-  //   // Add your payment approval logic here
-  //   console.log("Approving payment for:", selectedPayment);
-  //   setShowModal(false);
-  // };
-
-  // const handleRejectPayment = () => {
-  //   // Add your payment approval logic here
-  //   console.log("Approving payment for:", selectedPayment);
-  //   setShowModal(false);
-  // };
-
-  console.log(payments);
   return (
     <div className="md:mx-auto md:w-[95%]">
       {/* Header Section */}
@@ -258,7 +246,7 @@ const AdminPayment = () => {
                             <span>Escrow Account</span>
                           </p>
                           <h3 className="text-center text-Medium-Title-Medium">
-                            N3,000,000
+                            {formatToNaira(payment?.employer_wallet)}
                           </h3>
                         </div>
                         <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
@@ -267,7 +255,7 @@ const AdminPayment = () => {
                             <span>Pending</span>
                           </p>
                           <h3 className="text-center text-Medium-Title-Medium">
-                            N3,000,000
+                            {formatToNaira(payment?.salary)}
                           </h3>
                         </div>
                       </div>

@@ -1,6 +1,7 @@
 import Button from "../Button";
 import { useNavigate } from "react-router";
 import { formatDate } from "../../utils/date-formatter";
+import { useGetAppliedJobsQuery } from "../../redux/employeeSlice";
 
 const JobCard = ({
   job,
@@ -9,6 +10,7 @@ const JobCard = ({
   loadingSavedJobs,
   refetchSavedJobs,
 }) => {
+  const { data: appliedJobs } = useGetAppliedJobsQuery();
   const navigate = useNavigate();
   const handleSaveToggle = async () => {
     try {
@@ -21,6 +23,9 @@ const JobCard = ({
   // const formatSalary = (min, max) => {
   //   return `N${min.toLocaleString()}-N${max.toLocaleString()}`
   // }
+
+  const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
+  console.log(appliedJobs);
 
   console.log(job);
   return (
@@ -51,8 +56,9 @@ const JobCard = ({
             onClick={() => {
               navigate(`/employee/jobs/${job?.id}`);
             }}
+            disabled={hasApplied}
           >
-            Apply Now
+            {hasApplied ? "Applied" : "Apply Now"}
           </Button>
           <Button
             onClick={handleSaveToggle}
