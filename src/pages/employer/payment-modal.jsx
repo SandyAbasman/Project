@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useActOnRequestPaymentMutation } from "../../redux/employerSlice";
+import { formatToNaira } from "../../utils/date-formatter";
 
 const PaymentModal = ({ payment, onClose }) => {
   const [requestPayment] = useActOnRequestPaymentMutation();
@@ -91,7 +92,7 @@ const PaymentModal = ({ payment, onClose }) => {
             </p>
             <p className="text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Payment:</span>{" "}
-              {payment?.salary}
+              {formatToNaira(payment?.salary)}
             </p>
           </div>
           {/* <div className="mb-6">

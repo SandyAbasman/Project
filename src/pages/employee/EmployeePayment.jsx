@@ -73,7 +73,7 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Earnings"
-          number={paymentDashboardData.total_earnings}
+          number={formatToNaira(paymentDashboardData.total_earnings)}
           percent={`+${paymentDashboardData.total_earnings_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
@@ -83,7 +83,7 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#D7E6E6]"
           title="Pending Payments"
-          number={paymentDashboardData.pending_payments}
+          number={formatToNaira(paymentDashboardData.pending_payments)}
           percent={`+${paymentDashboardData.pending_payments_change}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"

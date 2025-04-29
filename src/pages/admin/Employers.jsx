@@ -6,13 +6,15 @@ import {
   useUpdateUsersMutation,
 } from "../../redux/adminSlice";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import Loading from "../../components/Loading";
 
 function Employers() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [deleteEmployerId, setDeleteEmployerId] = useState(null);
 
-  const [getEmployers, { data: employers }] = useGetEmployersMutation();
+  const [getEmployers, { data: employers, isLoading }] =
+    useGetEmployersMutation();
   const [updateUsers] = useUpdateUsersMutation();
 
   const fetchEmployers = useCallback(async () => {
@@ -88,6 +90,12 @@ function Employers() {
     return matchesSearch && statusMatch;
   });
 
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
       <AdminUpperLayout />
