@@ -9,46 +9,45 @@ import { BankAccountModal } from "./add-bank-modal"
 
 
 export default function BankAccounts() {
-  const { data: accountsData, isLoading } = useGetAccountsQuery()
+  const { data: accountsData, isLoading, refetch } = useGetAccountsQuery();
   const [deleteAccount] = useDeleteAccountMutation()
 const [showAddBank, setShowAddBank] = useState(false)
 
-  const [accounts, setAccounts] = useState(accountsData || [
-    {
-      id: "1",
-      account_name: "Adam Smith",
-      account_number: "1234567890",
-      bank_name: "Access Bank",
-      isFavorite: false,
-    },
-    {
-      id: "2",
-      account_name: "Adam Smith",
-      account_number: "0987654321",
-      bank_name: "Fidelity Bank",
-      isFavorite: false,
-    },
-  ])
+  // const [accounts, setAccounts] = useState(accountsData || [
+  //   {
+  //     id: "1",
+  //     account_name: "Adam Smith",
+  //     account_number: "1234567890",
+  //     bank_name: "Access Bank",
+  //     isFavorite: false,
+  //   },
+  //   {
+  //     id: "2",
+  //     account_name: "Adam Smith",
+  //     account_number: "0987654321",
+  //     bank_name: "Fidelity Bank",
+  //     isFavorite: false,
+  //   },
+  // ])
 
 
-  const toggleFavorite = (id) => {
-    setAccounts(
-      accounts.map((account) => (account.id === id ? { ...account, isFavorite: !account.isFavorite } : account)),
-    )
-  }
+  // const toggleFavorite = (id) => {
+  //   setAccounts(
+  //     accounts.map((account) => (account.id === id ? { ...account, isFavorite: !account.isFavorite } : account)),
+  //   )
+  // }
 
 
-  const deleteAccountHandler = (id) => {
+  const deleteAccountHandler = async (id) => {
     try {
-      deleteAccount({ account_id: id }).unwrap()
-      toast.success("Account deleted successfully")
-    }
-    catch (error) {
-      toast.error("Failed to delete account")
+      await deleteAccount({ account_id: id }).unwrap();
+      toast.success("Account deleted successfully");
+      refetch();
+    } catch (error) {
+      toast.error("Failed to delete account");
       console.error("Failed to delete account:", error);
     }
-    setAccounts(accounts.filter((account) => account.id !== id))
-  }
+  };
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -83,7 +82,7 @@ const [showAddBank, setShowAddBank] = useState(false)
 
                 <div className="flex space-x-2">
                   <button
-                    onClick={() => toggleFavorite(account.id)}
+                    // onClick={() => toggleFavorite(account.id)}
                     className="p-2 rounded-full hover:bg-gray-100 transition-colors"
                     aria-label={account.isFavorite ? "Remove from favorites" : "Add to favorites"}
                     title={account.isFavorite ? "Remove from favorites" : "Add to favorites"}
