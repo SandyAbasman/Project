@@ -15,6 +15,7 @@ import AuthTitle from "./authTitle";
 import GoogleLogin from "../../components/GoogleLogin";
 import Toast from "../../components/Toast";
 import FacebookLogin from "../../components/FacebookLoginButton";
+import { toast } from "react-toastify";
 // import FacebookLoginButton from "../../components/FacebookLoginButton";
 // import { localStorageResponse } from "../../utils/token";
 
@@ -53,7 +54,7 @@ export default function Login() {
         "userData",
         JSON.stringify({ user_class, userId: id, access_token }),
       );
-
+      toast.success("Login successful!");
       if (user_class == "employee") {
         navigate("/employee/dashboard", { replace: true });
       } else if (user_class == "employer") {
@@ -66,6 +67,7 @@ export default function Login() {
     } catch (error) {
       setResponseDetails({ status: "error", message: error.detail });
       console.log(error);
+      toast.error(error.detail || "An error occurred during login. Please try again.");
       if (error.detail === "Please verify your account.") {
         try {
           // Send the verification OTP with the backend-required payload format

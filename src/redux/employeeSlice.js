@@ -146,7 +146,7 @@ export const employeeSlice = createApi({
     }),
     createAccount: builder.mutation({
       query: (payload) => ({
-        url: `/payments/get-accounts/`,
+        url: `/payments/create-account/`,
         method: "POST",
         data: payload,
       }),

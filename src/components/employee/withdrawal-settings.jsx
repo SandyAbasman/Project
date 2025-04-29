@@ -4,10 +4,20 @@ import { Plus } from "lucide-react"
 import { useState } from "react"
 import { BankAccountModal } from "./add-bank-modal"
 import BankAccounts from "./bank-accounts"
+import { useGetAccountsQuery } from "../../redux/employeeSlice"
+import Loading from "../Loading"
 
 
 export function WithdrawalSettings() {
     const [showAddBank, setShowAddBank] = useState(false)
+    const { data: accountsData, isLoading } = useGetAccountsQuery()
+    if (isLoading) {
+        return (
+            <div className="grid min-h-screen w-full place-items-center">
+                <Loading />
+            </div>
+        );
+    }
     return (
         <div className="max-w-4xl mx-auto md:p-4">
 
@@ -42,7 +52,8 @@ export function WithdrawalSettings() {
                                 </p>
 
                                 <div className="py-8">
-                                    <p className="text-Regular-Title-Large text-neutral-40 mb-8">No bank account added yet</p>
+                                    {accountsData?.length === 0 && (<p className="text-Regular-Title-Large text-neutral-40 mb-8">No bank account added yet</p>)}
+
                                     <button
 
                                         className="text-Medium-Title-Large text-primary-40"
@@ -51,11 +62,11 @@ export function WithdrawalSettings() {
                                             setShowAddBank(true)
                                         }}
                                     >
-                                        Add your first withdrawal bank account
+                                        Add your {accountsData?.length === 0 && 'first'} withdrawal bank account
                                     </button>
                                 </div>
                                 {showAddBank && <BankAccountModal onClose={() => setShowAddBank(false)} />}
-                                
+
                             </div>
                         </div>
                     </TabPanel>
