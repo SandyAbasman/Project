@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employer, Jobs, Password", "Profile", "JobItem", "Payments"],
+  tagTypes: ["employer", "jobs", "password", "profile", "payments"],
 
   endpoints: (builder) => ({
     createJob: builder.mutation({
@@ -15,7 +15,7 @@ export const employerSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Jobs"],
+      invalidatesTags: ["jobs"],
     }),
 
     getEmployerDashboard: builder.query({
@@ -23,14 +23,15 @@ export const employerSlice = createApi({
         url: `/payments/employer-dashboard/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
+
     getPaymentRequests: builder.query({
       query: () => ({
         url: `/payments/get-payment-requests/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
 
     getJobsPaymentRequests: builder.query({
@@ -38,7 +39,7 @@ export const employerSlice = createApi({
         url: `/payments/get-jobs-with-payment-request/${0}/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
 
     getUserJobs: builder.mutation({
@@ -47,15 +48,16 @@ export const employerSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Jobs"],
+      invalidatesTags: ["jobs"],
     }),
+
     actOnRequestPayment: builder.mutation({
       query: (payload) => ({
         url: `/payments/act-payment-request/${payload.payment_request_id}/`,
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Payments"],
+      invalidatesTags: ["payments"],
     }),
 
     getJobApplication: builder.query({
@@ -63,7 +65,7 @@ export const employerSlice = createApi({
         url: `/jobs/get-job-applications/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["Jobs"],
+      invalidatesTags: ["jobs"],
     }),
 
     makePaymentForJob: builder.query({
@@ -71,7 +73,7 @@ export const employerSlice = createApi({
         url: `/payments/make-job-payment/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["Jobs"],
+      invalidatesTags: ["jobs"],
     }),
 
     getJobItem: builder.query({
@@ -79,7 +81,7 @@ export const employerSlice = createApi({
         url: `/jobs/get-job-item/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["JobItem"],
+      invalidatesTags: ["jobs"],
     }),
 
     changeEmployerPassword: builder.mutation({
@@ -88,7 +90,7 @@ export const employerSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Password"],
+      invalidatesTags: ["password"],
     }),
 
     getNotification: builder.query({
@@ -96,7 +98,7 @@ export const employerSlice = createApi({
         url: `/profile/get-notifications/`,
         method: "GET",
       }),
-      providesTags: ["Profile"],
+      providesTags: ["profile"],
     }),
   }),
 });
