@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { AlertCircle, CircleCheck, Eye, EyeOff, X } from "lucide-react";
-import { useCreateAccountMutation } from "../../redux/employeeSlice";
+import { useCreateAccountMutation, useGetBankNamesQuery } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
+import Loading from "../Loading";
 
 export function BankAccountModal({ onClose }) {
     const [createAccount] = useCreateAccountMutation();
+    const { data: bankNames, isLoading: isLoadingBankNames } = useGetBankNamesQuery();
     const [showPassword, setShowPassword] = useState(false);
 
     const togglePasswordVisibility = () => {
@@ -39,7 +41,13 @@ export function BankAccountModal({ onClose }) {
         }
 
     };
-
+    if (isLoadingBankNames) {
+        return (
+            <div className="grid min-h-screen w-full place-items-center">
+                <Loading />
+            </div>
+        );
+    }
     return (
         <>
             <div
@@ -76,13 +84,21 @@ export function BankAccountModal({ onClose }) {
                                 >
                                     Bank Name
                                 </label>
-                                <input
-                                    type="text"
+                                <select
                                     id="bank-name"
                                     name="bank_name"
-                                    placeholder="Enter your bank name"
-                                    className="w-full p-3 rounded bg-white text-black"
-                                />
+                                    className="w-full p-3 rounded bg-white text-primary-10"
+                                    defaultValue=""
+                                >
+                                    <option value="" disabled>
+                                        Select your bank
+                                    </option>
+                                    {bankNames?.map((bank, index) => (
+                                        <option key={index} value={bank}>
+                                            {bank}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
 
                             <div>
