@@ -159,6 +159,13 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["Payments"],
     }),
+    getBankNames: builder.query({
+      query: () => ({
+        url: `/payments/get-bank-names/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
+    }),
     deleteAccount: builder.mutation({
       query: (payload) => ({
         url: `/jobs/withdraw-application/${payload.account_id}/`,
@@ -174,6 +181,7 @@ export const {
   useGetEmployeePaymentDashboardQuery,
   useGetEmployeeJobsQuery,
   useGetAccountsQuery,
+  useGetBankNamesQuery,
   useCreateAccountMutation,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,
