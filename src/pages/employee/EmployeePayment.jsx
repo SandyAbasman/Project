@@ -66,10 +66,10 @@ const Payment = () => {
 
   console.log(responseData);
   return (
-    <div className="mx-auto w-[100%] md:px-[1rem]">
-      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] md:flex-row"></div> */}
+    <div className="mx-auto w-[100%] xl:px-[1rem]">
+      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
-      <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
+      <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row md:overflow-x-scroll scrollbar-hide">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Earnings"
@@ -123,7 +123,7 @@ const Payment = () => {
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex flex-col gap-4 md:flex-row">
+            <TabList className="mb-8 flex flex-col gap-4 xl:flex-row">
               <Tab
                 className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
