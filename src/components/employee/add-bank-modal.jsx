@@ -61,8 +61,7 @@ export function BankAccountModal({ onClose }) {
         security_answer: securityAnswer,
       }).unwrap();
       toast.success("Bank account added successfully!");
-      onClose();
-      window.location.reload();
+      onClose()
     } catch (error) {
       toast.error("Failed to add bank account. Please try again.");
       console.error("Error adding bank account:", error);

@@ -6,19 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employeeSlice = createApi({
   reducerPath: "employeeApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: [
-    "employee",
-    "user",
-    "jobs",
-    "notifications",
-    "manage-jobs",
-    "saved-jobs",
-    "jobs-id",
-    "submit-application",
-    "withdraw-application",
-    "Search",
-    "Payments",
-  ],
+  tagTypes: ["employee", "user", "jobs", "notifications", "payments", "search"],
 
   endpoints: (builder) => ({
     getEmployeeDashboard: builder.query({
@@ -28,19 +16,21 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["user"],
     }),
+
     getEmployeePaymentDashboard: builder.query({
       query: () => ({
         url: `/payments/employee-dashboard/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
+
     getEmployeeJobs: builder.query({
       query: () => ({
         url: `/payments/get-employee-jobs/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
 
     getEmployeeUserJobs: builder.mutation({
@@ -75,7 +65,7 @@ export const employeeSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["manage-jobs"],
+      invalidatesTags: ["jobs"],
     }),
 
     getSavedJobs: builder.query({
@@ -83,7 +73,7 @@ export const employeeSlice = createApi({
         url: `/jobs/get-jobs-saved/${payload}/`,
         method: "GET",
       }),
-      providesTags: ["saved-jobs"],
+      providesTags: ["jobs"],
     }),
 
     getEmployeeJobById: builder.query({
@@ -91,18 +81,16 @@ export const employeeSlice = createApi({
         url: `/jobs/get-job-item/${payload}/`,
         method: "GET",
       }),
-      invalidatesTags: ["jobs-id"],
-      onError: (error) => {
-        console.error("Failed to fetch job data:", error);
-      },
+      providesTags: ["jobs"],
     }),
+
     submitEmployeeJobApplication: builder.mutation({
       query: (payload) => ({
         url: `/jobs/submit-application/${payload.job_id}/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["submit-application"],
+      invalidatesTags: ["jobs"],
     }),
 
     withdrawApplication: builder.mutation({
@@ -110,23 +98,25 @@ export const employeeSlice = createApi({
         url: `/jobs/withdraw-application/${payload.application_id}/`,
         method: "DELETE",
       }),
-      invalidatesTags: ["withdraw-application"],
+      invalidatesTags: ["jobs"],
     }),
+
     requestPayment: builder.mutation({
       query: (payload) => ({
         url: `/payments/request-payment/${payload.job_id}/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Payments"],
+      invalidatesTags: ["payments"],
     }),
+
     getSearchJobs: builder.mutation({
       query: (payload) => ({
         url: `/jobs/get-jobs-all/${0}/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Search"],
+      invalidatesTags: ["search"],
     }),
 
     getUpcomingInterview: builder.query({
@@ -144,42 +134,64 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["jobs"],
     }),
+
     createAccount: builder.mutation({
       query: (payload) => ({
         url: `/payments/create-account/`,
         method: "POST",
         data: payload,
       }),
-      providesTags: ["Payments"],
+      invalidatesTags: ["payments"],
     }),
+
     resolveAccountName: builder.mutation({
       query: (payload) => ({
         url: `/payments/resolve-account-name/`,
         method: "POST",
         data: payload,
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
+
+    withdrawFunds: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/withdraw/${payload.account_id}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["payments"],
+    }),
+
     getAccounts: builder.query({
       query: () => ({
         url: `/payments/get-accounts/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
+
     getBankNames: builder.query({
       query: () => ({
         url: `/payments/get-bank-names/`,
         method: "GET",
       }),
-      providesTags: ["Payments"],
+      providesTags: ["payments"],
     }),
+
+    getWalletBalance: builder.query({
+      query: () => ({
+        url: `/payments/get-employee-wallet-balance/`,
+        method: "GET",
+      }),
+      providesTags: ["payments"],
+    }),
+
     deleteAccount: builder.mutation({
       query: (payload) => ({
         url: `/payments/delete-account/${payload.account_id}/`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Payments"],
+      invalidatesTags: ["payments"],
     }),
   }),
 });
@@ -190,7 +202,9 @@ export const {
   useGetEmployeeJobsQuery,
   useGetAccountsQuery,
   useGetBankNamesQuery,
+  useGetWalletBalanceQuery,
   useCreateAccountMutation,
+  useWithdrawFundsMutation,
   useResolveAccountNameMutation,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,

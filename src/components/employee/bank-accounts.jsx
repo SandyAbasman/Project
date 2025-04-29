@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wallet, Star, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
+import { Wallet, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
@@ -8,11 +8,13 @@ import { toast } from "react-toastify";
 import Button from "../Button";
 import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
+import { WithdrawalModal } from "./withdrawal-modal";
 
 export default function BankAccounts() {
-  const { data: accountsData, isLoading, refetch } = useGetAccountsQuery();
+  const { data: accountsData, isLoading } = useGetAccountsQuery();
   const [deleteAccount] = useDeleteAccountMutation();
   const [showAddBank, setShowAddBank] = useState(false);
+  const [showWithdrawalModal, setShowWithdrawalModal] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null); 
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -32,7 +34,6 @@ export default function BankAccounts() {
     try {
       await deleteAccount({ account_id: id }).unwrap();
       toast.success("Account deleted successfully");
-      refetch();
     } catch (error) {
       toast.error("Failed to delete account");
       console.error("Failed to delete account:", error);
@@ -67,9 +68,9 @@ export default function BankAccounts() {
             {accountsData.map((account) => (
               <div
                 key={account.id}
-                className="flex items-center justify-between py-4"
+                className="flex flex-col xl:flex-row xl:items-center justify-between py-4"
               >
-                <div className="flex items-center">
+                <div className="flex items-center xl:w-1/2">
                   <div className="mr-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary-90">
                     <Wallet className="h-5 w-5 text-primary-40" />
                   </div>
@@ -80,20 +81,9 @@ export default function BankAccounts() {
                   </div>
                 </div>
 
-                <div className="flex space-x-2">
-                  <button
-                    className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                    aria-label="Toggle favorite"
-                    title="Toggle favorite"
-                  >
-                    <Star
-                      className={`h-5 w-5 ${
-                        account.isFavorite
-                          ? "fill-accent-60 text-accent-60"
-                          : "text-accent-60"
-                      }`}
-                    />
-                  </button>
+                <div className="flex space-x-2 self-center mt-8 w-full xl:mt-0 xl:justify-end">
+                  <button className="!w-fit px-4 bg-primary-40 hover:bg-[#5c8a10] text-primary-100 py-1 rounded-full transition-colors" onClick={() => setShowWithdrawalModal(true)}>Withdraw</button>
+                 
                   <button
                     onClick={() => setConfirmDelete(account)}
                     className="rounded-full p-2 transition-colors hover:bg-gray-100"
@@ -111,6 +101,9 @@ export default function BankAccounts() {
 
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
+      )}
+      {showWithdrawalModal && (
+        <WithdrawalModal onClose={() => setShowWithdrawalModal (false)} accountsData={accountsData} />
       )}
 
       

@@ -23,9 +23,9 @@ export function WithdrawalSettings() {
 
 
             <Tabs defaultIndex={0}>
-                <div className="flex flex-col md:flex-row justify-between items-center">
+                <div className="flex flex-col xl:flex-row justify-between items-center">
                     <h1 className="text-2xl text-gray-900">Withdrawal Settings</h1>
-                    <TabList className="flex flex-col md:flex-row mt-3 md:mt-0 gap-5 md:gap-3">
+                    <TabList className="flex flex-col lg:flex-row mt-3 xl:mt-0 gap-5 md:gap-3">
                         <Tab className="flex items-center gap-2 py-3 px-4 md:py-2 md:px-4 rounded-full text-Medium-Body-Large  cursor-pointer border-primary-40 border bg-primary-100 text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                             selectedClassName="!bg-primary-40 !text-white !border-primary-40">
                             Withdraw Funds
