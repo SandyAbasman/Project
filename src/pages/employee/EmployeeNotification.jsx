@@ -16,6 +16,7 @@ import { useState } from "react";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import {
+  useGetAppliedJobsQuery,
   useGetEmployeeNotificationsQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
@@ -185,7 +186,13 @@ const NotificationCard = ({ notification, onClick }) => {
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
   const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
+  const { data: appliedJobs } = useGetAppliedJobsQuery();
   const navigate = useNavigate();
+
+  const hasApplied = appliedJobs?.some(
+    (appliedJob) => appliedJob === notification?.job?.id,
+  );
+  console.log(appliedJobs);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
@@ -289,9 +296,11 @@ const NotificationOverlay = ({ notification, onClose }) => {
               onClick={() => {
                 navigate(`/employee/jobs/${notification.job.id}`);
               }}
+              disabled={hasApplied}
             >
               <Send className="h-[1.25rem] w-[1.25rem]" />
-              Apply for this Job
+
+              {hasApplied ? "Applied" : "Apply for this Job"}
             </Button>
             <Button
               disabled={isLoading}

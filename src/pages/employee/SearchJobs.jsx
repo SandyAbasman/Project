@@ -6,6 +6,7 @@ import dotIcon from "../../assets/dotIcon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import cock2icon from "../../assets/Clock2icon.svg";
 import {
+  useGetAppliedJobsQuery,
   useGetSearchJobsMutation,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice"; // Assuming redux slice path is correct
@@ -207,6 +208,10 @@ const SearchJobs = () => {
 const JobCard = ({ job }) => {
   const [triggerSaveJob, { data, isLoading: isSaving }] =
     useLazySaveEmployeeJobsQuery();
+  const { data: appliedJobs } = useGetAppliedJobsQuery();
+  const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
+  console.log(appliedJobs);
+
   const isSaved = data?.saved || job?.saved || false;
   const handleSaveJob = async (id) => {
     try {
@@ -347,9 +352,10 @@ const JobCard = ({ job }) => {
             onClick={() => {
               navigate(`/employee/jobs/${job?.id}`);
             }}
+            disabled={hasApplied}
             className="w-full flex-shrink-0 px-4 py-2 text-sm md:w-auto md:px-5 md:text-base"
           >
-            Apply
+            {hasApplied ? "Applied" : "Apply Now"}
           </Button>
           <Button
             onClick={() => handleSaveJob(job?.id)}

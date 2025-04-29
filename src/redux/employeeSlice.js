@@ -136,6 +136,14 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["user"],
     }),
+
+    getAppliedJobs: builder.query({
+      query: () => ({
+        url: `/jobs/all-jobs-applied-id/`,
+        method: "GET",
+      }),
+      providesTags: ["jobs"],
+    }),
   }),
 });
 
@@ -154,4 +162,5 @@ export const {
   useWithdrawApplicationMutation,
   useGetSearchJobsMutation,
   useGetUpcomingInterviewQuery,
+  useGetAppliedJobsQuery,
 } = employeeSlice;
