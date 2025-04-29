@@ -152,6 +152,14 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["Payments"],
     }),
+    resolveAccountName: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/resolve-account-name/`,
+        method: "POST",
+        data: payload,
+      }),
+      providesTags: ["Payments"],
+    }),
     getAccounts: builder.query({
       query: () => ({
         url: `/payments/get-accounts/`,
@@ -183,6 +191,7 @@ export const {
   useGetAccountsQuery,
   useGetBankNamesQuery,
   useCreateAccountMutation,
+  useResolveAccountNameMutation,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,
   useRequestPaymentMutation,
