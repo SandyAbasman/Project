@@ -6,16 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const profileSlice = createApi({
   reducerPath: "profileApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: [
-    "User",
-    "Profile",
-    "Blog",
-    "job-experience",
-    "experience",
-    "support",
-    "project",
-    "Education"
-  ],
+  tagTypes: ["profile", "blog", "project"],
 
   endpoints: (builder) => ({
     getDashboardData: builder.query({
@@ -23,7 +14,7 @@ export const profileSlice = createApi({
         url: `/profile/get-dashboard/`,
         method: "GET",
       }),
-      providesTags: ["User"],
+      providesTags: ["profile"],
     }),
 
     getProfile: builder.query({
@@ -31,7 +22,7 @@ export const profileSlice = createApi({
         url: `/profile/get-profile/`,
         method: "GET",
       }),
-      providesTags: ["Profile"],
+      providesTags: ["profile"],
     }),
 
     getJobExperience: builder.query({
@@ -39,7 +30,7 @@ export const profileSlice = createApi({
         url: `/profile/get-experience/`,
         method: "GET",
       }),
-      providesTags: ["job-experience"],
+      providesTags: ["profile"],
     }),
 
     getEducation: builder.query({
@@ -47,7 +38,7 @@ export const profileSlice = createApi({
         url: `/profile/get-education/`,
         method: "GET",
       }),
-      providesTags: ["education"],
+      providesTags: ["profile"],
     }),
 
     updateProfile: builder.mutation({
@@ -56,7 +47,7 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Profile"],
+      invalidatesTags: ["profile"],
     }),
 
     createExperience: builder.mutation({
@@ -65,7 +56,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Experience"],
+      invalidatesTags: ["profile"],
     }),
 
     updateExperience: builder.mutation({
@@ -74,7 +65,7 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Experience"],
+      invalidatesTags: ["profile"],
     }),
 
     deleteExperience: builder.mutation({
@@ -82,7 +73,7 @@ export const profileSlice = createApi({
         url: `/profile/delete-experience/${id}/`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Experience"],
+      invalidatesTags: ["profile"],
     }),
 
     createEducation: builder.mutation({
@@ -91,7 +82,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Education"],
+      invalidatesTags: ["profile"],
     }),
 
     updateEducation: builder.mutation({
@@ -100,7 +91,7 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Education"],
+      invalidatesTags: ["profile"],
     }),
 
     deleteEducation: builder.mutation({
@@ -108,7 +99,7 @@ export const profileSlice = createApi({
         url: `/profile/delete-education/${id}/`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Education"],
+      invalidatesTags: ["profile"],
     }),
 
     uploadProfilePhoto: builder.mutation({
@@ -117,7 +108,7 @@ export const profileSlice = createApi({
         method: "PUT",
         data: payload,
       }),
-      invalidatesTags: ["Profile"],
+      invalidatesTags: ["profile"],
     }),
 
     deleteProfile: builder.mutation({
@@ -125,7 +116,7 @@ export const profileSlice = createApi({
         url: `/profile/delete-profile/?soft_delete=${payload}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Profile"],
+      invalidatesTags: ["profile"],
     }),
 
     createBlog: builder.mutation({
@@ -134,7 +125,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Blog"],
+      invalidatesTags: ["blog"],
     }),
 
     getBlogAdmin: builder.mutation({
@@ -143,7 +134,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Blog"],
+      invalidatesTags: ["blog"],
     }),
 
     getBlog: builder.mutation({
@@ -152,7 +143,7 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["Blog"],
+      invalidatesTags: ["blog"],
     }),
 
     getBlogPostById: builder.query({
@@ -160,7 +151,7 @@ export const profileSlice = createApi({
         url: `/blog/get-post/${blog_id}/`,
         method: "GET",
       }),
-      providesTags: (result, error, blog_id) => [{ type: "Blog", blog_id }],
+      providesTags: (result, error, blog_id) => [{ type: "blog", id: blog_id }],
     }),
 
     updateBlogPost: builder.mutation({
@@ -169,7 +160,7 @@ export const profileSlice = createApi({
         method: "PUT",
         data: formDataPayload,
       }),
-      invalidatesTags: ["Blog"],
+      invalidatesTags: ["blog"],
     }),
 
     deleteBlogPost: builder.mutation({
@@ -177,7 +168,7 @@ export const profileSlice = createApi({
         url: `/blog/delete-post/${blog_id}/`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Blog"],
+      invalidatesTags: ["blog"],
     }),
 
     getBlogTags: builder.query({
@@ -185,7 +176,7 @@ export const profileSlice = createApi({
         url: `/blog/get-tags/`,
         method: "GET",
       }),
-      providesTags: ["Blog"],
+      providesTags: ["blog"],
     }),
 
     createSupport: builder.mutation({
@@ -194,40 +185,45 @@ export const profileSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      providesTags: ["support"],
+      providesTags: ["profile"],
     }),
+
     getSupport: builder.mutation({
       query: (payload) => ({
         url: `/profile/get-support-items/${0}/`,
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["user"],
+      invalidatesTags: ["profile"],
     }),
+
     createSupportMessage: builder.mutation({
       query: (payload) => ({
         url: `/profile/send-support-message/${payload.support_id}/`,
         method: "POST",
         data: payload,
       }),
-      providesTags: ["support"],
+      providesTags: ["profile"],
     }),
+
     updateSupport: builder.mutation({
       query: (payload) => ({
         url: `/profile/update-support-item/${payload.support_id}/`,
         method: "PUT",
         data: payload,
       }),
-      providesTags: ["support"],
+      providesTags: ["profile"],
     }),
+
     getNotifications: builder.query({
       query: (payload) => ({
         url: `/profile/get-notifications/${payload.notif_type}/`,
         method: "GET",
         data: payload,
       }),
-      invalidatesTags: ["notifications"],
+      invalidatesTags: ["profile"],
     }),
+
     getProject: builder.mutation({
       query: (payload) => ({
         url: `/profile/get-projects/${0}/`,
@@ -236,6 +232,7 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["project"],
     }),
+
     updateProject: builder.mutation({
       query: ({ project_id, formData }) => ({
         url: `/profile/add-project-updates/${project_id}/`,
@@ -244,6 +241,7 @@ export const profileSlice = createApi({
       }),
       invalidatesTags: ["project"],
     }),
+
     getProjectById: builder.query({
       query: (project_id) => ({
         url: `/profile/get-project-item/${project_id}/`,
@@ -266,7 +264,7 @@ export const {
   useUpdateEducationMutation,
   useDeleteEducationMutation,
   useGetNotificationsQuery,
-   useDeleteProfileMutation,
+  useDeleteProfileMutation,
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
   useCreateBlogMutation,
