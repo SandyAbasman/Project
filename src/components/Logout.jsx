@@ -15,7 +15,7 @@ export default function Logout() {
     setTimeout(() => {
       removeToken();
       navigate("/");
-    }, 2000);
+    }, 100);
     toast.success("Logged out successfully");
     setShowModal(false);
   };
@@ -26,29 +26,31 @@ export default function Logout() {
       onClick={() => !isLoggingOut && setShowModal(false)}
     >
       <div
-        className="bg-white p-6 rounded-lg shadow-lg w-[90%] max-w-md animate-fade-in-up"
+        className="animate-fade-in-up w-[90%] max-w-md rounded-lg bg-white p-6 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {isLoggingOut ? (
           <div className="flex flex-col items-center justify-center gap-4">
-            <p className="text-lg text-Semi-bold-Title-Medium text-primary-40">Logging out...</p>
+            <p className="text-Semi-bold-Title-Medium text-lg text-primary-40">
+              Logging out...
+            </p>
             <Loading />
           </div>
         ) : (
           <>
-            <p className="text-neutral-40 text-Semi-bold-Title-Large mb-16">
+            <p className="mb-16 text-Semi-bold-Title-Large text-neutral-40">
               Are you sure you want to log out?
             </p>
             <div className="flex justify-center gap-8">
               <button
                 onClick={handleLogout}
-                className="bg-error-50 text-white px-4 py-2 rounded-full hover:bg-error-40"
+                className="rounded-full bg-error-50 px-4 py-2 capitalize text-white hover:bg-error-40"
               >
-                Yes, log out
+                Yes, Log out
               </button>
               <button
                 onClick={() => setShowModal(false)}
-                className="bg-gray-200 text-neutral-40 px-4 py-2 border border-neutral-40 rounded-full hover:bg-neutral-95"
+                className="rounded-full border border-neutral-40 bg-gray-200 px-4 py-2 text-neutral-40 hover:bg-neutral-95"
               >
                 Cancel
               </button>
@@ -69,7 +71,8 @@ export default function Logout() {
         <p className="text-Medium-Body-Large text-white">Log Out</p>
       </div>
 
-      {showModal && createPortal(modalContent, document.getElementById("modal-root"))}
+      {showModal &&
+        createPortal(modalContent, document.getElementById("modal-root"))}
     </>
   );
 }

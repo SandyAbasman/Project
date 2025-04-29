@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Loader2, X } from "lucide-react";
 import { toast } from "react-toastify";
-import { useGetWalletBalanceQuery, useWithdrawFundsMutation } from "../../redux/employeeSlice";
+import {
+  useGetWalletBalanceQuery,
+  useWithdrawFundsMutation,
+} from "../../redux/employeeSlice";
 import Loading from "../Loading";
 import { formatToNaira } from "../../utils/date-formatter";
 
@@ -22,8 +25,11 @@ export function WithdrawalModal({ onClose, accountsData }) {
     }
 
     try {
-      await withdrawFunds({ amount, account_id: selectedAccountId }).unwrap();
-      toast.success("Withdrawal request submitted");
+      const res = await withdrawFunds({
+        amount,
+        account_id: selectedAccountId,
+      }).unwrap();
+      toast.success(`${res.message}`);
       onClose();
     } catch (error) {
       toast.error("Withdrawal failed: " + error.message);
@@ -36,7 +42,7 @@ export function WithdrawalModal({ onClose, accountsData }) {
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-black bg-opacity-50 z-50">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-black bg-opacity-50">
         <Loading />
       </div>
     );
@@ -45,12 +51,12 @@ export function WithdrawalModal({ onClose, accountsData }) {
   return (
     <>
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 z-40"
+        className="fixed inset-0 z-40 bg-black bg-opacity-50"
         onClick={onClose}
       ></div>
-      <div className="fixed top-1/2 left-1/2 z-50 w-11/12 max-w-xl -translate-x-1/2 -translate-y-1/2">
+      <div className="fixed left-1/2 top-1/2 z-50 w-11/12 max-w-xl -translate-x-1/2 -translate-y-1/2">
         <div
-          className="bg-primary-20 rounded-xl p-4 text-white overflow-y-scroll scrollbar-hide space-y-10"
+          className="scrollbar-hide space-y-10 overflow-y-scroll rounded-xl bg-primary-20 p-4 text-white"
           style={{ maxHeight: "95vh" }}
         >
           <div className="flex items-start justify-between">
@@ -63,14 +69,16 @@ export function WithdrawalModal({ onClose, accountsData }) {
           </div>
           <div className="space-y-2 text-primary-100">
             <p className="text-Regular-Body-Large">Available Balance</p>
-            <h3 className="text-Medium-Headline-Medium">{formatToNaira(walletBalance)}</h3>
+            <h3 className="text-Medium-Headline-Medium">
+              {formatToNaira(walletBalance)}
+            </h3>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label
                 htmlFor="amount"
-                className="block text-left text-sm mb-1.5 text-neutral-60"
+                className="mb-1.5 block text-left text-sm text-neutral-60"
               >
                 Amount To Withdraw
               </label>
@@ -81,21 +89,21 @@ export function WithdrawalModal({ onClose, accountsData }) {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Enter amount"
-                className="w-full p-3 rounded bg-white text-black"
+                className="w-full rounded bg-white p-3 text-black"
               />
             </div>
 
             <div>
               <label
                 htmlFor="account"
-                className="block text-left text-sm mb-1.5 text-neutral-60"
+                className="mb-1.5 block text-left text-sm text-neutral-60"
               >
                 Withdrawal Account
               </label>
               <select
                 id="account"
                 name="account"
-                className="w-full p-3 rounded bg-white text-black"
+                className="w-full rounded bg-white p-3 text-black"
                 value={selectedAccountId}
                 onChange={(e) => setSelectedAccountId(e.target.value)}
               >
@@ -103,8 +111,13 @@ export function WithdrawalModal({ onClose, accountsData }) {
                   Select an account
                 </option>
                 {accountsData?.map((account) => (
-                  <option className="overflow-y-scroll capitalize" key={account.id} value={account.id}>
-                    {account.account_name} - {account.account_number} ({account.bank_name})
+                  <option
+                    className="overflow-y-scroll capitalize"
+                    key={account.id}
+                    value={account.id}
+                  >
+                    {account.account_name} - {account.account_number} (
+                    {account.bank_name})
                   </option>
                 ))}
               </select>
@@ -112,23 +125,17 @@ export function WithdrawalModal({ onClose, accountsData }) {
 
             <button
               type="submit"
-              className={`w-full md:w-1/2 mx-auto bg-primary-40 hover:bg-[#5c8a10] text-primary-100 py-2 rounded-full mt-12 transition-colors text-center flex justify-center items-center gap-2 disabled:opacity-50`}
+              className={`mx-auto mt-12 flex w-full items-center justify-center gap-2 rounded-full bg-primary-40 py-2 text-center text-primary-100 transition-colors hover:bg-[#5c8a10] disabled:opacity-50 md:w-1/2`}
               disabled={isSubmitting || !amount || !selectedAccountId}
             >
-              {
-                isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Withdrawing...
-                  </>
-
-                ) : (
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Withdrawing...
+                </>
+              ) : (
                 "Withdraw Funds"
-
-                )
-              }
-
-
+              )}
             </button>
           </form>
         </div>
