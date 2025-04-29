@@ -49,6 +49,8 @@ const Notification = () => {
     (n) => n.user != null,
   );
 
+  console.log(notificationsData);
+
   if (!notificationsData?.unread_count || validNotifications.length === 0) {
     return (
       <EmptyState
@@ -108,6 +110,7 @@ const iconStyles = {
   account_update: "bg-[#C10012]",
   new_job: "bg-[#C10012]",
   job_status: "bg-[#A83A00]",
+  application_status: "bg-[#466804]",
 };
 
 const NotificationCard = ({ notification, onClick }) => {
@@ -192,7 +195,6 @@ const NotificationOverlay = ({ notification, onClose }) => {
   const hasApplied = appliedJobs?.some(
     (appliedJob) => appliedJob === notification?.job?.id,
   );
-  console.log(appliedJobs);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
@@ -289,30 +291,31 @@ const NotificationOverlay = ({ notification, onClose }) => {
               </div>
             </div>
           )}
+          {notification.key === "new_job" && (
+            <div className="flex flex-col gap-3 md:flex-row md:justify-between">
+              <Button
+                className={` ${hasApplied ? "bg-neutral-30 text-white/50 hover:bg-neutral-40" : " "} flex border border-primary-40 bg-white text-primary-40`}
+                onClick={() => {
+                  navigate(`/employee/jobs/${notification.job.id}`);
+                }}
+                disabled={hasApplied}
+              >
+                <Send className="h-[1.25rem] w-[1.25rem]" />
 
-          <div className="flex flex-col gap-3 md:flex-row md:justify-between">
-            <Button
-              className="flex border border-primary-40 bg-white text-primary-40"
-              onClick={() => {
-                navigate(`/employee/jobs/${notification.job.id}`);
-              }}
-              disabled={hasApplied}
-            >
-              <Send className="h-[1.25rem] w-[1.25rem]" />
-
-              {hasApplied ? "Applied" : "Apply for this Job"}
-            </Button>
-            <Button
-              disabled={isLoading}
-              className="flex"
-              onClick={() => {
-                triggerSaveJob(notification.job.id);
-              }}
-            >
-              <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {data?.saved ? "Unsave Job" : "Save for later"}
-            </Button>
-          </div>
+                {hasApplied ? "Applied" : "Apply for this Job"}
+              </Button>
+              <Button
+                disabled={isLoading}
+                className="flex"
+                onClick={() => {
+                  triggerSaveJob(notification.job.id);
+                }}
+              >
+                <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
+                {data?.saved ? "Unsave Job" : "Save for later"}
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>

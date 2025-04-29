@@ -285,6 +285,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         interview_link: interviewType === "virtual" ? interviewLink : "",
         message,
       }).unwrap();
+      window.location.reload();
       toast.success(`${res.status}`);
 
       setSheduleInterview(false);
@@ -302,6 +303,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         status: "hired",
         message: "Candidate hired!",
       }).unwrap();
+      window.location.reload();
       toast.success(`${res.message}`);
     } catch (error) {
       toast.error(`${error.detail}`);
@@ -316,6 +318,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         status: "rejected",
         message: "Candidate rejected .",
       }).unwrap();
+      window.location.reload();
       toast.success(`${res.message}`);
     } catch (error) {
       toast.error(`${error.detail}`);

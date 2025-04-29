@@ -369,7 +369,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
                   className={"w-[16.8125rem]"}
                   type="submit"
                 >
-                  {isSubmitting ? "please wait" : " Update Project"}
+                  {isSubmitting ? "Please wait" : " Update Project"}
                 </Button>
               </div>
             </Form>

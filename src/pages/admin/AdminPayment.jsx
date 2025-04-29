@@ -119,149 +119,163 @@ const AdminPayment = () => {
 
             <TabPanel>
               <div className="flex w-full flex-col gap-4 md:gap-[2rem]">
-                {payments.map((payment) => (
-                  <div
-                    key={payment.id}
-                    className="flex flex-col-reverse gap-4 rounded-[1rem] border border-[#507F80] bg-secondary-90 p-[1rem] md:flex-row md:items-center"
-                  >
-                    {/* Payment Details Card */}
-                    <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/2 md:p-6">
-                      <div className="flex items-start justify-between">
-                        <div className="flex flex-col gap-1">
-                          <p className="text-Medium-Body-Large">
-                            {payment.user.company_name}
+                {payments
+                  ?.slice()
+                  .sort((a, b) => {
+                    const aCompleted = a.status === "completed";
+                    const bCompleted = b.status === "completed";
+
+                    // Completed items come first
+                    if (aCompleted && !bCompleted) return -1;
+                    if (!aCompleted && bCompleted) return 1;
+
+                    // For items with same status, maintain original order
+                    return 0;
+                  })
+                  .map((payment) => (
+                    <div
+                      key={payment.id}
+                      className="flex flex-col-reverse gap-4 rounded-[1rem] border border-[#507F80] bg-secondary-90 p-[1rem] md:flex-row md:items-center"
+                    >
+                      {/* Payment Details Card */}
+                      <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/2 md:p-6">
+                        <div className="flex items-start justify-between">
+                          <div className="flex flex-col gap-1">
+                            <p className="text-Medium-Body-Large">
+                              {payment.user.company_name}
+                            </p>
+                            <p className="text-Regular-Body-Small text-neutral-40">
+                              Submitted: {formatDate(payment?.updated_at)}
+                              <span>
+                                • {payment?.payment_request?.user?.current_role}
+                              </span>
+                            </p>
+                          </div>
+                          <div
+                            className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                          >
+                            {payment.status === "active" ? (
+                              <Info className="h-5 w-5 text-[#343330]" />
+                            ) : (
+                              <Check className="h-5 w-5 text-[#343330]" />
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                          <p className="text-Regular-Body-Large">
+                            <span className="text-neutral-10">Job Title:</span>{" "}
+                            {payment.title}
                           </p>
-                          <p className="text-Regular-Body-Small text-neutral-40">
-                            Submitted: {formatDate(payment.updated_at)}
-                            <span>
-                              • {payment?.payment_request?.user?.current_role}
+                          <p className="text-Regular-Body-Large">
+                            <span className="text-neutral-10">Employee:</span>{" "}
+                            {payment?.payment_request?.user.name}{" "}
+                            {payment?.payment_request?.user?.last_name}
+                          </p>
+                          <p className="text-Regular-Body-Large">
+                            <span className="text-neutral-10">Job Status:</span>{" "}
+                            <span
+                              className={`${payment.status === "active" ? "text-accent-70" : "text-success-50"} `}
+                            >
+                              {payment.status === "active"
+                                ? "Ongoing"
+                                : "completed"}
+                            </span>
+                          </p>
+                          <p className="text-neutral-40">
+                            <span className={`text-neutral-10`}>
+                              {`Employer Status: `}
+                            </span>
+                            <span
+                              className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                            >
+                              {payment?.payment_request?.employer_review}
+                            </span>
+                          </p>
+                          <p className="text-neutral-40">
+                            <span className="text-neutral-10">
+                              Admin Status:{" "}
+                            </span>
+
+                            <span
+                              className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                            >
+                              {payment?.payment_request?.admin_review}
                             </span>
                           </p>
                         </div>
-                        <div
-                          className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
-                        >
-                          {payment.status === "active" ? (
-                            <Info className="h-5 w-5 text-[#343330]" />
-                          ) : (
-                            <Check className="h-5 w-5 text-[#343330]" />
-                          )}
-                        </div>
-                      </div>
 
-                      <div className="flex flex-col gap-2">
-                        <p className="text-Regular-Body-Large">
-                          <span className="text-neutral-10">Job Title:</span>{" "}
-                          {payment.title}
-                        </p>
-                        <p className="text-Regular-Body-Large">
-                          <span className="text-neutral-10">Employee:</span>{" "}
-                          {payment?.payment_request?.user.name}{" "}
-                          {payment?.payment_request?.user?.last_name}
-                        </p>
-                        <p className="text-Regular-Body-Large">
-                          <span className="text-neutral-10">Job Status:</span>{" "}
-                          <span
-                            className={`${payment.status === "active" ? "text-accent-70" : "text-success-50"} `}
+                        <div className="mt-2 flex flex-row items-center justify-between gap-4 md:mt-4">
+                          <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Body-Medium">
+                            Amount Due: {formatToNaira(payment?.salary)}
+                          </h3>
+                          <button
+                            disabled={
+                              payment.status === "active" ||
+                              payment?.payment_request?.admin_review !==
+                                "pending"
+                            }
+                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.admin_review !== "pending" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            onClick={() =>
+                              payment.status === "completed"
+                                ? handleReviewPayment(payment)
+                                : null
+                            }
                           >
-                            {payment.status === "active"
-                              ? "Ongoing"
-                              : "completed"}
-                          </span>
-                        </p>
-                        <p className="text-neutral-40">
-                          <span className={`text-neutral-10`}>
-                            {`Employer Status: `}
-                          </span>
-                          <span
-                            className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                          >
-                            {payment?.payment_request?.employer_review}
-                          </span>
-                        </p>
-                        <p className="text-neutral-40">
-                          <span className="text-neutral-10">
-                            Admin Status:{" "}
-                          </span>
-
-                          <span
-                            className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                          >
-                            {payment?.payment_request?.admin_review}
-                          </span>
-                        </p>
-                      </div>
-
-                      <div className="mt-2 flex flex-row items-center justify-between gap-4 md:mt-4">
-                        <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Body-Medium">
-                          Amount Due: {formatToNaira(payment.salary)}
-                        </h3>
-                        <button
-                          disabled={
-                            payment.status === "active" ||
-                            payment?.payment_request?.admin_review !== "pending"
-                          }
-                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.admin_review !== "pending" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
-                          onClick={() =>
-                            payment.status === "completed"
-                              ? handleReviewPayment(payment)
-                              : null
-                          }
-                        >
-                          {!payment.payment_request ? (
-                            <span>
-                              {payment?.status === "completed"
-                                ? "Request Payment"
-                                : payment?.status === "active"
+                            {!payment.payment_request ? (
+                              <span>
+                                {payment?.status === "completed"
+                                  ? "Request Payment"
+                                  : payment?.status === "active"
+                                    ? "Review Payment"
+                                    : ""}
+                              </span>
+                            ) : (
+                              <span>
+                                {" "}
+                                {payment?.payment_request?.admin_review ===
+                                "pending"
                                   ? "Review Payment"
-                                  : ""}
-                            </span>
-                          ) : (
-                            <span>
-                              {" "}
-                              {payment?.payment_request?.admin_review ===
-                              "pending"
-                                ? "Review Payment"
-                                : payment?.payment_request?.admin_review.toUpperCase()}
-                            </span>
-                          )}
-                        </button>
+                                  : payment?.payment_request?.admin_review.toUpperCase()}
+                              </span>
+                            )}
+                          </button>
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Account Overview Card */}
-                    <div className="flex w-full flex-col gap-4 rounded-xl bg-secondary-40 p-4 md:w-1/2 md:p-6">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-95 text-secondary-50">
-                          <Wallet className="h-5 w-5" />
-                        </span>
-                        <h2 className="text-Medium-Title-Small text-white md:text-Medium-Title-Large">
-                          Account Overview
-                        </h2>
-                      </div>
-                      <div className="flex w-full flex-col gap-4">
-                        <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
-                          <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
-                            <ArrowDownRight className="h-4 w-4" />
-                            <span>Escrow Account</span>
-                          </p>
-                          <h3 className="text-center text-Medium-Title-Medium">
-                            {formatToNaira(payment?.employer_wallet)}
-                          </h3>
+                      {/* Account Overview Card */}
+                      <div className="flex w-full flex-col gap-4 rounded-xl bg-secondary-40 p-4 md:w-1/2 md:p-6">
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-95 text-secondary-50">
+                            <Wallet className="h-5 w-5" />
+                          </span>
+                          <h2 className="text-Medium-Title-Small text-white md:text-Medium-Title-Large">
+                            Account Overview
+                          </h2>
                         </div>
-                        <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
-                          <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
-                            <ArrowUpRight className="h-4 w-4" />
-                            <span>Pending</span>
-                          </p>
-                          <h3 className="text-center text-Medium-Title-Medium">
-                            {formatToNaira(payment?.salary)}
-                          </h3>
+                        <div className="flex w-full flex-col gap-4">
+                          <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
+                            <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
+                              <ArrowDownRight className="h-4 w-4" />
+                              <span>Escrow Account</span>
+                            </p>
+                            <h3 className="text-center text-Medium-Title-Medium">
+                              {formatToNaira(payment?.employer_wallet)}
+                            </h3>
+                          </div>
+                          <div className="flex flex-col gap-2 rounded-lg bg-secondary-90 p-4">
+                            <p className="flex items-center justify-center gap-2 text-Medium-Title-Small text-secondary-50">
+                              <ArrowUpRight className="h-4 w-4" />
+                              <span>Pending</span>
+                            </p>
+                            <h3 className="text-center text-Medium-Title-Medium">
+                              {formatToNaira(payment?.salary)}
+                            </h3>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </TabPanel>
           </Tabs>

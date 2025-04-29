@@ -1,12 +1,16 @@
-import { File, X, SendHorizonal } from "lucide-react";
-import { useNavigate } from "react-router";
+// import { File, X, SendHorizonal } from "lucide-react";
+import { X, SendHorizonal } from "lucide-react";
+// import { useNavigate } from "react-router";
 import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import { useEffect, useState } from "react";
 import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
-import { useCreateJobMutation, useLazyMakePaymentForJobQuery } from "../../redux/employerSlice";
+import {
+  useCreateJobMutation,
+  useLazyMakePaymentForJobQuery,
+} from "../../redux/employerSlice";
 import { jobsSkill } from "../../utils/constant";
 import Upperlayout from "../../components/Upperlayout";
 import { toast } from "react-toastify";
@@ -20,7 +24,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
     setInputValue(val);
     if (val) {
       const filtered = suggestions.filter((skill) =>
-        skill.toLowerCase().includes(val.toLowerCase())
+        skill.toLowerCase().includes(val.toLowerCase()),
       );
       setFilteredSuggestions(filtered);
     } else {
@@ -34,7 +38,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
 
     const isDuplicate = value.some(
       (existingSkill) =>
-        existingSkill.toLowerCase() === trimmedSkill.toLowerCase()
+        existingSkill.toLowerCase() === trimmedSkill.toLowerCase(),
     );
 
     if (!isDuplicate) {
@@ -105,7 +109,11 @@ const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
   <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-4 backdrop-blur-sm md:pl-20">
     <div className="flex w-full flex-col items-center gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:p-12">
       <div className="flex w-full flex-col items-center gap-8">
-        <img src="/images/warning-circle.svg" alt="Warning" className="h-16 w-16" />
+        <img
+          src="/images/warning-circle.svg"
+          alt="Warning"
+          className="h-16 w-16"
+        />
         <h2 className="text-center text-2xl font-medium text-primary-10">
           Important Notice Before Posting Your Job
         </h2>
@@ -115,12 +123,14 @@ const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
         <div className="flex w-full flex-col gap-6">
           <div className="rounded-xl bg-accent-95 p-4">
             <p className="text-lg font-medium text-accent-20">
-              Once a job is posted, you cannot edit or modify it. Ensure all details are correct before submission.
+              Once a job is posted, you cannot edit or modify it. Ensure all
+              details are correct before submission.
             </p>
           </div>
           <div className="rounded-xl bg-secondary-95 p-4">
             <p className="text-lg font-medium text-secondary-20">
-              Payment is required before your job goes live. Your funded account will be used to pay employees after they complete their tasks.
+              Payment is required before your job goes live. Your funded account
+              will be used to pay employees after they complete their tasks.
             </p>
           </div>
         </div>
@@ -142,7 +152,7 @@ const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
 );
 
 const CreateJobs = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [jobId, setJobId] = useState(null);
@@ -161,7 +171,9 @@ const CreateJobs = () => {
     responsibilities: Yup.string(),
     requirements: Yup.string(),
     qualifications: Yup.string(),
-    skills: Yup.array().of(Yup.string()).min(1, "At least one skill is required"),
+    skills: Yup.array()
+      .of(Yup.string())
+      .min(1, "At least one skill is required"),
     compensation: Yup.string(),
   });
 
@@ -169,17 +181,16 @@ const CreateJobs = () => {
     try {
       const response = await triggerPayment({ job_id: jobId }).unwrap();
       // console.log("Payment response:", response);
-  
-      const paystackUrl = response
+
+      const paystackUrl = response;
       if (paystackUrl) {
         // Open the Paystack payment link in a new tab
         window.open(paystackUrl, "_blank");
       } else {
-
         toast.error("No Paystack link found in response.");
         console.error("No Paystack link found in response.");
       }
-  
+
       setIsOverlay(false);
     } catch (error) {
       toast.error("Payment failed. Please try again.");
@@ -187,7 +198,6 @@ const CreateJobs = () => {
       setIsOverlay(false);
     }
   };
-  
 
   const handleSubmit = async (values, { resetForm }) => {
     try {
@@ -207,22 +217,22 @@ const CreateJobs = () => {
     }
   };
 
-  const handleSubmitDraft = async (values, { resetForm }) => {
-    try {
-      const formattedData = {
-        ...values,
-        salary: values.salary,
-        status: "draft",
-        skills: values.skills.map((s) => s.toLowerCase()).join(","),
-      };
-      const response = await createJob(formattedData).unwrap();
-      console.log("Draft saved:", response);
-      resetForm();
-      navigate("/employer/dashboard");
-    } catch (error) {
-      console.error("Draft submission error:", error);
-    }
-  };
+  // const handleSubmitDraft = async (values, { resetForm }) => {
+  //   try {
+  //     const formattedData = {
+  //       ...values,
+  //       salary: values.salary,
+  //       status: "draft",
+  //       skills: values.skills.map((s) => s.toLowerCase()).join(","),
+  //     };
+  //     const response = await createJob(formattedData).unwrap();
+  //     console.log("Draft saved:", response);
+  //     resetForm();
+  //     navigate("/employer/dashboard");
+  //   } catch (error) {
+  //     console.error("Draft submission error:", error);
+  //   }
+  // };
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit p-4 md:px-[2rem]">
@@ -270,13 +280,46 @@ const CreateJobs = () => {
                   <option value="">Select Location</option>
                   {/* List of Nigerian states */}
                   {[
-                    "abia", "adamawa", "akwa_ibom", "anambra", "bauchi", "bayelsa", "benue", "borno",
-                    "cross_river", "delta", "ebonyi", "edo", "ekiti", "enugu", "gombe", "imo", "jigawa",
-                    "kaduna", "kano", "katsina", "kebbi", "kogi", "kwara", "lagos", "nasarawa", "niger",
-                    "ogun", "ondo", "osun", "oyo", "plateau", "rivers", "sokoto", "taraba", "yobe", "zamfara"
+                    "abia",
+                    "adamawa",
+                    "akwa_ibom",
+                    "anambra",
+                    "bauchi",
+                    "bayelsa",
+                    "benue",
+                    "borno",
+                    "cross_river",
+                    "delta",
+                    "ebonyi",
+                    "edo",
+                    "ekiti",
+                    "enugu",
+                    "gombe",
+                    "imo",
+                    "jigawa",
+                    "kaduna",
+                    "kano",
+                    "katsina",
+                    "kebbi",
+                    "kogi",
+                    "kwara",
+                    "lagos",
+                    "nasarawa",
+                    "niger",
+                    "ogun",
+                    "ondo",
+                    "osun",
+                    "oyo",
+                    "plateau",
+                    "rivers",
+                    "sokoto",
+                    "taraba",
+                    "yobe",
+                    "zamfara",
                   ].map((state) => (
                     <option key={state} value={state}>
-                      {state.charAt(0).toUpperCase() + state.slice(1).replace("_", " ")}
+                      {state.charAt(0).toUpperCase() +
+                        state.slice(1).replace("_", " ")}
                     </option>
                   ))}
                 </TextInput>
@@ -303,8 +346,8 @@ const CreateJobs = () => {
                 />
               </div>
 
-              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-between">
-                <Button
+              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-center">
+                {/* <Button
                   type="button"
                   onClick={() => handleSubmitDraft(values, { resetForm: () => {} })}
                   className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
@@ -312,8 +355,12 @@ const CreateJobs = () => {
                 >
                   {isLoading ? "Saving..." : "Save As Draft"}
                   <File className="h-5 w-5" />
-                </Button>
-                <Button className={"flex"} type="submit" disabled={isLoading}>
+                </Button> */}
+                <Button
+                  className={"flex w-full"}
+                  type="submit"
+                  disabled={isLoading}
+                >
                   {isLoading ? "Submitting..." : "Submit For Approval"}
                   <SendHorizonal className="h-5 w-5" />
                 </Button>
