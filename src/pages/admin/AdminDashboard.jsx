@@ -178,7 +178,7 @@ const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
 
 const ApplicationItem = ({ application, handleReject }) => {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
+    <div className="flex justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
       <div>
         <h3 className="text-Semi-bold-Title-Small text-neutral-20 md:text-Semi-bold-Title-Medium">
           {application.title}
@@ -189,16 +189,16 @@ const ApplicationItem = ({ application, handleReject }) => {
         </p>
       </div>
 
-      <div className="flex gap-3">
+      <div className="flex gap-1 md:gap-3">
         <Link to={`/admin/reviewJob/${application.id}`}>
-          <button className="w-full rounded-full bg-primary-40 px-4 py-2 text-white hover:bg-primary-50 md:w-32">
+          <button className="rounded-full bg-primary-40 px-3 text-white hover:bg-primary-50 md:w-32 md:px-4 py-2">
             Review
           </button>
         </Link>
 
         <button
           onClick={() => handleReject(application)}
-          className="w-full rounded-full border border-error-50 bg-white px-4 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32"
+          className="rounded-full border border-error-50 bg-white px-3 text-error-50 hover:bg-error-10 hover:text-white md:w-32 md:px-4 py-2"
         >
           Reject
         </button>

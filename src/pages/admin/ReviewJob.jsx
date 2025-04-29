@@ -56,8 +56,6 @@ const ReviewJob = ({ setIsOverlay }) => {
     }
   };
 
-  
-
   const handleClose = () => {
     navigate(`/admin/dashboard`);
     setIsOverlay?.(false);
@@ -90,9 +88,9 @@ const ReviewJob = ({ setIsOverlay }) => {
   }
 
   return (
-    <div className="h-auto w-full p-4 sm:p-6 lg:p-8">
+    <div className="h-auto w-full sm:p-1 md:p-4 lg:p-8">
       {!isApplyForJob ? (
-        <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl sm:p-6 lg:p-8">
+        <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl sm:p-3 lg:p-8">
           {/* Header Section */}
           <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
             <div className="flex w-full items-start justify-between gap-4">
