@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wallet, Star, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
+import { Wallet, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
@@ -83,19 +83,7 @@ export default function BankAccounts() {
 
                 <div className="flex space-x-2 self-center mt-8 w-full xl:mt-0 xl:justify-end">
                   <button className="!w-fit px-4 bg-primary-40 hover:bg-[#5c8a10] text-primary-100 py-1 rounded-full transition-colors" onClick={() => setShowWithdrawalModal(true)}>Withdraw</button>
-                  <button
-                    className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                    aria-label="Toggle favorite"
-                    title="Toggle favorite"
-                  >
-                    <Star
-                      className={`h-5 w-5 ${
-                        account.isFavorite
-                          ? "fill-accent-60 text-accent-60"
-                          : "text-accent-60"
-                      }`}
-                    />
-                  </button>
+                 
                   <button
                     onClick={() => setConfirmDelete(account)}
                     className="rounded-full p-2 transition-colors hover:bg-gray-100"
