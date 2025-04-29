@@ -144,6 +144,28 @@ export const employeeSlice = createApi({
       }),
       providesTags: ["jobs"],
     }),
+    createAccount: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/get-accounts/`,
+        method: "POST",
+        data: payload,
+      }),
+      providesTags: ["Payments"],
+    }),
+    getAccounts: builder.query({
+      query: () => ({
+        url: `/payments/get-accounts/`,
+        method: "GET",
+      }),
+      providesTags: ["Payments"],
+    }),
+    deleteAccount: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/withdraw-application/${payload.account_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Payments"],
+    }),
   }),
 });
 
@@ -151,6 +173,8 @@ export const {
   useGetEmployeeDashboardQuery,
   useGetEmployeePaymentDashboardQuery,
   useGetEmployeeJobsQuery,
+  useGetAccountsQuery,
+  useCreateAccountMutation,
   useGetEmployeeUserJobsMutation,
   useManageEmployeeJobsMutation,
   useRequestPaymentMutation,
@@ -160,6 +184,7 @@ export const {
   useGetEmployeeJobByIdQuery,
   useSubmitEmployeeJobApplicationMutation,
   useWithdrawApplicationMutation,
+  useDeleteAccountMutation,
   useGetSearchJobsMutation,
   useGetUpcomingInterviewQuery,
   useGetAppliedJobsQuery,
