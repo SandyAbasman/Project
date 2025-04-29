@@ -19,6 +19,7 @@ const validationSchema = Yup.object().shape({
 
 const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
   const [isSuccess, setIsSuccess] = useState(false);
+
   const navigate = useNavigate();
 
   const [submitApplication] = useSubmitEmployeeJobApplicationMutation();
@@ -49,6 +50,8 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
       );
     }
   };
+
+  console.log(jobData);
 
   return (
     <div className="flex h-auto w-full flex-col gap-4 md:gap-6 md:p-6">
@@ -90,11 +93,58 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
 
                     <div className="flex flex-col gap-4 md:flex-row md:gap-6">
                       <TextInput
-                        label="Preferred Location*"
+                        label="Location*"
                         name="location"
+                        as="select"
                         className="w-full py-[0.5rem]"
                         error={touched.location && errors.location}
-                      />
+                      >
+                        <option value="">Select Location</option>
+                        {/* List of Nigerian states */}
+                        {[
+                          "abia",
+                          "adamawa",
+                          "akwa_ibom",
+                          "anambra",
+                          "bauchi",
+                          "bayelsa",
+                          "benue",
+                          "borno",
+                          "cross_river",
+                          "delta",
+                          "ebonyi",
+                          "edo",
+                          "ekiti",
+                          "enugu",
+                          "gombe",
+                          "imo",
+                          "jigawa",
+                          "kaduna",
+                          "kano",
+                          "katsina",
+                          "kebbi",
+                          "kogi",
+                          "kwara",
+                          "lagos",
+                          "nasarawa",
+                          "niger",
+                          "ogun",
+                          "ondo",
+                          "osun",
+                          "oyo",
+                          "plateau",
+                          "rivers",
+                          "sokoto",
+                          "taraba",
+                          "yobe",
+                          "zamfara",
+                        ].map((state) => (
+                          <option key={state} value={state}>
+                            {state.charAt(0).toUpperCase() +
+                              state.slice(1).replace("_", " ")}
+                          </option>
+                        ))}
+                      </TextInput>
 
                       <TextInput
                         label="Willing to relocate?*"
@@ -122,8 +172,8 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
 
                       <Button
                         type="submit"
-                        disabled={isSubmitting}
-                        className="flex w-full py-[0.5rem] md:w-auto"
+                        disabled={isSubmitting || jobData.status === "pending"}
+                        className="flex w-full py-[0.5rem] hover:bg-primary-40 md:w-auto"
                       >
                         {isSubmitting ? "Submitting..." : "Submit Application"}
                         <SendHorizonal className="mr-2 h-5 w-5" />

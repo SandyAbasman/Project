@@ -145,9 +145,11 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {person.applicants_count}
                       </td>
-                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4">
+                      <td
+                        className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
+                      >
                         <span
-                          className={`text-Semi-bold-Body-Medium ${colorStatus} `}
+                          className={` ${colorStatus} rounded-[6.25rem] p-[0.4rem] text-Semi-bold-Body-Medium`}
                         >
                           {person.status === "review"
                             ? "under-review"
@@ -157,7 +159,7 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {formattedDate}
                       </td>
-                      <td className="w-1/3 py-4 pl-2 text-center hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
+                      <td className="w-1/3 py-4 pl-2 text-center text-success-40 hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
                         <NavLink
                           state={jobTitle}
                           to={`/employer/job_candidates/${person.id}`}

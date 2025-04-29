@@ -115,17 +115,17 @@ const Payment = () => {
     setShowModal(true);
   };
 
-  const handleApprovePayment = () => {
-    // Add your payment approval logic here
-    console.log("Approving payment for:", selectedPayment);
-    setShowModal(false);
-  };
+  // const handleApprovePayment = () => {
+  //   // Add your payment approval logic here
+  //   console.log("Approving payment for:", selectedPayment);
+  //   setShowModal(false);
+  // };
 
-  const handleRejectPayment = () => {
-    // Add your payment approval logic here
-    console.log("Approving payment for:", selectedPayment);
-    setShowModal(false);
-  };
+  // const handleRejectPayment = () => {
+  //   // Add your payment approval logic here
+  //   console.log("Approving payment for:", selectedPayment);
+  //   setShowModal(false);
+  // };
 
   return (
     <div className="w-full md:px-[2rem]">
@@ -254,14 +254,14 @@ const Payment = () => {
                 <button
                   disabled={
                     payment.status === "active" ||
-                    payment?.payment_request.employer_review !== "pending"
+                    payment?.payment_request.employer_review === "approved"
                   }
                   // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
                   //   payment.status === "active"
                   //     ? "bg-neutral-80"
                   //     : "bg-primary-40"
                   // }`}
-                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.employer_review !== "pending" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                  className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.employer_review === "approved" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                   onClick={() =>
                     payment.status === "completed"
                       ? handleReviewPayment(payment)
@@ -294,8 +294,6 @@ const Payment = () => {
         <PaymentModal
           payment={selectedPayment}
           onClose={() => setShowModal(false)}
-          onApprove={handleApprovePayment}
-          onReject={handleRejectPayment}
         />
       )}
     </div>

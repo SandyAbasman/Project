@@ -11,8 +11,6 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 
-
-
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const [isOverlay, setIsOverlay] = useState(false);
@@ -23,7 +21,7 @@ export default function EmployeeDashboard() {
   const { data: interview } = useGetUpcomingInterviewQuery(0);
 
   console.log(interview);
-  
+
   useEffect(() => {
     const getUserJobs = async () => {
       try {
@@ -51,6 +49,8 @@ export default function EmployeeDashboard() {
       })) || [];
 
   const transformedInterviews = interview;
+
+  console.log(transformedJobs);
 
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
@@ -138,7 +138,7 @@ export default function EmployeeDashboard() {
                     return (
                       <JobCard
                         key={index}
-                        {...job}
+                        job={job}
                         setIsOverlay={setIsOverlay}
                       />
                     );
@@ -170,37 +170,39 @@ export default function EmployeeDashboard() {
   );
 }
 
-export const JobCard = ({ title, company, location, match, posted, id }) => {
+export const JobCard = ({ job }) => {
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
         <div className="flex w-1/2 flex-col gap-[0.5rem] md:w-auto">
           <h3 className="text-nowrap text-Medium-Title-Small text-white md:text-Medium-Title-Medium">
-            {title}
+            {job?.title}
           </h3>
           <p className="text-nowrap text-Regular-Body-Medium text-neutral-80 md:text-Regular-Body-Large">
-            {company}
+            {job?.company}
           </p>
         </div>
         <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">
-          {match}% Match
+          {job?.match}% Match
         </p>
       </div>
       <div className="flex flex-row gap-[0.5rem]">
         <img src="/images/locationicon.svg" className="h-5 w-5" />
         <p className="text-Regular-Body-Small text-neutral-70 md:text-Regular-Body-Large">
-          {location}
+          {job?.location}
         </p>
       </div>
       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
-        posted {posted}
+        posted {job?.posted}
       </p>
-      <Link
+      <button
+        disabled={job?.candidate_hired === true || job.status !== "active"}
         className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] py-[0.375rem] text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]"
-        to={`/employee/jobs/${id}`}
       >
-        Apply Now
-      </Link>
+        <Link to={`/employee/jobs/${job?.id}`}>
+          {job?.candidate_hired === true ? "expired" : "Apply Now"}
+        </Link>
+      </button>
     </div>
   );
 };
