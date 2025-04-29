@@ -176,7 +176,7 @@ export const employeeSlice = createApi({
     }),
     deleteAccount: builder.mutation({
       query: (payload) => ({
-        url: `/jobs/withdraw-application/${payload.account_id}/`,
+        url: `/payments/delete-account/${payload.account_id}/`,
         method: "DELETE",
       }),
       invalidatesTags: ["Payments"],

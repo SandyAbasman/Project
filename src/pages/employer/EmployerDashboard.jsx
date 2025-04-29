@@ -139,7 +139,7 @@ export default function EmployerDashboard() {
                       className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
                       key={index}
                     >
-                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start sm:w-1/4">
+                      <td className="w-1/3 py-[1.5rem] capitalize pl-[1rem] text-start sm:w-1/4">
                         {person.title}
                       </td>
                       <td className="hidden w-1/4 text-center sm:table-cell">
@@ -149,7 +149,7 @@ export default function EmployerDashboard() {
                         className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
                       >
                         <span
-                          className={` ${colorStatus} rounded-[6.25rem] p-[0.4rem] text-Semi-bold-Body-Medium`}
+                          className={` ${colorStatus} rounded-[6.25rem] p-[0.4rem] text-Semi-bold-Body-Medium capitalize`}
                         >
                           {person.status === "review"
                             ? "under-review"

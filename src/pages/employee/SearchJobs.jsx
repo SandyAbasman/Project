@@ -353,7 +353,8 @@ const JobCard = ({ job }) => {
               navigate(`/employee/jobs/${job?.id}`);
             }}
             disabled={hasApplied}
-            className="w-full flex-shrink-0 px-4 py-2 text-sm md:w-auto md:px-5 md:text-base"
+            className={`${hasApplied ? "bg-neutral-40 text-white" : ""} outline-none ring-0`}
+            // className="w-full flex-shrink-0 px-4 py-2 text-sm md:w-auto md:px-5 md:text-base"
           >
             {hasApplied ? "Applied" : "Apply Now"}
           </Button>

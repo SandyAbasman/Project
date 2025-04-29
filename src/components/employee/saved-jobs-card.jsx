@@ -52,7 +52,7 @@ const JobCard = ({
         </p>
         <div className="flex flex-col gap-4 md:flex-row">
           <Button
-            className="outline-none ring-0"
+            className={`${hasApplied ? "bg-neutral-40 text-white" : ""} outline-none ring-0`}
             onClick={() => {
               navigate(`/employee/jobs/${job?.id}`);
             }}
