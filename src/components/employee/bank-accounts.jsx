@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Wallet, Star, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Wallet, Star, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
@@ -13,31 +13,22 @@ export default function BankAccounts() {
   const { data: accountsData, isLoading, refetch } = useGetAccountsQuery();
   const [deleteAccount] = useDeleteAccountMutation();
   const [showAddBank, setShowAddBank] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null); 
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  // const [accounts, setAccounts] = useState(accountsData || [
-  //   {
-  //     id: "1",
-  //     account_name: "Adam Smith",
-  //     account_number: "1234567890",
-  //     bank_name: "Access Bank",
-  //     isFavorite: false,
-  //   },
-  //   {
-  //     id: "2",
-  //     account_name: "Adam Smith",
-  //     account_number: "0987654321",
-  //     bank_name: "Fidelity Bank",
-  //     isFavorite: false,
-  //   },
-  // ])
-
-  // const toggleFavorite = (id) => {
-  //   setAccounts(
-  //     accounts.map((account) => (account.id === id ? { ...account, isFavorite: !account.isFavorite } : account)),
-  //   )
-  // }
+ 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setConfirmDelete(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const deleteAccountHandler = async (id) => {
+    setIsDeleting(true);
     try {
       await deleteAccount({ account_id: id }).unwrap();
       toast.success("Account deleted successfully");
@@ -45,8 +36,12 @@ export default function BankAccounts() {
     } catch (error) {
       toast.error("Failed to delete account");
       console.error("Failed to delete account:", error);
+    } finally {
+      setIsDeleting(false);
+      setConfirmDelete(null);
     }
   };
+
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -54,6 +49,7 @@ export default function BankAccounts() {
       </div>
     );
   }
+
   return (
     <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
       <div className="p-6">
@@ -77,7 +73,7 @@ export default function BankAccounts() {
                   <div className="mr-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary-90">
                     <Wallet className="h-5 w-5 text-primary-40" />
                   </div>
-                  <div className="text-sm text-primary-10">
+                  <div className="text-sm text-primary-10 capitalize">
                     <p>{account.account_name}</p>
                     <p>{account.account_number}</p>
                     <p>{account.bank_name}</p>
@@ -86,25 +82,20 @@ export default function BankAccounts() {
 
                 <div className="flex space-x-2">
                   <button
-                    // onClick={() => toggleFavorite(account.id)}
                     className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                    aria-label={
-                      account.isFavorite
-                        ? "Remove from favorites"
-                        : "Add to favorites"
-                    }
-                    title={
-                      account.isFavorite
-                        ? "Remove from favorites"
-                        : "Add to favorites"
-                    }
+                    aria-label="Toggle favorite"
+                    title="Toggle favorite"
                   >
                     <Star
-                      className={`h-5 w-5 ${account.isFavorite ? "fill-accent-60 text-accent-60" : "text-accent-60"}`}
+                      className={`h-5 w-5 ${
+                        account.isFavorite
+                          ? "fill-accent-60 text-accent-60"
+                          : "text-accent-60"
+                      }`}
                     />
                   </button>
                   <button
-                    onClick={() => deleteAccountHandler(account.id)}
+                    onClick={() => setConfirmDelete(account)}
                     className="rounded-full p-2 transition-colors hover:bg-gray-100"
                     aria-label="Delete account"
                     title="Delete account"
@@ -117,8 +108,57 @@ export default function BankAccounts() {
           </div>
         )}
       </div>
+
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
+      )}
+
+      
+      {confirmDelete && (
+        <>
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-40"
+            onClick={() => !isDeleting && setConfirmDelete(null)}
+          ></div>
+          <div className="fixed top-1/2 left-1/2 z-50 w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-6 shadow-lg animate-fade-in-up">
+          <div className="flex gap-4">
+            <AlertTriangleIcon size={32} className="text-error-50" />
+            <h3 className="text-neutral-40 text-Semi-bold-Title-Large mb-4">
+              Delete Account
+            </h3>
+          </div>
+            <p className="text-Regular-Body-Large text-neutral-40 mb-6">
+              Are you sure you want to delete{" "}
+              <span className="font-medium text-black">
+                {confirmDelete.account_name}
+              </span>{" "}
+              ({confirmDelete.account_number})? This action cannot be undone.
+            </p>
+            <div className="flex justify-center gap-4">
+              <button
+                onClick={() => setConfirmDelete(null)}
+                className="px-4 py-2 text-sm rounded-full border border-neutral-40 text-neutral-40 hover:bg-neutral-90 disabled:opacity-50"
+                disabled={isDeleting}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => deleteAccountHandler(confirmDelete.id)}
+                className="px-4 py-2 text-sm !rounded-full bg-error-50 text-white hover:bg-error-40 flex items-center gap-2 disabled:opacity-50"
+                disabled={isDeleting}
+              >
+                {isDeleting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Deleting...
+                  </>
+                ) : (
+                  "Yes, Delete"
+                )}
+              </button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
