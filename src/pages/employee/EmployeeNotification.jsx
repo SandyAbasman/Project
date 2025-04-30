@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import {
   Bell,
   Bookmark,
+  Check,
   ChevronRight,
   CircleAlert,
   Send,
@@ -197,13 +198,13 @@ const NotificationOverlay = ({ notification, onClose }) => {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8">
       <div
-        className={`flex ${
-          displayCheckList ? "max-h-[95vh] overflow-y-scroll" : "h-auto"
-        } w-full max-w-4xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
+        className={`flex h-full w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
       >
-        <div className="border-b border-b-primary-70 pb-[2rem]">
+        {/* fix hieght for container  */}
+        <div></div>
+        <div className="border-b border-b-primary-70 pb-[1rem]">
           <div className="flex items-center justify-between">
             <h2 className="text-Medium-Headline-Small text-white">
               {notification.title}
@@ -214,7 +215,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             />
           </div>
 
-          <div className="mt-[1rem] flex flex-wrap items-center gap-[1rem]">
+          <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
             <div className="flex items-center gap-[0.1rem]">
               <img
                 src={suitCase2icon}
@@ -231,7 +232,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className="text-Regular-Body-Medium text-neutral-90">
+              <p className="text-Regular-Body-Medium capitalize text-neutral-90">
                 {notification.job.location}
               </p>
             </div>
@@ -248,7 +249,11 @@ const NotificationOverlay = ({ notification, onClose }) => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-[2rem]">
+        <div
+          className={` ${
+            displayCheckList ? "max-h-[95vh] overflow-y-scroll" : "h-auto"
+          } flex flex-col gap-[2rem] px-4`}
+        >
           {displayCheckList ? (
             <>
               <CheckListSection
@@ -278,45 +283,57 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 </Button>
               </div>
 
-              <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large text-neutral-40">
-                <p>POSITION: {notification.job.title.toUpperCase()}</p>
+              <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
+                <p>POSITION: {notification.job.title}</p>
                 <p>
                   TYPE:
                   {notification.job.type === "part_time"
-                    ? " PART TIME"
+                    ? " Part Time"
                     : notification.job.type === "full_time"
-                      ? " FULL TIME"
-                      : " CONTRACT"}{" "}
+                      ? " Full Time"
+                      : " Contract"}{" "}
                 </p>
               </div>
             </div>
           )}
-          {notification.key === "new_job" && (
-            <div className="flex flex-col gap-3 md:flex-row md:justify-between">
-              <Button
-                className={` ${hasApplied ? "cursor-not-allowed text-primary-40/50" : " "} flex border border-primary-40 bg-white text-primary-40`}
+        </div>
+
+        {notification.key === "new_job" && (
+          <div className="flex flex-col gap-3 md:flex-row md:justify-between">
+            <Button
+              disabled={isLoading}
+              className="flex"
+              onClick={() => {
+                triggerSaveJob(notification.job.id);
+              }}
+            >
+              <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
+              {data?.saved ? "Unsave Job" : "Save for later"}
+            </Button>
+            {hasApplied ? (
+              <button
+                className={` ${hasApplied ? "flex cursor-not-allowed items-center gap-[0.2rem] text-primary-70" : " "} `}
                 onClick={() => {
                   navigate(`/employee/jobs/${notification.job.id}`);
                 }}
                 disabled={hasApplied}
               >
-                <Send className="h-[1.25rem] w-[1.25rem]" />
-
                 {hasApplied ? "Applied" : "Apply for this Job"}
-              </Button>
-              <Button
-                disabled={isLoading}
-                className="flex"
+                <Check className="h-[1.25rem] w-[1.25rem]" />
+              </button>
+            ) : (
+              <button
+                className={`flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border border-primary-40 bg-white px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor text-primary-40 hover:border-primary-40 hover:bg-primary-20 md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem] lg:hover:text-OnPrimaryColor`}
                 onClick={() => {
-                  triggerSaveJob(notification.job.id);
+                  navigate(`/employee/jobs/${notification.job.id}`);
                 }}
               >
-                <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-                {data?.saved ? "Unsave Job" : "Save for later"}
-              </Button>
-            </div>
-          )}
-        </div>
+                <Send className="h-[1.25rem] w-[1.25rem]" />
+                Apply for this Job
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

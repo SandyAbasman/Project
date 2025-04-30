@@ -395,7 +395,8 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+    // <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 p-4">
       <div className="mx-[1rem] w-full max-w-[27rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
         <div className="flex gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
@@ -411,13 +412,13 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
         <div className="mt-[1rem] flex flex-col gap-[1rem] md:flex-row md:justify-end">
           <button
             onClick={() => setIsProfileOverlay(false)}
-            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white md:w-[10.1875rem]"
+            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-[10.1875rem]"
           >
             Cancel
           </button>
           <button
             onClick={handleDelete}
-            className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
+            className="w-full text-nowrap rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
           >
             Deactivate Account
           </button>
@@ -452,7 +453,8 @@ const DeleteAccountOverLay = ({ setIsOverlay }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+    // <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 p-4">
       <div className="mx-[1rem] w-full max-w-[27rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
         <div className="flex gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
@@ -468,13 +470,13 @@ const DeleteAccountOverLay = ({ setIsOverlay }) => {
         <div className="mt-[1rem] flex flex-col gap-[1rem] md:flex-row md:justify-end">
           <button
             onClick={() => setIsOverlay(false)}
-            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:bg-error-50 hover:text-white md:w-[10.1875rem]"
+            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-[10.1875rem]"
           >
             Cancel
           </button>
           <button
             onClick={handleDelete}
-            className="w-full rounded-[6.25rem] border border-error-50 bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-white hover:text-neutral-40 md:w-[10.1875rem]"
+            className="w-full rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
           >
             Delete Account
           </button>

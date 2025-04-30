@@ -47,7 +47,7 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
+    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit  md:px-[2rem]">
       <Upperlayout />
       <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0">
         {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}

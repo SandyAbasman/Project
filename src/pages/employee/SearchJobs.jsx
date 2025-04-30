@@ -115,9 +115,8 @@ const SearchJobs = () => {
     }
   });
 
-  // --- Rendering ---
   return (
-    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit px-4 py-6 md:gap-8 md:py-2">
+    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit px-2 py-6 md:gap-8 md:py-2">
       <EmployeeUpperLayout />
       {/* Header Section - Title and Date */}
       <div className="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center md:gap-4">
@@ -282,7 +281,7 @@ const JobCard = ({ job }) => {
                 alt="location"
                 className="h-4 w-4 flex-shrink-0"
               />
-              <span>{jobLocation}</span>
+              <span className="capitalize">{jobLocation}</span>
             </span>
             <span className="flex items-center gap-1">
               <img
@@ -497,9 +496,19 @@ const FilterComponent = ({
           options={Object.keys(typeMapping)}
         />
       </div>
+      <div className="flex">
+        <Button
+          onClick={onSearch}
+          // Adjusted padding/text size, added icon next to text
+          className="flex w-full items-center justify-center gap-2 px-4 py-2 text-sm md:w-auto md:px-5 md:py-2.5 md:text-base"
+        >
+          <Search className="h-4 w-4 md:h-5 md:w-5" />
+          <span>Find Jobs</span>
+        </Button>
+      </div>
     </div>
 
-    <div className="flex w-full justify-end">
+    {/* <div className="flex w-full justify-end">
       <Button
         onClick={onSearch}
         // Adjusted padding/text size, added icon next to text
@@ -508,7 +517,7 @@ const FilterComponent = ({
         <Search className="h-4 w-4 md:h-5 md:w-5" />
         <span>Find Jobs</span>
       </Button>
-    </div>
+    </div> */}
   </div>
 );
 

@@ -19,19 +19,28 @@ import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
       <EmployeeUpperLayout />
       <Tabs defaultIndex={0} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
           {[
-            { icon: <FileText className="h-5 w-5" />, text: "Preview" },
-            { icon: <Edit className="h-5 w-5" />, text: "Edit Resume" },
-            { icon: <Upload className="h-5 w-5" />, text: "Upload CV" },
+            {
+              icon: <FileText className="hidden h-5 w-5 md:block" />,
+              text: "Preview",
+            },
+            {
+              icon: <Edit className="hidden h-5 w-5 md:block" />,
+              text: "Edit Resume",
+            },
+            {
+              icon: <Upload className="hidden h-5 w-5 md:block" />,
+              text: "Upload CV",
+            },
           ].map((tab, index) => (
             <Tab
               key={index}
               selectedClassName="rounded-full bg-[#466804] text-white"
-              className="flex items-center justify-center gap-1 rounded-full border border-primary-40 px-[0.5rem] py-2 text-Medium-Body-Large text-primary-40 hover:cursor-pointer md:gap-2"
+              className="flex items-center justify-center gap-1 rounded-full border border-primary-40 px-[0.80rem] py-2 text-Medium-Body-Large text-primary-40 hover:cursor-pointer md:gap-2 md:px-[1rem]"
             >
               {tab.icon}
               {tab.text}
@@ -246,7 +255,7 @@ const UploadCV = () => {
   };
 
   return (
-    <div className="mt-4 flex w-full flex-col items-center justify-center p-4">
+    <div className="mt-[4rem] flex w-full flex-col items-center justify-center p-4">
       <div className="flex w-full max-w-[35.6875rem] flex-col items-center gap-4 rounded-xl border-2 border-dashed border-neutral-60 bg-white p-8 md:p-16">
         <img
           src={selectedFile ? "/images/uploadcv.svg" : "/images/uploadcv.svg"}

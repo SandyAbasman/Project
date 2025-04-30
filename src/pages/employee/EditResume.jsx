@@ -12,16 +12,23 @@ import {
   useCreateExperienceMutation,
   useDeleteExperienceMutation,
   useDeleteEducationMutation,
-  useCreateEducationMutation
+  useCreateEducationMutation,
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { ChipInput } from "./EditEmployeeprofile";
 import { toast } from "react-toastify";
 
-
 const EditResume = ({ profileData }) => {
-  const { data: experienceData, isLoading: isExpLoading, refetch: refetchExperiences } = useGetJobExperienceQuery();
-  const { data: educationData, isLoading: isEduLoading, refetch: refetchEducation  } = useGetEducationQuery();
+  const {
+    data: experienceData,
+    isLoading: isExpLoading,
+    refetch: refetchExperiences,
+  } = useGetJobExperienceQuery();
+  const {
+    data: educationData,
+    isLoading: isEduLoading,
+    refetch: refetchEducation,
+  } = useGetEducationQuery();
   const [createExperience] = useCreateExperienceMutation();
   const [updateExperience] = useUpdateExperienceMutation();
   const [deleteExperience] = useDeleteExperienceMutation();
@@ -77,9 +84,8 @@ const EditResume = ({ profileData }) => {
           Edit Profile
         </h2>
         <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-          Your profile is the first thing employers see.
-          <br />
-          Keep it up-to-date to increase your chance of being hired.
+          Your profile is the first thing employers see. Keep it up-to-date to
+          increase your chance of being hired.
         </p>
       </div>
 
@@ -93,44 +99,44 @@ const EditResume = ({ profileData }) => {
           bio: profileData.bio || "",
           job_experience: experienceData?.length
             ? experienceData.map((exp) => ({
-              ...exp,
-              currently_working: exp.currently_working ?? false,
-            }))
+                ...exp,
+                currently_working: exp.currently_working ?? false,
+              }))
             : [
-              {
-                job_title: "",
-                employment_type: "",
-                company: "",
-                location: "",
-                start_date: "",
-                end_date: "",
-                job_description: "",
-                skills: "",
-                currently_working: false,
-              },
-            ],
+                {
+                  job_title: "",
+                  employment_type: "",
+                  company: "",
+                  location: "",
+                  start_date: "",
+                  end_date: "",
+                  job_description: "",
+                  skills: "",
+                  currently_working: false,
+                },
+              ],
 
           education: educationData?.length
             ? educationData.map((edu) => ({
-              university: edu.university,
-              degree: edu.degree,
-              field_of_study: edu.field_of_study,
-              grade: edu.grade,
-              currently_in_school: edu.currently_in_school ?? false,
-              start_date: edu.start_date,
-              end_date: edu.end_date,
-            }))
+                university: edu.university,
+                degree: edu.degree,
+                field_of_study: edu.field_of_study,
+                grade: edu.grade,
+                currently_in_school: edu.currently_in_school ?? false,
+                start_date: edu.start_date,
+                end_date: edu.end_date,
+              }))
             : [
-              {
-                university: "",
-                degree: "",
-                field_of_study: "",
-                grade: "",
-                currently_in_school: false,
-                start_date: "",
-                end_date: "",
-              },
-            ],
+                {
+                  university: "",
+                  degree: "",
+                  field_of_study: "",
+                  grade: "",
+                  currently_in_school: false,
+                  start_date: "",
+                  end_date: "",
+                },
+              ],
         }}
         validationSchema={validationSchema}
         onSubmit={async (values, { setSubmitting }) => {
@@ -148,13 +154,15 @@ const EditResume = ({ profileData }) => {
               bio: values.bio || null,
             }).unwrap();
             // 2. Handle Job Experiences
-            const originalExpIds = experienceData?.map(exp => exp.id) || [];
+            const originalExpIds = experienceData?.map((exp) => exp.id) || [];
             const currentExpIds = values.job_experience
-              .map(exp => exp.id)
+              .map((exp) => exp.id)
               .filter(Boolean);
 
             // Find experiences that were deleted
-            const deletedExpIds = originalExpIds.filter(id => !currentExpIds.includes(id));
+            const deletedExpIds = originalExpIds.filter(
+              (id) => !currentExpIds.includes(id),
+            );
 
             // Delete removed experiences
             for (const id of deletedExpIds) {
@@ -174,17 +182,18 @@ const EditResume = ({ profileData }) => {
                 // Create new experience
                 await createExperience(payload).unwrap();
               }
-
             }
 
             // 3. Handle Education
-            const originalEduIds = educationData?.map(edu => edu.id) || [];
+            const originalEduIds = educationData?.map((edu) => edu.id) || [];
             const currentEduIds = values.education
-              .map(edu => edu.id)
+              .map((edu) => edu.id)
               .filter(Boolean);
 
             // Find education entries that were deleted
-            const deletedEduIds = originalEduIds.filter(id => !currentEduIds.includes(id));
+            const deletedEduIds = originalEduIds.filter(
+              (id) => !currentEduIds.includes(id),
+            );
 
             // Delete removed education
             for (const id of deletedEduIds) {
@@ -203,17 +212,14 @@ const EditResume = ({ profileData }) => {
             }
 
             toast.success("Profile updated successfully!");
-            await Promise.all([
-              refetchExperiences(),
-              refetchEducation()
-            ]);
+            await Promise.all([refetchExperiences(), refetchEducation()]);
 
             window.location.reload();
           } catch (error) {
             console.error("Error updating resume:", error);
             toast.error(
               error.data?.message ||
-              "An error occurred while updating your resume. Please try again.",
+                "An error occurred while updating your resume. Please try again.",
             );
           } finally {
             setSubmitting(false);
@@ -230,14 +236,14 @@ const EditResume = ({ profileData }) => {
               <div className="space-y-4">
                 <div className="flex flex-col gap-4 md:flex-row">
                   <TextInput
-                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    className="w-full py-[0.5rem]"
                     label="First Name"
                     name="name"
                     placeholder="Andrew"
                     error={touched.name && errors.name}
                   />
                   <TextInput
-                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    className="w-full py-[0.5rem]"
                     label="Last Name"
                     name="last_name"
                     placeholder="Smith"
@@ -246,14 +252,14 @@ const EditResume = ({ profileData }) => {
                 </div>
                 <div className="flex flex-col gap-4 md:flex-row">
                   <TextInput
-                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    className="w-full py-[0.5rem]"
                     label="Email"
                     name="email"
                     placeholder="email@example.com"
                     error={touched.email && errors.email}
                   />
                   <TextInput
-                    className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                    className="w-full py-[0.5rem]"
                     label="Phone"
                     name="phone"
                     placeholder="+123 456 7890"
@@ -261,13 +267,13 @@ const EditResume = ({ profileData }) => {
                   />
                 </div>
                 <TextInput
-                  className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                  className="w-full py-[0.5rem]"
                   label="Current Role"
                   name="current_role"
                   error={touched.current_role && errors.current_role}
                 />
                 <TextArea
-                  className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                  className="w-full py-[0.5rem]"
                   label="Bio"
                   name="bio"
                   error={touched.bio && errors.bio}
@@ -286,12 +292,12 @@ const EditResume = ({ profileData }) => {
                     <div key={index} className="mb-4 space-y-4 border-b pb-4">
                       <div className="flex flex-col gap-4 md:flex-row">
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`job_experience[${index}].job_title`}
                           label="Job Title"
                         />
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`job_experience[${index}].employment_type`}
                           label="Employment Type"
                           as="select"
@@ -304,12 +310,12 @@ const EditResume = ({ profileData }) => {
                       </div>
                       <div className="flex flex-col gap-4 md:flex-row">
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`job_experience[${index}].company`}
                           label="Company"
                         />
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`job_experience[${index}].location`}
                           label="Location"
                         />
@@ -343,7 +349,7 @@ const EditResume = ({ profileData }) => {
                         maxItems={5}
                       />
                       <TextArea
-                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        className="w-full py-[0.5rem]"
                         name={`job_experience[${index}].job_description`}
                         label="Job Description"
                       />
@@ -407,23 +413,23 @@ const EditResume = ({ profileData }) => {
                     <div key={index} className="mb-4 space-y-4 border-b pb-4">
                       <div className="flex flex-col gap-4 md:flex-row">
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`education[${index}].university`}
                           label="University"
                         />
                         <TextInput
-                          className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                          className="w-full py-[0.5rem]"
                           name={`education[${index}].degree`}
                           label="Degree"
                         />
                       </div>
                       <TextInput
-                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        className="w-full py-[0.5rem]"
                         name={`education[${index}].field_of_study`}
                         label="Field of Study"
                       />
                       <TextInput
-                        className="w-full border-l-0 border-r-0 border-t-0 py-[0.5rem]"
+                        className="w-full py-[0.5rem]"
                         name={`education[${index}].grade`}
                         label="Grade"
                       />

@@ -31,84 +31,6 @@ const Payment = () => {
 
   console.log(paymentRequests);
 
-  // //   {
-  // //     id: "1",
-  // //     role: "Carpenter",
-  // //     employee: "Kaye Henry",
-  // //     jobTitle: "Residential Housing Development",
-  // //     status: "Ongoing",
-  // //     payment: "N300,000",
-  // //   },
-  // //   {
-  // //     id: "2",
-  // //     role: "Structural Engineer",
-  // //     employee: "Adam Smith",
-  // //     jobTitle: "Commercial Office Construction",
-  // //     status: "Completed",
-  // //     payment: "N500,000",
-  // //   },
-  // // ];
-  // const paymentRequests = [
-  //   {
-  //     id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     reference: "string",
-  //     created_at: "2025-04-28T13:50:15.119Z",
-  //     updated_at: "2025-04-28T13:50:15.119Z",
-  //     user: {
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-04-28T13:50:15.119Z",
-  //       updated_at: "2025-04-28T13:50:15.119Z",
-  //       photo: "string",
-  //       name: "string",
-  //       last_name: "string",
-  //       company_name: "string",
-  //       email: "user@example.com",
-  //       phone: "string",
-  //       years_of_experience: 0,
-  //     },
-  //     job: {
-  //       title: "string",
-  //       location: "string",
-  //       type: "full_time",
-  //       status: "active",
-  //       salary: 0,
-  //       description: "string",
-  //       responsibilities: "string",
-  //       requirements: "string",
-  //       qualifications: "string",
-  //       compensation: "string",
-  //       skills: "string",
-  //       id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //       reference: "string",
-  //       created_at: "2025-04-28T13:50:15.119Z",
-  //       updated_at: "2025-04-28T13:50:15.119Z",
-  //       user: {
-  //         id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //         reference: "string",
-  //         created_at: "2025-04-28T13:50:15.120Z",
-  //         updated_at: "2025-04-28T13:50:15.120Z",
-  //         photo: "string",
-  //         name: "string",
-  //         last_name: "string",
-  //         company_name: "string",
-  //         email: "user@example.com",
-  //         phone: "string",
-  //         years_of_experience: 0,
-  //       },
-  //       applicants_count: 0,
-  //       shortlisted_count: 0,
-  //       saved: false,
-  //       payment_complete: true,
-  //       candidate_hired: true,
-  //     },
-  //     employee_proof_of_work: "string",
-  //     employer_review: "string",
-  //     employer_notes: "string",
-  //     admin_review: "string",
-  //     admin_notes: "string",
-  //   },
-  // ];
 
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
@@ -230,7 +152,7 @@ const Payment = () => {
                     </p>
                     <p className="text-neutral-40">
                       <span className="text-neutral-10">Payment:</span>{" "}
-                      {formatToNaira(payment.salary)}
+                      {formatToNaira(payment?.salary)}
                     </p>
                     {payment?.payment_request && (
                       <>
@@ -272,21 +194,21 @@ const Payment = () => {
                   <button
                     disabled={
                       payment.status === "active" ||
-                      payment?.payment_request.employer_review === "approved"
+                      payment?.payment_request?.employer_review === "approved"
                     }
                     // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
                     //   payment.status === "active"
                     //     ? "bg-neutral-80"
                     //     : "bg-primary-40"
                     // }`}
-                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.employer_review === "approved" ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                     onClick={() =>
                       payment.status === "completed"
                         ? handleReviewPayment(payment)
                         : null
                     }
                   >
-                    {!payment.payment_request ? (
+                    {!payment?.payment_request ? (
                       <span>
                         {payment?.status === "completed"
                           ? "Request Payment"

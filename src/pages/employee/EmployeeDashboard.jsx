@@ -154,7 +154,7 @@ export default function EmployeeDashboard() {
                 </h2>
 
                 {transformedInterviews && (
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                  <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {transformedInterviews.map((interview, index) => (
                       <InterviewCard key={index} interview={interview} />
                     ))}
@@ -214,49 +214,51 @@ export const JobCard = ({ job, appliedJobs }) => {
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
   console.log(appliedJobs);
 
- 
-
   return (
-    <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
+    <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[0.5rem] md:px-[1.5rem]">
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
-        <div className="flex w-1/2 flex-col gap-[0.5rem] md:w-auto">
-          <h3 className="text-nowrap text-Medium-Title-Small text-white md:text-Medium-Title-Medium">
-            {job?.title}
-          </h3>
+        <div className="flex w-full flex-col gap-[0.5rem]">
+          <div className="flex items-center justify-between">
+            <h3 className="text-nowrap text-Medium-Title-Small capitalize text-white md:text-Medium-Title-Medium">
+              {job?.title.split(" ").slice(0, 3).join(" ")}
+              {/* show the first three words */}
+            </h3>
+            <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">
+              {job?.match}% Match
+            </p>
+          </div>
+
           <p className="text-nowrap text-Regular-Body-Medium text-neutral-80 md:text-Regular-Body-Large">
             {job?.company}
           </p>
         </div>
-        <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">
-          {job?.match}% Match
-        </p>
       </div>
-      <div className="flex flex-row gap-[0.5rem]">
+      <div className="flex flex-row items-center gap-[0.2rem]">
         <img src="/images/locationicon.svg" className="h-5 w-5" />
-        <p className="text-Regular-Body-Small text-neutral-70 md:text-Regular-Body-Large">
+        <p className="text-Regular-Body-Small capitalize text-neutral-70 md:text-Regular-Body-Large">
           {job?.location}
         </p>
       </div>
       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
         posted {job?.posted}
       </p>
-      <button
-        disabled={
-          hasApplied 
-        }
-        className={`items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] px-[2rem] py-[0.375rem] md:py-[0.75rem] lg:py-[0.625rem] ${
-          hasApplied
-            ? "cursor-not-allowed bg-secondary-95 text-neutral-60"
-            : "bg-white text-secondary-40 hover:bg-secondary-95"
-        }`}
-      >
-        <Link
-          to={hasApplied ? "#" : `/employee/jobs/${job?.id}`}
-          className="text-Medium-Body-Medium md:text-Medium-Body-Large"
+      <div className="mt-4">
+        <button
+          disabled={hasApplied}
+          className={`items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] px-[2rem] py-[0.375rem] md:py-[0.75rem] lg:py-[0.625rem] ${
+            hasApplied
+              ? "cursor-not-allowed bg-secondary-80 text-neutral-60"
+              : "bg-white text-secondary-40 hover:bg-secondary-95"
+          }`}
         >
-          {hasApplied ? "Applied" : "Apply Now"}
-        </Link>
-      </button>
+          <Link
+            to={hasApplied ? "#" : `/employee/jobs/${job?.id}`}
+            className="text-Medium-Body-Medium md:text-Medium-Body-Large"
+          >
+            {hasApplied ? "Applied" : "Apply Now"}
+          </Link>
+        </button>
+      </div>
     </div>
   );
 };
