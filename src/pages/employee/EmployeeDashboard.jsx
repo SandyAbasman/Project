@@ -242,7 +242,7 @@ export const JobCard = ({ job, appliedJobs }) => {
       </p>
       <button
         disabled={
-          hasApplied // Check applied status first
+          hasApplied 
         }
         className={`items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] px-[2rem] py-[0.375rem] md:py-[0.75rem] lg:py-[0.625rem] ${
           hasApplied

@@ -3,7 +3,6 @@ import { removeToken } from "../utils/token";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import Loading from "./Loading";
-import { toast } from "react-toastify";
 
 export default function Logout() {
   const navigate = useNavigate();
@@ -16,7 +15,6 @@ export default function Logout() {
       removeToken();
       navigate("/");
     }, 100);
-    toast.success("Logged out successfully");
     setShowModal(false);
   };
 

@@ -1,4 +1,3 @@
-import PageTitle from "../../components/PageTitle";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
 import { Calendar, X, Briefcase, MapPin, Trash2 } from "lucide-react";
@@ -6,9 +5,12 @@ import { useGetProjectByIdQuery } from "../../redux/profileSlice";
 import {
   useDeleteProjectMutation,
   useGetAdminProjectMutation,
+  useGetExportMutation,
 } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import { toast } from "react-toastify";
+import Button from "../../components/Button";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -30,9 +32,12 @@ const ProjectManagement = () => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [mode, setMode] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState("ongoing");
+  const [isExporting, setIsExporting] = useState(false);
+
   const [getProjects, { data: projects = [], isLoading }] =
     useGetAdminProjectMutation();
   const [deleteProject] = useDeleteProjectMutation();
+  const [getExport] = useGetExportMutation();
 
   useEffect(() => {
     getProjects({ text: "", status: selectedStatus });
@@ -49,10 +54,46 @@ const ProjectManagement = () => {
     }
   };
 
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const response = await getExport({ type: "project" }).unwrap();
+
+      const url = response;
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "applications.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success("Data exported successfully!");
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export data");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6 md:py-[0.5rem]">
       <AdminUpperLayout />
-      <PageTitle tittle="My Projects" />
+      {/* <PageTitle tittle="My Projects" /> */}
+      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
+        <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
+          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+            My Projects
+          </h2>
+          <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+            Manage all the projects on Uwa here
+          </p>
+        </div>
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
+      </div>
 
       <Tabs
         defaultIndex={0}

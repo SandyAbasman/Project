@@ -19,45 +19,6 @@ const AdminPayment = () => {
   const [showModal, setShowModal] = useState(false);
   const { data: payments, isLoading } = useGetJobsPaymentRequestsQuery();
 
-  // const payments = [
-  //   {
-  //     id: "1",
-  //     company: "Build Pro Ltd",
-  //     role: "Carpenter",
-  //     employee: "Kaye Henry",
-  //     jobTitle: "Residential Housing Development",
-  //     status: "Ongoing",
-  //     payment: "N300,000",
-  //     date: "3/12/2024",
-  //     employerStatus: "Approved",
-  //     adminStatus: "Approved",
-  //   },
-  //   {
-  //     id: "2",
-  //     company: "Urban Construct",
-  //     role: "Electrician",
-  //     employee: "John Doe",
-  //     jobTitle: "Commercial Complex Wiring",
-  //     status: "Completed",
-  //     payment: "N450,000",
-  //     date: "4/12/2024",
-  //     employerStatus: "Pending",
-  //     adminStatus: "Approved",
-  //   },
-  //   {
-  //     id: "3",
-  //     company: "Skyline Builders",
-  //     role: "Plumber",
-  //     employee: "Jane Smith",
-  //     jobTitle: "High-rise Plumbing Installation",
-  //     status: "Paid",
-  //     payment: "N200,000",
-  //     date: "5/12/2024",
-  //     employerStatus: "Approved",
-  //     adminStatus: "Approved",
-  //   },
-  // ];
-
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
@@ -142,7 +103,7 @@ const AdminPayment = () => {
                         <div className="flex items-start justify-between">
                           <div className="flex flex-col gap-1">
                             <p className="text-Medium-Body-Large">
-                              {payment.user.company_name}
+                              {payment?.user?.company_name}
                             </p>
                             <p className="text-Regular-Body-Small text-neutral-40">
                               Submitted: {formatDate(payment?.updated_at)}
@@ -215,7 +176,7 @@ const AdminPayment = () => {
                               payment?.payment_request?.admin_review !==
                                 "pending"
                             }
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request.admin_review !== "pending" ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.admin_review !== "pending" ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                             onClick={() =>
                               payment.status === "completed"
                                 ? handleReviewPayment(payment)
@@ -236,7 +197,7 @@ const AdminPayment = () => {
                                 {payment?.payment_request?.admin_review ===
                                 "pending"
                                   ? "Review Payment"
-                                  : payment?.payment_request?.admin_review.toUpperCase()}
+                                  : "Review Payment"}
                               </span>
                             )}
                           </button>
@@ -269,7 +230,10 @@ const AdminPayment = () => {
                               <span>Pending</span>
                             </p>
                             <h3 className="text-center text-Medium-Title-Medium">
-                              {formatToNaira(payment?.salary)}
+                              {payment?.payment_request?.admin_review ===
+                              "approved"
+                                ? "₦0.00"
+                                : formatToNaira(payment?.salary)}
                             </h3>
                           </div>
                         </div>

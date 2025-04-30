@@ -232,7 +232,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-lg bg-white p-6">
+    <div className="flex flex-col gap-6 rounded-lg bg-white p-4 md:p-6">
       <div className="flex flex-col items-center gap-[1.5rem] self-stretch">
         <div
           onClick={onClose}
@@ -301,7 +301,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
           };
 
           return (
-            <Form className="space-y-4 rounded-[1rem] border border-neutral-80 p-[1.5rem]">
+            <Form className="w-full space-y-4 rounded-[1rem] border border-neutral-80 p-4 md:p-[1.5rem]">
               <div>
                 <label className="text-[0.875rem] font-normal leading-[150%] text-neutral-60">
                   Status *

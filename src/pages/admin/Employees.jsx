@@ -3,16 +3,20 @@ import Button from "../../components/Button";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 import {
   useGetEmployeesMutation,
+  useGetExportMutation,
   useUpdateUsersMutation,
 } from "../../redux/adminSlice";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Loading from "../../components/Loading";
+import { toast } from "react-toastify";
 
 function Employees() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
+  const [isExporting, setIsExporting] = useState(false);
   const [deleteEmployeeId, setDeleteEmployeeId] = useState(null);
+  const [getExport] = useGetExportMutation();
 
   const [getEmployees, { data: employees, isLoading }] =
     useGetEmployeesMutation();
@@ -36,6 +40,29 @@ function Employees() {
   useEffect(() => {
     fetchEmployees();
   }, [fetchEmployees]);
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const response = await getExport({ type: "user" }).unwrap();
+
+      const url = response;
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "applications.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success("Data exported successfully!");
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export data");
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   // Function to deactivate an employee
   const handleDeactivate = async (employee) => {
@@ -118,7 +145,9 @@ function Employees() {
             Manage all the employees on Uwa here
           </p>
         </div>
-        <Button className="flex py-[0.5rem]">Export Data</Button>
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
       </div>
 
       {/* Filter Section */}

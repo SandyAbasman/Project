@@ -16,7 +16,6 @@ export default function MobileNavbar() {
   const [toggle, setToggle] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-
   const showNav = () => {
     setToggle(!toggle);
   };
@@ -27,7 +26,7 @@ export default function MobileNavbar() {
 
   const handleLogout = () => {
     removeToken();
-    window.location.reload()
+    window.location.reload();
   };
 
   return (
@@ -59,10 +58,12 @@ export default function MobileNavbar() {
           {!isAuthenticated ? (
             <>
               <NavLink to="signup" onClick={showNav}>
-                <Button className="px-6 py-2">Sign Up</Button>
+                <button className="rounded-[6.25rem] bg-primary-40 px-6 py-2 text-white">
+                  Sign Up
+                </button>
               </NavLink>
               <NavLink to="/login" onClick={showNav}>
-                <button className="rounded-full bg-white px-6 py-2 font-bold text-[#0A2923]">
+                <button className="rounded-[6.25rem] bg-white px-6 py-2 font-bold text-[#0A2923]">
                   Login
                 </button>
               </NavLink>
