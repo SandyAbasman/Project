@@ -46,10 +46,10 @@ const Notification = () => {
 
   // filter out any notification whose user is null
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null,
+    (n) => n.user != null && n.job.payment_complete === true,
   );
 
-  console.log(notificationsData);
+  console.log(validNotifications);
 
   if (!notificationsData?.unread_count || validNotifications.length === 0) {
     return (
@@ -70,7 +70,7 @@ const Notification = () => {
         <PageTitle
           tittle="Notifications"
           subTitle={`Unread Notifications `}
-          number={`${notificationsData.unread_count}`}
+          number={`${validNotifications.length}`}
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
@@ -294,7 +294,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
           {notification.key === "new_job" && (
             <div className="flex flex-col gap-3 md:flex-row md:justify-between">
               <Button
-                className={` ${hasApplied ? "bg-neutral-30 text-white/50 hover:bg-neutral-40" : " "} flex border border-primary-40 bg-white text-primary-40`}
+                className={` ${hasApplied ? "cursor-not-allowed text-primary-40/50" : " "} flex border border-primary-40 bg-white text-primary-40`}
                 onClick={() => {
                   navigate(`/employee/jobs/${notification.job.id}`);
                 }}

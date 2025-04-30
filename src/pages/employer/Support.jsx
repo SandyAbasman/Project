@@ -148,7 +148,7 @@ const SupportCard = ({ ticket }) => {
 
             <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
-                <p className="flex items-center gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
+                <p className="flex items-center capitalize gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
                   <MessageSquare size={16} />
                   <span>
                     {messageCount} {messageCount === 1 ? "message" : "messages"}
@@ -157,7 +157,7 @@ const SupportCard = ({ ticket }) => {
                 <Dot className="text-[#B3B3B3]" />
               </div>
               <div className="flex flex-row items-center">
-                <p className="flex items-center gap-1 text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
+                <p className="flex items-center gap-1 text-Regular-Body-Small capitalize text-neutral-60 md:text-Regular-Body-Medium">
                   <CircleAlert size={16} />
                   <span>{ticket.category}</span>
                 </p>
@@ -178,8 +178,10 @@ const SupportCard = ({ ticket }) => {
                 ticket.status,
               )}`}
             >
-              <p className="text-xs text-secondary-10 md:text-Medium-Body-Small">
-                {ticket.status}
+              <p className="text-xs capitalize text-secondary-10 md:text-Medium-Body-Small">
+                {ticket.status === "in_progress"
+                  ? "In-Progress"
+                  : ticket.status}
               </p>
             </div>
             <ChevronDown
@@ -217,7 +219,7 @@ const SupportCard = ({ ticket }) => {
                   </div>
                   <p className="text-Regular-Body-Medium text-neutral-40">
                     <span className="text-Semi-bold-Body-Medium">
-                      Support Response:
+                      Admin Response:
                     </span>
                     {message.message}
                   </p>

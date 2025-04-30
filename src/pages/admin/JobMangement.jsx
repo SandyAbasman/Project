@@ -7,6 +7,7 @@ import {
   useGetJobApplicantsMutation,
   useGetAllAdminJobsMutation,
   useUpdateApplicationMutation,
+  useGetExportMutation,
 } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
@@ -19,10 +20,11 @@ const JobManagement = () => {
   const [selectedJob, setSelectedJob] = useState(null);
   const [candidates, setCandidates] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const [getAllAdminJobs] = useGetAllAdminJobsMutation();
   const [getJobApplicants] = useGetJobApplicantsMutation();
+  const [getExport] = useGetExportMutation();
 
-  // Define the allowed status as a string value (choose one of "review", "active", "closed", or "completed")
   const defaultStatus = "active";
 
   useEffect(() => {
@@ -34,7 +36,6 @@ const JobManagement = () => {
           status: defaultStatus,
         }).unwrap();
         setJobs(response || []);
-        console.log(response);
       } catch (error) {
         console.error("Error fetching jobs:", error);
       }
@@ -42,6 +43,39 @@ const JobManagement = () => {
     };
     fetchJobs();
   }, [getAllAdminJobs, page]);
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const jobResponse = await getExport({ type: "job" }).unwrap();
+      const jobLink = document.createElement("a");
+      jobLink.href = jobResponse;
+      jobLink.setAttribute("download", "jobs.csv");
+      document.body.appendChild(jobLink);
+      jobLink.click();
+      document.body.removeChild(jobLink);
+      window.URL.revokeObjectURL(jobResponse);
+
+      // Second export - Applications
+      const applicationResponse = await getExport({
+        type: "application",
+      }).unwrap();
+      const applicationLink = document.createElement("a");
+      applicationLink.href = applicationResponse;
+      applicationLink.setAttribute("download", "applications.csv");
+      document.body.appendChild(applicationLink);
+      applicationLink.click();
+      document.body.removeChild(applicationLink);
+      window.URL.revokeObjectURL(applicationResponse);
+
+      toast.success("Data exported successfully!");
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export data");
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const fetchCandidates = async (jobId) => {
     setIsLoading(true);
@@ -81,7 +115,9 @@ const JobManagement = () => {
         subTitle="Receive and manage applications posted by talent seekers with ease"
         tittle="All Applications"
       >
-        <Button className="flex">Export Data</Button>
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
       </PageTitle>
       <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white py-[1rem] md:px-[1rem]">
         <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
@@ -128,6 +164,7 @@ const JobManagement = () => {
     </div>
   );
 };
+
 const JobRow = ({ job, isOpen, onClick, candidates }) => {
   const shortTitle = job.title.split(" ").slice(0, 3).join(" ");
 

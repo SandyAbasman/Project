@@ -34,6 +34,14 @@ export default function EmployerDashboard() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
+  const validJobs = (userJobs || []).filter(
+    (n) => n?.payment_complete === true,
+  );
+
+  console.log(validJobs);
+
+  // console.log(userJobs);
+
   return isLoading ? (
     <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
       <Loading />
@@ -128,7 +136,7 @@ export default function EmployerDashboard() {
                     Action
                   </th>
                 </tr>
-                {userJobs.slice(0, 6).map((person, index) => {
+                {validJobs?.slice(0, 6).map((person, index) => {
                   const colorStatus = statusStyles[person.status];
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
@@ -139,7 +147,7 @@ export default function EmployerDashboard() {
                       className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
                       key={index}
                     >
-                      <td className="w-1/3 py-[1.5rem] capitalize pl-[1rem] text-start sm:w-1/4">
+                      <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start capitalize sm:w-1/4">
                         {person.title}
                       </td>
                       <td className="hidden w-1/4 text-center sm:table-cell">

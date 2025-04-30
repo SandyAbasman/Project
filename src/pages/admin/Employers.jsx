@@ -3,15 +3,19 @@ import Button from "../../components/Button";
 import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 import {
   useGetEmployersMutation,
+  useGetExportMutation,
   useUpdateUsersMutation,
 } from "../../redux/adminSlice";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Loading from "../../components/Loading";
+import { toast } from "react-toastify";
 
 function Employers() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
+  const [isExporting, setIsExporting] = useState(false);
   const [deleteEmployerId, setDeleteEmployerId] = useState(null);
+  const [getExport] = useGetExportMutation();
 
   const [getEmployers, { data: employers, isLoading }] =
     useGetEmployersMutation();
@@ -44,6 +48,29 @@ function Employers() {
       await fetchEmployers();
     } catch (error) {
       console.error("Error deactivating employer:", error);
+    }
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const response = await getExport({ type: "employer" }).unwrap();
+
+      const url = response;
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "applications.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success("Data exported successfully!");
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export data");
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -109,7 +136,9 @@ function Employers() {
             Manage all the employers on Uwa here
           </p>
         </div>
-        <Button className="flex py-[0.5rem]">Export Data</Button>
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
       </div>
 
       {/* Filter Section */}

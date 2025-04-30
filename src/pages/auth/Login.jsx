@@ -54,7 +54,7 @@ export default function Login() {
         "userData",
         JSON.stringify({ user_class, userId: id, access_token }),
       );
-      toast.success("Login successful!");
+      // toast.success("Login successful!");
       if (user_class == "employee") {
         navigate("/employee/dashboard", { replace: true });
       } else if (user_class == "employer") {

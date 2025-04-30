@@ -15,6 +15,8 @@ import {
   useUpdateSupportMutation,
 } from "../../redux/profileSlice";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import { toast } from "react-toastify";
+import { useGetExportMutation } from "../../redux/adminSlice";
 
 const AdminSupport = () => {
   const [tickets, setTickets] = useState([]);
@@ -23,6 +25,8 @@ const AdminSupport = () => {
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [selectedPriority, setSelectedPriority] = useState("All Priorities");
   const [getSupports] = useGetSupportMutation();
+  const [isExporting, setIsExporting] = useState(false);
+  const [getExport] = useGetExportMutation();
 
   const fetchTickets = useCallback(async () => {
     try {
@@ -59,11 +63,45 @@ const AdminSupport = () => {
     fetchTickets();
   }, [fetchTickets]);
 
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const jobResponse = await getExport({ type: "job" }).unwrap();
+      const jobLink = document.createElement("a");
+      jobLink.href = jobResponse;
+      jobLink.setAttribute("download", "jobs.csv");
+      document.body.appendChild(jobLink);
+      jobLink.click();
+      document.body.removeChild(jobLink);
+      window.URL.revokeObjectURL(jobResponse);
+
+      // Second export - Applications
+      const applicationResponse = await getExport({
+        type: "application",
+      }).unwrap();
+      const applicationLink = document.createElement("a");
+      applicationLink.href = applicationResponse;
+      applicationLink.setAttribute("download", "applications.csv");
+      document.body.appendChild(applicationLink);
+      applicationLink.click();
+      document.body.removeChild(applicationLink);
+      window.URL.revokeObjectURL(applicationResponse);
+
+      toast.success("Data exported successfully!");
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export data");
+    } finally {
+      setIsExporting(false);
+    }
+  };
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
       <AdminUpperLayout />
       <PageTitle tittle="Support Management">
-        <Button className="flex">Export Data</Button>
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
       </PageTitle>
 
       <FilterComponent
@@ -260,21 +298,21 @@ const SupportCard = ({ ticket, fetchTickets }) => {
           <div className="flex flex-wrap items-center gap-[0.5rem]">
             <h2 className="text-Semi-bold-Title-Medium">{ticket.subject}</h2>
             <span
-              className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] text-white ${getPriorityBgColor(
+              className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] capitalize text-white ${getPriorityBgColor(
                 ticket.priority,
               )}`}
             >
               {ticket.priority}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Medium text-neutral-50">
+          <div className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Medium capitalize text-neutral-50">
             <MessageCircle className="h-[1.25rem] w-[1.25rem]" />
             <span>
               {ticket.messages?.length || 0} message
               {(ticket.messages?.length || 0) !== 1 && "s"}
             </span>
             <Dot />
-            <CircleAlert className="h-[1.25rem] w-[1.25rem] text-accent-60" />
+            <CircleAlert className="h-[1.25rem] w-[1.25rem] capitalize text-accent-60" />
             <span>{ticket.category}</span>
             <Dot />
             <Clock className="h-[1.25rem] w-[1.25rem]" />
@@ -283,11 +321,11 @@ const SupportCard = ({ ticket, fetchTickets }) => {
         </div>
         <div className="mt-[0.5rem] md:mt-0">
           <span
-            className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] text-secondary-10 ${getStatusBgColor(
+            className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] capitalize text-secondary-10 ${getStatusBgColor(
               ticket.status,
             )}`}
           >
-            {ticket.status}
+            {ticket.status === "in_progress" ? "In-Progress" : ticket.status}
           </span>
         </div>
       </div>
@@ -297,7 +335,7 @@ const SupportCard = ({ ticket, fetchTickets }) => {
           <span>From:</span> {ticket.user?.company_name}{" "}
           <span>({ticket.user?.email})</span>
           <Dot />
-          <span>employer</span>
+          <span>{ticket.user?.name}</span>
         </p>
         <p className="text-Regular-Body-Large text-neutral-40">
           {ticket.description}
@@ -318,13 +356,17 @@ const SupportCard = ({ ticket, fetchTickets }) => {
                 className="h-6 w-6 rounded-full"
               />
               <div>
-                <p className="text-Medium-Body-Small">{message.user?.name}</p>
+                <p className="text-Medium-Body-Small capitalize">
+                  {message.user?.name}
+                </p>
                 <p className="text-Regular-Body-Small text-neutral-80">
                   {new Date(message.created_at).toLocaleString()}
                 </p>
               </div>
             </div>
-            <p className="mt-2 text-Regular-Body-Medium">{message.message}</p>
+            <p className="mt-2 text-Regular-Body-Medium capitalize">
+              {message.message}
+            </p>
           </div>
         ))}
       </div>
@@ -333,9 +375,10 @@ const SupportCard = ({ ticket, fetchTickets }) => {
         <div className="relative">
           <button
             onClick={() => setOpenStatusDropdown(!openStatusDropdown)}
-            className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 text-primary-40"
+            className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 capitalize text-primary-40"
           >
-            {ticket.status}
+            {ticket.status === "in_progress" ? "In-Progress" : ticket.status}
+
             <ChevronDown className="h-4 w-4" />
           </button>
           {openStatusDropdown && (
@@ -445,13 +488,13 @@ const TicketDetails = ({ ticket, setOpenTicketDetails, fetchTickets }) => {
               <span>From: {ticket.user?.company_name}</span>
               <span>({ticket.user?.email})</span>
               <Dot />
-              <span>employer</span>
+              {ticket.user?.name}
             </p>
           </div>
         </div>
 
         <div className="my-4 flex flex-col gap-[2rem]">
-          <h4 className="mb-2 text-Medium-Body-Large text-white">Responses:</h4>
+          <h4 className="mb-2 text-Medium-Body-Large text-white">Response:</h4>
           {ticket.messages?.map((message) => (
             <div
               key={message.id}

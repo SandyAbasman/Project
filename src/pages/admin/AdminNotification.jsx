@@ -149,11 +149,15 @@ const AdminNotification = () => {
     isError,
   } = useGetEmployeeNotificationsQuery();
 
-  const allNotifications = notificationData?.notifications || [];
+  // const allNotifications = notificationData?.notifications || [];
 
-  // const allNotifications = notifications.filter((n) => n.job?.user);
+  console.log(notificationData);
 
-  // console.log(allNotifications);
+  const allNotifications = (notificationData?.notifications || []).filter(
+    (n) => n.job.user != null && n.job.payment_complete === true,
+  );
+
+  console.log(allNotifications);
 
   const jobsNotifications = allNotifications.filter((n) =>
     ["job_application", "job_approved", "new_job", "job_status"].includes(

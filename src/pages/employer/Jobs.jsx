@@ -35,12 +35,16 @@ export default function Jobs() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
+  const validJobs = (userJobs || []).filter(
+    (n) => n?.payment_complete === true,
+  );
+
   const Jobtablecolumns = [
     {
       title: "Job Title",
       dataIndex: "title",
-      className: "text-sm md:text-Medium-Body-Large text-nowrap text-[#777]",
-      responsive: ["md"],
+      // className: "text-sm md:text-Medium-Body-Large text-nowrap text-[#777]",
+      // responsive: ["md"],
       render: (_, record) => {
         const words = record.title.trim().split(/\s+/);
         const truncatedTitle =
@@ -63,6 +67,8 @@ export default function Jobs() {
     {
       title: "Status",
       dataIndex: "status",
+      className:
+        "text-sm md:text-Medium-Body-Large md:text-left   text-center text-[#777]",
       render: (_, record) => {
         const colorStatus = statusStyles[record.status];
         return (
@@ -96,7 +102,7 @@ export default function Jobs() {
           <NavLink
             state={jobTitle}
             to={`/employer/job_candidates/${record.id}`}
-            className="whitespace-nowrap text-xs underline hover:text-blue-600 md:text-Medium-Body-Large"
+            className="whitespace-nowrap text-center text-xs underline hover:text-blue-600 md:text-left md:text-Medium-Body-Large"
           >
             View<span className="hidden md:inline"> Candidates</span>
           </NavLink>
@@ -128,12 +134,12 @@ export default function Jobs() {
             <Table
               className="w-full text-center text-sm text-[#777] md:text-Medium-Body-Large"
               columns={Jobtablecolumns}
-              dataSource={userJobs}
+              dataSource={validJobs}
               pagination={{
                 current: currentPage,
                 pageSize: 10,
                 responsive: true,
-                total: userJobs?.length,
+                total: validJobs?.length,
                 onChange: (page) => setCurrentPage(page),
                 className: "responsive-pagination",
               }}

@@ -58,7 +58,7 @@ const PaymentModal = ({ payment, onClose }) => {
         onClick={onClose}
       ></div>
 
-      <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 lg:pl-[12rem]">
+      <div className="fixed left-1/2 top-1/2 z-50 w-[98%] -translate-x-1/2 -translate-y-1/2 md:w-auto lg:pl-[12rem]">
         <div className="w-full rounded-xl bg-primary-20 p-6 lg:w-[600px]">
           <div className="mb-6 flex w-full items-start justify-between border-b border-b-[#B3B3B3]">
             <h1 className="mb-4 text-Semi-bold-Title-Medium text-primary-100 md:text-Semi-bold-Headline-Small">

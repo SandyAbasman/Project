@@ -34,8 +34,11 @@ const Notification = () => {
   }
 
   // filter out any notification whose user is null
+  // const validNotifications = (notificationsData?.notifications || []).filter(
+  //   (n) => n.user != null,
+  // );
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null,
+    (n) => n.user != null && n.job.payment_complete === true,
   );
 
   console.log(validNotifications);
@@ -59,7 +62,7 @@ const Notification = () => {
         <PageTitle
           tittle="Notifications"
           subTitle={`Unread Notifications `}
-          number={`${notificationsData.unread_count}`}
+          number={`${validNotifications.length}`}
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
