@@ -110,7 +110,7 @@ const Jobcard = ({ job }) => {
         <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
           {job?.user?.company_name}
         </p>
-        <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
+        <p className="text-nowrap text-Regular-Body-Medium capitalize text-neutral-40">
           {job.location} |{" "}
           {job.type === "part_time"
             ? "Part time"

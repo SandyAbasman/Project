@@ -71,6 +71,7 @@ const EditResume = ({ profileData }) => {
         university: Yup.string().required("University is required"),
         degree: Yup.string().required("Degree is required"),
         field_of_study: Yup.string().required("Field of study is required"),
+        start_date: Yup.date().nullable(),
         end_date: Yup.date().nullable(),
         currently_in_school: Yup.boolean(),
       }),

@@ -383,7 +383,7 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
         className: "bg-green-100 text-green-800",
       });
       if (response) {
-        navigate("/login");
+        navigate("/");
       }
       setIsProfileOverlay(false);
     } catch (err) {
@@ -441,7 +441,7 @@ const DeleteAccountOverLay = ({ setIsOverlay }) => {
         className: "bg-green-100 text-green-800",
       });
       if (response) {
-        navigate("/login");
+        navigate("/");
       }
       setIsOverlay(false); // Close overlay after successful deletion
     } catch (err) {

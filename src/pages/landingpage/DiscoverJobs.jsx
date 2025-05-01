@@ -121,7 +121,7 @@ const JobCard = ({ job }) => {
           <div className="flex flex-row items-center justify-start gap-[0.5rem]">
             <div className="flex flex-row text-[1rem] font-normal leading-[1.75rem]">
               <img src={mapPinicon} alt="location icon" />
-              <p className="text-neutral-30">
+              <p className="capitalize text-neutral-30">
                 {job?.location || "Location not specified"}
               </p>
             </div>

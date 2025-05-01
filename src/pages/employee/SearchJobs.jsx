@@ -257,7 +257,7 @@ const JobCard = ({ job }) => {
       <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-start md:gap-4">
         <div className="flex-1">
           {/* Job Title - Allow wrapping */}
-          <h3 className="text-lg font-semibold text-primary-10 md:text-xl">
+          <h3 className="text-lg font-semibold capitalize text-primary-10 md:text-xl">
             {" "}
             {/* Adjusted sizes */}
             {job?.title || "Job Title Missing"}

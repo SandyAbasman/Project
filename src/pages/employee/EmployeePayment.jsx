@@ -65,8 +65,9 @@ const Payment = () => {
   };
 
   console.log(responseData);
+
   return (
-    <div className="mx-auto w-[100%] xl:px-[1rem]">
+    <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
       {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -84,34 +85,43 @@ const Payment = () => {
           bg="bg-[#D7E6E6]"
           title="Pending Payments"
           number={formatToNaira(paymentDashboardData.pending_payments)}
-          percent={`+${paymentDashboardData.pending_payments_change}%`}
+          percent={`${paymentDashboardData.pending_payments_change >= 0 ? "+" : "-"}${paymentDashboardData.pending_payments_change}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"
           percentColor="text-[#007128]"
           iconColor="bg-secondary-50"
         />
         <DashboardCard
-          bg="bg-[#FFD8B9]"
+          bg="bg-[#8DD7A3]"
           title="Ongoing Projects"
+          titleColor="text-[#00230C]"
           number={paymentDashboardData.ongoing_projects}
-          percent={`+${paymentDashboardData.ongoing_projects_change}%`}
-          icon="/images/warning.png"
-          numberColor="text-[#CA5200]"
-          percentColor="text-[#007128]"
-          iconColor="bg-accent-30"
+          percent={`${paymentDashboardData.ongoing_projects_change > 0 ? "+" : "-"}${paymentDashboardData.ongoing_projects_change}%`}
+          icon="/images/dashboardStar.svg"
+          numberColor="text-[#003B12]"
+          percentColor={
+            paymentDashboardData.ongoing_projects_change > 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
+
         <DashboardCard
           bg="bg-[#C6ECCF]"
           title="Completed Projects"
           number={paymentDashboardData.completed_projects}
-          percent={`+${paymentDashboardData.completed_projects_change}%`}
+          percent={`${paymentDashboardData.completed_projects_change >= 0 ? "+" : "-"}${paymentDashboardData.completed_projects_change}%`}
           icon="/images/HiredCheck.png"
           numberColor="text-[#008C3C]"
-          percentColor="text-[#E52A25]"
+          percentColor={
+            paymentDashboardData.completed_projects_change > 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:p-4 md:px-[2rem]">
+      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:px-[2rem] md:py-4">
         <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
@@ -138,7 +148,7 @@ const Payment = () => {
               </Tab>
             </TabList>
             <TabPanel>
-              <div className="grid gap-[2rem] space-y-4 md:grid-cols-2">
+              <div className="grid gap-[2rem] md:grid-cols-2">
                 {employeeJobs
                   ?.slice()
                   .sort((a, b) => {
@@ -159,10 +169,7 @@ const Payment = () => {
                     >
                       <div className="flex items-start justify-between">
                         <div className="text-Regular-Body-Large">
-                          {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
-                          {payment.user.role}
-                        </h2> */}
-                          <p className="mb-1 text-Regular-Body-Large text-neutral-20">
+                          <p className="mb-4 text-Semi-bold-Title-Large capitalize text-neutral-20">
                             {payment?.user?.company_name}
                           </p>
                           <p className="mb-1 text-neutral-40">
@@ -179,12 +186,12 @@ const Payment = () => {
                                 : "completed"}
                             </span>
                           </p>
-                          <p className="text-neutral-40">
+                          <p className="my-1 text-neutral-40">
                             <span className="text-neutral-10">Payment:</span>{" "}
                             {formatToNaira(payment.salary)}
                           </p>
                           {payment?.payment_request && (
-                            <>
+                            <div className="flex flex-col gap-1">
                               <p className="text-neutral-40">
                                 <span className="text-neutral-10">
                                   Employer Status:
@@ -205,7 +212,7 @@ const Payment = () => {
                                   {payment?.payment_request?.admin_review}
                                 </span>
                               </p>
-                            </>
+                            </div>
                           )}
                         </div>
                         <div
@@ -228,18 +235,18 @@ const Payment = () => {
                             payment?.status !== "active" &&
                             handleReviewPayment(payment)
                           }
-                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
+                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-60" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
                         >
                           {!payment.payment_request ? (
                             <span>
                               {payment?.status === "completed"
                                 ? "Request Payment"
                                 : payment?.status === "active"
-                                  ? "Review Payment"
+                                  ? "Request Payment"
                                   : ""}
                             </span>
                           ) : (
-                            " Requested"
+                            "Payment Requested"
                           )}
                         </button>
                       </div>

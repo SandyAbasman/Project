@@ -97,7 +97,7 @@ const Blog = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[2rem] md:px-0">
+    <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[2rem] md:px-[2rem]">
       <Upperlayout />
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
@@ -250,7 +250,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
               >
                 {mainPost?.content}
               </p>
-              <Link to={`/employee/singleblog/${mainPost.id}`}>
+              <Link to={`/employer/singleblog/${mainPost.id}`}>
                 <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
                   Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
                 </p>
@@ -261,7 +261,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
       )}
 
       <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
-        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
           <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
             Hot Reads for Employers
           </h2>
@@ -295,7 +295,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
           </div>
         </div>
 
-        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem] shadow-md">
+        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
           <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
             <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
           </h3>

@@ -27,6 +27,7 @@ const AdminDashboard = () => {
     const getUserJobs = async () => {
       try {
         await getAllJobs({ page, status: "review" }).unwrap();
+        await getAllJobs({ page, status: "closed" }).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -41,7 +42,8 @@ const AdminDashboard = () => {
         status: "closed",
       }).unwrap();
       toast.success("Job application rejected successfully!");
-      await getAllJobs(page).unwrap();
+      await getAllJobs({ page, status: "review" }).unwrap();
+      await getAllJobs({ page, status: "closed" }).unwrap();
     } catch (error) {
       console.error("Error deactivating job application:", error);
       toast.error("Error rejecting job application!");
@@ -54,7 +56,8 @@ const AdminDashboard = () => {
         job_id: job.id,
         status: "review",
       }).unwrap();
-      await getAllJobs(page).unwrap();
+      await getAllJobs({ page, status: "review" }).unwrap();
+      await getAllJobs({ page, status: "closed" }).unwrap();
       toast.success("Job application reviewed successfully!");
     } catch (error) {
       console.error("Error activating job application:", error);
@@ -191,14 +194,14 @@ const ApplicationItem = ({ application, handleReject }) => {
 
       <div className="flex gap-1 md:gap-3">
         <Link to={`/admin/reviewJob/${application.id}`}>
-          <button className="rounded-full bg-primary-40 px-3 text-white hover:bg-primary-50 md:w-32 md:px-4 py-2">
+          <button className="rounded-full bg-primary-40 px-3 py-2 text-white hover:bg-primary-50 md:w-32 md:px-4">
             Review
           </button>
         </Link>
 
         <button
           onClick={() => handleReject(application)}
-          className="rounded-full border border-error-50 bg-white px-3 text-error-50 hover:bg-error-10 hover:text-white md:w-32 md:px-4 py-2"
+          className="rounded-full border border-error-50 bg-white px-3 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32 md:px-4"
         >
           Reject
         </button>

@@ -65,7 +65,7 @@ const Notification = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
         <PageTitle

@@ -31,7 +31,6 @@ const Payment = () => {
 
   console.log(paymentRequests);
 
-
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
@@ -52,7 +51,8 @@ const Payment = () => {
   return (
     <div className="w-full md:px-[2rem]">
       <Upperlayout />
-      <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
+      {/* <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row"> */}
+      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"

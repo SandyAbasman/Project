@@ -358,14 +358,16 @@ const ApplicationDetailsOverlay = ({
             </div>
           </div>
 
-          {/* <ToastContainer /> */}
-          <Button
-            onClick={handleWithdraw}
-            className="w-full"
-            disabled={isLoading}
-          >
-            {isLoading ? "Withdrawing..." : "Withdraw Application"}
-          </Button>
+          {application.status === "shortlisted" ||
+          application.status === "pending" ? (
+            <Button
+              onClick={handleWithdraw}
+              className="w-full"
+              disabled={isLoading}
+            >
+              {isLoading ? "Withdrawing..." : "Withdraw Application"}
+            </Button>
+          ) : null}
         </div>
       </div>
     </div>

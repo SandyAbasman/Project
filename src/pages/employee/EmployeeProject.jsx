@@ -54,7 +54,7 @@ const EmployeeProject = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
       <EmployeeUpperLayout />
 
       {/* <div className="flex h-auto w-fit flex-row items-center justify-between md:w-full md:items-center md:justify-between">
@@ -215,7 +215,7 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
         <div className="flex w-full items-center justify-between">
-          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold text-gray-800">
+          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
             {project.job.title}
           </h3>
           {/* <div
@@ -235,7 +235,7 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
         </div>
 
         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
-          <p className="flex items-center gap-[0.2rem]">
+          <p className="flex items-center gap-[0.2rem] normal-case">
             <Briefcase className="size-[1rem]" />{" "}
             {project.job.user.company_name}
           </p>

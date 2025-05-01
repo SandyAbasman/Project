@@ -69,7 +69,7 @@ const ResumeDetails = () => {
   const { data: experienceData } = useGetJobExperienceQuery();
   const { data: educationData } = useGetEducationQuery();
 
-  const getFileNameFromURL = (url) => url.split("_").pop();
+  const getFileNameFromURL = (url) => url?.split("_").pop();
 
   if (!profileData || !experienceData || !educationData) {
     return (
@@ -126,7 +126,7 @@ const ResumeDetails = () => {
                 </p>
               </div>
               <ul className="space-y-2 text-Regular-Body-Large text-neutral-40">
-                {exp.job_description?.split("\n").map((line, i) => (
+                {exp?.job_description?.split("\n").map((line, i) => (
                   <li key={i}>• {line}</li>
                 ))}
               </ul>

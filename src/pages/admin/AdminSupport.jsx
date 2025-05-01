@@ -66,26 +66,14 @@ const AdminSupport = () => {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const jobResponse = await getExport({ type: "job" }).unwrap();
+      const jobResponse = await getExport({ type: "support" }).unwrap();
       const jobLink = document.createElement("a");
       jobLink.href = jobResponse;
-      jobLink.setAttribute("download", "jobs.csv");
+      jobLink.setAttribute("download", "support.csv");
       document.body.appendChild(jobLink);
       jobLink.click();
       document.body.removeChild(jobLink);
       window.URL.revokeObjectURL(jobResponse);
-
-      // Second export - Applications
-      const applicationResponse = await getExport({
-        type: "application",
-      }).unwrap();
-      const applicationLink = document.createElement("a");
-      applicationLink.href = applicationResponse;
-      applicationLink.setAttribute("download", "applications.csv");
-      document.body.appendChild(applicationLink);
-      applicationLink.click();
-      document.body.removeChild(applicationLink);
-      window.URL.revokeObjectURL(applicationResponse);
 
       toast.success("Data exported successfully!");
     } catch (error) {

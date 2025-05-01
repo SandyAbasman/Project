@@ -35,9 +35,9 @@ export default function Jobs() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
-  const validJobs = (userJobs || []).filter(
-    (n) => n?.payment_complete === true,
-  );
+  // const validJobs = (userJobs || []).filter(
+  //   (n) => n?.payment_complete === true,
+  // );
 
   const Jobtablecolumns = [
     {
@@ -49,7 +49,7 @@ export default function Jobs() {
         const words = record.title.trim().split(/\s+/);
         const truncatedTitle =
           words.slice(0, 5).join(" ") + (words.length > 5 ? " .." : "");
-        return <p className="w-auto text-wrap">{truncatedTitle}</p>;
+        return <p className="w-auto text-wrap capitalize">{truncatedTitle}</p>;
       },
     },
     {
@@ -68,12 +68,12 @@ export default function Jobs() {
       title: "Status",
       dataIndex: "status",
       className:
-        "text-sm md:text-Medium-Body-Large md:text-left   text-center text-[#777]",
+        "text-sm md:text-Medium-Body-Large md:text-left    text-center text-[#777]",
       render: (_, record) => {
         const colorStatus = statusStyles[record.status];
         return (
           <span
-            className={`rounded-full ${colorStatus} whitespace-nowrap px-2 py-1 text-start text-xs font-semibold md:px-4 md:py-2 md:text-sm`}
+            className={`rounded-full ${colorStatus} whitespace-nowrap px-2 py-1 text-start text-xs font-semibold capitalize md:px-4 md:py-2 md:text-sm`}
           >
             {record.status === "review" ? "under-review" : record.status}
           </span>
@@ -96,15 +96,22 @@ export default function Jobs() {
     },
     {
       title: "Action",
+      className: "text-center",
       render: (_, record) => {
         const jobTitle = { name: record.title };
         return (
           <NavLink
             state={jobTitle}
             to={`/employer/job_candidates/${record.id}`}
-            className="whitespace-nowrap text-center text-xs underline hover:text-blue-600 md:text-left md:text-Medium-Body-Large"
+            className="whitespace-nowrap text-center text-xs hover:text-blue-600 md:text-left md:text-Medium-Body-Large"
           >
-            View<span className="hidden md:inline"> Candidates</span>
+            {record.status === "draft" ? (
+              "Edit Job"
+            ) : (
+              <span>
+                View <span className="hidden md:inline"> Candidates</span>{" "}
+              </span>
+            )}
           </NavLink>
         );
       },
@@ -134,12 +141,12 @@ export default function Jobs() {
             <Table
               className="w-full text-center text-sm text-[#777] md:text-Medium-Body-Large"
               columns={Jobtablecolumns}
-              dataSource={validJobs}
+              dataSource={userJobs}
               pagination={{
                 current: currentPage,
                 pageSize: 10,
                 responsive: true,
-                total: validJobs?.length,
+                total: userJobs?.length,
                 onChange: (page) => setCurrentPage(page),
                 className: "responsive-pagination",
               }}

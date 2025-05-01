@@ -50,7 +50,7 @@ const Notification = () => {
 
   // filter out any notification whose user is null
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null && n.job.payment_complete === true,
+    (n) => n.user != null && n.job.status === "active",
   );
 
   console.log(validNotifications);
