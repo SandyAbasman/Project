@@ -3,9 +3,12 @@ import { useNavigate } from "react-router";
 import {
   Bell,
   Bookmark,
+  Briefcase,
+  Calendar,
   Check,
   ChevronRight,
   CircleAlert,
+  MapPin,
   Send,
   X,
 } from "lucide-react";
@@ -23,7 +26,7 @@ import {
 } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
-import CheckListSection from "../../components/employee/notification-checklist";
+
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Notification = () => {
@@ -138,10 +141,10 @@ const NotificationCard = ({ notification, onClick }) => {
         <div className="flex flex-col gap-[1rem]">
           <div className="flex flex-col gap-[0.25rem]">
             <div className="flex items-center justify-between">
-              <p className="text-Semi-bold-Body-Large text-primary-10">
+              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
-              <ChevronRight className="h-[1.5rem] w-[1.5rem] md:hidden" />
+              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
             </div>
             <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
               {notification.description}
@@ -149,23 +152,23 @@ const NotificationCard = ({ notification, onClick }) => {
           </div>
 
           <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
-            <div className="flex items-center gap-[0.1rem] text-nowrap">
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
               <img
                 src={suitCase2icon}
                 className="h-[1rem] w-[1rem]"
                 alt="company"
               />
               <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                {notification.job.user.company_name}
+                {notification?.job?.user?.company_name}
               </p>
             </div>
-            <div className="flex items-center gap-[0.1rem] text-nowrap">
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
               <img
                 src={mapPinicon}
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
                 {notification.job.location}
               </p>
             </div>
@@ -198,51 +201,39 @@ const NotificationOverlay = ({ notification, onClose }) => {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
       <div
-        className={`flex h-full w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:p-[3rem]`}
+        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:px-[3rem] md:py-[2rem]`}
       >
         {/* fix hieght for container  */}
         <div></div>
         <div className="border-b border-b-primary-70 pb-[1rem]">
-          <div className="flex items-center justify-between">
-            <h2 className="text-Medium-Headline-Small text-white">
+          <div className="flex items-start justify-between md:items-center">
+            <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
               {notification.title}
             </h2>
             <X
               onClick={onClose}
-              className="h-[1.5rem] w-[1.5rem] cursor-pointer text-white"
+              className="h-[2rem] w-[2rem] cursor-pointer text-white md:h-[1.5rem] md:w-[1.5rem]"
             />
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
-            <div className="flex items-center gap-[0.1rem]">
-              <img
-                src={suitCase2icon}
-                className="h-[1rem] w-[1rem]"
-                alt="company"
-              />
-              <p className="text-Regular-Body-Medium text-neutral-90">
+            <div className="flex items-center gap-[0.25rem]">
+              <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large text-neutral-90">
                 {notification.job.user.company_name}
               </p>
             </div>
-            <div className="flex items-center gap-[0.1rem]">
-              <img
-                src={mapPinicon}
-                className="h-[1rem] w-[1rem]"
-                alt="location"
-              />
-              <p className="text-Regular-Body-Medium capitalize text-neutral-90">
+            <div className="flex items-center gap-[0.25rem]">
+              <MapPin className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large capitalize text-neutral-90">
                 {notification.job.location}
               </p>
             </div>
             <div className="flex items-center gap-[0.5rem]">
-              <img
-                src="/images/calender.svg"
-                className="h-[1rem] w-[1rem]"
-                alt="date"
-              />
-              <p className="text-Regular-Body-Medium text-neutral-90">
+              <Calendar className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large text-neutral-90">
                 {formatDate(notification.created_at)}
               </p>
             </div>
@@ -251,11 +242,15 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
         <div
           className={` ${
-            displayCheckList ? "max-h-[95vh] overflow-y-scroll" : "h-auto"
-          } flex flex-col gap-[2rem] px-4`}
+            displayCheckList ? "max-h-[50vh] overflow-y-scroll" : "h-auto"
+          } flex flex-col gap-[1rem] px-4`}
         >
           {displayCheckList ? (
             <>
+              <CheckListSection
+                title="Description"
+                items={notification.job.description}
+              />
               <CheckListSection
                 title="Responsibilities"
                 items={notification.job.responsibilities}
@@ -336,6 +331,34 @@ const NotificationOverlay = ({ notification, onClose }) => {
         )}
       </div>
     </div>
+  );
+};
+
+const CheckListSection = ({ title, items }) => {
+  // Determine list items: if it's a string then split on newline,
+  // otherwise if it's already an array, use it directly.
+  let listItems = [];
+  if (!items) {
+    return null;
+  } else if (typeof items === "string") {
+    listItems = items.split("\n").filter((line) => line.trim() !== "");
+  } else if (Array.isArray(items)) {
+    listItems = items;
+  }
+
+  return (
+    <section className="checkListSection my-4">
+      <h3 className="checkListTitle mb-2 text-Semi-bold-Title-Large text-white">
+        {title}
+      </h3>
+      <ul className="ml-6 list-disc space-y-1">
+        {listItems.map((item, index) => (
+          <li key={index} className="checkListItem text-base text-neutral-80">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
 

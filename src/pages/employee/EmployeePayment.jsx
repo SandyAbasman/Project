@@ -69,7 +69,7 @@ const Payment = () => {
     <div className="mx-auto w-[100%] xl:px-[1rem]">
       {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
-      <div className="mt-4 flex w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row md:overflow-x-scroll scrollbar-hide">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Earnings"
@@ -105,7 +105,7 @@ const Payment = () => {
           title="Completed Projects"
           number={paymentDashboardData.completed_projects}
           percent={`+${paymentDashboardData.completed_projects_change}%`}
-          icon="/images/danger.png"
+          icon="/images/HiredCheck.png"
           numberColor="text-[#008C3C]"
           percentColor="text-[#E52A25]"
           iconColor="bg-success-30"

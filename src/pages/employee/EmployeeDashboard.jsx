@@ -95,12 +95,13 @@ export default function EmployeeDashboard() {
                   }
                 />
                 <DashboardCard
-                  bg="bg-[#FFD8B9]"
+                  bg="bg-[#8DD7A3]"
                   title="Shortlisted"
+                  titleColor="text-[#00230C]"
                   number={dashboardData?.shortlisted}
                   percent={`${dashboardData?.shortlisted_change >= 0 ? "+" : ""}${dashboardData?.shortlisted_change}%`}
                   icon="/images/dashboardStar.svg"
-                  numberColor="text-[#CA5200]"
+                  numberColor="text-[#003B12]"
                   percentColor={
                     dashboardData?.shortlisted_change >= 0
                       ? "text-[#007128]"
@@ -109,10 +110,10 @@ export default function EmployeeDashboard() {
                 />
                 <DashboardCard
                   bg="bg-[#C6ECCF]"
-                  title="Messages"
+                  title="Hired"
                   number={dashboardData?.review || 0}
                   percent={`${dashboardData?.review_change >= 0 ? "+" : ""}${dashboardData?.review_change}%`}
-                  icon="/images/chatdashboard.png"
+                  icon="/images/HiredCheck.png"
                   numberColor="text-[#008C3C]"
                   percentColor={
                     dashboardData?.review_change >= 0
@@ -171,48 +172,17 @@ export default function EmployeeDashboard() {
   );
 }
 
-// export const JobCard = ({ job }) => {
-
-//   return (
-//     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[1rem] md:px-[1.5rem]">
-//       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
-//         <div className="flex w-1/2 flex-col gap-[0.5rem] md:w-auto">
-//           <h3 className="text-nowrap text-Medium-Title-Small text-white md:text-Medium-Title-Medium">
-//             {job?.title}
-//           </h3>
-//           <p className="text-nowrap text-Regular-Body-Medium text-neutral-80 md:text-Regular-Body-Large">
-//             {job?.company}
-//           </p>
-//         </div>
-//         <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">
-//           {job?.match}% Match
-//         </p>
-//       </div>
-//       <div className="flex flex-row gap-[0.5rem]">
-//         <img src="/images/locationicon.svg" className="h-5 w-5" />
-//         <p className="text-Regular-Body-Small text-neutral-70 md:text-Regular-Body-Large">
-//           {job?.location}
-//         </p>
-//       </div>
-//       <p className="text-Regular-Body-Small text-neutral-95 md:text-Regular-Body-Medium">
-//         posted {job?.posted}
-//       </p>
-//       <button
-//         disabled={job?.candidate_hired === true || job.status !== "active"}
-//         className="items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] bg-white px-[2rem] py-[0.375rem] text-Medium-Body-Medium text-secondary-40 hover:bg-secondary-95 md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]"
-//       >
-//         <Link to={`/employee/jobs/${job?.id}`}>
-//           {job?.candidate_hired === true ? "expired" : "Apply Now"}
-//         </Link>
-//       </button>
-//     </div>
-//   );
-// };
-
 export const JobCard = ({ job, appliedJobs }) => {
   // Check if current job is in applied jobs list
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
   console.log(appliedJobs);
+
+  function truncateTitle(title) {
+    if (!title) return "";
+    const words = title.split(" ");
+    if (words.length <= 6) return title;
+    return words.slice(0, 6).join(" ") + "....";
+  }
 
   return (
     <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem] rounded-[0.5rem] bg-secondary-40 px-[1rem] py-[1rem] md:h-[14.1875rem] md:gap-[0.5rem] md:px-[1.5rem]">
@@ -220,7 +190,7 @@ export const JobCard = ({ job, appliedJobs }) => {
         <div className="flex w-full flex-col gap-[0.5rem]">
           <div className="flex items-center justify-between">
             <h3 className="text-nowrap text-Medium-Title-Small capitalize text-white md:text-Medium-Title-Medium">
-              {job?.title.split(" ").slice(0, 3).join(" ")}
+              {truncateTitle(job?.title)}
               {/* show the first three words */}
             </h3>
             <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">

@@ -39,7 +39,7 @@ const JobCard = ({
         </p>
       </div>
 
-      <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
+      <div className="space-y-2 text-Regular-Body-Large capitalize text-neutral-40">
         <p>Location: {job?.location}</p>
         <p>Salary: {`₦${job?.salary.toLocaleString()}`}</p>
         <p>Applied: {formatDate(job?.updated_at)}</p>

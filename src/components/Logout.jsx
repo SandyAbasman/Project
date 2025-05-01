@@ -3,6 +3,7 @@ import { removeToken } from "../utils/token";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import Loading from "./Loading";
+import { TriangleAlert } from "lucide-react";
 
 export default function Logout() {
   const navigate = useNavigate();
@@ -20,7 +21,8 @@ export default function Logout() {
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8"
+      // className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
       onClick={() => !isLoggingOut && setShowModal(false)}
     >
       <div
@@ -35,25 +37,33 @@ export default function Logout() {
             <Loading />
           </div>
         ) : (
-          <>
-            <p className="mb-16 text-Semi-bold-Title-Large text-neutral-40">
-              Are you sure you want to log out?
-            </p>
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-[1rem]">
+              <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
+              <div className="flex flex-col gap-[0.5rem]">
+                <h3 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
+                  Log Out
+                </h3>
+                <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+                  Are you sure you want to log out?
+                </p>
+              </div>
+            </div>
             <div className="flex justify-center gap-8">
               <button
                 onClick={handleLogout}
-                className="rounded-full bg-error-50 px-4 py-2 capitalize text-white hover:bg-error-40"
+                className="w-full rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
               >
                 Yes, Log out
               </button>
               <button
                 onClick={() => setShowModal(false)}
-                className="rounded-full border border-neutral-40 bg-gray-200 px-4 py-2 text-neutral-40 hover:bg-neutral-95"
+                className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-auto"
               >
                 Cancel
               </button>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>

@@ -48,7 +48,7 @@ export default function Jobs() {
       render: (_, record) => {
         const words = record.title.trim().split(/\s+/);
         const truncatedTitle =
-          words.slice(0, 8).join(" ") + (words.length > 8 ? " .." : "");
+          words.slice(0, 5).join(" ") + (words.length > 5 ? " .." : "");
         return <p className="w-auto text-wrap">{truncatedTitle}</p>;
       },
     },

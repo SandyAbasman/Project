@@ -34,11 +34,11 @@ export default function EmployerDashboard() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
-  const validJobs = (userJobs || []).filter(
-    (n) => n?.payment_complete === true,
-  );
+  // const validJobs = (userJobs || []).filter(
+  //   (n) => n?.payment_complete === true,
+  // );
 
-  console.log(validJobs);
+  // console.log(validJobs);
 
   // console.log(userJobs);
 
@@ -47,7 +47,7 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit  md:px-[2rem]">
+    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
       <Upperlayout />
       <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0">
         {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
@@ -136,10 +136,17 @@ export default function EmployerDashboard() {
                     Action
                   </th>
                 </tr>
-                {validJobs?.slice(0, 6).map((person, index) => {
+                {userJobs?.slice(0, 6).map((person, index) => {
                   const colorStatus = statusStyles[person.status];
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
+
+                  function truncateTitle(title) {
+                    if (!title) return "";
+                    const words = title.split(" ");
+                    if (words.length <= 5) return title;
+                    return words.slice(0, 5).join(" ") + "....";
+                  }
 
                   const jobTitle = { name: person.title };
                   return (
@@ -148,7 +155,7 @@ export default function EmployerDashboard() {
                       key={index}
                     >
                       <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start capitalize sm:w-1/4">
-                        {person.title}
+                        {truncateTitle(person.title)}
                       </td>
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {person.applicants_count}
@@ -172,7 +179,7 @@ export default function EmployerDashboard() {
                           state={jobTitle}
                           to={`/employer/job_candidates/${person.id}`}
                         >
-                          View
+                          {person.status === "draft" ? "Edit" : "View"}
                         </NavLink>
                       </td>
                     </tr>

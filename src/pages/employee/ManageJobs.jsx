@@ -12,8 +12,8 @@ import {
 } from "../../redux/employeeSlice";
 import JobCard from "../../components/employee/saved-jobs-card";
 import Loading from "../../components/Loading";
-
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
+import Toast from "../../components/Toast";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
@@ -218,16 +218,16 @@ const ManageJobs = () => {
 
 const ApplicationCard = ({ application, onClick }) => {
   return (
-    <div className="flex w-full flex-col gap-4 rounded-[1rem] bg-white p-[1rem] md:p-6">
+    <div className="flex w-full flex-col gap-4 rounded-[1rem] bg-white p-[1rem] shadow-md md:p-6">
       <div className="flex flex-row items-start justify-between">
         <div className="flex-1">
-          <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+          <h3 className="text-Medium-Title-Medium normal-case text-primary-10 md:text-Medium-Title-Large">
             {application.job.title}
           </h3>
           <p className="text-Regular-Body-Small text-neutral-20 md:text-Regular-Body-Large">
             {application.job.user.company_name}
           </p>
-          <div className="mt-2 space-y-1 text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+          <div className="mt-2 space-y-1 text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Large">
             <p>Location: {application.job.location}</p>
             <p>Salary: {`₦${application.job?.salary.toLocaleString()}`}</p>
             <p>
@@ -238,7 +238,7 @@ const ApplicationCard = ({ application, onClick }) => {
 
         <div className="mt-4 md:mt-0">
           <span
-            className={`rounded-full px-2 py-1 text-Medium-Body-Small md:px-4 md:py-2 md:text-Medium-Body-Medium ${
+            className={`rounded-full px-2 py-1 text-Medium-Body-Small capitalize md:px-4 md:py-2 md:text-Medium-Body-Medium ${
               application.status === "shortlisted"
                 ? "bg-[#B0CCCC] text-[#131F1F]"
                 : application.status === "pending"
@@ -277,13 +277,11 @@ const ApplicationDetailsOverlay = ({
       const response = await withdrawApplication({
         application_id: application.id,
       }).unwrap();
+      <Toast status={"sucess"} message={response.message} />;
+
       console.log(response);
       await onClose();
       await refetchManageJobs(0).unwrap();
-      toast.success("Application withdrawn successfully", {
-        autoClose: 2000,
-        hideProgressBar: true,
-      });
     } catch (error) {
       console.error("Failed to withdraw application:", error);
       toast.error(
@@ -318,9 +316,7 @@ const ApplicationDetailsOverlay = ({
           </div>
 
           <div>
-            <h3 className="text-Medium-Title-Large text-neutral-70">
-              Timeline
-            </h3>
+            <h3 className="text-Medium-Title-Large text-neutral-70">Update</h3>
             <div className="space-y-3 pt-2">
               {application.logs.map((item, index) => {
                 const formattedDate = new Date(
@@ -362,7 +358,7 @@ const ApplicationDetailsOverlay = ({
             </div>
           </div>
 
-          <ToastContainer />
+          {/* <ToastContainer /> */}
           <Button
             onClick={handleWithdraw}
             className="w-full"

@@ -1,6 +1,6 @@
-// import { File, X, SendHorizonal } from "lucide-react";
-import { X, SendHorizonal } from "lucide-react";
-// import { useNavigate } from "react-router";
+import { File, X, SendHorizonal } from "lucide-react";
+// import { X, SendHorizonal } from "lucide-react";
+import { useNavigate } from "react-router";
 import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
@@ -152,7 +152,7 @@ const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
 );
 
 const CreateJobs = () => {
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [jobId, setJobId] = useState(null);
@@ -217,22 +217,22 @@ const CreateJobs = () => {
     }
   };
 
-  // const handleSubmitDraft = async (values, { resetForm }) => {
-  //   try {
-  //     const formattedData = {
-  //       ...values,
-  //       salary: values.salary,
-  //       status: "draft",
-  //       skills: values.skills.map((s) => s.toLowerCase()).join(","),
-  //     };
-  //     const response = await createJob(formattedData).unwrap();
-  //     console.log("Draft saved:", response);
-  //     resetForm();
-  //     navigate("/employer/dashboard");
-  //   } catch (error) {
-  //     console.error("Draft submission error:", error);
-  //   }
-  // };
+  const handleSubmitDraft = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      const response = await createJob(formattedData).unwrap();
+      console.log("Draft saved:", response);
+      resetForm();
+      navigate("/employer/dashboard");
+    } catch (error) {
+      console.error("Draft submission error:", error);
+    }
+  };
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
@@ -346,21 +346,19 @@ const CreateJobs = () => {
                 />
               </div>
 
-              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-center">
-                {/* <Button
+              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-between">
+                <Button
                   type="button"
-                  onClick={() => handleSubmitDraft(values, { resetForm: () => {} })}
+                  onClick={() =>
+                    handleSubmitDraft(values, { resetForm: () => {} })
+                  }
                   className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
                   disabled={isLoading}
                 >
                   {isLoading ? "Saving..." : "Save As Draft"}
                   <File className="h-5 w-5" />
-                </Button> */}
-                <Button
-                  className={"flex w-full"}
-                  type="submit"
-                  disabled={isLoading}
-                >
+                </Button>
+                <Button className={"flex"} type="submit" disabled={isLoading}>
                   {isLoading ? "Submitting..." : "Submit For Approval"}
                   <SendHorizonal className="h-5 w-5" />
                 </Button>
