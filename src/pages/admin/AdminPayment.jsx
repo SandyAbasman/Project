@@ -173,10 +173,18 @@ const AdminPayment = () => {
                           <button
                             disabled={
                               payment.status === "active" ||
-                              payment?.payment_request?.admin_review !==
-                                "pending"
+                              payment?.payment_request?.admin_review ===
+                                "approved"
                             }
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.admin_review !== "pending" ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                              payment?.status === "active" ||
+                              payment?.payment_request?.admin_review ===
+                                "approved"
+                                ? "cursor-not-allowed bg-neutral-80"
+                                : payment?.status === "completed"
+                                  ? "bg-primary-40"
+                                  : ""
+                            }`}
                             onClick={() =>
                               payment.status === "completed"
                                 ? handleReviewPayment(payment)

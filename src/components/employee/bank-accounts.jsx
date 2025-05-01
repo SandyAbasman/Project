@@ -144,14 +144,14 @@ export default function BankAccounts() {
               <div className="flex justify-center gap-4">
                 <button
                   onClick={() => setConfirmDelete(null)}
-                  className="rounded-full border border-neutral-40 px-4 py-2 text-sm text-neutral-40 hover:bg-neutral-90 disabled:opacity-50"
+                  className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-auto"
                   disabled={isDeleting}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={() => deleteAccountHandler(confirmDelete.id)}
-                  className="flex items-center gap-2 !rounded-full bg-error-50 px-4 py-2 text-sm text-white hover:bg-error-40 disabled:opacity-50"
+                  className="w-full text-nowrap rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
                   disabled={isDeleting}
                 >
                   {isDeleting ? (

@@ -34,13 +34,13 @@ export default function EmployerDashboard() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
-  // const validJobs = (userJobs || []).filter(
-  //   (n) => n?.payment_complete === true,
-  // );
+  const validJobs = (userJobs || []).filter(
+    (n) => n?.payment_complete === true || n.status === "draft",
+  );
 
   // console.log(validJobs);
 
-  // console.log(userJobs);
+  // console.log(validJobs);
 
   return isLoading ? (
     <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
@@ -105,7 +105,7 @@ export default function EmployerDashboard() {
           }
         />
       </div>
-      {userJobs?.length > 0 && (
+      {validJobs?.length > 0 && (
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
           <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
             <h2 className="text-Medium-Title-Medium text-neutral-20">
@@ -137,7 +137,7 @@ export default function EmployerDashboard() {
                     Action
                   </th>
                 </tr>
-                {userJobs?.slice(0, 6).map((person, index) => {
+                {validJobs?.slice(0, 6).map((person, index) => {
                   const colorStatus = statusStyles[person.status];
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
@@ -150,6 +150,8 @@ export default function EmployerDashboard() {
                   }
 
                   const jobTitle = { name: person.title };
+
+                  console.log(person);
                   return (
                     <tr
                       className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
@@ -177,8 +179,12 @@ export default function EmployerDashboard() {
                       </td>
                       <td className="w-1/3 py-4 pl-2 text-center text-success-40 hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
                         <NavLink
-                          state={jobTitle}
-                          to={`/employer/job_candidates/${person.id}`}
+                          state={person.status === "draft" ? person : jobTitle}
+                          to={
+                            person.status === "draft"
+                              ? `/employer/createjobs`
+                              : `/employer/job_candidates/${person.id}`
+                          }
                         >
                           {person.status === "draft" ? "Edit" : "View"}
                         </NavLink>

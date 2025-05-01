@@ -18,6 +18,15 @@ export const employerSlice = createApi({
       invalidatesTags: ["jobs"],
     }),
 
+    editJob: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/update-job-item/${payload.job_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["jobs"],
+    }),
+
     getEmployerDashboard: builder.query({
       query: () => ({
         url: `/payments/employer-dashboard/`,
@@ -105,6 +114,7 @@ export const employerSlice = createApi({
 
 export const {
   useCreateJobMutation,
+  useEditJobMutation,
   useGetUserJobsMutation,
   useChangeEmployerPasswordMutation,
   useLazyMakePaymentForJobQuery,

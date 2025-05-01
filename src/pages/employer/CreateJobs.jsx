@@ -1,6 +1,6 @@
 import { File, X, SendHorizonal } from "lucide-react";
 // import { X, SendHorizonal } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import Button from "../../components/Button";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
@@ -9,6 +9,7 @@ import PageTitle from "../../components/PageTitle";
 import * as Yup from "yup";
 import {
   useCreateJobMutation,
+  useEditJobMutation,
   useLazyMakePaymentForJobQuery,
 } from "../../redux/employerSlice";
 import { jobsSkill } from "../../utils/constant";
@@ -155,8 +156,16 @@ const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
+  const [EditJob] = useEditJobMutation();
   const [jobId, setJobId] = useState(null);
   const [triggerPayment] = useLazyMakePaymentForJobQuery();
+
+  const location = useLocation();
+  const person = location.state || {};
+  console.log(person);
+
+  // console.log(location.state);
+
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", isOverlay);
     return () => document.body.classList.remove("overflow-hidden");
@@ -171,9 +180,7 @@ const CreateJobs = () => {
     responsibilities: Yup.string(),
     requirements: Yup.string(),
     qualifications: Yup.string(),
-    skills: Yup.array()
-      .of(Yup.string())
-      .min(1, "At least one skill is required"),
+    skills: Yup.array().of(Yup.string()),
     compensation: Yup.string(),
   });
 
@@ -217,6 +224,40 @@ const CreateJobs = () => {
     }
   };
 
+  const handleEditSubmit = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        job_id: person.id,
+        ...values,
+        salary: values.salary,
+        status: "review",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      const response = await EditJob(formattedData).unwrap();
+      setJobId(response.id);
+      console.log("Submission successful:", response);
+      setIsOverlay(true);
+      resetForm();
+    } catch (error) {
+      console.error("Submission error:", error);
+    }
+  };
+
+  //       job_id: person.id,
+  //       ...values,
+  //       salary: values.salary,
+  //       status: "draft",
+  //       skills: values.skills.map((s) => s.toLowerCase()).join(","),
+  //     };
+  //     await EditJob(formattedData).unwrap();
+  //     // console.log(response);
+  //     // setJobId(response.id);
+  //     resetForm();
+  //   } catch (error) {
+  //     console.error("Submission error:", error);
+  //   }
+  // };
+
   const handleSubmitDraft = async (values, { resetForm }) => {
     try {
       const formattedData = {
@@ -234,26 +275,50 @@ const CreateJobs = () => {
     }
   };
 
+  const handleSubmitEditDraft = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        job_id: person.id,
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      await EditJob(formattedData).unwrap();
+      // console.log("Draft saved:", response);
+      resetForm();
+      navigate("/employer/dashboard");
+    } catch (error) {
+      console.error("Draft submission error:", error);
+    }
+  };
+
   return (
     <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
       <Upperlayout />
-      <PageTitle subTitle="Create a new job posting" tittle="Create New Job" />
+      <PageTitle
+        subTitle={
+          person ? " Continue  Editing Job " : `Create a new job posting`
+        }
+        tittle={person.id ? " Edit Job " : `Create new Job`}
+      />
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik
           initialValues={{
-            title: "",
-            location: "",
-            type: "",
-            salary: "",
-            description: "",
-            responsibilities: "",
-            requirements: "",
-            qualifications: "",
-            compensation: "",
-            skills: [],
+            title: person.title || "",
+            location: person.location || "",
+            type: person.type || "",
+            salary: person.salary || "",
+            description: person.description || "",
+            responsibilities: person.responsibilities || "",
+            requirements: person.requirements || "",
+            qualifications: person.qualifications || "",
+            compensation: person.compensation || "",
+            skills:
+              person?.skills?.split(",").map((skill) => skill?.trim()) || [],
           }}
           validationSchema={validationSchema}
-          onSubmit={handleSubmit}
+          onSubmit={person.id ? handleEditSubmit : handleSubmit}
         >
           {({ errors, touched, setFieldValue, values }) => (
             <Form className="flex w-full flex-col gap-6">
@@ -350,7 +415,9 @@ const CreateJobs = () => {
                 <Button
                   type="button"
                   onClick={() =>
-                    handleSubmitDraft(values, { resetForm: () => {} })
+                    person.id
+                      ? handleSubmitEditDraft(values, { resetForm: () => {} })
+                      : handleSubmitDraft(values, { resetForm: () => {} })
                   }
                   className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
                   disabled={isLoading}
