@@ -8,9 +8,9 @@ const Upperlayout = () => {
   const { data: notificationData } = useGetNotificationQuery();
 
   return (
-    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white p-[1rem] md:flex">
+    <div className="hidden h-auto w-full flex-row items-center rounded-sm justify-end self-stretch px-[2rem] bg-white py-[1rem] md:flex">
      
-      <div className="flex h-auto w-1/3 flex-row items-center justify-center gap-[1.5rem]">
+      <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <Link to={"/employer/createjobs"}>
           <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
             <Plus />

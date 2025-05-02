@@ -47,7 +47,7 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative flex h-screen w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
+    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
       <Upperlayout />
       {/* <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0"> */}
       {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
@@ -78,13 +78,15 @@ export default function EmployerDashboard() {
               : "text-[#E52A25]"
           }
         />
+
         <DashboardCard
-          bg="bg-[#FFD8B9]"
+          bg="bg-[#8DD7A3]"
           title="Jobs Posted"
+          titleColor="text-[#00230C]"
           number={dashboardData?.jobs_posted}
           percent={`${dashboardData?.profile_views_change >= 0 ? "+" : ""}${dashboardData?.profile_views_change}%`}
-          icon="/images/fileIcon.svg"
-          numberColor="text-[#CA5200]"
+          icon="/images/dashboardStar.svg"
+          numberColor="text-[#003B12]"
           percentColor={
             dashboardData?.profile_views_change >= 0
               ? "text-[#007128]"
@@ -106,8 +108,8 @@ export default function EmployerDashboard() {
         />
       </div>
       {userJobs?.length > 0 && (
-        <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white px-[1rem] py-[1rem]">
-          <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
+        <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-lg bg-white px-[1rem] py-[1rem] shadow-md">
+          <div className="flex h-auto w-full flex-row items-center justify-between self-stretch md:px-[1rem]">
             <h2 className="text-Medium-Title-Medium text-neutral-20">
               Recent Job Posts
             </h2>
@@ -167,7 +169,7 @@ export default function EmployerDashboard() {
                         className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
                       >
                         <span
-                          className={` ${colorStatus} rounded-[6.25rem] p-[0.4rem] text-Semi-bold-Body-Medium capitalize`}
+                          className={` ${colorStatus} rounded-[6.25rem] md:p-[0.4rem] text-Semi-bold-Body-Medium capitalize md:text-Semi-bold-Body-Small`}
                         >
                           {person.status === "review"
                             ? "under-review"

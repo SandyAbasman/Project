@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
-import PageTitle from "../../components/PageTitle";
+
 import { ArrowLeft, Calendar, ChevronDown, Mail, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
@@ -195,13 +195,10 @@ export default function JobCandidates() {
   return (
     <>
       {filteredData?.length > 0 ? (
-        <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
+        <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem] md:px-[2rem]">
           <Upperlayout />
 
-          <PageTitle
-            titleClassName="text-[1rem]"
-            tittle={`Candidates for ${name} Job`}
-          >
+          <div className="flex w-full flex-col justify-between gap-4 md:flex-row-reverse md:items-start">
             <Link
               className="flex items-center gap-2 text-primary-40"
               to={"/employer/jobs"}
@@ -211,14 +208,24 @@ export default function JobCandidates() {
                 Back to Jobs
               </p>
             </Link>
-          </PageTitle>
+            <div className="">
+              <h2
+                className={`text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large`}
+              >
+                Candidates for {name} Job
+              </h2>
+              <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+                Manage candidates and track their application status
+              </p>
+            </div>
+          </div>
 
-          <Filter
+          {/* <Filter
             selectedStatus={selectedStatus}
             setSelectedStatus={setSelectedStatus}
             selectedSort={selectedSort}
             setSelectedSort={setSelectedSort}
-          />
+          /> */}
 
           <CandidatesList data={filteredData} />
         </div>
@@ -355,11 +362,11 @@ const CandidatesList = ({ data }) => {
     hired: "text-[#008C3C]",
     rejected: "text-[#FF5341]",
     pending: "text-[#484848]",
-    shortlisted: "text-[#CA5200]",
+    shortlisted: "text-[#466804]",
   };
 
   return (
-    <div className="flex w-full flex-col gap-2 rounded-[1rem] bg-white p-2 md:gap-4 md:p-6">
+    <div className="flex w-full flex-col gap-2 rounded-lg bg-white p-2 shadow-md md:gap-4 md:p-6">
       {data.map((application) => (
         <CandidateCard
           key={application.id}
@@ -380,19 +387,27 @@ const CandidateCard = ({ statusColor, application }) => {
   });
 
   return (
-    <div className="flex flex-col items-start justify-between gap-4 rounded-lg bg-white p-4 shadow-sm md:flex-row md:items-center md:gap-6 md:p-6">
+    <div className="flex flex-col items-start justify-between gap-4 border-b border-neutral-90 bg-white p-4 md:flex-row md:items-center md:gap-6 md:px-6 md:pb-8 md:pt-6">
       {/* Candidate Info */}
-      <div className="flex flex-1 items-start gap-4">
+      <div className="flex w-full flex-1 items-start gap-4">
         <img
           src={application.user.photo || "/images/candidatephoto.svg"}
           className="hidden h-12 w-12 rounded-full md:block md:h-14 md:w-14"
           alt="Candidate"
         />
 
-        <div className="flex flex-col gap-1 md:gap-2">
-          <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Semi-bold-Title-Medium">
-            {application.user.name} {application.user.last_name}
-          </h3>
+        <div className="flex w-full flex-col gap-1 md:gap-2">
+          <div className="flex w-full items-start justify-between md:items-center">
+            <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Semi-bold-Title-Medium">
+              {application.user.name} {application.user.last_name}
+            </h3>
+            <span
+              className={`text-Medium-Body-Small font-medium md:text-Medium-Body-Large ${statusColor}`}
+            >
+              {application.status.charAt(0).toUpperCase() +
+                application.status.slice(1)}
+            </span>
+          </div>
 
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
             <div className="flex items-center gap-2">
@@ -426,13 +441,6 @@ const CandidateCard = ({ statusColor, application }) => {
             Applied on {formattedDate}
           </span>
         </div>
-
-        <span
-          className={`text-Medium-Body-Small font-medium md:text-Medium-Body-Large ${statusColor}`}
-        >
-          {application.status.charAt(0).toUpperCase() +
-            application.status.slice(1)}
-        </span>
       </div>
     </div>
   );

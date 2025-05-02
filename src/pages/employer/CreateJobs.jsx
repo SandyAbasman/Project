@@ -294,13 +294,13 @@ const CreateJobs = () => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
+    <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
       <Upperlayout />
       <PageTitle
         subTitle={
-          person ? " Continue  Editing Job " : `Create a new job posting`
+          person.id ? " Continue  Editing Job " : `Create a new job posting`
         }
-        tittle={person.id ? " Edit Job " : `Create new Job`}
+        tittle={person.id ? " Edit Job " : `Create New Job`}
       />
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik

@@ -56,7 +56,7 @@ export const TextArea = (props) => {
   return (
     <div className="flex w-full flex-col gap-[0.4rem]">
       <label
-        className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+        className="text-Regular-Body-Large text-neutral-40"
         htmlFor={props.id || props.name}
       >
         {props.label}
