@@ -57,11 +57,11 @@ export function WithdrawalModal({ onClose, accountsData }) {
       ></div>
       <div className="fixed left-1/2 top-1/2 z-50 w-11/12 max-w-3xl -translate-x-1/2 -translate-y-1/2">
         <div
-          className="scrollbar-hide space-y-10 overflow-y-scroll rounded-xl bg-primary-20 p-8 text-white"
+          className="scrollbar-hide space-y-10 overflow-y-scroll rounded-xl bg-primary-20 p-4 md:p-8 text-white"
           style={{ maxHeight: "95vh" }}
         >
-          <div className="flex items-center justify-between border-b-[0.2px] pb-8">
-            <h2 className="text-Medium-Headline-Large text-primary-95">
+          <div className="flex items-center justify-between border-b-[0.2px] pb-4 md:pb-8">
+            <h2 className="text-Medium-Title-Medium text-primary-95 md:text-Medium-Headline-Large">
               Withdraw Funds to Bank Account
             </h2>
             <button onClick={onClose}>
@@ -69,10 +69,10 @@ export function WithdrawalModal({ onClose, accountsData }) {
             </button>
           </div>
           <div className="space-y-2 text-primary-100">
-            <p className="text-Regular-Title-Large text-primary-80">
+            <p className="text-Regular-Title-Small text-primary-80 md:text-Regular-Title-Large">
               Available Balance
             </p>
-            <h3 className="text-Medium-Display-Medium">
+            <h3 className="text-Medium-Headline-Large md:text-Medium-Display-Medium">
               {formatToNaira(walletBalance)}
             </h3>
           </div>
@@ -81,7 +81,7 @@ export function WithdrawalModal({ onClose, accountsData }) {
             <div>
               <label
                 htmlFor="amount"
-                className="mb-1.5 block text-left text-Regular-Body-Large text-primary-80"
+                className="mb-1.5 block text-left text-Regular-Body-Small text-primary-80 md:text-Regular-Body-Large"
               >
                 Amount To Withdraw
               </label>
@@ -99,7 +99,7 @@ export function WithdrawalModal({ onClose, accountsData }) {
             <div>
               <label
                 htmlFor="account"
-                className="mb-1.5 block text-left text-Regular-Body-Large text-primary-80"
+                className="mb-1.5 block text-left text-Regular-Body-Small text-primary-80 md:text-Regular-Body-Large"
               >
                 Withdrawal Account
               </label>

@@ -8,10 +8,10 @@ const PaymentModal = ({ payment, onClose }) => {
 
   // const [proof, setProof] = useState("");
 
-  const handleApprovePaymentRequest = async (jobId) => {
+  const handleApprovePaymentRequest = async (paymentId) => {
     try {
       const response = await requestPayment({
-        payment_request_id: jobId,
+        payment_request_id: paymentId,
         status: "approved",
       }).unwrap();
       console.log("Payment request response:", response);
@@ -30,10 +30,10 @@ const PaymentModal = ({ payment, onClose }) => {
     }
   };
 
-  const handleRejectPaymentRequest = async (jobId) => {
+  const handleRejectPaymentRequest = async (paymentId) => {
     try {
       const response = await requestPayment({
-        payment_request_id: jobId,
+        payment_request_id: paymentId,
         status: "rejected",
       }).unwrap();
       console.log("Payment request response:", response);

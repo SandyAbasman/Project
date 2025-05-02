@@ -53,7 +53,7 @@ export default function BankAccounts() {
   return (
     <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
       <div className="p-6">
-        <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-Medium-Title-Large text-primary-10">
+        <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
           Your Withdrawal Bank Accounts
         </h2>
 
@@ -74,19 +74,19 @@ export default function BankAccounts() {
                     <Wallet className="h-5 w-5 text-primary-40" />
                   </div>
                   <div className="text-sm text-primary-10">
-                    <p className="text-Semi-bold-Body-Large normal-case">
+                    <p className="text-Semi-bold-Body-Small normal-case md:text-Semi-bold-Body-Large">
                       {account.account_name}
                     </p>
-                    <p className="text-Regular-Body-Large text-neutral-60">
+                    <p className="text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Large">
                       {account.account_number}
                     </p>
-                    <p className="text-Regular-Body-Large">
+                    <p className="text-Regular-Body-Small md:text-Regular-Body-Large">
                       {account.bank_name}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-8 flex w-full space-x-2 self-center xl:mt-0 xl:justify-end">
+                <div className="mt-8 flex w-full justify-end space-x-2 self-center xl:mt-0">
                   <button
                     className="!w-fit rounded-full bg-primary-40 px-4 py-1 text-primary-100 transition-colors hover:bg-[#5c8a10]"
                     onClick={() => setShowWithdrawalModal(true)}

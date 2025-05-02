@@ -211,7 +211,7 @@ const CreateJobs = () => {
       const formattedData = {
         ...values,
         salary: values.salary,
-        status: "review",
+        status: "draft",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
       const response = await createJob(formattedData).unwrap();
@@ -230,7 +230,7 @@ const CreateJobs = () => {
         job_id: person.id,
         ...values,
         salary: values.salary,
-        status: "review",
+        status: "draft",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
       const response = await EditJob(formattedData).unwrap();

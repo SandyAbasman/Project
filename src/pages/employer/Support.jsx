@@ -5,6 +5,7 @@ import {
   Clock,
   Dot,
   MessageSquare,
+  Plus,
   SendHorizonal,
 } from "lucide-react";
 import Button from "../../components/Button";
@@ -18,6 +19,8 @@ import {
   useGetSupportMutation,
 } from "../../redux/profileSlice";
 import { formatDate } from "../../utils/date-formatter";
+
+import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
 
 const Support = () => {
@@ -26,7 +29,7 @@ const Support = () => {
   // const [searchText, setSearchText] = useState("");
   // const [statusFilter, setStatusFilter] = useState("All Statuses");
 
-  const [getSupports] = useGetSupportMutation();
+  const [getSupports, { isLoading }] = useGetSupportMutation();
 
   const fetchSupports = useCallback(async () => {
     try {
@@ -48,50 +51,30 @@ const Support = () => {
   useEffect(() => {
     fetchSupports();
   }, [fetchSupports]);
+  if (isLoading)
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
 
   return (
-    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-[2rem]">
+    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
       <Upperlayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
+          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
             Contact Support
           </h2>
           <Button
             onClick={() => setIsOverlay(true)}
-            className="w-auto text-Medium-Body-Small"
+            className="flex w-auto text-Medium-Body-Small md:px-8"
           >
             New Support Ticket
+            <Plus />
           </Button>
         </div>
-
-        {/* Filter Section */}
-        {/* <div className="w-full p-4">
-          <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="relative w-full">
-              <input
-                type="text"
-                placeholder="Search tickets"
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                className="w-full rounded border border-neutral-90 bg-white p-2 pr-10"
-              />
-              <img
-                src="/images/search.svg"
-                className="absolute right-3 top-3 h-5 w-5 cursor-pointer"
-                alt="Search"
-              />
-            </div>
-            <div className="flex w-full gap-4">
-              <DropDown
-                options={["All Statuses", "open", "pending", "resolved", "in_progress", "closed"]}
-                selected={statusFilter}
-                setSelected={setStatusFilter}
-              />
-            </div>
-          </div>
-        </div> */}
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
@@ -138,17 +121,39 @@ const SupportCard = ({ ticket }) => {
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex w-[100%] flex-col items-start justify-center gap-2 md:gap-[1rem]">
-            <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Medium">
-              {ticket.subject}
-            </h3>
+            <div className="flex w-full items-center justify-between">
+              <h3 className="text-left text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+                {ticket.subject}
+              </h3>
+              <div className="flex flex-row items-center gap-2 md:w-fit">
+                <div
+                  className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
+                    ticket.status,
+                  )}`}
+                >
+                  <p className="text-xs capitalize text-secondary-10 md:text-Medium-Body-Small">
+                    {ticket.status === "in_progress"
+                      ? "In-Progress"
+                      : ticket.status}
+                  </p>
+                </div>
+                <ChevronDown
+                  className={`h-[2rem] w-[2rem] text-neutral-30 transition-transform ${
+                    isExpanded ? "rotate-180" : ""
+                  }`}
+                />
+              </div>
+            </div>
 
-            <p className="w-full flex-wrap text-left text-Regular-Body-Small text-neutral-60 md:text-Regular-Body-Medium">
-              {ticket.description}
-            </p>
+            <div className="flex w-full items-start justify-between">
+              <p className="w-full flex-wrap text-left text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+                {ticket.description}
+              </p>
+            </div>
 
             <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
-                <p className="flex items-center capitalize gap-1 text-sm text-neutral-60 md:text-Regular-Body-Medium">
+                <p className="flex items-center gap-1 text-sm capitalize text-neutral-60 md:text-Regular-Body-Medium">
                   <MessageSquare size={16} />
                   <span>
                     {messageCount} {messageCount === 1 ? "message" : "messages"}
@@ -171,25 +176,6 @@ const SupportCard = ({ ticket }) => {
               </div>
             </div>
           </div>
-
-          <div className="flex flex-col items-end gap-2 md:w-fit">
-            <div
-              className={`flex w-fit items-center justify-center rounded-[6.25rem] px-3 py-1 md:p-[0.625rem] ${getStatusBgColor(
-                ticket.status,
-              )}`}
-            >
-              <p className="text-xs capitalize text-secondary-10 md:text-Medium-Body-Small">
-                {ticket.status === "in_progress"
-                  ? "In-Progress"
-                  : ticket.status}
-              </p>
-            </div>
-            <ChevronDown
-              className={`h-[2rem] w-[2rem] text-neutral-30 transition-transform ${
-                isExpanded ? "rotate-180" : ""
-              }`}
-            />
-          </div>
         </button>
 
         {isExpanded && (
@@ -209,18 +195,16 @@ const SupportCard = ({ ticket }) => {
                       className="h-8 w-8 rounded-full"
                     />
                     <div>
-                      <p className="text-Medium-Body-Small">
+                      <p className="text-Medium-Body-Medium">
                         {message.user?.name} {message.user?.last_name}
                       </p>
-                      <p className="text-Regular-Body-Small text-neutral-60">
+                      <p className="text-Regular-Body-Medium text-neutral-60">
                         {formatDate(message.created_at)}
                       </p>
                     </div>
                   </div>
-                  <p className="text-Regular-Body-Medium text-neutral-40">
-                    <span className="text-Semi-bold-Body-Medium">
-                      Admin Response:
-                    </span>
+                  <p className="w-full flex-wrap text-left text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+                    <span className="font-bold">Admin Response:</span>
                     {message.message}
                   </p>
                 </div>
@@ -313,7 +297,10 @@ const CreateNewSupport = ({ setIsOverlay, refetch }) => {
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="flex w-full md:w-auto">
+                <Button
+                  type="submit"
+                  className="flex w-full px-8 text-center md:w-auto"
+                >
                   Submit Ticket
                   <SendHorizonal className="h-5 w-5 md:h-[1.25rem] md:w-[1.25rem]" />
                 </Button>

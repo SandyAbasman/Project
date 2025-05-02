@@ -33,9 +33,7 @@ export function BankAccountModal({ onClose }) {
             account_number: accountNumber,
           }).unwrap();
           setAccountName(response);
-          toast.success(
-            `Account name: ${response} resolved successfully!`,
-          );
+          toast.success(`Account name: ${response} resolved successfully!`);
         } catch (error) {
           setAccountName("");
           toast.error("Failed to resolve account name.");
@@ -83,17 +81,17 @@ export function BankAccountModal({ onClose }) {
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-black bg-opacity-50"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8"
         onClick={onClose}
       ></div>
-      <div className="fixed left-1/2 top-1/2 z-50 mx-auto w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 lg:max-w-[800px] lg:pl-[12rem]">
+      <div className="fixed left-1/2 top-1/2 z-50 w-11/12 max-w-3xl -translate-x-1/2 -translate-y-1/2">
         <div
-          className="scrollbar-hide overflow-y-scroll rounded-xl bg-primary-20 p-3 text-white"
-          style={{ maxHeight: "90vh" }}
+          className="scrollbar-hide space-y-10 overflow-y-scroll rounded-xl bg-primary-20 p-4 text-white md:p-8"
+          style={{ maxHeight: "95vh" }}
         >
           <div className="p-2">
-            <div className="mb-6 flex w-full items-start justify-between border-b border-b-[#B3B3B3]">
-              <h2 className="mb-4 text-left text-Medium-Title-Large text-primary-95">
+            <div className="mb-4  flex items-center justify-between border-b-[0.2px] pb-2 md:pb-8">
+              <h2 className="text-Medium-Title-Medium capitalize text-primary-95 md:text-Medium-Headline-Large">
                 Add withdrawal bank account
               </h2>
               <button onClick={onClose}>
@@ -113,7 +111,7 @@ export function BankAccountModal({ onClose }) {
               <div>
                 <label
                   htmlFor="bank-name"
-                  className="mb-1.5 block text-left text-sm text-neutral-60"
+                  className="mb-1.5 block text-left text-Regular-Body-Large text-primary-80"
                 >
                   Bank Name
                 </label>
@@ -138,7 +136,7 @@ export function BankAccountModal({ onClose }) {
               <div>
                 <label
                   htmlFor="account-number"
-                  className="mb-1.5 block text-left text-sm text-neutral-60"
+                  className="mb-1.5 block text-left text-Regular-Body-Large text-primary-80"
                 >
                   What Is Your Account Number?
                 </label>

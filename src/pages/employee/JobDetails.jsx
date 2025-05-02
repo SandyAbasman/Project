@@ -123,7 +123,9 @@ const JobDetails = ({ setIsOverlay }) => {
               title="Responsibilities"
               content={job.responsibilities}
             />
-            <JobSection title="Requirements" content={job.requirements} />
+            {job.requirements && (
+              <JobSection title="Requirements" content={job.requirements} />
+            )}
 
             {job.qualifications && (
               <ListSection
@@ -198,7 +200,7 @@ const MetaItem = ({ icon, text, alt }) => (
 );
 
 const JobSection = ({ title, children, content }) => (
-  <div className="flex w-full flex-col gap-2 rounded-md border border-primary-30 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
+  <div className="flex w-full flex-col gap-2 rounded-md border-[0.5px] border-primary-90 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
     <h2 className="text-lg font-semibold text-primary-10 sm:text-xl">
       {title}
     </h2>

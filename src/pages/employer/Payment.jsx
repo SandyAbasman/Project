@@ -193,6 +193,7 @@ const Payment = () => {
                 <div className="mt-4 flex justify-end">
                   <button
                     disabled={
+                      payment.payment_request === null ||
                       payment.status === "active" ||
                       payment?.payment_request?.employer_review === "approved"
                     }
@@ -201,7 +202,7 @@ const Payment = () => {
                     //     ? "bg-neutral-80"
                     //     : "bg-primary-40"
                     // }`}
-                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                     onClick={() =>
                       payment.status === "completed"
                         ? handleReviewPayment(payment)
@@ -211,7 +212,7 @@ const Payment = () => {
                     {!payment?.payment_request ? (
                       <span>
                         {payment?.status === "completed"
-                          ? "Request Payment"
+                          ? "Review Payment"
                           : payment?.status === "active"
                             ? "Review Payment"
                             : ""}

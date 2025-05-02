@@ -35,10 +35,10 @@ const EmployeeSettings = () => {
   const [updateProfile] = useUpdateProfileMutation();
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
+    <div className="mb-8 flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
       <ToastContainer
-        position="top-center"
+        position="top-right"
         autoClose={3000}
         hideProgressBar={false}
         newestOnTop={false}
@@ -48,7 +48,7 @@ const EmployeeSettings = () => {
         draggable
         pauseOnHover
         theme="colored"
-        toastClassName="rounded-lg font-medium"
+        toastClassName="rounded-lg  font-medium"
         progressClassName=""
       />
 
@@ -143,7 +143,7 @@ const PassWordForm = () => {
   };
 
   return (
-    <div className="h-auto w-full">
+    <div className="h-auto w-full rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
       <h2 className="text-Medium-Title-Large text-primary-10">Password</h2>
       <Formik
         initialValues={{ password: "", old_password: "", confirmPassword: "" }}
@@ -247,22 +247,22 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
     try {
       await updateProfile({ [field]: newValue }).unwrap();
       setSettings((prev) => ({ ...prev, [field]: newValue }));
-      toast.success("Settings updated successfully!", {
-        className: "bg-green-100 text-green-800",
-      });
+      // toast.success("Settings updated successfully!", {
+      //   className: "bg-green-100 text-green-800",
+      // });
     } catch (error) {
-      toast.error("Failed to update settings", {
-        className: "bg-red-100 text-red-800",
-      });
+      // toast.error("Failed to update settings", {
+      //   className: "bg-red-100 text-red-800",
+      // });
       console.error("Update failed:", error);
     }
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] p-[1rem] md:p-[2rem]">
-      <div className="h-auto w-full bg-white p-[1rem] md:p-[1.5rem]">
+    <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
+      <div className="flex h-auto w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
         <div className="flex flex-col items-start gap-[0.5rem]">
-          <h2 className="text-Semi-bold-Title-Large text-primary-10">
+          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
             Privacy & Security
           </h2>
           <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
@@ -271,39 +271,50 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
         </div>
 
         <div className="flex flex-col items-start gap-[1.5rem] self-stretch">
-          <div className="flex items-center justify-between self-stretch border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
+          <div className="flex items-start justify-between self-stretch border-b border-[#CECECE] p-[1rem] md:items-center md:p-[1.5rem]">
             <div className="flex w-full items-start gap-[1rem]">
-              <Mail className="hidden text-neutral-40 md:block md:h-[1.5rem] md:w-[1.5rem]" />
-              <div className="flex flex-col gap-[0.5rem]">
-                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                  Two-Factor Authentication
-                </h3>
+              <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
+                <Mail className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+              </div>
+              <div className="flex w-full flex-col gap-[0.5rem]">
+                <div className="flex w-full items-center justify-between">
+                  <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+                    Two-Factor Authentication
+                  </h3>
+                  <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                </div>
+
                 <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
                   Add an extra layer of security to your account
                 </p>
               </div>
             </div>
-            <ToggleLeftIcon className="h-[2rem] w-[2rem] cursor-pointer text-neutral-40" />
           </div>
 
-          <div className="flex items-center justify-between self-stretch p-[1rem] md:p-[1.5rem]">
+          <div className="flex items-start justify-between self-stretch p-[1rem] md:items-center md:p-[1.5rem]">
             <div className="flex w-full items-start gap-[1rem]">
-              <Eye className="hidden text-neutral-40 md:block md:h-[1.5rem] md:w-[1.5rem]" />
-              <div className="flex flex-col gap-[0.5rem]">
-                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                  Profile Visibility
-                </h3>
+              <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
+                <Eye className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+              </div>
+
+              <div className="flex w-full flex-col gap-[0.5rem]">
+                <div className="flex w-full items-center justify-between">
+                  <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+                    Profile Visibility
+                  </h3>
+                  <div onClick={() => handleToggle("visible_profile")}>
+                    {settings.visible_profile ? (
+                      <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                    ) : (
+                      <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                    )}
+                  </div>
+                </div>
+
                 <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
                   Make your profile visible to employees
                 </p>
               </div>
-            </div>
-            <div onClick={() => handleToggle("visible_profile")}>
-              {settings.visible_profile ? (
-                <ToggleRightIcon className="h-[2rem] w-[2rem] cursor-pointer text-primary-60" />
-              ) : (
-                <ToggleLeftIcon className="h-[2rem] w-[2rem] cursor-pointer text-neutral-40" />
-              )}
             </div>
           </div>
         </div>
@@ -325,7 +336,7 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
 const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
   return (
     <div className="flex w-full flex-col gap-[1rem] md:gap-[1.5rem]">
-      <div className="flex flex-col gap-[1rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
+      <div className="flex flex-col gap-[1rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
@@ -345,7 +356,7 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-[1rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
+      <div className="flex flex-col gap-[1rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
@@ -513,7 +524,7 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-[2rem] rounded-[1rem] bg-white p-[1rem] md:p-[2rem]">
+    <div className="flex w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[2rem]">
       <div className="flex flex-col gap-[0.5rem]">
         <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Notification Preferences
@@ -525,65 +536,82 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
 
       <div className="flex flex-col gap-[1.5rem]">
         <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
-          <div className="flex w-full items-start gap-[1rem]">
-            <Mail className="hidden text-neutral-40 md:block md:h-[1.5rem] md:w-[1.5rem]" />
-            <div className="flex flex-col gap-[0.5rem]">
-              <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                Application Updates
-              </h3>
+          <div className="flex w-full items-center gap-[1rem]">
+            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
+              <Mail className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            </div>
+
+            <div className="flex w-full flex-col gap-[0.5rem]">
+              <div className="flex w-full items-center justify-between">
+                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+                  Application Updates
+                </h3>
+                <div onClick={() => handleToggle("get_application_updates")}>
+                  {settings.get_application_updates ? (
+                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                  ) : (
+                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                  )}
+                </div>
+              </div>
+
               <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
                 Get notified about application updates
               </p>
             </div>
           </div>
-          <div onClick={() => handleToggle("get_application_updates")}>
-            {settings.get_application_updates ? (
-              <ToggleRightIcon className="h-[2rem] w-[2rem] cursor-pointer text-primary-60" />
-            ) : (
-              <ToggleLeftIcon className="h-[2rem] w-[2rem] cursor-pointer text-neutral-40" />
-            )}
-          </div>
         </div>
 
         <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
           <div className="flex w-full items-start gap-[1rem]">
-            <Bell className="hidden text-neutral-40 md:block md:h-[1.5rem] md:w-[1.5rem]" />
-            <div className="flex flex-col gap-[0.5rem]">
-              <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                Job Alerts
-              </h3>
+            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
+              <Bell className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            </div>
+            <div className="flex w-full flex-col gap-[0.5rem]">
+              <div className="flex w-full items-center justify-between">
+                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+                  Job Alerts
+                </h3>
+                <div onClick={() => handleToggle("get_job_alerts")}>
+                  {settings.get_job_alerts ? (
+                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                  ) : (
+                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                  )}
+                </div>
+              </div>
+
               <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
                 Receive notifications for new jobs
               </p>
             </div>
           </div>
-          <div onClick={() => handleToggle("get_job_alerts")}>
-            {settings.get_job_alerts ? (
-              <ToggleRightIcon className="h-[2rem] w-[2rem] cursor-pointer text-primary-60" />
-            ) : (
-              <ToggleLeftIcon className="h-[2rem] w-[2rem] cursor-pointer text-neutral-40" />
-            )}
-          </div>
         </div>
 
         <div className="flex items-center justify-between p-[1rem] md:p-[1.5rem]">
           <div className="flex w-full items-start gap-[1rem]">
-            <MessageSquare className="hidden text-neutral-40 md:block md:h-[1.5rem] md:w-[1.5rem]" />
-            <div className="flex flex-col gap-[0.5rem]">
-              <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                Interview Reminders
-              </h3>
+            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
+              <MessageSquare className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            </div>
+
+            <div className="flex w-full flex-col gap-[0.5rem]">
+              <div className="flex w-full items-center justify-between">
+                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
+                  Interview Reminders
+                </h3>
+                <div onClick={() => handleToggle("get_interview_reminders")}>
+                  {settings.get_interview_reminders ? (
+                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                  ) : (
+                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                  )}
+                </div>
+              </div>
+
               <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
                 Get SMS reminders for interviews
               </p>
             </div>
-          </div>
-          <div onClick={() => handleToggle("get_interview_reminders")}>
-            {settings.get_interview_reminders ? (
-              <ToggleRightIcon className="h-[2rem] w-[2rem] cursor-pointer text-primary-60" />
-            ) : (
-              <ToggleLeftIcon className="h-[2rem] w-[2rem] cursor-pointer text-neutral-40" />
-            )}
           </div>
         </div>
       </div>
@@ -595,7 +623,7 @@ const Accordion = ({ title, answer }) => {
   const [accordionOpen, setAccordionOpen] = useState(false);
 
   return (
-    <div className="flex w-full flex-col gap-[0.5rem] bg-white p-[1rem] md:p-[1.5rem]">
+    <div className="flex w-full flex-col gap-[0.5rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
       <button
         onClick={() => setAccordionOpen(!accordionOpen)}
         className="flex w-full items-center justify-between"
@@ -616,7 +644,7 @@ const Accordion = ({ title, answer }) => {
             : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <p className="overflow-hidden text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+        <p className="overflow-hidden text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
           {answer}
         </p>
       </div>
@@ -626,7 +654,7 @@ const Accordion = ({ title, answer }) => {
 
 const Faq = () => {
   return (
-    <div className="flex w-full flex-col gap-[2rem] rounded-[1rem] bg-[#FAFAFA] p-[1rem] md:p-[2rem]">
+    <div className="flex w-full flex-col gap-[2rem] rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
       <div className="flex flex-col gap-[0.5rem]">
         <h2 className="text-Medium-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
           Frequently Asked Questions

@@ -27,7 +27,7 @@ const AdminDashboard = () => {
     const getUserJobs = async () => {
       try {
         await getAllJobs({ page, status: "review" }).unwrap();
-        await getAllJobs({ page, status: "closed" }).unwrap();
+        // await getAllJobs({ page, status: "closed" }).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -43,7 +43,7 @@ const AdminDashboard = () => {
       }).unwrap();
       toast.success("Job application rejected successfully!");
       await getAllJobs({ page, status: "review" }).unwrap();
-      await getAllJobs({ page, status: "closed" }).unwrap();
+      // await getAllJobs({ page, status: "closed" }).unwrap();
     } catch (error) {
       console.error("Error deactivating job application:", error);
       toast.error("Error rejecting job application!");
@@ -57,7 +57,7 @@ const AdminDashboard = () => {
         status: "review",
       }).unwrap();
       await getAllJobs({ page, status: "review" }).unwrap();
-      await getAllJobs({ page, status: "closed" }).unwrap();
+      // await getAllJobs({ page, status: "closed" }).unwrap();
       toast.success("Job application reviewed successfully!");
     } catch (error) {
       console.error("Error activating job application:", error);

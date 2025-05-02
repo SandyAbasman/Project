@@ -73,7 +73,7 @@ export default function Logout() {
     <>
       <div
         onClick={() => setShowModal(true)}
-        className="flex cursor-pointer gap-[0.625rem] self-stretch rounded-[0.5rem] px-[1.5rem] py-[0.75rem] text-white hover:bg-primary-40/50"
+        className="flex cursor-pointer gap-[0.625rem] self-stretch rounded-[0.5rem] px-[1rem] py-[0.75rem] text-white hover:bg-primary-40/50"
       >
         <img src="/images/logout.svg" alt="logout icon" />
         <p className="text-Medium-Body-Large text-white">Log Out</p>

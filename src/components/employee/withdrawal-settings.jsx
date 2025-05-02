@@ -24,13 +24,13 @@ export function WithdrawalSettings() {
           <h1 className="text-2xl text-gray-900">Withdrawal Settings</h1>
           <TabList className="mt-3 flex flex-col gap-5 md:gap-3 lg:flex-row xl:mt-0">
             <Tab
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-primary-40 bg-primary-100 px-4 py-3 text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none md:px-4 md:py-2"
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary-40 bg-primary-100 px-4 py-3 !text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none md:px-4 md:py-2"
               selectedClassName="!bg-primary-40 !text-white !border-primary-40"
             >
               Withdraw Funds
             </Tab>
             <Tab
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-primary-40 bg-primary-100 px-4 py-3 text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none md:px-4 md:py-2"
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary-40 bg-primary-100 px-4 py-3 !text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none md:px-4 md:py-2"
               selectedClassName="!bg-primary-40 !text-white"
             >
               <Plus className="h-5 w-5" />
