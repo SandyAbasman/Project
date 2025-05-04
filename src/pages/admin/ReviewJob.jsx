@@ -8,14 +8,14 @@ import suitCase2icon from "../../assets/Suitcase2icon.svg"; // Assuming path is 
 import mapPinicon from "../../assets/MapPinicon.svg"; // Assuming path is correct
 // Assuming custom image paths are relative to public or handled by build process
 const calendarIcon = "/images/calender.svg";
-const checkIcon = "/images/checkbox.svg";
+
 import Button from "../../components/Button"; // Assuming path is correct
 import Loading from "../../components/Loading"; // Assuming path is correct
 // Assuming path is correct
 
 // Import RTK Query Hooks & Utils
 import { useGetEmployeeJobByIdQuery } from "../../redux/employeeSlice";
-import { formatDate } from "../../utils/date-formatter";
+import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { useUpdateJobsMutation } from "../../redux/adminSlice";
 import { toast } from "react-toastify";
 
@@ -109,7 +109,7 @@ const ReviewJob = ({ setIsOverlay }) => {
             <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
               <MetaItem
                 icon={suitCase2icon}
-                text={job.user?.company_name || "Unknown Company"}
+                text={job.user?.company_name || "N/B"}
                 alt="Company"
               />
               <MetaItem
@@ -132,32 +132,33 @@ const ReviewJob = ({ setIsOverlay }) => {
           {/* Job Details Sections */}
           <div className="flex w-full flex-col gap-4 sm:gap-6">
             <JobSection title="Job Description" content={job.description} />
-            <JobSection
-              title="Responsibilities"
-              content={job.responsibilities}
-            />
-            <JobSection title="Requirements" content={job.requirements} />
+
+            {job.responsibilities && (
+              <JobSection
+                title="Responsibilities"
+                content={job.responsibilities}
+              />
+            )}
+
+            {job.requirements && (
+              <JobSection title="Requirements" content={job.requirements} />
+            )}
 
             {job.qualifications && (
-              <ListSection
+              <CheckListSection
                 title="Qualifications"
-                items={job.qualifications.split(",")}
+                items={job.qualifications}
               />
             )}
 
             {job.skills && (
-              <ListSection
-                title="Skills Required"
-                items={job.skills.split(",")}
-              />
+              <CheckListSection title="Skills Required" items={job.skills} />
             )}
 
-            {(job.salary_range_min > 0 || job.salary_range_max > 0) && (
+            {job.compensation && (
               <JobSection title="Compensation">
                 <p className="text-wrap text-sm font-medium text-neutral-700 sm:text-base">
-                  {`₦${(job.salary_range_min || 0).toLocaleString()} - ₦${(
-                    job.salary_range_max || 0
-                  ).toLocaleString()} monthly`}
+                  {formatToNaira(job.salary)}/monthly
                 </p>
               </JobSection>
             )}
@@ -193,12 +194,12 @@ const MetaItem = ({ icon, text, alt }) => (
       alt={alt}
       className="h-5 w-5 flex-shrink-0 text-neutral-500 sm:h-6 sm:w-6"
     />
-    <p className="text-sm text-neutral-600 sm:text-base">{text}</p>
+    <p className="text-sm capitalize text-neutral-600 sm:text-base">{text}</p>
   </div>
 );
 
 const JobSection = ({ title, children, content }) => (
-  <div className="flex w-full flex-col gap-2 rounded-md border border-primary-30 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
+  <div className="flex w-full flex-col gap-2 rounded-md border-[0.5px] border-primary-90 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
     <h2 className="text-lg font-semibold text-primary-10 sm:text-xl">
       {title}
     </h2>
@@ -212,23 +213,35 @@ const JobSection = ({ title, children, content }) => (
   </div>
 );
 
-const ListSection = ({ title, items }) => (
-  <JobSection title={title}>
-    <ul className="flex w-full flex-col gap-2">
-      {items.map((item, index) => (
-        <li key={index} className="flex items-start gap-3">
-          <img
-            src={checkIcon}
-            alt="check"
-            className="mt-1 h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5"
-          />
-          <span className="text-sm text-neutral-600 sm:text-base">
-            {item.trim()}
-          </span>
-        </li>
-      ))}
-    </ul>
-  </JobSection>
-);
+const CheckListSection = ({ title, items }) => {
+  // Determine list items: if it's a string then split on newline,
+  // otherwise if it's already an array, use it directly.
+  let listItems = [];
+  if (!items) {
+    return null;
+  } else if (typeof items === "string") {
+    listItems = items.split("\n").filter((line) => line.trim() !== "");
+  } else if (Array.isArray(items)) {
+    listItems = items;
+  }
+
+  return (
+    <section className="flex w-full flex-col gap-2 rounded-md border-[0.5px] border-primary-90 p-4 shadow-sm sm:gap-3 sm:rounded-lg sm:p-5">
+      <h3 className="text-Semi-bold-Title-Medium text-primary-10 sm:text-xl">
+        {title}
+      </h3>
+      <ul className="ml-6 list-disc space-y-1">
+        {listItems.map((item, index) => (
+          <li
+            key={index}
+            className="checkListItem text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
 
 export default ReviewJob;

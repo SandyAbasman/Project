@@ -26,116 +26,6 @@ const formatDate = (isoString) => {
   }
 };
 
-const NotificationCard = ({ notification }) => {
-  const notificationStyles = {
-    job_application: "bg-[#ECF1DF] border border-[#466804]",
-    job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
-    new_job: "bg-[#E0F2FE] border border-[#0284C7]",
-    job_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-    application_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-    application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
-    account_update: "bg-[#FFEAE4] border border-[#C10012]",
-    default: "bg-gray-100 border border-gray-300",
-  };
-  const iconStyles = {
-    job_application: "bg-[#466804]",
-    job_approved: "bg-[#A83A00]",
-    new_job: "bg-[#0284C7]",
-    job_status: "bg-[#CA8A04]",
-    application_status: "bg-[#CA8A04]",
-    application_deadline: "bg-[#C10012]",
-    account_update: "bg-[#C10012]",
-    default: "bg-gray-500",
-  };
-
-  const colorClasses =
-    notificationStyles[notification.key] || notificationStyles.default;
-  const iconclasses = iconStyles[notification.key] || iconStyles.default;
-  const isAlertIcon = ["account_update", "application_deadline"].includes(
-    notification.key,
-  );
-
-  const companyName =
-    notification.job?.user?.company_name ||
-    notification.project?.user?.company_name ||
-    notification.user?.company_name ||
-    "N/A";
-
-  const location = notification.job?.location || "N/A";
-  const formattedDate = formatDate(notification.created_at);
-
-  return (
-    <div
-      className={`flex h-auto w-full cursor-pointer flex-row items-start justify-start gap-[1rem] self-stretch rounded-[0.5rem] ${colorClasses} pb-[1.5rem] pl-[1.5rem] pr-[1.5rem] pt-[1rem] md:min-h-[9.0625rem] md:pb-[1rem]`}
-    >
-      <div
-        className={`flex h-[2.5rem] w-[2.5rem] flex-shrink-0 items-center justify-center ${iconclasses} rounded-[6.25rem] p-[0.5rem]`}
-      >
-        {isAlertIcon ? (
-          <CircleAlert className="h-[1.5rem] w-[1.5rem] text-white" />
-        ) : (
-          <Bell className="h-[1.5rem] w-[1.5rem] text-white" />
-        )}
-      </div>
-
-      <div className="flex h-auto w-full flex-col gap-[0.5rem] md:gap-[1rem]">
-        <div className="flex h-auto w-full flex-col gap-[0.25rem]">
-          <div className="flex h-auto w-full flex-row items-start justify-between">
-            <p className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Body-Large">
-              {notification.title || "Notification Title"}
-            </p>
-            <ChevronRight className="h-5 w-5 flex-shrink-0 text-gray-500" />
-          </div>
-
-          <div className="w-[90%] md:w-full">
-            <p className="text-wrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-              {notification.description || "Notification description."}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex h-auto w-full flex-col flex-wrap justify-start gap-x-[1rem] gap-y-[0.5rem] md:flex-row md:items-center">
-          {companyName !== "N/A" && (
-            <div className="flex w-fit flex-row items-center gap-[0.25rem] text-Regular-Body-Medium lg:text-Regular-Body-Large">
-              <img
-                className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-                src={suitCase2icon}
-                alt="Company icon"
-              />
-              <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-                {companyName}
-              </p>
-            </div>
-          )}
-          {location !== "N/A" && (
-            <div className="flex w-fit flex-row items-center gap-[0.25rem] text-[1rem] font-normal leading-[1.75rem]">
-              <img
-                className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-                src={mapPinicon}
-                alt="Location icon"
-              />
-              <p className="text-nowrap text-Regular-Body-Medium capitalize text-neutral-40 md:text-Regular-Body-Large">
-                {location}
-              </p>
-            </div>
-          )}
-          <div className="flex w-fit flex-row items-center gap-[0.25rem]">
-            <img
-              className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-              src="/images/calender.svg"
-              alt="Calendar icon"
-            />
-            <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-              {formattedDate}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
 const NoNotificationsMessage = ({ type }) => (
   <div className="p-4 text-center text-neutral-50">
     No {type} notifications found.
@@ -295,9 +185,7 @@ const AdminNotification = () => {
 
 export default AdminNotification;
 
-
-// const NotificationCard = ({ notification, onClick }) => {
-
+// const NotificationCard = ({ notification }) => {
 //   const notificationStyles = {
 //     job_application: "bg-[#ECF1DF] border border-[#466804]",
 //     job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
@@ -334,74 +222,185 @@ export default AdminNotification;
 
 //   const location = notification.job?.location || "N/A";
 //   const formattedDate = formatDate(notification.created_at);
+
 //   return (
 //     <div
-//       className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
-//         notificationStyles[notification.key] || ""
-//       }`}
-    
+//       className={`flex h-auto w-full cursor-pointer flex-row items-start justify-start gap-[1rem] self-stretch rounded-[0.5rem] ${colorClasses} pb-[1.5rem] pl-[1.5rem] pr-[1.5rem] pt-[1rem] md:min-h-[9.0625rem] md:pb-[1rem]`}
 //     >
-//       <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
-//         <span
-//           className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
-//             iconStyles[notification.key] || ""
-//           }`}
-//         >
-//           {notification.key === "account_update" ? (
-//             <CircleAlert className="h-[2rem] w-[2rem] text-white" />
-//           ) : (
-//             <Bell className="h-[2rem] w-[2rem] text-white" />
-//           )}
-//         </span>
+//       <div
+//         className={`flex h-[2.5rem] w-[2.5rem] flex-shrink-0 items-center justify-center ${iconclasses} rounded-[6.25rem] p-[0.5rem]`}
+//       >
+//         {isAlertIcon ? (
+//           <CircleAlert className="h-[1.5rem] w-[1.5rem] text-white" />
+//         ) : (
+//           <Bell className="h-[1.5rem] w-[1.5rem] text-white" />
+//         )}
+//       </div>
 
-//         <div className="flex flex-col gap-[1rem]">
-//           <div className="flex flex-col gap-[0.25rem]">
-//             <div className="flex items-center justify-between">
-//               <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
-//                 {notification.title}
-//               </p>
-//               <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
-//             </div>
-//             <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-//               {notification.description}
+//       <div className="flex h-auto w-full flex-col gap-[0.5rem] md:gap-[1rem]">
+//         <div className="flex h-auto w-full flex-col gap-[0.25rem]">
+//           <div className="flex h-auto w-full flex-row items-start justify-between">
+//             <p className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Body-Large">
+//               {notification.title || "Notification Title"}
 //             </p>
+//             <ChevronRight className="h-5 w-5 flex-shrink-0 text-gray-500" />
 //           </div>
 
-//           <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
-//             <div className="flex items-center gap-[0.25rem] text-nowrap">
+//           <div className="w-[90%] md:w-full">
+//             <p className="text-wrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+//               {notification.description || "Notification description."}
+//             </p>
+//           </div>
+//         </div>
+
+//         <div className="flex h-auto w-full flex-col flex-wrap justify-start gap-x-[1rem] gap-y-[0.5rem] md:flex-row md:items-center">
+//           {companyName !== "N/A" && (
+//             <div className="flex w-fit flex-row items-center gap-[0.25rem] text-Regular-Body-Medium lg:text-Regular-Body-Large">
 //               <img
+//                 className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
 //                 src={suitCase2icon}
-//                 className="h-[1rem] w-[1rem]"
-//                 alt="company"
+//                 alt="Company icon"
 //               />
-//               <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-//                 {notification?.job?.user?.company_name}
+//               <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+//                 {companyName}
 //               </p>
 //             </div>
-//             <div className="flex items-center gap-[0.25rem] text-nowrap">
+//           )}
+//           {location !== "N/A" && (
+//             <div className="flex w-fit flex-row items-center gap-[0.25rem] text-[1rem] font-normal leading-[1.75rem]">
 //               <img
+//                 className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
 //                 src={mapPinicon}
-//                 className="h-[1rem] w-[1rem]"
-//                 alt="location"
+//                 alt="Location icon"
 //               />
-//               <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
-//                 {notification.job.location}
+//               <p className="text-nowrap text-Regular-Body-Medium capitalize text-neutral-40 md:text-Regular-Body-Large">
+//                 {location}
 //               </p>
 //             </div>
-//             <div className="hidden items-center gap-[0.5rem] md:flex">
-//               <img
-//                 src="/images/calender.svg"
-//                 className="h-[1rem] w-[1rem]"
-//                 alt="date"
-//               />
-//               <p className="text-Regular-Body-Medium text-neutral-40">
-//                 {formatDate(notification.created_at)}
-//               </p>
-//             </div>
+//           )}
+//           <div className="flex w-fit flex-row items-center gap-[0.25rem]">
+//             <img
+//               className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
+//               src="/images/calender.svg"
+//               alt="Calendar icon"
+//             />
+//             <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+//               {formattedDate}
+//             </p>
 //           </div>
 //         </div>
 //       </div>
-//       <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] text-neutral-40 md:block" />
 //     </div>
 //   );
 // };
+const NotificationCard = ({ notification, onClick }) => {
+  const notificationStyles = {
+    job_application: "bg-[#ECF1DF] border border-[#466804]",
+    job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
+    new_job: "bg-[#E0F2FE] border border-[#0284C7]",
+    job_status: "bg-[#FEF9C3] border border-[#CA8A04]",
+    application_status: "bg-[#FEF9C3] border border-[#CA8A04]",
+    application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
+    account_update: "bg-[#FFEAE4] border border-[#C10012]",
+    default: "bg-gray-100 border border-gray-300",
+  };
+  const iconStyles = {
+    job_application: "bg-[#466804]",
+    job_approved: "bg-[#A83A00]",
+    new_job: "bg-[#0284C7]",
+    job_status: "bg-[#CA8A04]",
+    application_status: "bg-[#CA8A04]",
+    application_deadline: "bg-[#C10012]",
+    account_update: "bg-[#C10012]",
+    default: "bg-gray-500",
+  };
+
+  // const colorClasses =
+  //   notificationStyles[notification.key] || notificationStyles.default;
+
+  // const iconclasses = iconStyles[notification.key] || iconStyles.default;
+  // const isAlertIcon = ["account_update", "application_deadline"].includes(
+  //   notification.key,
+  // );
+
+  const companyName =
+    notification.job?.user?.company_name ||
+    notification.project?.user?.company_name ||
+    notification.user?.company_name ||
+    "N/A";
+
+  const location = notification.job?.location || "N/A";
+  const formattedDate = formatDate(notification.created_at);
+  return (
+    <div
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
+        notificationStyles[notification.key] || ""
+      }`}
+      onClick={onClick}
+    >
+      <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
+        <span
+          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
+            iconStyles[notification.key] || ""
+          }`}
+        >
+          {notification.key === "account_update" ? (
+            <CircleAlert className="h-[2rem] w-[2rem] text-white" />
+          ) : (
+            <Bell className="h-[2rem] w-[2rem] text-white" />
+          )}
+        </span>
+
+        <div className="flex flex-col gap-[1rem]">
+          <div className="flex flex-col gap-[0.25rem]">
+            <div className="flex items-center justify-between">
+              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
+                {notification.title}
+              </p>
+              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
+            </div>
+            <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+              {notification.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
+              <img
+                src={suitCase2icon}
+                className="h-[1rem] w-[1rem]"
+                alt="company"
+              />
+              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+                {companyName}
+              </p>
+            </div>
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
+              <img
+                src={mapPinicon}
+                className="h-[1rem] w-[1rem]"
+                alt="location"
+              />
+              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
+                {location}
+              </p>
+            </div>
+            <div className="hidden items-center gap-[0.5rem] md:flex">
+              <img
+                src="/images/calender.svg"
+                className="h-[1rem] w-[1rem]"
+                alt="date"
+              />
+              <p className="text-Regular-Body-Medium text-neutral-40">
+                {formattedDate}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] text-neutral-40 md:block" />
+    </div>
+  );
+};
+
+

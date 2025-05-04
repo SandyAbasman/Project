@@ -59,7 +59,7 @@ const AdminBlogID = () => {
     setEmail("");
   };
 
-  if (isLoading || loading) {
+  if (!blogPost || loading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
         <Loading />
@@ -68,45 +68,40 @@ const AdminBlogID = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[1rem] md:px-0">
+    <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] md:px-[2rem]">
       <Upperlayout />
-      <Link to={"/employer/blog"}>
+      <Link to={"/admin/blogPreview"}>
         <p className="flex items-center gap-[0.5rem] text-Semi-bold-Title-Large text-primary-40">
           <ArrowLeft /> Back
         </p>
       </Link>
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
+      {/* <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
           <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
-            {blog.title}
+            {blog?.title}
           </h2>
-          <p className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20">
-            {blog.tags.map((tag, index) => (
-              <p key={index}>{tag.text}</p>
-            ))}
-          </p>
         </div>
-      </div>
+      </div> */}
 
-      {blogPost ? (
+      {!isLoading ? (
         <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch bg-inherit md:flex-row">
-          <div className="flex w-full flex-col items-start rounded-[1.5rem] md:w-[70%]">
+          <div className="flex w-full flex-col items-start rounded-[0.5rem] shadow-md md:w-[70%]">
             <img
-              src={blogPost.image}
-              className="w-full rounded-t-[1.5rem] object-cover md:h-[400px]"
+              src={blogPost?.image}
+              className="w-full rounded-t-[0.5rem] object-cover md:h-[400px]"
               alt="Main blog"
             />
-            <div className="flex w-full flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
-              <div className="flex items-center gap-[1.875rem]">
-                <p className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20">
-                  {blogPost.tags[0].text}
+            <div className="flex w-full flex-col items-start gap-[1rem] rounded-b-[0.5rem] bg-white p-[1.5rem]">
+              <div className="flex w-full items-center justify-between">
+                <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
+                  {blogPost?.tags[0]?.text}
                 </p>
                 <p className="text-Regular-Body-Medium text-primary-10">
-                  {formatDate(blogPost.created_at)}
+                  {formatDate(blogPost?.created_at)}
                 </p>
               </div>
               <h1 className="text-Semi-bold-Title-Large text-primary-10">
-                {blogPost.title}
+                {blogPost?.title}
               </h1>
               <div className="prose text-Regular-Body-Large text-neutral-40">
                 {blogPost?.content?.split("\n").map((paragraph, index) => (
@@ -118,28 +113,28 @@ const AdminBlogID = () => {
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-start gap-[2rem] md:w-[30%]">
+          <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
             <div className="flex w-full flex-col items-start gap-[1rem]">
-              <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem] md:flex">
-                <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+              <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+                <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
                   More Post
                 </h2>
                 <div className="flex w-full flex-col items-start gap-[1rem]">
-                  {related.slice(0, 3).map((post) => (
+                  {related?.slice(0, 3).map((post) => (
                     <Link
                       className="w-full"
                       key={post.id}
-                      to={`/admin/singleblog/${post.id}`}
+                      to={`/admin/singleblog/${post?.id}`}
                     >
                       <div className="flex w-full flex-col items-start gap-[1rem] rounded-[0.5rem] bg-primary-98 p-[1rem] md:flex-row">
                         <img
-                          src={post.image || "/images/Imageblogsmall.svg"}
+                          src={post?.image || "/images/Imageblogsmall.svg"}
                           className="h-auto w-full rounded-[0.5rem] md:h-[5rem] md:w-[5rem]"
-                          alt={post.title}
+                          alt={post?.title}
                         />
                         <div className="flex flex-col items-start gap-[0.5rem]">
                           <h3 className="text-lg text-primary-10 md:text-Semi-bold-Body-Large">
-                            {post.title}
+                            {post?.title}
                           </h3>
                           <p className="text-Regular-Body-Large text-neutral-40">
                             {formatDate(post.created_at)}
@@ -154,7 +149,7 @@ const AdminBlogID = () => {
                 </div>
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem]">
+            <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
               <h3 className="flex items-center gap-[0.5rem] text-Semi-bold-Title-Large text-primary-10">
                 <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
               </h3>
@@ -175,7 +170,7 @@ const AdminBlogID = () => {
         </div>
       ) : (
         <div className="flex h-64 w-full items-center justify-center text-primary-40">
-          Article not found
+          <Loading />
         </div>
       )}
     </div>

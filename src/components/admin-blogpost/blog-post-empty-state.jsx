@@ -22,18 +22,18 @@ export default function BlogPostEmptyState({
   }
 
   return (
-    <div className="mx-auto flex w-full md:max-w-4xl flex-col items-center justify-center p-6 md:min-h-[60vh]">
-      <div className="w-full md:max-w-2xl space-y-10 rounded-lg border border-neutral-95 bg-white p-8 text-center shadow-sm">
+    <div className="mx-auto flex w-full flex-col items-center justify-center md:min-h-[60vh] md:max-w-4xl md:p-6">
+      <div className="w-full space-y-10 rounded-lg border border-neutral-95 bg-white text-center shadow-sm md:max-w-2xl py-8 my-4 p-2 md:p-8">
         <div className="mb-6 flex justify-center">
           <div className="rounded-full bg-primary-95 p-4">
             <FileText size={48} className="text-primary-40" />
           </div>
         </div>
-        <div>
+        <div className="w-full">
           <h2 className="mb-2 text-Semi-bold-Headline-Large text-primary-10">
             You don&apos;t have any blog posts
           </h2>
-          <p className="text-Regular-Body-Large text-neutral-40">
+          <p className="w-full text-Regular-Body-Large text-neutral-40">
             Create your first blog post to engage with Uwa&apos;s audience and
             share valuable content.
           </p>

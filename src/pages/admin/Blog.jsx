@@ -10,28 +10,7 @@ import {
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
-
-// ----------------------------------------------------------------------------
-// Component: BlogHeader
-// This shows the search bar and the notification bell at the top of the page.
-// ----------------------------------------------------------------------------
-// const BlogHeader = () => {
-//   return (
-//     <div className="flex h-auto w-full flex-col items-center justify-between gap-4 bg-white p-4 md:flex-row">
-//       {/* Search Bar */}
-//       <div className="lg:w-11/12">
-//         <Search placeholder="Search" />
-//       </div>
-//       {/* Notification Icon */}
-//       <div className="relative h-fit w-fit">
-//         <img src="/images/bell.svg" alt="Notifications" className="h-6 w-6" />
-//         <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-60 text-xs text-white">
-//           0
-//         </span>
-//       </div>
-//     </div>
-//   );
-// };
+import { Link } from "react-router";
 
 // ----------------------------------------------------------------------------
 // Component: BlogTabs
@@ -83,6 +62,7 @@ const BlogPostCard = ({
   editFormData,
   handleEditClick,
   handleInputChange,
+  handleImageChange,
   cancelEdit,
   savePost,
   handleDeleteClick,
@@ -131,6 +111,18 @@ const BlogPostCard = ({
               <option value="draft">Draft</option>
             </select>
           </div>
+          {/*  Edit Image Functionality */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-neutral-40">
+              Image
+            </label>
+            <input
+              type="file"
+              name="image"
+              onChange={handleImageChange}
+              className="w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
+            />
+          </div>
           <div className="flex justify-end space-x-2">
             <button
               onClick={cancelEdit}
@@ -151,15 +143,15 @@ const BlogPostCard = ({
       ) : (
         // --- DISPLAY MODE ---
         <>
-          <div className="relative h-56">
+          <div className="relative h-auto">
             <img
               src={post.image || "/images/success.png"}
               alt={post.title}
-              className="h-full w-full object-cover"
+              className="w-full object-cover md:h-[16.625rem]"
             />
           </div>
-          <div className="p-4">
-            <div className="mb-2 flex items-start justify-between">
+          <div className="flex flex-col gap-4 p-4">
+            <div className="flex items-start justify-between">
               <h3 className="line-clamp-2 font-semibold text-primary-10">
                 {post.title}
               </h3>
@@ -179,9 +171,12 @@ const BlogPostCard = ({
                     : "Scheduled"}
               </span>
             </div>
-            <p className="mb-4 line-clamp-3 text-base text-neutral-50">
-              {post.content}
-            </p>
+            <div>
+              <p className="line-clamp-1 text-base text-neutral-50">
+                {post.content}
+              </p>
+            </div>
+
             <div className="flex items-center justify-between text-sm text-neutral-40">
               <span>
                 {post.status === "published" &&
@@ -203,6 +198,13 @@ const BlogPostCard = ({
                   <Pencil size={18} />
                 </button>
               </div>
+            </div>
+            <div className="flex w-full justify-end">
+              <Link to={`/admin/singleblog/${post.id}`}>
+                <button className="flex items-center justify-center gap-[0.2rem] rounded-full bg-primary-40 px-[0.6rem] py-[0.2rem] text-sm text-white md:px-[1.5rem] md:py-[0.375rem]">
+                  Preview Blog
+                </button>
+              </Link>
             </div>
           </div>
         </>
@@ -347,6 +349,12 @@ const Blog = () => {
     setEditFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // NEW: Handle file input changes for image
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    setEditFormData((prev) => ({ ...prev, imageFile: file }));
+  };
+
   // Save the edited post via the API.
   const savePost = async () => {
     if (editingPostId && editFormData) {
@@ -362,11 +370,16 @@ const Blog = () => {
         formDataPayload.append("title", editFormData.title);
         formDataPayload.append("content", editFormData.content);
         formDataPayload.append("status", editFormData.status);
+        // Append new image if one was uploaded
+        if (editFormData.imageFile) {
+          formDataPayload.append("image", editFormData.imageFile);
+        }
 
         await updateBlogPost({
           blog_id: editingPostId,
           formDataPayload,
         }).unwrap();
+        window.location.reload();
 
         setEditingPostId(null);
         setEditFormData({});
@@ -391,7 +404,7 @@ const Blog = () => {
   }
 
   return (
-    <div className="mb-8">
+    <div className="mb-8 w-full">
       <AdminUpperLayout />
       {/* <BlogHeader /> */}
       <div className="flex h-auto w-full flex-row items-start justify-start md:mb-8 md:items-center md:justify-between">
@@ -423,7 +436,7 @@ const Blog = () => {
           setShowCreateForm={setShowCreateForm}
         />
       ) : (
-        <div>
+        <div className="w-full">
           {blogPosts.length === 0 ? (
             <BlogPostEmptyState
               showCreateForm={showCreateForm}
@@ -445,6 +458,7 @@ const Blog = () => {
                     editFormData={editFormData}
                     handleEditClick={handleEditClick}
                     handleInputChange={handleInputChange}
+                    handleImageChange={handleImageChange}
                     cancelEdit={cancelEdit}
                     savePost={savePost}
                     handleDeleteClick={handleDeleteClick}

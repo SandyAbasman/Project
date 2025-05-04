@@ -99,15 +99,19 @@ export default function Jobs() {
         const jobTitle = { name: record.title };
         return (
           <NavLink
-            state={jobTitle}
-            to={`/employer/job_candidates/${record.id}`}
-            className="text-nowrap text-start text-xs hover:text-blue-600 md:text-left md:text-Medium-Body-Large"
+            state={record.status === "draft" ? record : jobTitle}
+            to={
+              record.status === "draft"
+                ? `/employer/createjobs`
+                : `/employer/job_candidates/${record.id}`
+            }
+            className="text-nowrap text-start text-xs hover:text-primary-40 md:text-left md:text-Medium-Body-Large"
           >
             {record.status === "draft" ? (
               "Edit Job"
             ) : (
               <span>
-                View <span className="hidden md:inline"> Candidates</span>{" "}
+                View <span className="hidden md:inline"> Candidates</span>
               </span>
             )}
           </NavLink>

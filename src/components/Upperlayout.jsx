@@ -8,8 +8,7 @@ const Upperlayout = () => {
   const { data: notificationData } = useGetNotificationQuery();
 
   return (
-    <div className="hidden h-auto w-full flex-row items-center rounded-sm justify-end self-stretch px-[2rem] bg-white py-[1rem] md:flex">
-     
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch rounded-sm bg-white px-[2rem] py-[1rem] md:flex">
       <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <Link to={"/employer/createjobs"}>
           <Button className="flex gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
@@ -28,10 +27,13 @@ const Upperlayout = () => {
         </div>
 
         <div className="relative h-fit w-fit cursor-pointer">
-          <img src="/images/bell.svg" className="h-[1.5rem] w-[1.55563rem]" />
-          <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
-            {notificationData?.unread_count}
-          </span>
+          <Link to={"/employer/notifications"}>
+            <img src="/images/bell.svg" className="h-[1.5rem] w-[1.55563rem]" />
+            <span className="absolute -right-[7px] -top-[4px] flex h-[0.9375rem] w-[0.97225rem] flex-shrink-0 flex-col items-center justify-center rounded-[6.25rem] bg-accent-60 p-[0.625rem] text-center text-Medium-Body-Small text-white">
+              {notificationData?.unread_count}
+            </span>
+          </Link>
+
           {/* notification count */}
         </div>
       </div>

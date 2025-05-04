@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import Upperlayout from "../../components/Upperlayout";
 import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import Button from "../../components/Button";
 import {
@@ -8,7 +8,6 @@ import {
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { Link } from "react-router";
-import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const BlogPreview = () => {
   const { data: tags = [], isLoading: isTagsLoading } = useGetBlogTagsQuery();
@@ -98,8 +97,8 @@ const BlogPreview = () => {
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[1rem] md:px-[2rem]">
-      <AdminUpperLayout />
+    <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] pb-[2rem] md:px-[2rem]">
+      <Upperlayout />
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
         <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
           <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
@@ -150,11 +149,11 @@ const Filter = ({
   setSelectedTag,
   tags,
 }) => (
-  <div className="flex h-auto w-full flex-col items-center justify-between gap-4 md:flex-row md:gap-[3rem]">
+  <div className="flex h-auto w-full flex-col items-center justify-between gap-4 md:flex-row md:gap-[1rem]">
     <div className="relative w-full">
       <input
         type="text"
-        placeholder="Search main article"
+        placeholder="Search blog post..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         className="flex w-full items-center self-stretch rounded-[0.25rem] border border-neutral-90 bg-white px-[1rem] py-[0.9125rem]"
@@ -182,7 +181,7 @@ const DropDown = ({ selectedTag, setSelectedTag, tags }) => {
     <div className="relative w-full md:w-[30%]">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between border border-neutral-80 bg-white px-[1.5rem] py-[0.75rem] text-Medium-Body-Medium text-neutral-20"
+        className="flex w-full items-center justify-between rounded-[0.25rem] border border-neutral-90 bg-white px-[1rem] py-[0.9125rem] text-Medium-Body-Medium text-neutral-20"
       >
         {selectedTag?.text || "Select Category"}
         <ChevronDown
@@ -225,14 +224,14 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   return (
     <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row">
       {mainPost && (
-        <div className="flex w-full flex-col items-start rounded-[1.5rem] md:w-[60%]">
+        <div className="flex w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
           <img
             src={mainPost?.image || "/images/blogImage.svg"}
-            className="w-full rounded-t-[1.5rem] object-cover"
+            className="w-full rounded-t-[0.5rem] object-cover"
             alt="Main blog"
           />
           <div className="flex w-full flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
-            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-[1.875rem]">
+            <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-[1.875rem]">
               <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
                 {mainPost?.tags[0]?.text || "Hiring Tips"}
               </p>
@@ -262,8 +261,8 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
       )}
 
       <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
-        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem] md:flex">
-          <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+          <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
             Hot Reads for Employers
           </h2>
           <div className="flex w-full flex-col items-start gap-[1rem]">
@@ -271,7 +270,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
               <Link
                 className="w-full"
                 key={post.id}
-                to={`/employer/singleblog/${post.id}`}
+                to={`/admin/singleblog/${post.id}`}
               >
                 <div className="flex w-full flex-col items-start gap-[1rem] rounded-[0.5rem] bg-primary-98 p-[1rem] md:flex-row">
                   <img
@@ -296,7 +295,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
           </div>
         </div>
 
-        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white p-[1.5rem]">
+        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
           <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
             <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
           </h3>
@@ -320,20 +319,20 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
 
 const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
   <div className="flex w-full flex-col items-start gap-[1.5rem]">
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-1">
       {posts.slice(0, visiblePosts).map((post) => (
         <div
           key={post.id}
-          className="flex w-full flex-col items-start rounded-[1.5rem] bg-white p-[1.5rem]"
+          className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md md:flex-row"
         >
           <img
             src={post.image || "/images/industryTrends.svg"}
-            className="w-full rounded-[1.5rem] md:h-[13.5rem]"
+            className="w-full rounded-[0.5rem] md:h-[13.5rem] md:w-[14.6875rem]"
             alt={post.title}
           />
           <div className="mt-4 flex w-full flex-col items-start gap-[1rem]">
             <div className="flex w-full items-center justify-between">
-              <p className="flex items-center gap-2 rounded-full bg-primary-98 px-3 py-1 text-Regular-Body-Medium text-primary-20">
+              <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
                 {post.tags[0]?.text || "Industry Trends"}
               </p>
               <p className="text-Regular-Body-Medium text-primary-10">
@@ -346,7 +345,7 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
             <p className="line-clamp-3 text-Regular-Body-Large text-neutral-40">
               {post.content}
             </p>
-            <Link to={`/employer/singleblog/${post.id}`}>
+            <Link to={`/admin/singleblog/${post.id}`}>
               <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
                 Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
               </p>
@@ -357,7 +356,7 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
     </div>
 
     {posts.length > visiblePosts && (
-      <div className="flex w-full justify-center md:justify-end">
+      <div className="flex w-full justify-center py-3 md:justify-end">
         <Button
           className="w-full border border-primary-40 bg-white text-primary-40 md:w-64"
           onClick={handleShowMore}

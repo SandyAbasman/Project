@@ -180,36 +180,37 @@ const ProjectCard = ({ project, onView, onDelete }) => {
     month: "short",
     year: "numeric",
   });
+  // const progress = project.status === "completed" ? 100 : 50;
 
   return (
-    <div className="flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[28.75rem]">
+    <div className="my-4 flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[98%]">
       <div className="relative w-full">
         <img
           src={imageUrl}
-          alt={project?.job?.title}
+          alt={project.job.title}
           className="h-[17.75rem] w-full object-cover"
-          onClick={() => onView(project.id)}
         />
       </div>
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
         <div className="flex w-full items-center justify-between">
-          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold text-gray-800">
-            {project?.job?.title}
+          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
+            {project.job.title}
           </h3>
+
           <div
-            className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+            className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
-            {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
+            {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
         </div>
 
         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
-          <p className="flex items-center gap-[0.2rem]">
+          <p className="flex items-center gap-[0.2rem] normal-case">
             <Briefcase className="size-[1rem]" />{" "}
-            {project?.job?.user?.company_name}
+            {project.job.user.company_name}
           </p>
-          <p className="flex items-center gap-[0.2rem]">
+          <p className="flex items-center gap-[0.2rem] capitalize">
             <MapPin className="size-[1rem]" /> {project?.job?.location}
           </p>
           <p className="flex items-center gap-[0.2rem]">
@@ -217,29 +218,27 @@ const ProjectCard = ({ project, onView, onDelete }) => {
             {new Date(project.created_at).toLocaleDateString()}
           </p>
         </div>
-        <div className="flex justify-between text-sm text-gray-500">
+        <div className="flex items-center justify-between text-sm text-gray-500">
           <span>Started {startDate}</span>
 
-          <div className="flex items-center gap-[1rem]">
+          <div className="flex gap-8">
             <button
-              className="flex w-[8.875rem] items-center justify-center gap-1 rounded-full bg-primary-40 px-3 py-1 text-sm text-white"
               onClick={() => onView(project.id)}
+              className="flex items-center justify-center gap-[0.2rem] rounded-full bg-primary-40 px-[0.6rem] py-[0.2rem] text-sm text-white md:px-[1.5rem] md:py-[0.375rem]"
             >
               View Details
             </button>
-            <button
+
+            <Trash2
               onClick={() => onDelete(project.id)}
-              className="flex items-center justify-center gap-1 rounded-full bg-primary-40 px-4 py-1 text-xs text-white"
-            >
-              <Trash2 className="size-5 text-white" />
-            </button>
+              className="cursor-pointer text-error-40"
+            />
           </div>
         </div>
       </div>
     </div>
   );
 };
-
 const ViewProject = ({ projectId, onClose }) => {
   const { data: project, isLoading } = useGetProjectByIdQuery(projectId);
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -389,14 +388,80 @@ const ViewProject = ({ projectId, onClose }) => {
   );
 };
 
+// const ProjectCard = ({ project, onView, onDelete }) => {
+//   const imageUrl =
+//     project.updates[0]?.media[0]?.url || "/images/projectImage.svg";
+//   const startDate = new Date(project.created_at).toLocaleDateString("en-US", {
+//     month: "short",
+//     year: "numeric",
+//   });
+
+//   return (
+//     <div className="flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[28.75rem]">
+//       <div className="relative w-full">
+//         <img
+//           src={imageUrl}
+//           alt={project?.job?.title}
+//           className="h-[17.75rem] w-full object-cover"
+//           onClick={() => onView(project.id)}
+//         />
+//       </div>
+
+//       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
+//         <div className="flex w-full items-center justify-between">
+//           <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold text-gray-800">
+//             {project?.job?.title}
+//           </h3>
+//           <div
+//             className={`rounded-full px-3 py-1 text-xs text-white ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+//           >
+//             {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
+//           </div>
+//         </div>
+
+//         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+//           <p className="flex items-center gap-[0.2rem]">
+//             <Briefcase className="size-[1rem]" />{" "}
+//             {project?.job?.user?.company_name}
+//           </p>
+//           <p className="flex items-center gap-[0.2rem]">
+//             <MapPin className="size-[1rem]" /> {project?.job?.location}
+//           </p>
+//           <p className="flex items-center gap-[0.2rem]">
+//             <Calendar className="size-[1rem]" />{" "}
+//             {new Date(project.created_at).toLocaleDateString()}
+//           </p>
+//         </div>
+//         <div className="flex justify-between text-sm text-gray-500">
+//           <span>Started {startDate}</span>
+
+//           <div className="flex items-center gap-[1rem]">
+//             <button
+//               className="flex w-[8.875rem] items-center justify-center gap-1 rounded-full bg-primary-40 px-3 py-1 text-sm text-white"
+//               onClick={() => onView(project.id)}
+//             >
+//               View Details
+//             </button>
+//             <button
+//               onClick={() => onDelete(project.id)}
+//               className="flex items-center justify-center gap-1 rounded-full bg-primary-40 px-4 py-1 text-xs text-white"
+//             >
+//               <Trash2 className="size-5 text-white" />
+//             </button>
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
 export default ProjectManagement;
 
-
-// // import PageTitle from "../../components/PageTitle";
-// import { Plus } from "lucide-react";
-// import Button from "../../components/Button";
-// import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-// import { useState, useEffect } from "react";
+//   import PageTitle from "../../components/PageTitle";
+//  import { Plus } from "lucide-react";
+//  import Button from "../../components/Button";
+//  import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+// // import { useState, useEffect } from "react";
 // // import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 // import { Calendar, X, Briefcase, MapPin } from "lucide-react";
 // import { TextArea } from "../../components/InputField";
