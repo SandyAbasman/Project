@@ -1,12 +1,12 @@
 /* eslint-disable react/prop-types */
-// import { useNavigate } from "react-router";
+
 import {
   Bell,
-  // Bookmark,
-  // Check,
+  Briefcase,
+  Calendar,
   ChevronRight,
   CircleAlert,
-  // Send,
+  MapPin,
   X,
 } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
@@ -16,15 +16,11 @@ import { useState } from "react";
 
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
-import {
-  // useGetAppliedJobsQuery,
-  useGetEmployeeNotificationsQuery,
-  // useLazySaveEmployeeJobsQuery,
-} from "../../redux/employeeSlice";
+import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
-import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import Upperlayout from "../../components/Upperlayout";
 
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -47,26 +43,33 @@ const Notification = () => {
 
   // filter out any notification whose user is null
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null && n.job.payment_complete === true,
+    (n) => n.user != null && n.job.status === "active",
   );
 
   console.log(validNotifications);
 
   if (!notificationsData?.unread_count || validNotifications.length === 0) {
     return (
-      <EmptyState
-        title="Notifications"
-        subTitle="You have no unread notifications"
-        img="/images/emptyNotification.svg"
-        description="You have no notifications yet!"
-        subDescription="Looks like you have not received any notification yet. Your notifications will appear here when you do."
-      />
+      <div className="h-auto w-full">
+        <EmptyState
+          title="Notifications"
+          subTitle="You have no unread notifications"
+          img="/images/emptyNotification.svg"
+          description="You have no notifications yet!"
+          subDescription={
+            <p>
+              Looks like you have not received any notification yet. <br /> Your
+              notifications will appear here when you do.
+            </p>
+          }
+        />
+      </div>
     );
   }
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
-      <EmployeeUpperLayout />
+      <Upperlayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
         <PageTitle
           tittle="Notifications"
@@ -138,10 +141,10 @@ const NotificationCard = ({ notification, onClick }) => {
         <div className="flex flex-col gap-[1rem]">
           <div className="flex flex-col gap-[0.25rem]">
             <div className="flex items-center justify-between">
-              <p className="text-Semi-bold-Body-Large text-primary-10">
+              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
-              <ChevronRight className="h-[1.5rem] w-[1.5rem] md:hidden" />
+              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
             </div>
             <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
               {notification.description}
@@ -149,17 +152,17 @@ const NotificationCard = ({ notification, onClick }) => {
           </div>
 
           <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
-            <div className="flex items-center gap-[0.1rem] text-nowrap">
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
               <img
                 src={suitCase2icon}
                 className="h-[1rem] w-[1rem]"
                 alt="company"
               />
               <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                {notification.job.user.company_name}
+                {notification?.job?.user?.company_name}
               </p>
             </div>
-            <div className="flex items-center gap-[0.1rem] text-nowrap">
+            <div className="flex items-center gap-[0.25rem] text-nowrap">
               <img
                 src={mapPinicon}
                 className="h-[1rem] w-[1rem]"
@@ -189,60 +192,47 @@ const NotificationCard = ({ notification, onClick }) => {
 
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
-  // const [triggerSaveJob, { data, isLoading }] = useLazySaveEmployeeJobsQuery();
+
   // const { data: appliedJobs } = useGetAppliedJobsQuery();
-  // const navigate = useNavigate();
 
   // const hasApplied = appliedJobs?.some(
   //   (appliedJob) => appliedJob === notification?.job?.id,
   // );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
       <div
-        className={`flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:px-[3rem] md:py-[2rem]`}
+        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:px-[3rem] md:py-[2rem]`}
       >
         {/* fix hieght for container  */}
         <div></div>
         <div className="border-b border-b-primary-70 pb-[1rem]">
-          <div className="flex items-center justify-between">
-            <h2 className="text-Medium-Headline-Small text-white">
+          <div className="flex items-start justify-between md:items-center">
+            <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
               {notification.title}
             </h2>
             <X
               onClick={onClose}
-              className="h-[1.5rem] w-[1.5rem] cursor-pointer text-white"
+              className="h-[2rem] w-[2rem] cursor-pointer text-white md:h-[1.5rem] md:w-[1.5rem]"
             />
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
-            <div className="flex items-center gap-[0.1rem]">
-              <img
-                src={suitCase2icon}
-                className="h-[1rem] w-[1rem]"
-                alt="company"
-              />
-              <p className="text-Regular-Body-Medium text-neutral-90">
+            <div className="flex items-center gap-[0.25rem]">
+              <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large text-neutral-90">
                 {notification.job.user.company_name}
               </p>
             </div>
-            <div className="flex items-center gap-[0.1rem]">
-              <img
-                src={mapPinicon}
-                className="h-[1rem] w-[1rem]"
-                alt="location"
-              />
-              <p className="text-Regular-Body-Medium capitalize text-neutral-90">
+            <div className="flex items-center gap-[0.25rem]">
+              <MapPin className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large capitalize text-neutral-90">
                 {notification.job.location}
               </p>
             </div>
             <div className="flex items-center gap-[0.5rem]">
-              <img
-                src="/images/calender.svg"
-                className="h-[1rem] w-[1rem]"
-                alt="date"
-              />
-              <p className="text-Regular-Body-Medium text-neutral-90">
+              <Calendar className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+              <p className="text-Regular-Body-Large text-neutral-90">
                 {formatDate(notification.created_at)}
               </p>
             </div>
@@ -256,9 +246,9 @@ const NotificationOverlay = ({ notification, onClose }) => {
         >
           {displayCheckList ? (
             <>
-              <CheckListSection
+              <JobSection
                 title="Description"
-                items={notification.job.description}
+                content={notification.job.description}
               />
               <CheckListSection
                 title="Responsibilities"
@@ -370,5 +360,20 @@ const CheckListSection = ({ title, items }) => {
     </section>
   );
 };
+
+const JobSection = ({ title, children, content }) => (
+  <section className="checkListSection my-4">
+    <h3 className="checkListTitle mb-2 text-Semi-bold-Title-Large text-white">
+      {title}
+    </h3>
+    {content ? (
+      <p className="whitespace-pre-line text-wrap text-sm text-neutral-80 sm:text-base">
+        {content}
+      </p>
+    ) : (
+      children
+    )}
+  </section>
+);
 
 export default Notification;

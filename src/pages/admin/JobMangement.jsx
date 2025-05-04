@@ -233,7 +233,7 @@ const CandidateTable = ({ candidates }) => {
       <table className="h-auto w-full">
         <tbody>
           <tr className="h-auto w-full bg-white text-Semi-bold-Title-Small text-[#5F5F5F]">
-            <th className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
+            <th className="w-1/2 py-4 pl-4 text-start sm:md:w-1/3 md:w-1/5">
               CANDIDATES
             </th>
             <th className="hidden text-center sm:table-cell sm:w-1/6">
@@ -242,7 +242,9 @@ const CandidateTable = ({ candidates }) => {
             <th className="hidden text-center sm:table-cell sm:w-1/6">
               DATE APPLIED
             </th>
-            <th className="w-1/2 text-center sm:w-1/3 md:w-1/5">ACTIONS</th>
+            <th className="w-1/2 w-full text-center sm:md:w-1/3 md:w-1/5">
+              ACTIONS
+            </th>
           </tr>
           {candidates.map((candidate) => {
             const shortTitle = candidate.user?.email
@@ -254,7 +256,7 @@ const CandidateTable = ({ candidates }) => {
                 key={candidate.id}
                 className="h-auto w-full border-b text-Medium-Body-Small text-[#777]"
               >
-                <td className="w-1/2 py-4 pl-4 text-start sm:w-1/3 md:w-1/5">
+                <td className="w-1/2 w-full py-4 pl-4 text-start sm:md:w-1/3 md:w-1/5">
                   <div className="flex items-center gap-3">
                     <img
                       src={candidate.user?.photo || "/no_photo.jpg"}
@@ -281,7 +283,7 @@ const CandidateTable = ({ candidates }) => {
                       : "N/A"}
                   </span>
                 </td>
-                <td className="w-1/2 text-center sm:w-1/3 md:w-1/5">
+                <td className="w-1/2 w-full text-center sm:md:w-1/3 md:w-1/5">
                   <button
                     onClick={() => setSelectedCandidate(candidate)}
                     className="w-24 text-nowrap rounded-full bg-primary-40 py-1.5 text-white sm:w-36"
@@ -322,7 +324,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         interview_link: interviewType === "virtual" ? interviewLink : "",
         message,
       }).unwrap();
-      window.location.reload();
+
       toast.success(`${res.status}`);
 
       setSheduleInterview(false);
@@ -440,7 +442,10 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
       {success && (
         <SuccessModal
           setSuccess={setSuccess}
-          onClose={() => setSuccess(false)}
+          onClose={() => {
+            setSuccess(false);
+            window.location.reload();
+          }}
           description="Candidate has been invited to an interview successfully"
         />
       )}
@@ -477,7 +482,7 @@ const InterviewInviteModal = ({
   // console.log(candidate);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
+      <div className="h-auto w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-Semi-bold-Headline-Small text-white">
             Invite to interview
@@ -496,35 +501,34 @@ const InterviewInviteModal = ({
             className="h-11 w-11 rounded-[6.25rem] sm:block"
             alt="Candidate"
           />
-          <div className="flex flex-col gap-[0.5rem]">
-            <h3 className="text-Medium-Title-Small text-primary-100">
+          <div className="flex flex-col gap-[0.25rem]">
+            <h3 className="text-Medium-Title-Large text-primary-100">
               {candidate?.user.name}
             </h3>
-            <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
+            <p className="flex flex-row text-Regular-Body-Medium text-neutral-80">
               {candidate.user.email}
             </p>
           </div>
         </div>
 
-        <hr className="my-4" />
+        <div className="my-2 border-b-[0.1px] border-primary-50 md:my-4" />
 
         <form onSubmit={handleSubmit}>
-          <div className="mb-2 flex flex-col gap-[1.5rem]">
+          <div className="flex flex-col md:mb-2">
             <div>
-              <label className="mb-2 block text-Medium-Body-Large text-white">
+              <label className="block text-Medium-Body-Large text-white md:mb-2">
                 Message
               </label>
               <textarea
-                className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
-                rows="5"
+                className="calendar-white h-20 w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[1rem] text-neutral-40 md:h-32"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
 
-            <div className="mb-2 flex flex-col">
-              <div className="flex w-full items-center justify-between gap-[0.5rem]">
-                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+            <div className="flex flex-col md:mb-2">
+              <div className="flex w-full flex-col items-center justify-between gap-[0.5rem] md:flex-row">
+                <div className="flex w-full flex-col md:w-1/3 md:gap-[0.5rem] md:py-[2rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Date
                   </label>
@@ -532,10 +536,10 @@ const InterviewInviteModal = ({
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                    className="calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
                   />
                 </div>
-                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+                <div className="flex w-full flex-col md:w-1/3 md:gap-[0.5rem] md:py-[2rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Time
                   </label>
@@ -543,17 +547,17 @@ const InterviewInviteModal = ({
                     type="time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                    className="calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
                   />
                 </div>
-                <div className="flex w-1/3 flex-col gap-[0.5rem] py-[2rem]">
+                <div className="flex w-full flex-col md:w-1/3 md:gap-[0.5rem] md:py-[2rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Interview Type
                   </label>
                   <select
                     value={interviewType}
                     onChange={(e) => setInterviewType(e.target.value)}
-                    className="h-[5rem] w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-black/80"
+                    className="calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
                   >
                     <option value="virtual">
                       <span className="text-black/50">Virtual</span>
@@ -565,7 +569,7 @@ const InterviewInviteModal = ({
                 </div>
               </div>
               {interviewType === "virtual" && (
-                <div className="flex flex-col gap-[0.5rem]">
+                <div className="my-1 flex flex-col gap-[0.5rem]">
                   <label className="text-Medium-Body-Large text-white">
                     Interview Link
                   </label>
@@ -574,13 +578,13 @@ const InterviewInviteModal = ({
                     value={interviewLink}
                     onChange={(e) => setInterviewLink(e.target.value)}
                     placeholder="Interview Link"
-                    className="w-full rounded-[0.5rem] border border-primary-70 bg-inherit p-[1rem] text-white"
+                    className="calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
                   />
                 </div>
               )}
             </div>
           </div>
-          <div className="flex justify-end">
+          <div className="my-4 flex justify-end">
             <Button type="submit">Schedule Interview</Button>
           </div>
         </form>

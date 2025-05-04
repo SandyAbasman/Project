@@ -22,6 +22,8 @@ const Payment = () => {
     useGetJobsPaymentRequestsQuery();
   // console.log(paymentRequests, "paymentRequests");
 
+ 
+
   if (isLoading || isPaymentLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -57,32 +59,45 @@ const Payment = () => {
           bg="bg-[#DDE7C7]"
           title="Escrow Balance"
           number={formatToNaira(dashboardData.balance)}
-          percent={`+${dashboardData.balance_change}%`}
+          percent={`${dashboardData.balance_change >= 0 ? "+" : ""}${dashboardData.balance_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
-          percentColor="text-[#007128]"
           iconColor="bg-primary-40"
+          percentColor={
+            dashboardData.balance_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
         <DashboardCard
           bg="bg-[#D7E6E6]"
           title="Pending Approvals"
           number={dashboardData.pending_approvals}
-          percent={`+${dashboardData.pending_approvals_change}%`}
+          percent={`${dashboardData.pending_approvals_change >= 0 ? "+" : ""}${dashboardData.pending_approvals_change}%`}
           icon="/images/trade.png"
           numberColor="text-[#3B6768]"
-          percentColor="text-[#007128]"
           iconColor="bg-secondary-50"
+          percentColor={
+            dashboardData.pending_approvals_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
         <DashboardCard
-          bg="bg-[#FFD8B9]"
+          bg="bg-[#8DD7A3]"
           title="Ongoing Projects"
+          titleColor="text-[#00230C]"
           number={dashboardData.ongoing_projects}
-          percent={`+${dashboardData.ongoing_projects_change}%`}
-          icon="/images/warning.png"
-          numberColor="text-[#CA5200]"
-          percentColor="text-[#007128]"
-          iconColor="bg-accent-30"
+          percent={`${dashboardData.ongoing_projects_change >= 0 ? "+" : ""}${dashboardData.ongoing_projects_change}%`}
+          icon="/images/dashboardStar.svg"
+          numberColor="text-[#003B12]"
+          percentColor={
+            dashboardData?.ongoing_projects_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
+
         <DashboardCard
           bg="bg-[#C6ECCF]"
           title="Completed Projects"
@@ -90,8 +105,12 @@ const Payment = () => {
           percent={`+${dashboardData.disputed_payments_change}%`}
           icon="/images/danger.png"
           numberColor="text-[#008C3C]"
-          percentColor="text-[#E52A25]"
           iconColor="bg-success-30"
+          percentColor={
+            dashboardData.disputed_payments_change >= 0
+              ? "text-[#007128]"
+              : "text-[#E52A25]"
+          }
         />
       </div>
       <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[1rem]">
@@ -129,7 +148,16 @@ const Payment = () => {
                 key={payment.id}
                 className="rounded-xl bg-white p-6 shadow-lg"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
+                  <div
+                    className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} hidden items-center justify-center md:flex`}
+                  >
+                    {payment.status === "active" ? (
+                      <Info className="h-5 w-5 text-[#343330]" />
+                    ) : (
+                      <Check className="h-5 w-5 text-[#343330]" />
+                    )}
+                  </div>
                   <div className="text-Regular-Body-Large">
                     {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
                     {payment?.user?.company_name}
@@ -180,15 +208,6 @@ const Payment = () => {
                       </>
                     )}
                   </div>
-                  <div
-                    className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
-                  >
-                    {payment.status === "active" ? (
-                      <Info className="h-5 w-5 text-[#343330]" />
-                    ) : (
-                      <Check className="h-5 w-5 text-[#343330]" />
-                    )}
-                  </div>
                 </div>
                 <div className="mt-4 flex justify-end">
                   <button
@@ -202,7 +221,7 @@ const Payment = () => {
                     //     ? "bg-neutral-80"
                     //     : "bg-primary-40"
                     // }`}
-                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-neutral-80" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                    className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                     onClick={() =>
                       payment.status === "completed"
                         ? handleReviewPayment(payment)

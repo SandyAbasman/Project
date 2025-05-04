@@ -137,17 +137,23 @@ function Employees() {
       <AdminUpperLayout />
       {/* Header Section */}
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Small">
-            Employees Management
-          </h2>
+        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-full md:gap-[0.6875rem]">
+          <div className="flex w-full items-start justify-between">
+            <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+              Employee Management
+            </h2>
+            <Button
+              className="flex"
+              onClick={handleExport}
+              disabled={isExporting}
+            >
+              {isExporting ? "Exporting..." : "Export Data"}
+            </Button>
+          </div>
           <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
             Manage all the employees on Uwa here
           </p>
         </div>
-        <Button className="flex" onClick={handleExport} disabled={isExporting}>
-          {isExporting ? "Exporting..." : "Export Data"}
-        </Button>
       </div>
 
       {/* Filter Section */}
@@ -208,11 +214,12 @@ function Employees() {
 
 const DropDown = ({ options, selected, setSelected }) => {
   const [open, setOpen] = useState(false);
+
   return (
     <div className="relative w-full">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
+        className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white px-2 py-2.5 text-Medium-Body-Medium text-neutral-60"
       >
         {selected}
         <ChevronDown className="h-5 w-5" />
@@ -222,7 +229,7 @@ const DropDown = ({ options, selected, setSelected }) => {
           {options.map((option) => (
             <li
               key={option}
-              className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
+              className="cursor-pointer p-2 text-Regular-Body-Medium text-neutral-40 hover:bg-primary-40 hover:text-white"
               onClick={() => {
                 setSelected(option);
                 setOpen(false);
@@ -244,7 +251,7 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
 
   return (
     <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
-      <div className="flex flex-row items-start justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
           <img
             src={employee.photo || "/no_photo.jpg"}
@@ -256,18 +263,25 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
               {fullName}
             </h3>
             <div className="flex flex-col gap-2 md:flex-row md:gap-4">
-              <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
-                <Mail className="h-4 w-4" />
-                {employee.email}
+              <p className="flex flex-row items-center gap-2 text-Medium-Title-Small text-neutral-60">
+                <span className="flex items-center gap-1 text-nowrap">
+                  <Mail className="h-4 w-4" /> <span> {employee.email}</span>
+                </span>
                 {employee.email_verified && (
-                  <span className="text-success-30">✓</span>
+                  <span className="flex-row text-success-30">
+                    <span className="hidden md:inline-block">
+                      {" "}
+                      Email verified
+                    </span>{" "}
+                    <span>✓ </span>
+                  </span>
                 )}
               </p>
               <p className="flex items-center gap-2 text-Medium-Title-Small text-neutral-60">
                 <Phone className="h-4 w-4" />
                 {employee.phone}
                 {employee.phone_verified && (
-                  <span className="text-success-30">✓</span>
+                  <span className="text-success-30"> Phone verified✓</span>
                 )}
               </p>
             </div>
@@ -277,13 +291,13 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
           <span
             className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
               status === "Active"
-                ? "bg-[#E5F7E9] text-success-30"
+                ? "bg-[#f2f9f4] text-success-30"
                 : "bg-neutral-50 text-neutral-60"
             }`}
           >
             {status}
           </span>
-          <span className="rounded-full bg-success-90 px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
+          <span className="rounded-full bg-[#f2f9f4] px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
             {employee.employee_skill_category || "N/A"}
           </span>
         </div>

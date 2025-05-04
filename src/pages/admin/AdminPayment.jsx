@@ -180,7 +180,7 @@ const AdminPayment = () => {
                               payment?.status === "active" ||
                               payment?.payment_request?.admin_review ===
                                 "approved"
-                                ? "cursor-not-allowed bg-neutral-80"
+                                ? "cursor-not-allowed bg-primary-70 text-white"
                                 : payment?.status === "completed"
                                   ? "bg-primary-40"
                                   : ""

@@ -23,12 +23,12 @@ const LeftHero = () => {
           </p>
         </div>
 
-        <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] lg:w-[80%] lg:flex-row lg:justify-start lg:gap-3">
-          <Button className="flex w-full flex-row text-[1.375rem] font-semibold text-OnPrimaryColor lg:hover:bg-opacity-90">
+        <div className="flex h-auto w-full flex-col items-center justify-start gap-[0.5rem] lg:w-[80%] lg:flex-row lg:justify-start lg:gap-3">
+          <Button className="flex-rowfont-semibold flex w-full text-Semi-bold-Title-Medium text-OnPrimaryColor lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90">
             Find Jobs
             <img src={suitcaseIcon} alt="SuitcaseIcon" />
           </Button>
-          <Button className="flex w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 lg:text-Semi-bold-Title-Large lg:hover:text-white">
+          <Button className="flex w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 lg:hover:text-white">
             Post A Job
             <img src={paperPlaneRightIcon} alt="SuitcaseIcon" />
           </Button>

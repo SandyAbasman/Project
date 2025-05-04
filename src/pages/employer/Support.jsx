@@ -59,7 +59,7 @@ const Support = () => {
     );
 
   return (
-    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
+    <div className="mb-8 flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-[2rem]">
       <Upperlayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">

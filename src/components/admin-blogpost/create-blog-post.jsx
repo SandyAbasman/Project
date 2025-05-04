@@ -4,7 +4,10 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { ArrowUpFromLine } from "lucide-react";
 
-export default function CreateBlogPost({ setShowCreateForm, refetchBlogPosts }) {
+export default function CreateBlogPost({
+  setShowCreateForm,
+  refetchBlogPosts,
+}) {
   // RTK Query mutation hook for creating a blog post.
   const [createBlog, { isLoading, error }] = useCreateBlogMutation();
 
@@ -130,7 +133,7 @@ export default function CreateBlogPost({ setShowCreateForm, refetchBlogPosts }) 
       setImages([]); // Clear the images array
       if (setShowCreateForm) {
         setShowCreateForm(false);
-        refetchBlogPosts()
+        refetchBlogPosts();
       }
     } catch (err) {
       console.error("Error creating blog post:", err);
@@ -138,13 +141,15 @@ export default function CreateBlogPost({ setShowCreateForm, refetchBlogPosts }) 
   };
 
   return (
-    <div className="mx-auto max-w-4xl bg-white p-4 md:p-6">
-      <h1 className="text-2xl font-bold text-primary-10">
-        Create a New Blog Post
-      </h1>
-      <p className="mt-1 text-base text-neutral-40">
-        Craft engaging articles for Uwa audience.
-      </p>
+    <div className="mx-auto max-w-4xl rounded-lg bg-white p-4 shadow-md md:p-6">
+      <div className="mb-8 flex flex-col ">
+        <h1 className="text-Semi-bold-Title-Large font-bold text-primary-10">
+          Create a New Blog Post
+        </h1>
+        <p className="mt-1 text text-Regular-Body-Large text-neutral-40">
+          Craft engaging articles for Uwa audience.
+        </p>
+      </div>
 
       <Formik
         initialValues={{

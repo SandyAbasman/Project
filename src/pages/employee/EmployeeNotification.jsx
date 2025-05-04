@@ -254,9 +254,9 @@ const NotificationOverlay = ({ notification, onClose }) => {
         >
           {displayCheckList ? (
             <>
-              <CheckListSection
+              <JobSection
                 title="Description"
-                items={notification.job.description}
+                content={notification.job.description}
               />
               <CheckListSection
                 title="Responsibilities"
@@ -368,5 +368,20 @@ const CheckListSection = ({ title, items }) => {
     </section>
   );
 };
+
+const JobSection = ({ title, children, content }) => (
+  <section className="checkListSection my-4">
+    <h3 className="checkListTitle mb-2 text-Semi-bold-Title-Large text-white">
+      {title}
+    </h3>
+    {content ? (
+      <p className="whitespace-pre-line text-wrap text-sm text-neutral-80 sm:text-base">
+        {content}
+      </p>
+    ) : (
+      children
+    )}
+  </section>
+);
 
 export default Notification;

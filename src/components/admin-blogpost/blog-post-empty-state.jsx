@@ -22,8 +22,8 @@ export default function BlogPostEmptyState({
   }
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-4xl flex-col items-center justify-center p-6">
-      <div className="w-full max-w-2xl space-y-10 rounded-lg border border-neutral-95 bg-white p-8 text-center shadow-sm">
+    <div className="mx-auto flex w-full md:max-w-4xl flex-col items-center justify-center p-6 md:min-h-[60vh]">
+      <div className="w-full md:max-w-2xl space-y-10 rounded-lg border border-neutral-95 bg-white p-8 text-center shadow-sm">
         <div className="mb-6 flex justify-center">
           <div className="rounded-full bg-primary-95 p-4">
             <FileText size={48} className="text-primary-40" />

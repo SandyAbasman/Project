@@ -662,8 +662,8 @@ const Faq = () => {
       </div>
       <div className="flex flex-col gap-[1rem]">
         <Accordion
-          title="How can find Jobs ?"
-          answer={`Navigate to the "Find Jobs" on the sidebar to find latest Jobs.`}
+          title="How do I post a new job? ?"
+          answer={`Click the "Post a Job" button in the header to create a new job listing. Fill out the required information and submit the form.`}
         />
         {/* <Accordion
           title="How do I save a Job"
@@ -671,7 +671,11 @@ const Faq = () => {
         /> */}
 
         <Accordion
-          title="Forgot password?"
+          title="How can I manage applicants?"
+          answer={`Navigate to the Candidates section in the sidebar to view and manage all applicants for your job postings.`}
+        />
+        <Accordion
+          title="What happens if I forget my password?"
           answer={`If you forget your password, click "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password.`}
         />
       </div>

@@ -556,5 +556,14 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    function ({ addUtilities }) {
+      addUtilities({
+        ".calendar-white::-webkit-calendar-picker-indicator": {
+          transform: "scale(1.5)",
+          transformOrigin: "center",
+        },
+      });
+    },
+  ],
 };

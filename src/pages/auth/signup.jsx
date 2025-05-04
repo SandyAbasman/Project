@@ -8,12 +8,12 @@ import Button from "../../components/Button"; // Import custom button component
 import DefaultButton from "../../components/DefaultButton"; // Import secondary button component
 import { ArrowRight } from "lucide-react"; // Import right arrow icon
 import AuthTitle from "./authTitle"; // Import authentication title component
-import Divider from "./Divider"; // Import divider component
+// import Divider from "./Divider"; // Import divider component
 import { useState } from "react"; // Import React state hook
 import { useNavigate } from "react-router"; // Import navigation hook
-import GoogleLogin from "../../components/GoogleLogin"; // Import Google login component
+// import GoogleLogin from "../../components/GoogleLogin"; // Import Google login component
 import Toast from "../../components/Toast"; // Import toast notification component
-import FacebookLogin from "../../components/FacebookLoginButton";
+// import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
 
 export default function Signup() {
@@ -69,16 +69,18 @@ export default function Signup() {
           <div key={index} className="relative">
             {/* Step circle with dynamic styling based on current step */}
             <div
-              className={`flex h-8 w-8 items-center justify-center rounded-full ${index < currentStep ? "bg-primary-40 text-white" : "bg-gray-300"
-                }`}
+              className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                index < currentStep ? "bg-primary-40 text-white" : "bg-gray-300"
+              }`}
             >
               {index + 1}
             </div>
             {/* Connector line between steps */}
             {index < totalSteps - 1 && (
               <div
-                className={`absolute left-8 top-[0.9rem] h-1 w-full ${index < currentStep - 1 ? "bg-primary-40" : "bg-gray-300"
-                  }`}
+                className={`absolute left-8 top-[0.9rem] h-1 w-full ${
+                  index < currentStep - 1 ? "bg-primary-40" : "bg-gray-300"
+                }`}
               ></div>
             )}
           </div>
@@ -104,7 +106,9 @@ export default function Signup() {
       }
     } catch (error) {
       setResponseDetails({ status: "error", message: error.detail });
-      toast.error(error.detail || "Failed to create account. Please try again.");
+      toast.error(
+        error.detail || "Failed to create account. Please try again.",
+      );
     }
   };
 
@@ -232,7 +236,7 @@ export default function Signup() {
                       label="Select Role"
                       name="user_class"
                       as="select"
-                    // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
+                      // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
                     >
                       <option>Please select</option>
                       <option value="employer">Employer</option>
@@ -245,7 +249,7 @@ export default function Signup() {
                         label="Skill Category"
                         name="employee_skill_category"
                         as="select"
-                      // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
+                        // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
                       >
                         <option>Please select</option>
                         <option value="skilled">Skilled</option>
@@ -256,7 +260,7 @@ export default function Signup() {
                         label="Skill Category"
                         name="employee_skill_category"
                         as="select"
-                      // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
+                        // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
                       >
                         <option>Please select</option>
                         <option value="skilled">Skilled</option>
@@ -317,15 +321,14 @@ export default function Signup() {
                   )}
                 </div>
 
-                {/* Social login section */}
-                <div className="flex h-auto w-full flex-col gap-[1.5rem]">
+                {/* Social login section 
+                {/* <div className="flex h-auto w-full flex-col gap-[1.5rem]">
                   <Divider label="Or Register With" />
                   <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem]">
-                    {/* <FacebookLoginButton /> */}
+                    {/* <FacebookLoginButton /> 
                     <FacebookLogin />
-                    <GoogleLogin />
                   </div>
-                </div>
+                </div> */}
               </Form>
               {/* Login link */}
               <p className="py-[1.00rem] text-Regular-Body-Medium text-[#757575]">

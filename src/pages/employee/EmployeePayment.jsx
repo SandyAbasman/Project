@@ -25,6 +25,7 @@ const Payment = () => {
   const { data: employeeJobs } = useGetEmployeeJobsQuery();
 
   console.log(employeeJobs);
+  console.log(paymentDashboardData);
 
   const [requestPayment] = useRequestPaymentMutation();
   // const [proof, setProof] = useState("");
@@ -93,14 +94,14 @@ const Payment = () => {
         />
         <DashboardCard
           bg="bg-[#8DD7A3]"
-          title="Ongoing Projects"
+          title="Available Balance"
           titleColor="text-[#00230C]"
-          number={paymentDashboardData.ongoing_projects}
-          percent={`${paymentDashboardData.ongoing_projects_change > 0 ? "+" : "-"}${paymentDashboardData.ongoing_projects_change}%`}
+          number={formatToNaira(paymentDashboardData.available_balance)}
+          percent={`${paymentDashboardData.available_balance_change > 0 ? "+" : "-"}${paymentDashboardData.available_balance_change}%`}
           icon="/images/dashboardStar.svg"
           numberColor="text-[#003B12]"
           percentColor={
-            paymentDashboardData.ongoing_projects_change > 0
+            paymentDashboardData.available_balance_change > 0
               ? "text-[#007128]"
               : "text-[#E52A25]"
           }
@@ -141,7 +142,7 @@ const Payment = () => {
                 My Jobs
               </Tab>
               <Tab
-                className="flex-1 cursor-pointer text-center rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Funds Withdrawal Settings
@@ -235,7 +236,7 @@ const Payment = () => {
                             payment?.status !== "active" &&
                             handleReviewPayment(payment)
                           }
-                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-60" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
+                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
                         >
                           {!payment.payment_request ? (
                             <span>

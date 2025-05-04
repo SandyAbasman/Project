@@ -44,7 +44,7 @@ const AboutCard = ({ icon, title, className, subTitle }) => (
 );
 
 const DownAbout = () => (
-  <div className="flex h-auto w-full flex-col items-center justify-start gap-[3.5rem] self-stretch lg:flex-row lg:items-center lg:justify-center">
+  <div className="flex h-auto w-full flex-col items-center justify-start gap-[0.5rem] self-stretch md:gap-[3.5rem] lg:flex-row lg:items-center lg:justify-center">
     <AboutCard
       icon={usericon}
       className="bg-primary-90"

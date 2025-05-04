@@ -391,25 +391,30 @@ const Blog = () => {
   }
 
   return (
-    <div>
+    <div className="mb-8">
       <AdminUpperLayout />
       {/* <BlogHeader /> */}
-      <div className="mb-6 flex flex-col items-start justify-between p-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-Semi-bold-Headline-Small font-semibold text-primary-10 md:text-Semi-bold-Headline-Large">
-            Blog Posts
-          </h1>
-          <p className="text-base text-neutral-40">
-            View and manage blog posts
-          </p>
+      <div className="flex h-auto w-full flex-row items-start justify-start md:mb-8 md:items-center md:justify-between">
+        <div className="item-start mt-8 flex w-full flex-shrink-0 flex-col md:w-full">
+          <div className="w-full">
+            <div className="flex h-auto w-full items-center justify-between">
+              <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+                Blog Posts
+              </h2>
+              <button
+                onClick={() => setShowCreateForm(true)}
+                className="hover:bg-primary-400 inline-flex items-center rounded-full bg-primary-40 p-1 px-4 text-white focus:outline-none focus:ring-2 focus:ring-primary-50 focus:ring-offset-2 md:px-5 md:py-3"
+              >
+                <Plus size={20} className="mr-2 hidden md:block" />
+                Create New Blog
+              </button>
+            </div>
+
+            <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+              View and manage blog posts
+            </p>
+          </div>
         </div>
-        <button
-          onClick={() => setShowCreateForm(true)}
-          className="hover:bg-primary-400 inline-flex items-center rounded-full bg-primary-40 px-5 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary-50 focus:ring-offset-2"
-        >
-          <Plus size={20} className="mr-2" />
-          Create New Blog Post
-        </button>
       </div>
 
       {showCreateForm ? (

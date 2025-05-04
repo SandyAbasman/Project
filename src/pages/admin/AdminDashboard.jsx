@@ -78,7 +78,7 @@ const AdminDashboard = () => {
       {/* Dashboard Cards Section */}
       {dashboardData && <DashboardStatsCards dashboardData={dashboardData} />}
 
-      <DashboardBarChart percent={dashboardData.applicants_change} />
+      <DashboardBarChart percent={dashboardData?.applicants_change} />
       {/* Recent Applications Section */}
       <RecentApplications
         allJobs={allJobs}
@@ -121,19 +121,20 @@ const DashboardStatsCards = ({ dashboardData }) => {
         iconColor="bg-secondary-50"
       />
       <DashboardCard
-        bg="bg-[#FFD8B9]"
+        bg="bg-[#8DD7A3]"
         title="Active Projects"
+        titleColor="text-[#00230C]"
         number={`${dashboardData?.projects}`}
         percent={`${dashboardData?.projects_change >= 0 ? "+" : ""}${dashboardData?.projects_change}%`}
-        icon="/images/warning.png"
-        numberColor="text-[#CA5200]"
+        icon="/images/dashboardStar.svg"
+        numberColor="text-[#003B12]"
         percentColor={
           dashboardData?.projects_change >= 0
             ? "text-[#007128]"
             : "text-[#E52A25]"
         }
-        iconColor="bg-accent-30"
       />
+
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Registered Users"
