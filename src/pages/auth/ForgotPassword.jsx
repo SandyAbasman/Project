@@ -11,7 +11,7 @@ import AuthTitle from "./authTitle";
 
 const ForgotpasswordSchema = Yup.object().shape({
   identifier: Yup.string()
-    .email("Invalid email format")
+    .email("Invalid Email Format")
     .required("Email is required")
     .lowercase()
     .trim()
