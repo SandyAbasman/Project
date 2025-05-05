@@ -1,7 +1,7 @@
 import Button from "../../components/Button";
 import DefaultButton from "../../components/DefaultButton";
 import arrowLeftIcon from "../../assets/arrowLeftIcon.svg";
-import AuthTitle from "./authTitle";
+
 import { useNavigate, useLocation } from "react-router";
 import { TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
@@ -9,6 +9,7 @@ import * as Yup from "yup";
 import { EyeOff, Eye } from "lucide-react";
 import { useChangePasswordMutation } from "../../redux/authSlice";
 import { useState } from "react";
+import AuthTitle from "./authTitle";
 
 const ChangePasswordSchema = Yup.object().shape({
   password: Yup.string()
