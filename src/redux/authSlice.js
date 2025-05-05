@@ -98,6 +98,23 @@ export const authSlice = createApi({
       }),
       invalidatesTags: ["Jobs"],
     }),
+
+    contactUs: builder.mutation({
+      query: (payload) => ({
+        url: `/blog/contact/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["profile"],
+    }),
+    blogSubscribe: builder.mutation({
+      query: (payload) => ({
+        url: `/blog/subscribe/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["profile"],
+    }),
   }),
 });
 
@@ -112,4 +129,6 @@ export const {
   useChangePasswordMutation,
   useResendOtpMutation,
   useGetLandingPageJobsMutation,
+  useContactUsMutation,
+  useBlogSubscribeMutation,
 } = authSlice;

@@ -8,6 +8,8 @@ import {
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
 import { Link } from "react-router";
+import { useBlogSubscribeMutation } from "../../redux/authSlice";
+import { toast } from "react-toastify";
 
 const EmployeeBlog = () => {
   const { data: tags = [], isLoading: isTagsLoading } = useGetBlogTagsQuery();
@@ -215,10 +217,20 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   const sidebarPosts = posts.slice(1, 3);
   const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e) => {
+  const [subscribe] = useBlogSubscribeMutation();
+
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    console.log("Subscribed with email:", email);
-    setEmail("");
+
+    try {
+      await subscribe({ email: email }).unwrap();
+      setTimeout(() => {
+        toast.success("Thank You for Subscribing! ");
+        setEmail("");
+      }, 1000);
+    } catch (error) {
+      console.error("Failed to subscribe form :", error);
+    }
   };
 
   return (

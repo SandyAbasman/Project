@@ -6,6 +6,8 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Button from "../../components/Button";
 import Title from "./Title";
+import { useContactUsMutation } from "../../redux/authSlice";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   name: Yup.string()
@@ -19,109 +21,119 @@ const validationSchema = Yup.object({
     .min(10, "Message must be at least 10 characters"),
 });
 
-const handleSubmit = (values, { setSubmitting, resetForm }) => {
-  console.log("Form submitted:", values);
-  // Simulate an API call or other submission logic
-  setTimeout(() => {
-    alert("Form submitted successfully!");
-    resetForm(); // Reset the form after submission
-    setSubmitting(false);
-  }, 1000);
+const LeftContactUs = () => {
+  const [contactUs] = useContactUsMutation();
+
+  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
+    try {
+      console.log("Form submitted:", values);
+      await contactUs(values).unwrap();
+      setTimeout(() => {
+        toast.success(
+          "Form submitted successfully! We will be in touWe've received your message and appreciate you contacting us. Our team strives to respond within 24 hours",
+        );
+        resetForm(); // Reset the form after submission
+        setSubmitting(false);
+      }, 1000);
+    } catch (error) {
+      console.error("Failed to  submit form :", error);
+    }
+  };
+
+  return (
+    <div className="item-center z-10 flex h-auto w-full flex-col justify-start gap-[3rem] px-[1rem] py-[0.5rem] lg:w-[42.125rem]">
+      <Title className="h-auto w-full" title1="Contact" title2="Us">
+        <span className="text-neutral-30">
+          Have questions, feedback, or need assistance? Our team is here to
+          help! Reach out to us anytime, and we’ll ensure your experience on our
+          platform is seamless and rewarding.
+        </span>
+      </Title>
+
+      <Formik
+        initialValues={{ name: "", email: "", message: "" }}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}
+      >
+        {({ isSubmitting }) => (
+          <Form className="flex h-auto flex-col gap-[3rem] rounded-[2rem] border border-primary-40 bg-white p-[1.5rem] lg:w-[37.75rem] lg:gap-[3rem] lg:p-[3rem]">
+            {/* Name Field */}
+            <div className="h-auto w-full">
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+                <label
+                  className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+                  htmlFor="name"
+                >
+                  Name
+                </label>
+                <Field
+                  type="text"
+                  className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                  name="name"
+                />
+                <ErrorMessage
+                  name="name"
+                  component="div"
+                  className="text-[0.875rem] text-error-60"
+                />
+              </div>
+
+              {/* Email Field */}
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+                <label
+                  className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+                  htmlFor="email"
+                >
+                  Email
+                </label>
+                <Field
+                  type="email"
+                  name="email"
+                  className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                />
+                <ErrorMessage
+                  name="email"
+                  component="div"
+                  className="text-[0.875rem] text-error-60"
+                />
+              </div>
+
+              {/* Message Field */}
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+                <label
+                  className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
+                  htmlFor="message"
+                >
+                  Message
+                </label>
+                <Field
+                  className="flex h-[8.6875rem] w-full items-center justify-between self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                  as="textarea"
+                  name="message"
+                  rows="5"
+                />
+                <ErrorMessage
+                  name="message"
+                  component="div"
+                  className="text-[0.875rem] text-error-60"
+                />
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <Button
+              type="submit"
+              className="px-[1.5rem] py-[0.75rem]"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Submitting..." : "Submit"}
+            </Button>
+          </Form>
+        )}
+      </Formik>
+    </div>
+  );
 };
-
-const LeftContactUs = () => (
-  <div  className="item-center z-10 flex h-auto w-full flex-col justify-start gap-[3rem] px-[1rem] py-[0.5rem] lg:w-[42.125rem]">
-    <Title className="h-auto w-full" title1="Contact" title2="Us">
-      <span className="text-neutral-30">
-        Have questions, feedback, or need assistance? Our team is here to help!
-        Reach out to us anytime, and we’ll ensure your experience on our
-        platform is seamless and rewarding.
-      </span>
-    </Title>
-
-    <Formik
-      initialValues={{ name: "", email: "", message: "" }}
-      validationSchema={validationSchema}
-      onSubmit={handleSubmit}
-    >
-      {({ isSubmitting }) => (
-        <Form className="flex h-auto flex-col gap-[3rem] rounded-[2rem] border border-primary-40 bg-white p-[1.5rem] lg:w-[37.75rem] lg:gap-[3rem] lg:p-[3rem]">
-          {/* Name Field */}
-          <div className="h-auto w-full">
-            <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
-              <label
-                className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
-                htmlFor="name"
-              >
-                Name
-              </label>
-              <Field
-                type="text"
-                className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
-                name="name"
-              />
-              <ErrorMessage
-                name="name"
-                component="div"
-                className="text-[0.875rem] text-error-60"
-              />
-            </div>
-
-            {/* Email Field */}
-            <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
-              <label
-                className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
-                htmlFor="email"
-              >
-                Email
-              </label>
-              <Field
-                type="email"
-                name="email"
-                className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
-              />
-              <ErrorMessage
-                name="email"
-                component="div"
-                className="text-[0.875rem] text-error-60"
-              />
-            </div>
-
-            {/* Message Field */}
-            <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
-              <label
-                className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
-                htmlFor="message"
-              >
-                Message
-              </label>
-              <Field
-                className="flex h-[8.6875rem] w-full items-center justify-between self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
-                as="textarea"
-                name="message"
-                rows="5"
-              />
-              <ErrorMessage
-                name="message"
-                component="div"
-                className="text-[0.875rem] text-error-60"
-              />
-            </div>
-          </div>
-
-          {/* Submit Button */}
-          <Button
-            type="submit"
-            className="px-[1.5rem] py-[0.75rem]"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Submitting..." : "Submit"}
-          </Button>
-        </Form>
-      )}
-    </Formik>
-  </div>
-);
 
 const RightContactUS = () => (
   <div className="-z-10 hidden h-auto w-1/2 lg:block">

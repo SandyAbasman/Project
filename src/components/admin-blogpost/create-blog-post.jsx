@@ -24,7 +24,7 @@ export default function CreateBlogPost({
     content: Yup.string().required("Content is required"),
     tags: Yup.string(),
     status: Yup.string().required("Status is required"),
-    scheduled_time: Yup.string(), // ISO date string
+    scheduled_time: Yup.string(),
   });
 
   // Helpers for file upload / drag and drop
@@ -90,9 +90,9 @@ export default function CreateBlogPost({
     setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // onSubmit constructs a FormData payload (multipart/form-data) and sends it to the mutation.
+  
   const onSubmit = async (values) => {
-    // Convert the comma-separated tags string into an array.
+    
     const tagArr =
       values.tags && values.tags.trim().length > 0
         ? values.tags
@@ -101,11 +101,10 @@ export default function CreateBlogPost({
             .filter(Boolean)
         : [];
 
-    // Create a new FormData instance.
     const formDataPayload = new FormData();
     formDataPayload.append("title", values.title);
     formDataPayload.append("content", values.content);
-    // Append tags as JSON (adjust if your backend expects a different format).
+  
     formDataPayload.append("tags", tagArr);
     formDataPayload.append("status", values.status);
     formDataPayload.append(
@@ -113,17 +112,14 @@ export default function CreateBlogPost({
       values.scheduled_time || new Date().toISOString(),
     );
 
-    // Append each selected image file.
+   
     if (images.length > 0) {
       images.forEach((file) => {
         formDataPayload.append("image", file);
       });
     }
 
-    // (Optional) Log FormData keys for debugging.
-    // for (let pair of formDataPayload.entries()) {
-    //   console.log(pair[0] + ": " + pair[1]);
-    // }
+  
 
     try {
       const response = await createBlog(formDataPayload).unwrap();

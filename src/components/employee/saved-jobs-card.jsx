@@ -25,9 +25,9 @@ const JobCard = ({
   // }
 
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
-  console.log(appliedJobs);
 
-  console.log(job);
+
+ 
   return (
     <div className="flex flex-col gap-6 rounded-xl bg-white p-4 shadow-md">
       <div className="space-y-2">

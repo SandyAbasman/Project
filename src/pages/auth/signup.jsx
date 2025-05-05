@@ -140,7 +140,7 @@ export default function Signup() {
         }}
         validationSchema={signupSchema}
         onSubmit={(values) => {
-          console.log(values);
+          
           handleSubmit(values);
         }}
       >

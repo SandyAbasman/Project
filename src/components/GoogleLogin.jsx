@@ -35,7 +35,7 @@ export default function GoogleLogin() {
         } else if (response.user.user_class === "employee") {
           navigate("/employee/dashboard");
         } else {
-          navigate("admin/dashboard");
+          navigate("/admin/dashboard");
         }
       } catch (error) {
         console.log(error);

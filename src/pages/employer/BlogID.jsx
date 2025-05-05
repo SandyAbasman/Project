@@ -8,6 +8,8 @@ import {
   useGetBlogMutation,
   useGetBlogPostByIdQuery,
 } from "../../redux/profileSlice";
+import { toast } from "react-toastify";
+import { useBlogSubscribeMutation } from "../../redux/authSlice";
 
 const EmployeeBlogID = () => {
   const { id } = useParams();
@@ -53,10 +55,20 @@ const EmployeeBlogID = () => {
     });
   };
 
-  const handleSubscribe = (e) => {
+  const [subscribe] = useBlogSubscribeMutation();
+
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    console.log("Subscribed with email:", email);
-    setEmail("");
+
+    try {
+      await subscribe({ email: email }).unwrap();
+      setTimeout(() => {
+        toast.success("Thank You for Subscribing! ");
+        setEmail("");
+      }, 1000);
+    } catch (error) {
+      console.error("Failed to subscribe form :", error);
+    }
   };
 
   if (!blogPost || loading) {

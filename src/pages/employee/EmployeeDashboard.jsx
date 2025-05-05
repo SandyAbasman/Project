@@ -52,7 +52,7 @@ export default function EmployeeDashboard() {
 
   const transformedInterviews = interview;
 
-  console.log(transformedJobs);
+  
 
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
@@ -175,7 +175,7 @@ export default function EmployeeDashboard() {
 export const JobCard = ({ job, appliedJobs }) => {
   // Check if current job is in applied jobs list
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
-  console.log(appliedJobs);
+ 
 
   function truncateTitle(title) {
     if (!title) return "";

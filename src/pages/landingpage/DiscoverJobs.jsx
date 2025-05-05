@@ -24,27 +24,29 @@ const DiscoverJobs = () => {
   }, [getJobsData]);
 
   return (
-    <Layout className="my-[3rem] flex flex-col items-center justify-start gap-[2.25rem] lg:my-[0rem] lg:gap-[3rem] lg:py-[3rem]">
-      <Title
-        title1="Discover Top"
-        title2="Opportunities"
-        subTitle="Explore jobs that match your skills and passion"
-      />
-      <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] lg:gap-[1.5rem]">
-        {userJobs?.slice(0, 2).map((job) => (
-          <JobCard key={job.id} job={job} />
-        ))}
+    userJobs && (
+      <Layout className="my-[3rem] flex flex-col items-center justify-start gap-[2.25rem] lg:my-[0rem] lg:gap-[3rem] lg:py-[3rem]">
+        <Title
+          title1="Discover Top"
+          title2="Opportunities"
+          subTitle="Explore jobs that match your skills and passion"
+        />
+        <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] lg:gap-[1.5rem]">
+          {userJobs?.slice(0, 2).map((job) => (
+            <JobCard key={job.id} job={job} />
+          ))}
 
-        <Link
-          to={"/login"}
-          className="flex h-auto w-full flex-row items-start justify-end lg:justify-center"
-        >
-          <Button className="h-auto shrink-0 border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 lg:w-[22.25rem] lg:items-center lg:justify-center lg:border-none lg:bg-primary-40 lg:text-white">
-            See More
-          </Button>
-        </Link>
-      </div>
-    </Layout>
+          <Link
+            to={"/login"}
+            className="flex h-auto w-full flex-row items-start justify-end lg:justify-center"
+          >
+            <Button className="h-auto shrink-0 border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 lg:w-[22.25rem] lg:items-center lg:justify-center lg:border-none lg:bg-primary-40 lg:text-white">
+              See More
+            </Button>
+          </Link>
+        </div>
+      </Layout>
+    )
   );
 };
 
