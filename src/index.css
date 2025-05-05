@@ -167,4 +167,21 @@ background-color: #FFF;
   scrollbar-width: none;
 }
 
+.Toastify__toast {
+  background: #333333;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+}
 
+/* Customize the toast body */
+.Toastify__toast-body {
+  font-family: "Helvetica", sans-serif;
+  font-size: 14px;
+}
+
+/* Style the progress bar */
+.Toastify__progress-bar {
+  background: #ff9800;
+  height: 4px;
+}

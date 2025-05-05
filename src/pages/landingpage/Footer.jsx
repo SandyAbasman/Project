@@ -18,18 +18,30 @@ const TopFooter = () => (
       <div className="item-start flex w-[60%] flex-col gap-[1rem] lg:w-[60%]">
         <h2 className="text-Semi-bold-Headline-Small">Quick Links</h2>
         <ul className="flex w-full cursor-pointer flex-col items-start gap-[1.25rem] text-Regular-Title-Medium">
-          <li className="hover:text-[#B3B4B5]">Home</li>
-          <li className="hover:text-[#B3B4B5]">About Us</li>
-          <li className="hover:text-[#B3B4B5]">Find Jobs</li>
-          <li className="hover:text-[#B3B4B5]">Post a Job</li>
+          <a href="#home" className="hover:text-[#B3B4B5]">
+            Home
+          </a>
+          <a href="#about" className="hover:text-[#B3B4B5]">
+            About Us
+          </a>
+          <a href="/login" className="hover:text-[#B3B4B5]">
+            Find Jobs
+          </a>
+          <a href="/login" className="hover:text-[#B3B4B5]">
+            Post a Job
+          </a>
         </ul>
       </div>
 
       <div className="flex w-[40%] flex-col gap-[1rem] lg:w-[40%] lg:items-start">
         <h2 className="text-Semi-bold-Headline-Small">Resources</h2>
         <ul className="flex w-full cursor-pointer flex-col items-start gap-[1.25rem] text-Regular-Title-Medium lg:items-start">
-          <li className="hover:text-[#B3B4B5]">Support</li>
-          <li className="hover:text-[#B3B4B5]">Contact</li>
+          <a href="/login" className="hover:text-[#B3B4B5]">
+            Support
+          </a>
+          <a href="#contact" className="hover:text-[#B3B4B5]">
+            Contact
+          </a>
         </ul>
       </div>
     </div>
