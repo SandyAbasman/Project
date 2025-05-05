@@ -7,7 +7,7 @@ import { useForgotPasswordMutation } from "../../redux/authSlice";
 import { TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import AuthTitle from "./AuthTitle";
+import AuthTitle from "./authTitle";
 
 const ForgotpasswordSchema = Yup.object().shape({
   identifier: Yup.string()
