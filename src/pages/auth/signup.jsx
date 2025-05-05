@@ -48,7 +48,7 @@ export default function Signup() {
     password: Yup.string()
       .required("Password is required")
       .trim()
-      .label("Password")
+      .label("password")
       .min(8, "Password must be up to 8 characters"),
 
     user_class: Yup.string().required().trim().label("select role"),
