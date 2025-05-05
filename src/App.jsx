@@ -4,7 +4,11 @@ import {
   createRoutesFromElements,
   Route,
   RouterProvider,
+  useRouteError,
 } from "react-router";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+
+// Layout and regular pages
 import RootLayout from "./pages/RootLayout";
 import LandingPage from "./pages/landingpage/LandingPage";
 import Signup from "./pages/auth/signup";
@@ -12,14 +16,15 @@ import Login from "./pages/auth/Login";
 import CheckEmail from "./pages/auth/CheckEmail";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ChangePassword from "./pages/auth/ChangePassword";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/verifyEmail";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
+
+// Redirect middleware
 import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
 
-// Lazy-loaded components
+// Lazy-loaded dashboard and other pages
 const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
 const EmployerJobs = React.lazy(() => import("./pages/employer/Jobs"));
 const EmployeeResume = React.lazy(() => import("./pages/employee/Resume"));
@@ -61,7 +66,6 @@ const EmployeePayment = React.lazy(
 const JobCandidates = React.lazy(
   () => import("./pages/employer/JobCandidates"),
 );
-
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
 const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
 const AdminBlogID = React.lazy(() => import("./pages/admin/AdminBlogID.jsx"));
@@ -89,19 +93,86 @@ const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
 const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
 const BlogPreview = React.lazy(() => import("./pages/admin/BlogPreview.jsx"));
 
+/* --------------------------------------------------------------------------
+   Error, NotFound, and Offline Page Components
+-------------------------------------------------------------------------- */
+
+// ErrorPage: Displays error information when a route error occurs.
+const ErrorPage = () => {
+  const error = useRouteError();
+  console.error(error);
+  return (
+    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
+      <h1 className="mb-4 text-3xl font-bold">Oops! Something went wrong.</h1>
+      <p className="mb-4">
+        {error.statusText || error.message || "An unexpected error occurred."}
+      </p>
+      <a href="/" className="text-primary-40 underline">
+        Go back Home
+      </a>
+    </div>
+  );
+};
+
+// NotFoundPage: Displays when no matching route is found (404).
+const NotFoundPage = () => {
+  return (
+    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
+      <h1 className="mb-4 text-4xl font-bold">404 - Page Not Found</h1>
+      <p className="mb-4">The page you are looking for does not exist.</p>
+      <a href="/" className="text-primary-40 underline">
+        Go back Home
+      </a>
+    </div>
+  );
+};
+
+// OfflinePage: Displays when the user is offline.
+const OfflinePage = () => {
+  const handleRetry = () => {
+    window.location.reload();
+  };
+
+  return (
+    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
+      <h1 className="mb-4 text-3xl font-bold">{`You're Offline`}</h1>
+      <p className="mb-4">
+        Please check your internet connection and try again.
+      </p>
+      <button
+        onClick={handleRetry}
+        className="rounded-[6.25rem] border border-primary-40 bg-none px-4 py-2 text-primary-40 hover:bg-primary-40 hover:text-white"
+      >
+        Try Again
+      </button>
+    </div>
+  );
+};
+
+/* --------------------------------------------------------------------------
+   Main App Component and Routing Setup
+-------------------------------------------------------------------------- */
+
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
-  // Loading component
+  // If there's no internet connection, show the OfflinePage.
+  if (!navigator.onLine) {
+    return <OfflinePage />;
+  }
+
+  // Simple loading component for Suspense fallback
   const Loading = () => (
     <div className="flex h-screen items-center justify-center">
       <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-gray-900"></div>
     </div>
   );
 
+  // Create the router with our routes including error boundaries and a 404 route.
   const router = createBrowserRouter(
     createRoutesFromElements(
       <Route>
+        {/* Public / Root Routes */}
         <Route
           path="/"
           element={
@@ -109,6 +180,7 @@ function App() {
               <RootLayout />
             </GoogleOAuthProvider>
           }
+          errorElement={<ErrorPage />}
         >
           <Route index element={<LandingPage />} />
           <Route
@@ -134,16 +206,18 @@ function App() {
           <Route path="verifyemail" element={<VerifyEmail />} />
           <Route path="passwordcompleted" element={<PasswordCompleted />} />
           <Route path="verifyPhone" element={<VerifyPhone />} />
+          {/* Catch-all route for 404 */}
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Employee Routes */}
         <Route
-          path="/"
           element={
             <Suspense fallback={<Loading />}>
               <DashboardLayout />
             </Suspense>
           }
+          errorElement={<ErrorPage />}
         >
           <Route path="employee/dashboard" element={<EmployeeDashboard />} />
           <Route path="employee/resume" element={<EmployeeResume />} />
@@ -166,12 +240,12 @@ function App() {
 
         {/* Employer Routes */}
         <Route
-          path="/"
           element={
             <Suspense fallback={<Loading />}>
               <DashboardLayout />
             </Suspense>
           }
+          errorElement={<ErrorPage />}
         >
           <Route path="employer/dashboard" element={<EmployerDashboard />} />
           <Route path="employer/jobs" element={<EmployerJobs />} />
@@ -192,12 +266,12 @@ function App() {
 
         {/* Admin Routes */}
         <Route
-          path="/"
           element={
             <Suspense fallback={<Loading />}>
               <DashboardLayout />
             </Suspense>
           }
+          errorElement={<ErrorPage />}
         >
           <Route path="admin/dashboard" element={<AdminDashboard />} />
           <Route path="admin/notification" element={<AdminNotification />} />

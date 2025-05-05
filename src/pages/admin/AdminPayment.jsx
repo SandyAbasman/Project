@@ -1,4 +1,4 @@
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import { Tabs, TabList, TabPanel } from "react-tabs";
 // import Search from "../../components/Search";
 import {
   ArrowDownRight,
@@ -13,6 +13,7 @@ import { useGetJobsPaymentRequestsQuery } from "../../redux/employerSlice";
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import PaymentModal from "../employer/payment-modal";
 import { useState } from "react";
+import AdminUpperLayout from "../../components/AdminUpperLayout";
 
 const AdminPayment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -55,6 +56,7 @@ const AdminPayment = () => {
           </div>
         </div>
       </div> */}
+      <AdminUpperLayout />
 
       {/* Main Content */}
       <section className="mt-4 w-full rounded-2xl bg-inherit md:p-4">
@@ -62,7 +64,7 @@ const AdminPayment = () => {
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
           </h1>
-          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+          <p className="mt-1 text-Semi-bold-Body-Large text-neutral-40">
             Manage payment request from employers and resolve payment disputes
           </p>
         </div>
@@ -70,12 +72,12 @@ const AdminPayment = () => {
         <div>
           <Tabs defaultIndex={0}>
             <TabList className="mb-8 flex flex-col gap-4 md:flex-row">
-              <Tab
+              {/* <Tab
                 className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 md:px-6 md:py-3"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
                 Payment Requests
-              </Tab>
+              </Tab> */}
             </TabList>
 
             <TabPanel>
@@ -102,14 +104,17 @@ const AdminPayment = () => {
                       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-lg md:w-1/2 md:p-6">
                         <div className="flex items-start justify-between">
                           <div className="flex flex-col gap-1">
-                            <p className="text-Medium-Body-Large">
+                            <p className="line-clamp-1 text-Medium-Title-Large">
                               {payment?.user?.company_name}
                             </p>
-                            <p className="text-Regular-Body-Small text-neutral-40">
+                            <p className="text-Semi-bold-Body-Large text-neutral-40">
                               Submitted: {formatDate(payment?.updated_at)}
-                              <span>
-                                • {payment?.payment_request?.user?.current_role}
-                              </span>
+                              {payment?.payment_request?.user?.current_role && (
+                                <span>
+                                  •
+                                  {payment?.payment_request?.user?.current_role}
+                                </span>
+                              )}
                             </p>
                           </div>
                           <div
@@ -123,18 +128,28 @@ const AdminPayment = () => {
                           </div>
                         </div>
 
-                        <div className="flex flex-col gap-2">
-                          <p className="text-Regular-Body-Large">
-                            <span className="text-neutral-10">Job Title:</span>{" "}
-                            {payment.title}
+                        <div className="flex flex-col gap-1">
+                          <p className="text-Semi-bold-Body-Large">
+                            <span className="text-Semi-bold-Body-Large text-neutral-10">
+                              Job Title:
+                            </span>
+                            <span className="text-Regular-Body-Large">
+                              {payment.title}
+                            </span>
                           </p>
-                          <p className="text-Regular-Body-Large">
-                            <span className="text-neutral-10">Employee:</span>{" "}
-                            {payment?.payment_request?.user.name}{" "}
-                            {payment?.payment_request?.user?.last_name}
+                          <p className="text-Semi-bold-Body-Large">
+                            <span className="text-Semi-bold-Body-Large text-neutral-10">
+                              Employee:
+                            </span>
+                            <span className="text-Regular-Body-Large">
+                              {payment?.payment_request?.user.name}
+                              {payment?.payment_request?.user?.last_name}
+                            </span>
                           </p>
-                          <p className="text-Regular-Body-Large">
-                            <span className="text-neutral-10">Job Status:</span>{" "}
+                          <p className="text-Semi-bold-Body-Large">
+                            <span className="text-Semi-bold-Body-Large text-neutral-10">
+                              Job Status:
+                            </span>{" "}
                             <span
                               className={`${payment.status === "active" ? "text-accent-70" : "text-success-50"} `}
                             >
@@ -144,22 +159,24 @@ const AdminPayment = () => {
                             </span>
                           </p>
                           <p className="text-neutral-40">
-                            <span className={`text-neutral-10`}>
+                            <span
+                              className={`text-Semi-bold-Body-Large text-neutral-10`}
+                            >
                               {`Employer Status: `}
                             </span>
                             <span
-                              className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                              className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} text-Regular-Body-Large capitalize`}
                             >
                               {payment?.payment_request?.employer_review}
                             </span>
                           </p>
                           <p className="text-neutral-40">
-                            <span className="text-neutral-10">
-                              Admin Status:{" "}
+                            <span className="text-Semi-bold-Body-Large text-neutral-10">
+                              Admin Status:
                             </span>
 
                             <span
-                              className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                              className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} text-Regular-Body-Large capitalize`}
                             >
                               {payment?.payment_request?.admin_review}
                             </span>
@@ -167,8 +184,11 @@ const AdminPayment = () => {
                         </div>
 
                         <div className="mt-2 flex flex-row items-center justify-between gap-4 md:mt-4">
-                          <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Body-Medium">
-                            Amount Due: {formatToNaira(payment?.salary)}
+                          <h3 className="text-xs font-bold text-primary-10 md:text-Semi-bold-Title-Large">
+                            <span className="md:text-Regular-Title-Large">
+                              Amount Due:
+                            </span>{" "}
+                            {formatToNaira(payment?.salary)}
                           </h3>
                           <button
                             disabled={
@@ -194,7 +214,7 @@ const AdminPayment = () => {
                             {!payment.payment_request ? (
                               <span>
                                 {payment?.status === "completed"
-                                  ? "Request Payment"
+                                  ? "Review Payment"
                                   : payment?.status === "active"
                                     ? "Review Payment"
                                     : ""}

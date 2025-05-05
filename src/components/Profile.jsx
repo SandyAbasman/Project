@@ -10,9 +10,7 @@ export default function Profile() {
 
   // If you need to manually trigger a refetch at any point, just call refetch()
 
-  const avatarSrc =
-    profileData?.photo ||
-    "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png";
+  const avatarSrc = profileData?.photo || "/no_photo.jpg";
 
   return (
     <div className="flex w-full items-center gap-3 text-white">
