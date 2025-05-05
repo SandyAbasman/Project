@@ -5,7 +5,7 @@ import { useVerifyEmailMutation } from "../../redux/authSlice";
 import { useResendOtpMutation } from "../../redux/authSlice";
 import Button from "../../components/Button";
 import { useNavigate, useLocation } from "react-router";
-// import background from "../../assets/authBackground.svg";
+
 
 const VerifyEmail = () => {
   const [code, setCode] = useState(["", "", "", ""]);

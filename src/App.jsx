@@ -17,7 +17,7 @@ import CheckEmail from "./pages/auth/CheckEmail";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import ChangePassword from "./pages/auth/ChangePassword";
 import Completed from "./pages/auth/Completed";
-import VerifyEmail from "./pages/auth/verifyEmail";
+import VerifyEmail from "./pages/auth/VerifyEmail.jsx";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
 
