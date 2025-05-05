@@ -1,12 +1,13 @@
 import Button from "../../components/Button";
 import DefaultButton from "../../components/DefaultButton";
 import arrowLeftIcon from "../../assets/arrowLeftIcon.svg";
-import AuthTitle from "./authTitle";
+
 import { useNavigate } from "react-router";
 import { useForgotPasswordMutation } from "../../redux/authSlice";
 import { TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
+import AuthTitle from "./AuthTitle";
 
 const ForgotpasswordSchema = Yup.object().shape({
   identifier: Yup.string()
