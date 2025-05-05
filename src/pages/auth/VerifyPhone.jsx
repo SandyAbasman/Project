@@ -1,4 +1,4 @@
-import AuthTitle from "./authTitle";
+import AuthTitle from "./AuthTitle";
 import phoneImage from "../../assets/phoneImage.svg";
 import { useState, useRef } from "react";
 import { useVerifyEmailMutation } from "../../redux/authSlice";

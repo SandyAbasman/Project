@@ -1,3 +1,5 @@
+
+
 const AuthTitle = ({ title, subTitle }) => {
   return (
     <div className="flex h-auto w-full flex-col items-center justify-start gap-[0.1rem]">

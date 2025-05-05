@@ -1,11 +1,10 @@
-import AuthTitle from "./authTitle";
+import AuthTitle from "./AuthTitle";
 import emailImage from "../../assets/emailImage.svg";
 import { useState, useRef } from "react";
 import { useVerifyEmailMutation } from "../../redux/authSlice";
 import { useResendOtpMutation } from "../../redux/authSlice";
 import Button from "../../components/Button";
 import { useNavigate, useLocation } from "react-router";
-
 
 const VerifyEmail = () => {
   const [code, setCode] = useState(["", "", "", ""]);

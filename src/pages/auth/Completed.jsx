@@ -1,4 +1,4 @@
-import AuthTitle from "./authTitle";
+import AuthTitle from "./AuthTitle";
 import completed from "../../assets/completed.svg";
 import Button from "../../components/Button";
 import { NavLink } from "react-router";

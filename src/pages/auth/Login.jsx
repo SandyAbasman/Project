@@ -11,7 +11,7 @@ import { EyeOff, Eye } from "lucide-react";
 import Button from "../../components/Button";
 import Divider from "./Divider";
 import { useNavigate } from "react-router";
-import AuthTitle from "./authTitle";
+import AuthTitle from "./AuthTitle";
 import GoogleLogin from "../../components/GoogleLogin";
 import Toast from "../../components/Toast";
 import FacebookLogin from "../../components/FacebookLoginButton";
@@ -67,7 +67,9 @@ export default function Login() {
     } catch (error) {
       setResponseDetails({ status: "error", message: error.detail });
       console.log(error);
-      toast.error(error.detail || "An error occurred during login. Please try again.");
+      toast.error(
+        error.detail || "An error occurred during login. Please try again.",
+      );
       if (error.detail === "Please verify your account.") {
         try {
           // Send the verification OTP with the backend-required payload format

@@ -9,7 +9,7 @@ import * as Yup from "yup";
 import { EyeOff, Eye } from "lucide-react";
 import { useChangePasswordMutation } from "../../redux/authSlice";
 import { useState } from "react";
-import AuthTitle from "./authTitle";
+import AuthTitle from "./AuthTitle";
 
 const ChangePasswordSchema = Yup.object().shape({
   password: Yup.string()
