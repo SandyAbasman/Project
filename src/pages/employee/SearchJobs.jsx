@@ -223,7 +223,7 @@ const JobCard = ({ job }) => {
   };
 
   // ... (JobCard data processing remains the same)
-  const companyName = job?.user?.company_name || "Company name not available";
+  const companyName = job?.user?.company_name;
   const jobLocation = job?.location || "Location not specified";
   const jobDesc = job?.description || "No description provided.";
   const salary = job?.salary || "Salary not specified";
@@ -263,16 +263,19 @@ const JobCard = ({ job }) => {
             {job?.title || "Job Title Missing"}
           </h3>
           {/* Company Name */}
-          <div className="mt-1 flex items-center gap-2 text-sm text-neutral-500 md:mt-2 md:text-base">
-            {" "}
-            {/* Adjusted sizes/colors */}
-            <img
-              src={suitCase2icon}
-              alt="company"
-              className="h-4 w-4 flex-shrink-0 md:h-5 md:w-5"
-            />
-            <span>{companyName}</span>
-          </div>
+          {companyName && (
+            <div className="mt-1 flex items-center gap-2 text-sm text-neutral-500 md:mt-2 md:text-base">
+              {" "}
+              {/* Adjusted sizes/colors */}
+              <img
+                src={suitCase2icon}
+                alt="company"
+                className="h-4 w-4 flex-shrink-0 md:h-5 md:w-5"
+              />
+              <span>{companyName}</span>
+            </div>
+          )}
+
           {/* Location & Type Row - Adjusted sizes/colors */}
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-400 md:gap-x-4 md:text-sm">
             <span className="flex items-center gap-1">

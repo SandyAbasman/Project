@@ -52,8 +52,6 @@ export default function EmployeeDashboard() {
 
   const transformedInterviews = interview;
 
-  
-
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
@@ -175,7 +173,6 @@ export default function EmployeeDashboard() {
 export const JobCard = ({ job, appliedJobs }) => {
   // Check if current job is in applied jobs list
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
- 
 
   function truncateTitle(title) {
     if (!title) return "";
@@ -239,10 +236,10 @@ const InterviewCard = ({ interview }) => {
       <div className="flex w-full flex-row items-center justify-between gap-[0.5rem]">
         <div className="flex flex-col gap-[0.5rem]">
           <h3 className="text-Medium-Title-Small text-secondary-10 md:text-Medium-Title-Medium">
-            {interview?.job?.title || "N/B"}
+            {interview?.job?.title}
           </h3>
           <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-            {interview?.job?.company_name || "N/B"}
+            {interview?.job?.company_name}
           </p>
         </div>
         <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-80 p-[0.625rem] px-[2rem] text-Regular-Body-Small text-secondary-30">
