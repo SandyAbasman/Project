@@ -381,7 +381,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         <div className="mt-4 flex flex-col items-start gap-[1.5rem] self-stretch rounded-[0.5rem]">
           <div className="flex items-center gap-3">
             <img
-              src={candidate.user?.photo || "/images/candidatephoto.svg"}
+              src={candidate.user?.photo || "/no_photo.jpg"}
               className="h-11 w-11 rounded-[6.25rem] sm:block"
               alt="Candidate"
             />
@@ -497,7 +497,7 @@ const InterviewInviteModal = ({
 
         <div className="flex items-center gap-3">
           <img
-            src={candidate?.user?.photo}
+            src={candidate?.user?.photo || "/no_photo.jpg"}
             className="h-11 w-11 rounded-[6.25rem] sm:block"
             alt="Candidate"
           />
