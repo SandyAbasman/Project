@@ -132,7 +132,7 @@ const NotificationCard = ({ notification, onClick }) => {
       }`}
       onClick={onClick}
     >
-      <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
+      <div className="flex h-full w-full flex-row gap-[1rem] md:items-stretch">
         <span
           className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
             iconStyles[notification.key] || ""
@@ -145,9 +145,9 @@ const NotificationCard = ({ notification, onClick }) => {
           )}
         </span>
 
-        <div className="flex flex-col gap-[1rem]">
-          <div className="flex flex-col gap-[0.25rem]">
-            <div className="flex items-center justify-between">
+        <div className="flex w-full flex-col gap-[1rem]">
+          <div className="flex w-full flex-col gap-[0.25rem]">
+            <div className="flex w-full items-center justify-between">
               <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
@@ -210,7 +210,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
       <div
-        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:px-[3rem] md:py-[2rem]`}
+        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]`}
       >
         {/* fix hieght for container  */}
         <div></div>

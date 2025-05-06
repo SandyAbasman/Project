@@ -202,7 +202,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
       <div
-        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 md:px-[3rem] md:py-[2rem]`}
+        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 py-[2rem] p-3 md:px-[3rem] md:py-[2rem]`}
       >
         {/* fix hieght for container  */}
         <div></div>
