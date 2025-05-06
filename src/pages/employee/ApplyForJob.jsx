@@ -58,9 +58,13 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
       {!isSuccess ? (
         <div className="w-full">
           <div className="flex items-start justify-between border-b pb-4">
-            <h2 className="text-Semi-bold-Title-Large md:text-Semi-bold-Headline-Medium">
-              {jobData.title} at {jobData?.user?.company_name}
-            </h2>
+            {jobData.title ||
+              (jobData?.user?.company_name && (
+                <h2 className="text-Semi-bold-Title-Large md:text-Semi-bold-Headline-Medium">
+                  {jobData.title} at {jobData?.user?.company_name}
+                </h2>
+              ))}
+
             <X
               onClick={() => setIsApplyForJob(false)}
               className="h-8 w-8 cursor-pointer text-gray-600 hover:text-gray-800"
