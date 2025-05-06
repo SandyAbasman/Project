@@ -31,7 +31,11 @@ const LeftHero = () => {
             className="flex-rowfont-semibold flex w-full text-Semi-bold-Title-Medium text-OnPrimaryColor lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90"
           >
             Find Jobs
-            <img src={suitcaseIcon} alt="SuitcaseIcon" />
+            <img
+              src={suitcaseIcon}
+              className="hidden md:block"
+              alt="SuitcaseIcon"
+            />
           </Button>
           <Button
             onClick={() => navigate("/login")}
