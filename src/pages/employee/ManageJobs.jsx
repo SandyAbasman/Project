@@ -183,7 +183,7 @@ const ManageJobs = () => {
             </TabPanel>
 
             {/* saved jobs */}
-            <TabPanel className="mb-2 flex w-full flex-col gap-4">
+            <TabPanel className="mb-2 flex w-full flex-col space-y-[2rem] mt-4">
               {savedJobs?.length > 0 ? (
                 savedJobs.map((job) => (
                   <JobCard
