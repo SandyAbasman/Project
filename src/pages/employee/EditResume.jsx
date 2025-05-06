@@ -214,8 +214,10 @@ const EditResume = ({ profileData, setSelectedTab }) => {
 
             toast.success("Profile updated successfully!");
             await Promise.all([refetchExperiences(), refetchEducation()]);
-            setSelectedTab(0)
-            // window.location.reload();
+            setTimeout(() => {
+              setSelectedTab(0); 
+            }, 2000);
+            
           } catch (error) {
             console.error("Error updating resume:", error);
             toast.error(

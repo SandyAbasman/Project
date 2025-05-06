@@ -58,7 +58,7 @@ const Resume = () => {
         </TabPanel>
 
         <TabPanel>
-          <UploadCV />
+          <UploadCV setSelectedTab={setSelectedIndex} />
         </TabPanel>
       </Tabs>
     </div>
@@ -233,7 +233,7 @@ const ContactItem = ({ label, value }) => (
   </div>
 );
 
-const UploadCV = () => {
+const UploadCV = ({setSelectedTab}) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
   const fileInputRef = useRef(null);
@@ -249,6 +249,9 @@ const UploadCV = () => {
       formData.append("cv", file);
       await uploadProfilePhoto(formData).unwrap();
       toast.success("CV uploaded successfully!");
+      setTimeout(() => {
+        setSelectedTab(0); 
+      }, 2000);
     } catch (error) {
       console.error("Upload failed:", error);
       toast.error("Failed to upload CV. Please try again.");
