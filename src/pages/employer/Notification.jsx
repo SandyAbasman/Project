@@ -125,7 +125,7 @@ const NotificationCard = ({ notification, onClick }) => {
       }`}
       onClick={onClick}
     >
-      <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
+      <div className="flex h-full w-full flex-row gap-[1rem] md:items-stretch">
         <span
           className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
             iconStyles[notification.key] || ""
@@ -138,9 +138,9 @@ const NotificationCard = ({ notification, onClick }) => {
           )}
         </span>
 
-        <div className="flex flex-col gap-[1rem]">
-          <div className="flex flex-col gap-[0.25rem]">
-            <div className="flex items-center justify-between">
+        <div className="flex w-full flex-col gap-[1rem]">
+          <div className="flex w-full flex-col gap-[0.25rem]">
+            <div className="flex w-full items-center justify-between">
               <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
