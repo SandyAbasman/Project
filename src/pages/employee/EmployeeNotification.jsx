@@ -255,7 +255,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
         <div
           className={` ${
-            displayCheckList ? "max-h-[50vh] overflow-y-scroll" : "h-auto"
+            displayCheckList ? "max-h-[50vh] overflow-y-scroll scrollbar-hide" : "h-auto"
           } flex flex-col gap-[1rem] px-4`}
         >
           {displayCheckList ? (

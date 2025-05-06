@@ -155,7 +155,7 @@ const AdminPayment = () => {
                             >
                               {payment.status === "active"
                                 ? "Ongoing"
-                                : "completed"}
+                                : "Completed"}
                             </span>
                           </p>
                           <p className="text-neutral-40">
@@ -196,7 +196,7 @@ const AdminPayment = () => {
                               payment?.payment_request?.admin_review ===
                                 "approved"
                             }
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                            className={`rounded-full p-2 w-full lg:w-4/5 text-Medium-Body-Small text-primary-100 ${
                               payment?.status === "active" ||
                               payment?.payment_request?.admin_review ===
                                 "approved"

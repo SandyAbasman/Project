@@ -12,6 +12,7 @@ import {
 } from "../../redux/employeeSlice"; // Assuming redux slice path is correct
 import { useNavigate } from "react-router";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import Loading from "../../components/Loading";
 
 /**
  * Utility function to format a date string into a relative time string (e.g., "2 days ago").
@@ -175,7 +176,8 @@ const SearchJobs = () => {
       {/* Loading State Indicator */}
       {isLoading && (
         <div className="flex w-full items-center justify-center py-10">
-          <p className="text-lg text-primary-10">Loading jobs...</p>
+          <Loading />
+          <p className="text-lg text-primary-10 animate-pulse duration-200">Loading jobs...</p>
           {/* Optional: Add a spinner icon here */}
         </div>
       )}
