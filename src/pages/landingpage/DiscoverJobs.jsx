@@ -116,7 +116,7 @@ const JobCard = ({ job }) => {
             {job?.user?.company_name && (
               <div className="flex flex-row gap-[0.1rem] text-Regular-Body-Medium lg:text-Regular-Body-Large">
                 <img src={suitCase2icon} alt="company icon" />
-                <p className="text-neutral-40">job?.user?.company_name</p>
+                <p className="text-neutral-40">{job?.user?.company_name}</p>
               </div>
             )}
           </div>
