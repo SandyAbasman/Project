@@ -107,11 +107,13 @@ const ReviewJob = ({ setIsOverlay }) => {
             </div>
 
             <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
-              <MetaItem
-                icon={suitCase2icon}
-                text={job.user?.company_name || "N/B"}
-                alt="Company"
-              />
+              {job.user?.company_name && (
+                <MetaItem
+                  icon={suitCase2icon}
+                  text={job.user?.company_name || "Unknown Company"}
+                  alt="Company"
+                />
+              )}
               <MetaItem
                 icon={mapPinicon}
                 text={job.location || "Location not specified"}
