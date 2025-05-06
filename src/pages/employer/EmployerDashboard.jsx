@@ -169,7 +169,7 @@ export default function EmployerDashboard() {
                         className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
                       >
                         <span
-                          className={` ${colorStatus} rounded-[6.25rem] text-[0.65rem] capitalize md:p-[0.4rem] md:md:text-Medium-Body-Large`}
+                          className={` ${colorStatus} rounded-[6.25rem] text-[0.65rem] font-semibold capitalize md:p-[0.4rem] md:text-Semi-bold-Body-Medium`}
                         >
                           {person.status === "review"
                             ? "under-review"

@@ -21,6 +21,7 @@ import {
 import { formatDate } from "../../utils/date-formatter";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
+import EmptyState from "../../components/EmptyState";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -71,9 +72,24 @@ const EmployeeSupport = () => {
             className="flex w-auto text-Medium-Body-Small md:px-8"
           >
             New Support Ticket
-            <Plus  />
+            <Plus />
           </Button>
         </div>
+
+        {supports?.length === 0 && (
+          <div className="h-auto w-full">
+            <EmptyState
+              img="/images/emptyJob.svg"
+              description="You have no support ticket"
+              // subDescription={
+              //   <p>
+              //     Looks like you have not created any support yet. <br /> When
+              //     you do it will appear hear.
+              //   </p>
+              // }
+            />
+          </div>
+        )}
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">

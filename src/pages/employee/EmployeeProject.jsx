@@ -15,6 +15,7 @@ import {
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
+import EmptyState from "../../components/EmptyState";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -76,13 +77,13 @@ const EmployeeProject = () => {
       </div> */}
 
       <div className="flex w-full items-center justify-between">
-        <div className="flex w-[60%] flex-col gap-[0.5rem] md:w-full">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
+        <div className="flex w-full flex-col gap-[0.5rem] md:w-full">
+          <h2 className="text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
             My Projects
           </h2>
           {/* <p className="text-nowrap text-Regular-Body-Medium text-neutral-80 md:text-Regular-Body-Large"> */}
-          <p className="w-fit text-wrap text-Regular-Body-Small text-neutral-40 md:text-nowrap md:text-Regular-Body-Large">
-            Showcase your projects to attract the right clients
+          <p className="text-nowrap text-Regular-Body-Small text-neutral-40 md:text-nowrap md:text-Regular-Body-Large">
+            Here is a log of all your project updates
           </p>
         </div>
         {projects?.[0]?.status && (
@@ -186,8 +187,17 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
           ))}
         </div>
       ) : (
-        <div className="flex h-auto w-full justify-center">
-          <p>No project available</p>
+        <div className="h-auto w-full">
+          <EmptyState
+            img="/images/emptyJob.svg"
+            description="No project available"
+            // subDescription={
+            //   <p>
+            //     Looks like you have not created any support yet. <br /> When
+            //     you do it will appear hear.
+            //   </p>
+            // }
+          />
         </div>
       )}
     </div>

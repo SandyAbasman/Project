@@ -15,6 +15,7 @@ import { formatToNaira } from "../../utils/date-formatter";
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
+import EmptyState from "../../components/EmptyState";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -150,111 +151,128 @@ const Payment = () => {
               </Tab>
             </TabList>
             <TabPanel>
-              <div className="grid gap-[2rem] md:grid-cols-2">
-                {employeeJobs
-                  ?.slice()
-                  .sort((a, b) => {
-                    const aCompleted = a.status === "completed";
-                    const bCompleted = b.status === "completed";
+              {employeeJobs.length > 0 ? (
+                <div className="grid gap-[2rem] md:grid-cols-2">
+                  {employeeJobs
+                    ?.slice()
+                    .sort((a, b) => {
+                      const aCompleted = a.status === "completed";
+                      const bCompleted = b.status === "completed";
 
-                    // Completed items come first
-                    if (aCompleted && !bCompleted) return -1;
-                    if (!aCompleted && bCompleted) return 1;
+                      // Completed items come first
+                      if (aCompleted && !bCompleted) return -1;
+                      if (!aCompleted && bCompleted) return 1;
 
-                    // For items with same status, maintain original order
-                    return 0;
-                  })
-                  ?.map((payment) => (
-                    <div
-                      key={payment.id}
-                      className="rounded-xl bg-white p-6 shadow-lg"
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="text-Regular-Body-Large">
-                          <p className="mb-4 text-Semi-bold-Title-Large capitalize text-neutral-20">
-                            {payment?.user?.company_name}
-                          </p>
-                          <p className="mb-1 text-neutral-40">
-                            <span className="text-neutral-10">Job Title:</span>{" "}
-                            {payment?.title}
-                          </p>
-                          <p className="mb-1">
-                            <span className="text-neutral-10">Status:</span>{" "}
-                            <span
-                              className={`${payment?.status === "Ongoing" ? "text-error-60" : payment?.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
-                            >
-                              {payment?.status === "active"
-                                ? "Ongoing"
-                                : "completed"}
-                            </span>
-                          </p>
-                          <p className="my-1 text-neutral-40">
-                            <span className="text-neutral-10">Payment:</span>{" "}
-                            {formatToNaira(payment.salary)}
-                          </p>
-                          {payment?.payment_request && (
-                            <div className="flex flex-col gap-1">
-                              <p className="text-neutral-40">
-                                <span className="text-neutral-10">
-                                  Employer Status:{" "}
-                                </span>
-                                <span
-                                  className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                                >
-                                  {payment?.payment_request?.employer_review}
-                                </span>
-                              </p>
-                              <p className="text-neutral-40">
-                                <span className="text-neutral-10">
-                                  Admin Status:{" "}
-                                </span>
-                                <span
-                                  className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                                >
-                                  {payment?.payment_request?.admin_review}
-                                </span>
-                              </p>
-                            </div>
-                          )}
+                      // For items with same status, maintain original order
+                      return 0;
+                    })
+                    ?.map((payment) => (
+                      <div
+                        key={payment.id}
+                        className="rounded-xl bg-white p-6 shadow-lg"
+                      >
+                        <div className="flex items-start justify-between">
+                          <div className="text-Regular-Body-Large">
+                            <p className="mb-4 text-Semi-bold-Title-Large capitalize text-neutral-20">
+                              {payment?.user?.company_name}
+                            </p>
+                            <p className="mb-1 text-neutral-40">
+                              <span className="text-neutral-10">
+                                Job Title:
+                              </span>{" "}
+                              {payment?.title}
+                            </p>
+                            <p className="mb-1">
+                              <span className="text-neutral-10">Status:</span>{" "}
+                              <span
+                                className={`${payment?.status === "Ongoing" ? "text-error-60" : payment?.status === "active" ? "text-accent-60" : "text-success-40"} capitalize`}
+                              >
+                                {payment?.status === "active"
+                                  ? "Ongoing"
+                                  : "completed"}
+                              </span>
+                            </p>
+                            <p className="my-1 text-neutral-40">
+                              <span className="text-neutral-10">Payment:</span>{" "}
+                              {formatToNaira(payment.salary)}
+                            </p>
+                            {payment?.payment_request && (
+                              <div className="flex flex-col gap-1">
+                                <p className="text-neutral-40">
+                                  <span className="text-neutral-10">
+                                    Employer Status:{" "}
+                                  </span>
+                                  <span
+                                    className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.payment_request?.employer_review}
+                                  </span>
+                                </p>
+                                <p className="text-neutral-40">
+                                  <span className="text-neutral-10">
+                                    Admin Status:{" "}
+                                  </span>
+                                  <span
+                                    className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.payment_request?.admin_review}
+                                  </span>
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                          <div
+                            className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                          >
+                            {payment?.status === "active" ? (
+                              <Info className="h-5 w-5 text-[#343330]" />
+                            ) : (
+                              <Check className="h-5 w-5 text-[#343330]" />
+                            )}
+                          </div>
                         </div>
-                        <div
-                          className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
-                        >
-                          {payment?.status === "active" ? (
-                            <Info className="h-5 w-5 text-[#343330]" />
-                          ) : (
-                            <Check className="h-5 w-5 text-[#343330]" />
-                          )}
-                        </div>
-                      </div>
-                      <div className="mt-4 flex justify-end">
-                        <button
-                          disabled={
-                            payment?.status === "active" ||
-                            payment.payment_request
-                          }
-                          onClick={() =>
-                            payment?.status !== "active" &&
-                            handleReviewPayment(payment)
-                          }
-                          className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
-                        >
-                          {!payment.payment_request ? (
-                            <span>
-                              {payment?.status === "completed"
-                                ? "Request Payment"
-                                : payment?.status === "active"
+                        <div className="mt-4 flex justify-end">
+                          <button
+                            disabled={
+                              payment?.status === "active" ||
+                              payment.payment_request
+                            }
+                            onClick={() =>
+                              payment?.status !== "active" &&
+                              handleReviewPayment(payment)
+                            }
+                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
+                          >
+                            {!payment.payment_request ? (
+                              <span>
+                                {payment?.status === "completed"
                                   ? "Request Payment"
-                                  : ""}
-                            </span>
-                          ) : (
-                            "Payment Requested"
-                          )}
-                        </button>
+                                  : payment?.status === "active"
+                                    ? "Request Payment"
+                                    : ""}
+                              </span>
+                            ) : (
+                              "Payment Requested"
+                            )}
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-              </div>
+                    ))}
+                </div>
+              ) : (
+                <div className="h-auto w-full">
+                  <EmptyState
+                    img="/images/emptyJob.svg"
+                    description="No payment available"
+                    // subDescription={
+                    //   <p>
+                    //     Looks like you have not created any support yet. <br /> When
+                    //     you do it will appear hear.
+                    //   </p>
+                    // }
+                  />
+                </div>
+              )}
             </TabPanel>
             <TabPanel>
               <WithdrawalSettings />

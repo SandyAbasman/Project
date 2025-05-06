@@ -22,6 +22,7 @@ import { formatDate } from "../../utils/date-formatter";
 
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
+import EmptyState from "../../components/EmptyState";
 
 const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
@@ -58,6 +59,24 @@ const Support = () => {
       </div>
     );
 
+  // if (supports?.length === 0) {
+  //   return (
+  //     <div className="h-auto w-full">
+  //       <EmptyState
+  //         title="Support"
+  //         img="/images/emptyJob.svg"
+  //         description="You have no support ticket"
+  //         subDescription={
+  //           <p>
+  //             Looks like you have not created any support yet. <br /> When you
+  //             do it will appear hear.
+  //           </p>
+  //         }
+  //       />
+  //     </div>
+  //   );
+  // }
+
   return (
     <div className="mb-8 flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-[2rem]">
       <Upperlayout />
@@ -75,6 +94,21 @@ const Support = () => {
             <Plus />
           </Button>
         </div>
+
+        {supports?.length === 0 && (
+          <div className="h-auto w-full">
+            <EmptyState
+              img="/images/emptyJob.svg"
+              description="You have no support ticket"
+              // subDescription={
+              //   <p>
+              //     Looks like you have not created any support yet. <br /> When
+              //     you do it will appear hear.
+              //   </p>
+              // }
+            />
+          </div>
+        )}
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">

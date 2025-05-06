@@ -18,10 +18,10 @@ const EmptyState = ({
         </p>
       </div>
 
-      <div className="flex flex-col content-center items-center justify-start gap-[0.5rem] rounded-lg border-neutral-80 bg-white p-[4rem] shadow-md">
+      <div className="flex flex-col w-full content-center items-center justify-start gap-[0.5rem] rounded-lg border-neutral-80 bg-white p-[4rem] shadow-md">
         <img src={img} className="h-[10.625rem] w-[10.625rem]" />
 
-        <div className="flex flex-col items-center gap-[1rem] self-stretch">
+        <div className="flex w-full flex-col items-center gap-[1rem] self-stretch">
           <h2 className="text-center text-Semi-bold-Headline-Small text-neutral-20">
             {description}
           </h2>

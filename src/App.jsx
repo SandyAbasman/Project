@@ -104,9 +104,9 @@ const ErrorPage = () => {
   return (
     <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
       <h1 className="mb-4 text-3xl font-bold">Oops! Something went wrong.</h1>
-      <p className="mb-4">
+      {/* <p className="mb-4">
         {error.statusText || error.message || "An unexpected error occurred."}
-      </p>
+      </p> */}
       <a href="/" className="text-primary-40 underline">
         Go back Home
       </a>

@@ -213,7 +213,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
         className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]`}
       >
         {/* fix hieght for container  */}
-        <div></div>
+
         <div className="border-b border-b-primary-70 pb-[1rem]">
           <div className="flex items-start justify-between md:items-center">
             <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
@@ -272,17 +272,16 @@ const NotificationOverlay = ({ notification, onClose }) => {
               />
             </>
           ) : (
-            <div className="rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
-              <div className="flex items-center justify-between">
+            <div className="w-full rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
+              <div className="flex w-full items-center justify-between">
                 <h3 className="text-Medium-Title-Medium text-primary-10">
                   Application Details
                 </h3>
-                <Button
+
+                <ChevronRight
                   className="rounded-none bg-transparent hover:bg-transparent"
                   onClick={() => setDisplayCheckList(true)}
-                >
-                  <ChevronRight className="h-[1.5rem] w-[1.5rem] text-neutral-40" />
-                </Button>
+                />
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
