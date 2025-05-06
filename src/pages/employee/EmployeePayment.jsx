@@ -65,6 +65,7 @@ const Payment = () => {
     setShowModal(true);
   };
 
+  console.log(paymentDashboardData);
   console.log(responseData);
 
   return (
@@ -75,8 +76,8 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Earnings"
-          number={formatToNaira(paymentDashboardData.total_earnings)}
-          percent={`+${paymentDashboardData.total_earnings_change}%`}
+          number={formatToNaira(paymentDashboardData?.total_earnings)}
+          percent={`+${paymentDashboardData?.total_earnings_change}%`}
           icon="/images/dollar.png"
           numberColor="text-[#466804]"
           percentColor="text-[#007128]"
@@ -205,7 +206,7 @@ const Payment = () => {
                               </p>
                               <p className="text-neutral-40">
                                 <span className="text-neutral-10">
-                                  Admin Status: {" "}
+                                  Admin Status:{" "}
                                 </span>
                                 <span
                                   className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}

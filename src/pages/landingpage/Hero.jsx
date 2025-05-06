@@ -3,8 +3,10 @@ import Button from "../../components/Button";
 import Layout from "../landingpage/Layout";
 import suitcaseIcon from "../../assets/SuitcaseIcon.svg";
 import paperPlaneRightIcon from "../../assets/PaperPlaneRightIcon.svg";
+import { useNavigate } from "react-router";
 
 const LeftHero = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex h-auto w-full shrink-0 flex-col items-center justify-start gap-[4rem] text-center lg:w-1/2 lg:items-start lg:justify-between lg:gap-0 lg:text-left">
       <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[4rem] lg:items-start lg:gap-[3.75rem]">
@@ -24,11 +26,17 @@ const LeftHero = () => {
         </div>
 
         <div className="flex h-auto w-full flex-col items-center justify-start gap-[0.5rem] lg:w-[80%] lg:flex-row lg:justify-start lg:gap-3">
-          <Button className="flex-rowfont-semibold flex w-full text-Semi-bold-Title-Medium text-OnPrimaryColor lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90">
+          <Button
+            onClick={() => navigate("/login")}
+            className="flex-rowfont-semibold flex w-full text-Semi-bold-Title-Medium text-OnPrimaryColor lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90"
+          >
             Find Jobs
             <img src={suitcaseIcon} alt="SuitcaseIcon" />
           </Button>
-          <Button className="flex w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 lg:hover:text-white">
+          <Button
+            onClick={() => navigate("/login")}
+            className="flex w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 lg:hover:text-white"
+          >
             Post A Job
             <img src={paperPlaneRightIcon} alt="SuitcaseIcon" />
           </Button>
