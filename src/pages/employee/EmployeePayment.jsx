@@ -152,7 +152,7 @@ const Payment = () => {
               </Tab>
             </TabList>
             <TabPanel>
-              {employeeJobs.length > 0 ? (
+              {employeeJobs ? (
                 <div className="grid gap-[2rem] md:grid-cols-2">
                   {employeeJobs
                     ?.slice()
