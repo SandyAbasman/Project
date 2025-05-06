@@ -23,7 +23,8 @@ const Payment = () => {
   const [responseData, setResponseData] = useState([]);
   const { data: paymentDashboardData, isLoading } =
     useGetEmployeePaymentDashboardQuery();
-  const { data: employeeJobs } = useGetEmployeeJobsQuery();
+  const { data: employeeJobs, isLoading: employeeLoading } =
+    useGetEmployeeJobsQuery();
 
   console.log(employeeJobs);
   console.log(paymentDashboardData);
@@ -54,7 +55,7 @@ const Payment = () => {
     }
   };
 
-  if (isLoading)
+  if (isLoading || employeeLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
