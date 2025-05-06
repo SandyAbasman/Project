@@ -195,7 +195,7 @@ const Payment = () => {
                             <div className="flex flex-col gap-1">
                               <p className="text-neutral-40">
                                 <span className="text-neutral-10">
-                                  Employer Status:
+                                  Employer Status:{" "}
                                 </span>
                                 <span
                                   className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
@@ -205,7 +205,7 @@ const Payment = () => {
                               </p>
                               <p className="text-neutral-40">
                                 <span className="text-neutral-10">
-                                  Admin Status:
+                                  Admin Status: {" "}
                                 </span>
                                 <span
                                   className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
