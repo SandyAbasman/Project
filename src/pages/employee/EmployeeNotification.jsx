@@ -319,7 +319,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             </Button>
             {hasApplied ? (
               <button
-                className={` ${hasApplied ? "flex w-full cursor-not-allowed items-center justify-center gap-[0.2rem] text-center text-primary-70" : " "} `}
+                className={` ${hasApplied ? "flex w-full cursor-not-allowed items-center justify-center gap-[0.2rem] text-center text-primary-70 md:w-auto" : " "} `}
                 onClick={() => {
                   navigate(`/employee/jobs/${notification.job.id}`);
                 }}
