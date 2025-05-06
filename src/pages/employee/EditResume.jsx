@@ -18,7 +18,7 @@ import Loading from "../../components/Loading";
 import { ChipInput } from "./EditEmployeeprofile";
 import { toast } from "react-toastify";
 
-const EditResume = ({ profileData }) => {
+const EditResume = ({ profileData, setSelectedTab }) => {
   const {
     data: experienceData,
     isLoading: isExpLoading,
@@ -214,8 +214,8 @@ const EditResume = ({ profileData }) => {
 
             toast.success("Profile updated successfully!");
             await Promise.all([refetchExperiences(), refetchEducation()]);
-
-            window.location.reload();
+            setSelectedTab(0)
+            // window.location.reload();
           } catch (error) {
             console.error("Error updating resume:", error);
             toast.error(

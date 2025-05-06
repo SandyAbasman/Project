@@ -18,10 +18,11 @@ import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
+  const [selectedIndex, setSelectedIndex] = useState(0);
   return (
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
       <EmployeeUpperLayout />
-      <Tabs defaultIndex={0} className="w-full">
+      <Tabs selectedIndex={selectedIndex} onSelect={index => setSelectedIndex(index)} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
           {[
             {
@@ -53,7 +54,7 @@ const Resume = () => {
         </TabPanel>
 
         <TabPanel>
-          <EditResume profileData={profileData} />
+          <EditResume setSelectedTab={setSelectedIndex} profileData={profileData} />
         </TabPanel>
 
         <TabPanel>
