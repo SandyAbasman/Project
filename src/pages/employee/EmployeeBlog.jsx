@@ -21,7 +21,7 @@ const EmployeeBlog = () => {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState(null);
-  const [lowerBlogVisiblePosts, setLowerBlogVisiblePosts] = useState(3);
+  const [lowerBlogVisiblePosts, setLowerBlogVisiblePosts] = useState(2);
 
   useEffect(() => {
     if (tags.length > 0 && !selectedTag) {
