@@ -57,13 +57,14 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
     <div className="flex h-auto w-full flex-col gap-4 md:gap-6 md:p-6">
       {!isSuccess ? (
         <div className="w-full">
-          <div className="flex items-start justify-between border-b pb-4">
-            {jobData.title ||
-              (jobData?.user?.company_name && (
-                <h2 className="text-Semi-bold-Title-Large md:text-Semi-bold-Headline-Medium">
-                  {jobData.title} at {jobData?.user?.company_name}
-                </h2>
-              ))}
+          <div
+            className={`flex items-start ${jobData?.user?.company_name ? "justify-between" : "justify-end"} border-b pb-4`}
+          >
+            {jobData?.user?.company_name && (
+              <h2 className="text-Semi-bold-Title-Large md:text-Semi-bold-Headline-Medium">
+                {jobData.title} at {jobData?.user?.company_name}
+              </h2>
+            )}
 
             <X
               onClick={() => setIsApplyForJob(false)}
