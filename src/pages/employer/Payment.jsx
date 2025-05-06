@@ -30,8 +30,6 @@ const Payment = () => {
       </div>
     );
 
-  console.log(paymentRequests);
-
   const handleReviewPayment = (payment) => {
     setSelectedPayment(payment);
     setShowModal(true);
@@ -128,7 +126,7 @@ const Payment = () => {
           </button>
         </div>
 
-        {paymentRequests.length > 0 ? (
+        {paymentRequests ? (
           <div className="space-y-4 md:px-[1rem]">
             {paymentRequests
               ?.slice()

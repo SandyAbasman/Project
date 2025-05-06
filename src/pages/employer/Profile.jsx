@@ -82,7 +82,7 @@ const ProfileData = ({ profileData }) => {
             { label: "Website", value: profileData?.website },
             {
               label: "Company Size",
-              value: `${profileData?.company_size} employees`,
+              value: `${profileData?.company_size ? profileData?.company_size : "-"} employees`,
             },
             { label: "Location", value: profileData?.location },
           ].map((item, index) => (
