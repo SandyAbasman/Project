@@ -4,6 +4,7 @@ import Layout from "../landingpage/Layout";
 import suitcaseIcon from "../../assets/SuitcaseIcon.svg";
 import paperPlaneRightIcon from "../../assets/PaperPlaneRightIcon.svg";
 import { useNavigate } from "react-router";
+import { Briefcase } from "lucide-react";
 
 const LeftHero = () => {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ const LeftHero = () => {
               className="hidden md:block"
               alt="SuitcaseIcon"
             />
+            <Briefcase className="block h-[1.25rem] w-[1.25rem] px-[0.1rem] md:hidden" />
           </Button>
           <Button
             onClick={() => navigate("/login")}

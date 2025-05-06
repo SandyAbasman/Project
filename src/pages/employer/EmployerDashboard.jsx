@@ -156,7 +156,7 @@ export default function EmployerDashboard() {
                   console.log(person);
                   return (
                     <tr
-                      className="h-auto w-full border-b text-Medium-Body-Large text-[#777]"
+                      className="h-auto w-full border-b text-Medium-Body-Small text-[#777] md:text-Medium-Body-Large"
                       key={index}
                     >
                       <td className="w-1/3 py-[1.5rem] pl-[1rem] text-start capitalize sm:w-1/4">
@@ -169,7 +169,7 @@ export default function EmployerDashboard() {
                         className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
                       >
                         <span
-                          className={` ${colorStatus} rounded-[6.25rem] md:p-[0.4rem] text-Semi-bold-Body-Medium capitalize md:text-Semi-bold-Body-Small`}
+                          className={` ${colorStatus} rounded-[6.25rem] text-[0.65rem] capitalize md:p-[0.4rem] md:md:text-Medium-Body-Large`}
                         >
                           {person.status === "review"
                             ? "under-review"
