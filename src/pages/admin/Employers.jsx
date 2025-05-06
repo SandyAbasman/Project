@@ -237,24 +237,24 @@ const EmployerCard = ({ employer, onActivate, onDeactivate, onDelete }) => {
   return (
     <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
       <div className="flex flex-row items-start justify-between gap-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
           <img
             src={employer.photo || "/no_photo.jpg"}
             alt={fullName}
-            className="hidden h-12 w-12 rounded-full sm:block"
+            className="hidden h-12 w-12 rounded-full xl:block"
           />
           <div className="flex flex-col gap-1">
             <h3 className="text-Semi-bold-Title-Medium text-primary-10">
               {fullName}
             </h3>
-            <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+            <div className="flex flex-col gap-2 xl:flex-row xl:gap-4">
               <p className="flex flex-row items-center gap-2 text-Medium-Title-Small text-neutral-60">
                 <span className="flex items-center gap-1 text-nowrap">
                   <Mail className="h-4 w-4" /> <span> {employer.email}</span>
                 </span>
                 {employer.email_verified && (
                   <span className="flex-row text-success-30">
-                    <span className="hidden md:inline-block">
+                    <span className="hidden xl:inline-block">
                       {" "}
                       Email verified
                     </span>{" "}
@@ -273,7 +273,7 @@ const EmployerCard = ({ employer, onActivate, onDeactivate, onDelete }) => {
           </div>
         </div>
 
-        <div className="flex flex-nowrap items-center gap-1 md:gap-2">
+        <div className="flex flex-nowrap items-center gap-1 xl:gap-2">
           <span
             className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
               status === "Active"
@@ -286,7 +286,7 @@ const EmployerCard = ({ employer, onActivate, onDeactivate, onDelete }) => {
         </div>
       </div>
 
-      <div className="flex w-full flex-row items-center justify-between gap-2 md:justify-end">
+      <div className="flex w-full flex-row items-center justify-between gap-2 xl:justify-end">
         {employer.disabled ? (
           <button
             onClick={onActivate}
