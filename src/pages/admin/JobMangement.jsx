@@ -242,7 +242,7 @@ const CandidateTable = ({ candidates }) => {
             <th className="hidden text-center sm:table-cell sm:w-1/6">
               DATE APPLIED
             </th>
-            <th className="w-1/2 w-full text-center sm:md:w-1/3 md:w-1/5">
+            <th className="w-1/2 text-center sm:md:w-1/3 md:w-1/5">
               ACTIONS
             </th>
           </tr>
@@ -256,7 +256,7 @@ const CandidateTable = ({ candidates }) => {
                 key={candidate.id}
                 className="h-auto w-full border-b text-Medium-Body-Small text-[#777]"
               >
-                <td className="w-1/2 w-full py-4 pl-4 text-start sm:md:w-1/3 md:w-1/5">
+                <td className="w-1/2 py-4 pl-4 text-start sm:md:w-1/3 md:w-1/5">
                   <div className="flex items-center gap-3">
                     <img
                       src={candidate.user?.photo || "/no_photo.jpg"}
@@ -283,7 +283,7 @@ const CandidateTable = ({ candidates }) => {
                       : "N/A"}
                   </span>
                 </td>
-                <td className="w-1/2 w-full text-center sm:md:w-1/3 md:w-1/5">
+                <td className="w-1/2  text-center sm:md:w-1/3 md:w-1/5">
                   <button
                     onClick={() => setSelectedCandidate(candidate)}
                     className="w-24 text-nowrap rounded-full bg-primary-40 py-1.5 text-white sm:w-36"
@@ -378,7 +378,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
           </h3>
           <X className="cursor-pointer" onClick={() => setViewProfile(false)} />
         </div>
-        <div className="flex flex-col items-start gap-[1.5rem] self-stretch rounded-[0.5rem]">
+        <div className="mt-4 flex flex-col items-start gap-[1.5rem] self-stretch rounded-[0.5rem]">
           <div className="flex items-center gap-3">
             <img
               src={candidate.user?.photo || "/images/candidatephoto.svg"}
@@ -482,7 +482,7 @@ const InterviewInviteModal = ({
   // console.log(candidate);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="h-auto w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
+      <div className="h-auto w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem] max-h-[95vh] overflow-y-scroll scrollbar-hide">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-Semi-bold-Headline-Small text-white">
             Invite to interview
