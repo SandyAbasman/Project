@@ -108,7 +108,7 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
 
 const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
   <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-4 backdrop-blur-sm md:pl-20">
-    <div className="flex w-full flex-col items-center gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:p-12">
+    <div className="flex w-full flex-col items-start gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:items-center md:p-12">
       <div className="flex w-full flex-col items-center gap-8">
         <img
           src="/images/warning-circle.svg"
