@@ -482,7 +482,7 @@ const InterviewInviteModal = ({
   // console.log(candidate);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="h-auto w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem]">
+      <div className="h-auto w-[98%] rounded-[1rem] border border-[#757575] bg-primary-20 p-[1rem] md:ml-[10rem] md:w-[46.625rem] md:p-[2rem] max-h-[95vh] overflow-y-scroll scrollbar-hide">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-Semi-bold-Headline-Small text-white">
             Invite to interview
