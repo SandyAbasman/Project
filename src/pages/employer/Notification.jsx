@@ -152,16 +152,19 @@ const NotificationCard = ({ notification, onClick }) => {
           </div>
 
           <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
-            <div className="flex items-center gap-[0.25rem] text-nowrap">
-              <img
-                src={suitCase2icon}
-                className="h-[1rem] w-[1rem]"
-                alt="company"
-              />
-              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                {notification?.job?.user?.company_name}
-              </p>
-            </div>
+            {notification?.job?.user?.company_name && (
+              <div className="flex items-center gap-[0.25rem] text-nowrap">
+                <img
+                  src={suitCase2icon}
+                  className="h-[1rem] w-[1rem]"
+                  alt="company"
+                />
+                <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+                  {notification?.job?.user?.company_name}
+                </p>
+              </div>
+            )}
+
             <div className="flex items-center gap-[0.25rem] text-nowrap">
               <img
                 src={mapPinicon}
@@ -218,12 +221,15 @@ const NotificationOverlay = ({ notification, onClose }) => {
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
-            <div className="flex items-center gap-[0.25rem]">
-              <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
-              <p className="text-Regular-Body-Large text-neutral-90">
-                {notification.job.user.company_name}
-              </p>
-            </div>
+            {notification.job.user.company_name && (
+              <div className="flex items-center gap-[0.25rem]">
+                <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
+                <p className="text-Regular-Body-Large text-neutral-90">
+                  {notification.job.user.company_name}
+                </p>
+              </div>
+            )}
+
             <div className="flex items-center gap-[0.25rem]">
               <MapPin className="h-[1.25rem] w-[1.25rem] text-primary-90" />
               <p className="text-Regular-Body-Large capitalize text-neutral-90">
