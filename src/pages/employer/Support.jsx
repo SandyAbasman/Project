@@ -222,9 +222,7 @@ const SupportCard = ({ ticket }) => {
                 >
                   <div className="flex items-center gap-2">
                     <img
-                      src={
-                        message.user?.photo || "/images/avatar-placeholder.png"
-                      }
+                      src={message.user?.photo || "/no_photo.jpg"}
                       alt={message.user?.name}
                       className="h-8 w-8 rounded-full"
                     />

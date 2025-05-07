@@ -354,7 +354,7 @@ const SupportCard = ({ ticket, fetchTickets }) => {
           >
             <div className="mb-4 flex items-center gap-2">
               <img
-                src={message.user?.photo || "/images/avatar-placeholder.png"}
+                src={message.user?.photo || "/no_photo.jpg"}
                 alt={message.user?.name}
                 className="h-6 w-6 rounded-full"
               />
@@ -636,7 +636,7 @@ const TicketDetails = ({ ticket, setOpenTicketDetails, fetchTickets }) => {
                 <div className="flex items-center gap-2">
                   <img
                     src={
-                      message.user?.photo || "/images/avatar-placeholder.png"
+                      message.user?.photo || "/no_photo.jpg"
                     }
                     alt={message.user?.name}
                     className="h-6 w-6 rounded-full"
