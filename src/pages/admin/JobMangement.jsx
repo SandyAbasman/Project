@@ -127,9 +127,9 @@ const JobManagement = () => {
         </div>
 
         <div className="w-full">
-          <table className="h-auto w-full">
+          <table className="h-auto w-full ">
             <thead className="w-full">
-              <tr className="h-auto w-full bg-[#DDE7C7] text-Semi-bold-Title-Medium text-[#5F5F5F]">
+              <tr className="h-auto w-full bg-[#DDE7C7] text-Semi-bold-Title-Medium text-[#5F5F5F] overflow-x-scroll">
                 <th className="w-2/5 py-4 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
                   COMPANIES
                 </th>
