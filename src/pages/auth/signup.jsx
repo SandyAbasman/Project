@@ -46,10 +46,11 @@ export default function Signup() {
       .matches(/^0\d{10}$/, "Phone number must start with 0 and be 11 digits")
       .label("Phone Number"),
     password: Yup.string()
+      .min(8, "Password must be at least 8 characters long")
+      .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .matches(/[0-9]/, "Password must contain at least one number")
       .required("Password is required")
-      .trim()
-      .label("password")
-      .min(8, "Password must be up to 8 characters"),
+      .label("password"),
 
     user_class: Yup.string().required().trim().label("select role"),
 
@@ -140,7 +141,6 @@ export default function Signup() {
         }}
         validationSchema={signupSchema}
         onSubmit={(values) => {
-          
           handleSubmit(values);
         }}
       >
