@@ -93,13 +93,13 @@ export default function JobCandidates() {
               </p>
             </div>
           </div>
-
+          {/* 
           <Filter
             selectedStatus={selectedStatus}
             setSelectedStatus={setSelectedStatus}
             selectedSort={selectedSort}
             setSelectedSort={setSelectedSort}
-          />
+          /> */}
 
           <CandidatesList
             data={filteredData}
@@ -141,12 +141,15 @@ export default function JobCandidates() {
                 </p>
               </Link>
             </div>
-            <Filter
-              selectedStatus={selectedStatus}
-              setSelectedStatus={setSelectedStatus}
-              selectedSort={selectedSort}
-              setSelectedSort={setSelectedSort}
-            />
+
+            <div className="hidden">
+              <Filter
+                selectedStatus={selectedStatus}
+                setSelectedStatus={setSelectedStatus}
+                selectedSort={selectedSort}
+                setSelectedSort={setSelectedSort}
+              />
+            </div>
 
             <div className="flex h-auto w-full flex-col items-center justify-start gap-[1rem]">
               <div className="flex flex-shrink-0 flex-col content-center items-center justify-start gap-[0.5rem] rounded-[1rem] border-neutral-80 bg-none p-[4rem]">
@@ -340,7 +343,7 @@ const ProfileData = ({ application, setViewProfile }) => {
   const { user } = application;
   console.log(user);
   return (
-    <div className="mx-auto flex max-h-full w-full max-w-lg flex-col rounded-2xl bg-white md:max-w-5xl">
+    <div className="mx-auto flex max-h-full w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-white md:max-w-5xl">
       <div className="flex items-start justify-between border-b border-neutral-80 p-[1.5rem]">
         <Button onClick={() => setViewResume(!viewResume)}>
           {" "}
@@ -354,7 +357,7 @@ const ProfileData = ({ application, setViewProfile }) => {
       {viewResume ? (
         <ResumeDetails />
       ) : (
-        <div className="flex flex-col gap-6 overflow-y-auto p-4 md:p-6">
+        <div className="flex flex-col gap-6 p-4 md:p-6">
           <div className="flex flex-col items-center gap-4 md:flex-row md:items-center">
             <img
               src={
@@ -547,7 +550,7 @@ const ResumeDetails = () => {
     );
   }
   return (
-    <div className="mt-4 flex flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 md:flex-row">
+    <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-4 md:flex-row">
       {/* Main Content */}
       <div className="flex w-full flex-col gap-6 p-4 md:w-2/3">
         <div className="space-y-4">
