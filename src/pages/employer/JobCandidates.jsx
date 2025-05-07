@@ -173,7 +173,7 @@ export default function JobCandidates() {
   );
 }
 
-// Filter component remains the same
+
 const Filter = ({
   selectedStatus,
   setSelectedStatus,
