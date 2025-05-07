@@ -30,7 +30,7 @@ const LeftContactUs = () => {
       await contactUs(values).unwrap();
       setTimeout(() => {
         toast.success(
-          "Form submitted successfully! We will be in touWe've received your message and appreciate you contacting us. Our team strives to respond within 24 hours",
+          " We will be in touWe've received your message and appreciate you contacting us. Our team strives to respond within 24 hours",
         );
         resetForm(); // Reset the form after submission
         setSubmitting(false);
