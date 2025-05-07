@@ -70,6 +70,8 @@ const ResumeDetails = () => {
   const { data: experienceData } = useGetJobExperienceQuery();
   const { data: educationData } = useGetEducationQuery();
 
+  
+
   const getFileNameFromURL = (url) => url?.split("_").pop();
 
   if (!profileData || !experienceData || !educationData) {

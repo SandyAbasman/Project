@@ -49,7 +49,7 @@ const EmployeeProfile = () => {
 
 export default EmployeeProfile;
 
-const ProfileData = ({ profileData }) => {
+export const ProfileData = ({ profileData }) => {
   if (!profileData) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -57,7 +57,7 @@ const ProfileData = ({ profileData }) => {
       </div>
     );
   }
-  // console.log(profileData);
+  console.log(profileData);
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       <div className="flex w-full flex-row items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
@@ -202,86 +202,3 @@ const ProfileData = ({ profileData }) => {
     </div>
   );
 };
-
-// const ProfileData = ({ profileData }) => {
-//   return (
-//     <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-neutral-80 bg-[#F8FAF3] p-4 md:gap-6 md:rounded-2xl md:p-6">
-//       {/* Company Info Section */}
-//       <div className="flex w-full flex-col items-start gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
-//         <div className="flex-shrink-0">
-//           <img
-//             src={
-//               profileData?.photo ||
-//               "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
-//             }
-//             className="h-16 w-16 rounded-full object-cover md:h-28 md:w-28"
-//             alt="Company logo"
-//           />
-//         </div>
-
-//         <div className="flex flex-col gap-1 md:gap-2">
-//           <h2 className="text-lg font-semibold text-primary-10 md:text-2xl">
-//             {profileData?.company_name}
-//           </h2>
-//           <p className="text-sm text-neutral-60 md:text-base">
-//             {profileData?.company_description}
-//           </p>
-//         </div>
-//       </div>
-
-//       {/* Personal Information Section */}
-//       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
-//         <h2 className="text-xl font-semibold text-primary-10 md:text-2xl">
-//           Personal Information
-//         </h2>
-
-//         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-//           {[
-//             { label: "Email", value: profileData?.email },
-//             { label: "Phone Number", value: profileData?.phone },
-//             { label: "Industry", value: profileData?.industry },
-//             { label: "Website", value: profileData?.website },
-//             {
-//               label: "Company Size",
-//               value: `${profileData?.company_size} employees`,
-//             },
-//             { label: "Location", value: profileData?.location },
-//           ].map((item, index) => (
-//             <div key={index} className="flex flex-col gap-1">
-//               <h3 className="text-sm font-medium text-[#334F00] md:text-base">
-//                 {item.label}
-//               </h3>
-//               <p className="truncate text-sm text-neutral-60 md:text-base">
-//                 {item.value || "-"}
-//               </p>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-
-//       {/* Social Media Section */}
-//       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
-//         <h2 className="text-xl font-semibold text-primary-10 md:text-2xl">
-//           Social Media Information
-//         </h2>
-
-//         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-//           {[
-//             { label: "Linkedin", value: profileData?.linkedin },
-//             { label: "Twitter", value: profileData?.twitter },
-//             { label: "Facebook", value: profileData?.facebook },
-//           ].map((item, index) => (
-//             <div key={index} className="flex flex-col gap-1">
-//               <h3 className="text-sm font-medium text-[#334F00] md:text-base">
-//                 {item.label}
-//               </h3>
-//               <p className="truncate text-sm text-neutral-60 md:text-base">
-//                 {item.value || "-"}
-//               </p>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
