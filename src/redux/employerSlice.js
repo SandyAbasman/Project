@@ -77,6 +77,14 @@ export const employerSlice = createApi({
       invalidatesTags: ["jobs"],
     }),
 
+    getUserProfile: builder.query({
+      query: (payload) => ({
+        url: `/profile/get-user/${payload.user_id}/`,
+        method: "GET",
+      }),
+      invalidatesTags: ["jobs"],
+    }),
+
     makePaymentForJob: builder.query({
       query: (payload) => ({
         url: `/payments/make-job-payment/${payload.job_id}/`,
@@ -126,4 +134,5 @@ export const {
   useActOnRequestPaymentMutation,
   useGetNotificationQuery,
   useGetJobApplicationQuery,
+  useGetUserProfileQuery,
 } = employerSlice;

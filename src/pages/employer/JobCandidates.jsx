@@ -11,7 +11,10 @@ import {
   X,
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import { useGetJobApplicationQuery } from "../../redux/employerSlice";
+import {
+  useGetJobApplicationQuery,
+  useGetUserProfileQuery,
+} from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import Button from "../../components/Button";
 
@@ -172,7 +175,6 @@ export default function JobCandidates() {
     </>
   );
 }
-
 
 const Filter = ({
   selectedStatus,
@@ -340,10 +342,25 @@ const CandidateCard = ({ statusColor, application }) => {
 
 const ProfileData = ({ application, setViewProfile }) => {
   const [viewResume, setViewResume] = useState(false);
-  const { user } = application;
+
+  const { user: profile } = application;
+
+  const { data: user } = useGetUserProfileQuery({
+    user_id: profile.id,
+  });
+
   console.log(user);
+
+  if (!user) {
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
+  }
+
   return (
-    <div className="mx-auto flex max-h-full w-full max-w-lg flex-col overflow-y-auto rounded-2xl bg-white md:max-w-5xl">
+    <div className="mx-auto flex max-h-full w-full max-w-lg flex-col rounded-2xl bg-white md:max-w-5xl">
       <div className="flex items-start justify-between border-b border-neutral-80 p-[1.5rem]">
         <Button onClick={() => setViewResume(!viewResume)}>
           {" "}
@@ -355,13 +372,13 @@ const ProfileData = ({ application, setViewProfile }) => {
         </button>
       </div>
       {viewResume ? (
-        <ResumeDetails />
+        <ResumeDetails user={user} />
       ) : (
-        <div className="flex flex-col gap-6 p-4 md:p-6">
+        <div className="flex flex-col gap-6 overflow-y-auto p-4 md:px-8">
           <div className="flex flex-col items-center gap-4 md:flex-row md:items-center">
             <img
               src={
-                user.photo ||
+                user?.photo ||
                 "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
               }
               alt="User photo"
@@ -471,78 +488,10 @@ const ProfileData = ({ application, setViewProfile }) => {
   );
 };
 
-const ResumeDetails = () => {
-  const profileData = {
-    id: 1,
-    name: "Jane",
-    last_name: "Doe",
-    current_role: "Senior Frontend Engineer",
-    bio: "Passionate about building performant, accessible web apps with React and TypeScript. In my free time I mentor junior devs and contribute to open-source.",
-    email: "jane.doe@example.com",
-    phone: "+1 (555) 123-4567",
-    website: "https://janedoe.dev",
-    skills: [
-      { id: 1, name: "React" },
-      { id: 2, name: "TypeScript" },
-      { id: 3, name: "Tailwind CSS" },
-      { id: 4, name: "GraphQL" },
-    ],
-    cv: "https://cdn.yoursite.com/resumes/jane_doe_cv_2025.pdf",
-  };
-
-  const experienceData = [
-    {
-      id: 101,
-      job_title: "Senior Frontend Engineer",
-      company: "Acme Corp",
-      start_date: "2021-06-01T00:00:00.000Z",
-      end_date: null,
-      currently_working_here: true,
-      job_description: [
-        "Led front-end team of 5 engineers building a design-system-driven React component library.",
-        "Reduced bundle size by 20% through code-splitting and lazy loading.",
-        "Introduced end-to-end testing with Cypress and improved CI coverage to 85%.",
-      ].join("\n"),
-    },
-    {
-      id: 102,
-      job_title: "Frontend Engineer",
-      company: "BetaTech LLC",
-      start_date: "2019-02-15T00:00:00.000Z",
-      end_date: "2021-05-31T00:00:00.000Z",
-      currently_working_here: false,
-      job_description: [
-        "Built customer-facing dashboards with React and D3.js.",
-        "Optimized performance by migrating to virtualized lists.",
-        "Collaborated with UX designers to implement accessible UI patterns.",
-      ].join("\n"),
-    },
-  ];
-
-  const educationData = [
-    {
-      id: 201,
-      degree: "MSc Computer Science",
-      field_of_study: "Human-Computer Interaction",
-      university: "University of Somewhere",
-      start_date: "2017-09-01T00:00:00.000Z",
-      end_date: "2019-06-30T00:00:00.000Z",
-      currently_in_school: false,
-    },
-    {
-      id: 202,
-      degree: "BSc Information Technology",
-      field_of_study: "Software Engineering",
-      university: "Tech State University",
-      start_date: "2013-09-01T00:00:00.000Z",
-      end_date: "2017-06-30T00:00:00.000Z",
-      currently_in_school: false,
-    },
-  ];
-
+const ResumeDetails = ({ user }) => {
   const getFileNameFromURL = (url) => url?.split("_").pop();
 
-  if (!profileData || !experienceData || !educationData) {
+  if (!user) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
@@ -550,23 +499,22 @@ const ResumeDetails = () => {
     );
   }
   return (
-    <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-4 md:flex-row">
-      {/* Main Content */}
-      <div className="flex w-full flex-col gap-6 p-4 md:w-2/3">
+    <div className="mb-6 flex flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 md:flex-row md:px-8">
+      <div className="flex w-full flex-col gap-6 p-4 md:w-[60%]">
         <div className="space-y-4">
           <div className="space-y-2">
             <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-              {profileData.name + " " + profileData.last_name}
+              {user.name + " " + user.last_name}
             </h2>
             <p className="text-Regular-Title-Medium text-neutral-40">
-              {profileData.current_role || "N/A"}
+              {user.current_role || "N/A"}
             </p>
           </div>
 
           <div className="space-y-2">
             <h2 className="text-Semi-bold-Title-Large text-primary-40">Bio</h2>
             <p className="text-Regular-Body-Large text-neutral-40">
-              {profileData.bio || "N/A"}
+              {user.bio || "N/A"}
             </p>
           </div>
         </div>
@@ -575,7 +523,7 @@ const ResumeDetails = () => {
           <h2 className="text-Semi-bold-Title-Large text-primary-40">
             Job Experience
           </h2>
-          {experienceData?.map((exp) => (
+          {user.experience?.map((exp) => (
             <div key={exp.id} className="space-y-4">
               <div className="space-y-1">
                 <h3 className="text-Medium-Title-Medium text-neutral-20">
@@ -609,7 +557,7 @@ const ResumeDetails = () => {
           <h2 className="text-Semi-bold-Title-Large text-primary-40">
             Education & Certification
           </h2>
-          {educationData?.map((edu) => (
+          {user.education?.map((edu) => (
             <div key={edu.id} className="space-y-1">
               <h3 className="text-Medium-Title-Medium text-neutral-20">
                 {edu.degree} in {edu.field_of_study}
@@ -625,25 +573,15 @@ const ResumeDetails = () => {
         </div>
       </div>
 
-      {/* Sidebar */}
-      <div className="flex w-full flex-col gap-6 p-4 md:w-1/3">
+      <div className="flex w-full flex-col gap-6 p-4 md:w-[40%]">
         <div className="space-y-6">
           <h2 className="text-Semi-bold-Headline-Small text-primary-10">
             Contact
           </h2>
           <div className="space-y-4">
-            <ContactItem
-              label="Email address"
-              value={profileData.email || "N/A"}
-            />
-            <ContactItem
-              label="Phone Number"
-              value={profileData.phone || "N/A"}
-            />
-            <ContactItem
-              label="Portfolio Website"
-              value={profileData.website}
-            />
+            <ContactItem label="Email address" value={user.email || "N/A"} />
+            <ContactItem label="Phone Number" value={user.phone || "N/A"} />
+            <ContactItem label="Portfolio Website" value={user.website} />
           </div>
         </div>
 
@@ -652,8 +590,8 @@ const ResumeDetails = () => {
             Skills
           </h2>
           <div className="flex flex-row flex-wrap items-start gap-2">
-            {profileData?.skills?.length > 0 ? (
-              profileData.skills.map((skill) => (
+            {user?.skills?.length > 0 ? (
+              user.skills.map((skill) => (
                 <div
                   key={skill.id}
                   className="flex h-9 w-fit items-center justify-start rounded-full bg-secondary-60 px-4 text-start text-Regular-Body-Medium text-white"
@@ -677,12 +615,12 @@ const ResumeDetails = () => {
             </h2>
             <p className="text-Regular-Body-Medium text-neutral-60">
               {" "}
-              {getFileNameFromURL(profileData.cv)}
+              {getFileNameFromURL(user.cv)}
             </p>
           </div>
 
           <a
-            href={profileData.cv}
+            href={user.cv}
             target="_blank"
             download
             className="flex w-full items-center justify-center gap-2 rounded-full border border-primary-40 bg-white px-4 py-2 text-primary-40 hover:bg-primary-40/10"
