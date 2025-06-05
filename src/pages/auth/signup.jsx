@@ -16,7 +16,12 @@ import Toast from "../../components/Toast"; // Import toast notification compone
 import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
 
+
+
 export default function Signup() {
+
+
+
   const [currentStep, setCurrentStep] = useState(1);
 
   const [showpassword, setShowpassword] = useState(false);
@@ -119,7 +124,7 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex h-auto w-full flex-row items-center justify-center bg-[#F3F3F3] lg:w-screen lg:items-start lg:overflow-x-hidden lg:py-[1rem]">
+    <div className="flex h-auto w-full flex-row items-center justify-center bg-[#F3F3F3] lg:w-screen lg:items-start lg:overflow-x-hidden lg:overflow-y-hidden lg:py-[0.5rem]">
       {/* // Formik form wrapper with initial values and validation */}
       <Formik
         initialValues={{
@@ -147,7 +152,7 @@ export default function Signup() {
         {({ values }) => (
           // Form container
           <div className="h-auto w-full flex-row items-center justify-center lg:w-[45%]">
-            <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.1rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.2rem] lg:w-full lg:px-[3rem] lg:py-[0.025rem]">
+            <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.1rem] rounded-[1.5rem] bg-white px-[1rem] py-[0.4rem] lg:w-full lg:px-[3rem]">
               {/* Form title */}
               <AuthTitle
                 title="Create Account"
@@ -166,11 +171,11 @@ export default function Signup() {
               <Stepper currentStep={currentStep} totalSteps={totalSteps} />
 
               {/* Form element */}
-              <Form className="flex h-auto w-full flex-col gap-[0.2rem]">
+              <Form className="flex h-auto w-full flex-col gap-[0.1rem]">
                 {/* Conditional rendering based on current step */}
                 {currentStep === 1 ? (
                   // Step 1: Personal information
-                  <div className="flex h-auto w-full flex-col items-end gap-[1rem] self-stretch">
+                  <div className="flex h-auto w-full flex-col items-end gap-[0.5rem] self-stretch">
                     {/* Input fields for step 1 */}
                     <TextInput
                       label="Full Name"
@@ -230,7 +235,7 @@ export default function Signup() {
                   </div>
                 ) : (
                   // Step 2: Role and skill information
-                  <div className="flex h-auto w-full flex-col items-end gap-[1rem] self-stretch">
+                  <div className="flex h-auto w-full flex-col items-end gap-[0.5rem] self-stretch">
                     {/* Role selection */}
                     <TextInput
                       label="Select Role"
@@ -260,7 +265,6 @@ export default function Signup() {
                         label="Skill Category"
                         name="employee_skill_category"
                         as="select"
-                        // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
                       >
                         <option>Please select</option>
                         <option value="skilled">Skilled</option>
@@ -268,12 +272,7 @@ export default function Signup() {
                     )}
 
                     {/* Job selection */}
-                    <TextInput
-                      // className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[0.5px] border-r-8 border-white bg-white px-[1rem] py-[0.81rem] text-neutral-60/70 outline-none outline-[0.5px] outline-neutral-80 placeholder:text-[0.875rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-60/70"
-                      label="Select Job"
-                      name="job"
-                      as="select"
-                    >
+                    <TextInput label="Select Job" name="job" as="select">
                       <option>Please select</option>
                       <option value="site-engineer">Site Engineer</option>
                       <option value="architect">Architect</option>
@@ -324,7 +323,7 @@ export default function Signup() {
                 {/* Social login section */}
                 <div className="flex h-auto w-full flex-col gap-[1.5rem]">
                   <Divider label="Or Register With" />
-                  <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem]">
+                  <div className="flex h-auto w-full flex-col items-center justify-between gap-[1rem] md:flex-row">
                     {/* <FacebookLoginButton /> */}
                     <FacebookLogin />
                     <GoogleLogin />
@@ -348,3 +347,11 @@ export default function Signup() {
     </div>
   );
 }
+
+
+  // todo 
+  // fix facebook login, 
+  // fix search role category 
+  // fix select job (add search functionality)
+  
+
