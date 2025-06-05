@@ -8,12 +8,16 @@ import { Link, NavLink } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import { DashboardCard } from "./DashboardCard";
+import { VerificationBanner } from "../../components/verification-banner";
+
+
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
   const [page] = useState(0);
-
   const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
+
+
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -34,13 +38,7 @@ export default function EmployerDashboard() {
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
 
-  // const validJobs = (userJobs || []).filter(
-  // (n) => n?.payment_complete === true || n.status === "draft",
-  // );
 
-  // console.log(validJobs);
-
-  // console.log(validJobs);
 
   return isLoading ? (
     <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
@@ -49,6 +47,8 @@ export default function EmployerDashboard() {
   ) : (
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
       <Upperlayout />
+      <VerificationBanner />
+
       {/* <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0"> */}
       {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
       <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
