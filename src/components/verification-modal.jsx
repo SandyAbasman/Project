@@ -14,7 +14,7 @@ export const VerifyIdentityModal = ({ setIsVerified, setShowVerificationModal })
     };
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+        <div onClick={() => setShowVerificationModal(false)} className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
             <div className="bg-white w-full max-w-2xl rounded-2xl p-8 shadow-lg space-y-4 overflow-y-scroll scrollbar-hide" style={{ maxHeight: "98vh" }}>
                 <div className="flex flex-col items-center text-center space-y-4">
                     <div className="">
