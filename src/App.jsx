@@ -128,26 +128,26 @@ const NotFoundPage = () => {
 };
 
 // OfflinePage: Displays when the user is offline.
-const OfflinePage = () => {
-  const handleRetry = () => {
-    window.location.reload();
-  };
+// const OfflinePage = () => {
+//   const handleRetry = () => {
+//     window.location.reload();
+//   };
 
-  return (
-    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
-      <h1 className="mb-4 text-3xl font-bold">{`You're Offline`}</h1>
-      <p className="mb-4">
-        Please check your internet connection and try again.
-      </p>
-      <button
-        onClick={handleRetry}
-        className="rounded-[6.25rem] border border-primary-40 bg-none px-4 py-2 text-primary-40 hover:bg-primary-40 hover:text-white"
-      >
-        Try Again
-      </button>
-    </div>
-  );
-};
+//   return (
+//     <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
+//       <h1 className="mb-4 text-3xl font-bold">{`You're Offline`}</h1>
+//       <p className="mb-4">
+//         Please check your internet connection and try again.
+//       </p>
+//       <button
+//         onClick={handleRetry}
+//         className="rounded-[6.25rem] border border-primary-40 bg-none px-4 py-2 text-primary-40 hover:bg-primary-40 hover:text-white"
+//       >
+//         Try Again
+//       </button>
+//     </div>
+//   );
+// };
 
 /* --------------------------------------------------------------------------
    Main App Component and Routing Setup
@@ -157,9 +157,9 @@ function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
   // If there's no internet connection, show the OfflinePage.
-  if (!navigator.onLine) {
-    return <OfflinePage />;
-  }
+  // if (!navigator.onLine) {
+  //   return <OfflinePage />;
+  // }
 
   // Simple loading component for Suspense fallback
   const Loading = () => (

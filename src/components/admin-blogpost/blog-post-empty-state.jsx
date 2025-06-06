@@ -9,9 +9,7 @@ export default function BlogPostEmptyState({
     setShowCreateForm(true);
   };
 
-  //   const handleCancelCreate = () => {
-  //     setShowCreateForm(false);
-  //   };
+
 
   if (showCreateForm) {
     return (
