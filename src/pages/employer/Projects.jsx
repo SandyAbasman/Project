@@ -1,10 +1,7 @@
-// // import PageTitle from "../../components/PageTitle";
-// import { Plus } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { Calendar, X, Briefcase, MapPin } from "lucide-react";
+import { Calendar, X, Briefcase, MapPin, Clock3 } from "lucide-react";
 import { TextArea } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import {
@@ -17,6 +14,7 @@ import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
 import EmptyState from "../../components/EmptyState";
+import ClockInAuditLog from "../../components/clock-in-audit-log";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -69,6 +67,7 @@ const Project = () => {
             Here is a log of all your project updates
           </p>
         </div>
+        <Button className="flex items-center gap-2 text-Medium-Body-Large"><Clock3 className="h-4 w-4" /> Audit clock-In</Button>
       </div>
 
       <Tabs
@@ -124,6 +123,7 @@ const Project = () => {
           </TabPanel>
         ))}
       </Tabs>
+      <ClockInAuditLog />
     </div>
   );
 };
