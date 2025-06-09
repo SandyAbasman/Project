@@ -1,5 +1,3 @@
-"use client"
-
 import { useState, useMemo } from "react"
 import { sampleClockInData, projectOptions, statusOptions } from "../data/sample-data"
 import { StatusBadge } from "./status-badge"
