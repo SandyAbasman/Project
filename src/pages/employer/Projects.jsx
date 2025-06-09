@@ -1,10 +1,7 @@
-// // import PageTitle from "../../components/PageTitle";
-// import { Plus } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { Calendar, X, Briefcase, MapPin } from "lucide-react";
+import { Calendar, X, Briefcase, MapPin, Clock3 } from "lucide-react";
 import { TextArea } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import {
@@ -17,6 +14,7 @@ import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
 import EmptyState from "../../components/EmptyState";
+import ClockInAuditLog from "../../components/clock-in-audit-log";
 
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(false);
@@ -36,6 +34,7 @@ const useMediaQuery = (query) => {
 
 const Project = () => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [isClockInModalActive, setIsClockInModalActive] = useState(false)
   const [mode, setMode] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState("ongoing");
   const [getProjects, { data: projects = [], isLoading }] =
@@ -69,6 +68,7 @@ const Project = () => {
             Here is a log of all your project updates
           </p>
         </div>
+        <Button onClick={() => setIsClockInModalActive(true)} className="flex items-center gap-2 text-Medium-Body-Large"><Clock3 className="h-4 w-4" /> Audit clock-In</Button>
       </div>
 
       <Tabs
@@ -82,6 +82,7 @@ const Project = () => {
           {["Ongoing Projects", "Completed Projects"].map((tab) => (
             <Tab
               key={tab}
+              onClick={() => setIsClockInModalActive(false)}
               selectedClassName="rounded-full bg-[#466804] text-white"
               className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
             >
@@ -89,41 +90,47 @@ const Project = () => {
             </Tab>
           ))}
         </TabList>
+        {isClockInModalActive ? (
+          <ClockInAuditLog />
+        ) : (
+          ["ongoing", "completed"].map((_, idx) => (
+            <TabPanel key={idx}>
+              <div className="mt-4 w-full">
+                {mode === "view" ? (
+                  <ViewProject
+                    projectId={selectedProjectId}
+                    onClose={() => setMode(null)}
+                  />
+                ) : mode === "update" ? (
+                  <UpdateProject
+                    projectId={selectedProjectId}
+                    onClose={() => setMode(null)}
+                    onUpdateSuccess={() =>
+                      getProjects({ text: "", status: selectedStatus })
+                    }
+                  />
+                ) : (
+                  <ProjectList
+                    projects={projects}
+                    isLoading={isLoading}
+                    onView={(id) => {
+                      setSelectedProjectId(id);
+                      setMode("view");
+                    }}
+                    onUpdate={(id) => {
+                      setSelectedProjectId(id);
+                      setMode("update");
+                    }}
+                  />
+                )}
+              </div>
+            </TabPanel>
+          ))
+        )}
 
-        {["ongoing", "completed"].map((_, idx) => (
-          <TabPanel key={idx}>
-            <div className="mt-4 w-full">
-              {mode === "view" ? (
-                <ViewProject
-                  projectId={selectedProjectId}
-                  onClose={() => setMode(null)}
-                />
-              ) : mode === "update" ? (
-                <UpdateProject
-                  projectId={selectedProjectId}
-                  onClose={() => setMode(null)}
-                  onUpdateSuccess={() =>
-                    getProjects({ text: "", status: selectedStatus })
-                  }
-                />
-              ) : (
-                <ProjectList
-                  projects={projects}
-                  isLoading={isLoading}
-                  onView={(id) => {
-                    setSelectedProjectId(id);
-                    setMode("view");
-                  }}
-                  onUpdate={(id) => {
-                    setSelectedProjectId(id);
-                    setMode("update");
-                  }}
-                />
-              )}
-            </div>
-          </TabPanel>
-        ))}
       </Tabs>
+
+
     </div>
   );
 };
@@ -155,12 +162,12 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
           <EmptyState
             img="/images/emptyJob.svg"
             description="No project available"
-            // subDescription={
-            //   <p>
-            //     Looks like you have not created any support yet. <br /> When
-            //     you do it will appear hear.
-            //   </p>
-            // }
+          // subDescription={
+          //   <p>
+          //     Looks like you have not created any support yet. <br /> When
+          //     you do it will appear hear.
+          //   </p>
+          // }
           />
         </div>
       )}
