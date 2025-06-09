@@ -3,7 +3,7 @@ import Button from "./Button";
 
 export default function ClockInAuditLog() {
     return (
-        <div className="bg-secondary-95 rounded-xl min-h-screen p-8">
+        <div className="bg-secondary-95 rounded-xl min-h-screen p-8 mt-8">
             <div className="max-w-4xl mx-auto">
                 {/* Header Section */}
                 <div className="mb-8">
