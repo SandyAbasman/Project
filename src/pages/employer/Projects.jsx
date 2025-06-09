@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
 import EmptyState from "../../components/EmptyState";
+import EmptyClockInAuditLog from "../../components/clock-in-audit-log-empty";
 import ClockInAuditLog from "../../components/clock-in-audit-log";
 
 const useMediaQuery = (query) => {
@@ -58,7 +59,7 @@ const Project = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[2rem]">
       <Upperlayout />
 
-      <div className="flex w-full items-center justify-between">
+      <div className="flex !flex-col gap-4 w-full lg:items-center lg:flex-row justify-between">
         <div className="flex w-full flex-col gap-[0.5rem] md:w-full">
           <h2 className="text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
             My Projects
