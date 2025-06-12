@@ -193,6 +193,14 @@ export const employeeSlice = createApi({
       }),
       invalidatesTags: ["payments"],
     }),
+
+    actOnJobOffer: builder.mutation({
+      query: (payload) => ({
+        url: `/jobs/act-job-offer/${payload.application_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+    }),
   }),
 });
 
@@ -219,4 +227,5 @@ export const {
   useGetSearchJobsMutation,
   useGetUpcomingInterviewQuery,
   useGetAppliedJobsQuery,
+  useActOnJobOfferMutation,
 } = employeeSlice;

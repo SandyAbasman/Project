@@ -14,10 +14,13 @@ import JobCard from "../../components/employee/saved-jobs-card";
 import Loading from "../../components/Loading";
 import { toast } from "react-toastify";
 import Toast from "../../components/Toast";
+import { HiredModal } from "../../components/hired-modal";
 
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
+
   const [selectedTab, setSelectedTab] = useState(0);
+  const [takeAction, setTakeAction] = useState(false);
   const [getManageJobsData, { data: userJobs, isLoading }] =
     useManageEmployeeJobsMutation();
 
@@ -37,6 +40,8 @@ const ManageJobs = () => {
   }, [selectedTab, getManageJobsData, refetchSavedJobs, triggerSaveJob]);
 
   // console.log(savedJobs);
+
+  console.log(userJobs);
 
   const renderNoApplicationsMessage = (title) => (
     <div className="h-full w-full py-10 text-center text-lg text-neutral-50">
@@ -107,6 +112,7 @@ const ManageJobs = () => {
                         key={application.id}
                         application={application}
                         onClick={() => setSelectedApplication(application)}
+                        setTakeAction={setTakeAction}
                       />
                     ))
                   : renderNoApplicationsMessage("")}
@@ -159,6 +165,7 @@ const ManageJobs = () => {
                           key={application.id}
                           application={application}
                           onClick={() => setSelectedApplication(application)}
+                          setTakeAction={setTakeAction}
                         />
                       ))
                   : renderNoApplicationsMessage("hired")}
@@ -183,7 +190,7 @@ const ManageJobs = () => {
             </TabPanel>
 
             {/* saved jobs */}
-            <TabPanel className="mb-2 flex w-full flex-col space-y-[2rem] mt-4">
+            <TabPanel className="mb-2 mt-4 flex w-full flex-col space-y-[2rem]">
               {savedJobs?.length > 0 ? (
                 savedJobs.map((job) => (
                   <JobCard
@@ -212,11 +219,23 @@ const ManageJobs = () => {
           refetchManageJobs={getManageJobsData}
         />
       )}
+
+      {takeAction && (
+        <HiredModal
+          applicationId={
+            userJobs.find(
+              (application) => application.acceptance_status === "pending",
+            )?.id
+          }
+          closeModal={() => setTakeAction(false)}
+          setShowModal={setTakeAction}
+        />
+      )}
     </div>
   );
 };
 
-const ApplicationCard = ({ application, onClick }) => {
+const ApplicationCard = ({ application, onClick, setTakeAction }) => {
   return (
     <div className="flex w-full flex-col gap-4 rounded-[1rem] bg-white p-[1rem] shadow-md md:p-6">
       <div className="flex flex-row items-start justify-between">
@@ -255,12 +274,21 @@ const ApplicationCard = ({ application, onClick }) => {
         </div>
       </div>
 
-      <button
-        onClick={onClick}
-        className="self-start text-Semi-bold-Title-Small text-primary-40 underline md:text-Semi-bold-Title-Medium"
-      >
-        View Details
-      </button>
+      {application.status === "hired" ? (
+        <button
+          onClick={() => setTakeAction(true)}
+          className="self-start text-Semi-bold-Title-Small text-primary-40 underline md:text-Semi-bold-Title-Medium"
+        >
+          Take action
+        </button>
+      ) : (
+        <button
+          onClick={onClick}
+          className="self-start text-Semi-bold-Title-Small text-primary-40 underline md:text-Semi-bold-Title-Medium"
+        >
+          View Details
+        </button>
+      )}
     </div>
   );
 };
