@@ -11,6 +11,7 @@ import {
 import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
+import AcceptJobBanner from "../../components/AcceptJobBanner";
 
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
@@ -55,6 +56,7 @@ export default function EmployeeDashboard() {
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
+      <AcceptJobBanner />
 
       {!isOverlay ? (
         <div>

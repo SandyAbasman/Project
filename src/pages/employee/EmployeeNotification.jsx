@@ -28,9 +28,11 @@ import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import { HiredModal } from "../../components/hired-modal";
 
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
+  const [takeAction, setTakeAction] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
@@ -38,6 +40,10 @@ const Notification = () => {
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
     setIsOverlay(true);
+  };
+
+  const handleTakeAction = () => {
+    setTakeAction(true);
   };
 
   if (isLoading) {
@@ -89,7 +95,11 @@ const Notification = () => {
             <NotificationCard
               key={notification.id}
               notification={notification}
-              onClick={() => handleNotificationClick(notification)}
+              onClick={() => {
+                notification.key === "hired"
+                  ? handleTakeAction()
+                  : handleNotificationClick(notification);
+              }}
             />
           ))}
         </div>
@@ -99,6 +109,13 @@ const Notification = () => {
         <NotificationOverlay
           notification={selectedNotification}
           onClose={() => setIsOverlay(false)}
+        />
+      )}
+
+      {takeAction && (
+        <HiredModal
+          applicationId={validNotifications?.job?.id}
+          closeModal={() => setTakeAction(false)}
         />
       )}
     </div>
@@ -111,6 +128,7 @@ const notificationStyles = {
   account_update: "bg-[#FFEAE4] border border-[#C10012]",
   new_job: "bg-[#FFEAE4] border border-[#C10012]",
   application_status: "bg-[#ECF1DF] border border-[#466804]",
+  hired: "bg-[#ECF1DF] border border-[#466804]",
   job_status: "bg-[#FFEBDB] border border-[#A83A00]",
   application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
 };
@@ -122,6 +140,7 @@ const iconStyles = {
   new_job: "bg-[#C10012]",
   job_status: "bg-[#A83A00]",
   application_status: "bg-[#466804]",
+  hired: "bg-[#466804]",
 };
 
 const NotificationCard = ({ notification, onClick }) => {
@@ -255,7 +274,9 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
         <div
           className={` ${
-            displayCheckList ? "max-h-[50vh] overflow-y-scroll scrollbar-hide" : "h-auto"
+            displayCheckList
+              ? "scrollbar-hide max-h-[50vh] overflow-y-scroll"
+              : "h-auto"
           } flex flex-col gap-[1rem] px-4`}
         >
           {displayCheckList ? (
