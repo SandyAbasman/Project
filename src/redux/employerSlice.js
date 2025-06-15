@@ -109,6 +109,14 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["password"],
     }),
+    getJobPresence: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/get-job-presence-history-employer/${0}/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["password"],
+    }),
 
     getNotification: builder.query({
       query: () => ({
@@ -132,6 +140,7 @@ export const {
   useMakePaymentForJobQuery,
   useGetJobItemQuery,
   useActOnRequestPaymentMutation,
+  useGetJobPresenceMutation,
   useGetNotificationQuery,
   useGetJobApplicationQuery,
   useGetUserProfileQuery,
