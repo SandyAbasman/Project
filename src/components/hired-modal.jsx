@@ -23,8 +23,6 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
     }
   };
 
-  console.log(application);
-
   return (
     <div
       onClick={() => setShowModal(false)}
