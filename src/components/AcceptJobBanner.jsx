@@ -2,9 +2,12 @@ import { Check, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { HiredModal } from "./hired-modal";
 
-function AcceptJobBanner() {
+function AcceptJobBanner({ applicationData }) {
   const [isVerified] = useState(false);
   const [showVerificationModal, setShowVerificationModal] = useState(false);
+
+  console.log(` applicationData : ${applicationData}`);
+
   return (
     <>
       <div
@@ -38,7 +41,10 @@ function AcceptJobBanner() {
         )}
       </div>
       {showVerificationModal && (
-        <HiredModal closeModal={() => setShowVerificationModal(false)} />
+        <HiredModal
+          application={applicationData}
+          closeModal={() => setShowVerificationModal(false)}
+        />
       )}
     </>
   );
