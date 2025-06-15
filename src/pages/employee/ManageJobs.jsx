@@ -222,11 +222,9 @@ const ManageJobs = () => {
 
       {takeAction && (
         <HiredModal
-          applicationId={
-            userJobs.find(
-              (application) => application.acceptance_status === "pending",
-            )?.id
-          }
+          application={userJobs.find(
+            (application) => application.acceptance_status === "pending",
+          )}
           closeModal={() => setTakeAction(false)}
           setShowModal={setTakeAction}
         />

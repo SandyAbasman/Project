@@ -2,28 +2,28 @@ import { Bell, X } from "lucide-react";
 import { useActOnJobOfferMutation } from "../redux/employeeSlice";
 import { toast } from "react-toastify";
 
-export const HiredModal = ({ closeModal, setShowModal, applicationId }) => {
+export const HiredModal = ({ closeModal, setShowModal, application }) => {
   const [actOnJob, { isLoading }] = useActOnJobOfferMutation();
-
-  console.log(applicationId);
 
   const handleAction = async (status) => {
     try {
       const res = await actOnJob({
-        application_id: applicationId,
+        application_id: application.id,
         status: status,
       }).unwrap();
       // toast.error(`${res}`);
-      toast.error(`${res.detail}`);
+      toast.success(`${res.detail}`);
       setShowModal(false);
       closeModal(true);
     } catch (error) {
       console.error("Failed to update job status:", error);
-      toast.error(`${error.detail}`);
-
-      // Optionally handle error here (e.g. show toast)
+      toast.error(
+        `${error.detail} Check your profile or dashboard to verify your ID `,
+      );
     }
   };
+
+  console.log(application);
 
   return (
     <div
@@ -32,7 +32,7 @@ export const HiredModal = ({ closeModal, setShowModal, applicationId }) => {
     >
       <div
         className="w-full max-w-md space-y-4 rounded-2xl bg-white shadow-lg"
-        onClick={(e) => e.stopPropagation()} // Prevent closing on modal click
+        onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between rounded-tl-2xl rounded-tr-2xl bg-PrimaryColor p-4">
           <div className="flex items-center gap-2">
@@ -57,31 +57,24 @@ export const HiredModal = ({ closeModal, setShowModal, applicationId }) => {
             <span className="text-Regular-Title-Large text-neutral-40">
               Congratulations,
             </span>
-            <span className="text-Semi-bold-Title-Large text-neutral-20">
-              John!
-            </span>
+            <span className="text-Semi-bold-Title-Large text-neutral-20"></span>
           </h2>
           <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
             <p>
               You&apos;ve been selected for the job{" "}
-              <span className="text-Medium-Body-Large text-neutral-20">
-                Construction Manager
-              </span>{" "}
-              by ABC Builders.
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {application?.job?.title}
+              </span>
+              {`by `}
+              {application?.job?.user?.company_name}
             </p>
             <p>Please review the job details and confirm your availability.</p>
           </div>
           <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
             <p className="flex items-center gap-2">
-              Start Date:
-              <span className="text-Medium-Body-Large text-neutral-20">
-                May 10, 2025
-              </span>
-            </p>
-            <p className="flex items-center gap-2">
               Location:
-              <span className="text-Medium-Body-Large text-neutral-20">
-                Lekki, Lagos
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {application?.job?.location} State, Nigeria
               </span>
             </p>
           </div>

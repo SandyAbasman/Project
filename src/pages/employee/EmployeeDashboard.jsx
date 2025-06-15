@@ -12,6 +12,8 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 import AcceptJobBanner from "../../components/AcceptJobBanner";
+import { VerificationBanner } from "../../components/verification-banner";
+import { useGetProfileQuery } from "../../redux/profileSlice";
 
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
@@ -23,7 +25,9 @@ export default function EmployeeDashboard() {
   const { data: interview } = useGetUpcomingInterviewQuery(0);
   const { data: appliedJobs } = useGetAppliedJobsQuery();
 
-  console.log(interview);
+  const { data: profileData } = useGetProfileQuery();
+
+  console.log(profileData);
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -56,6 +60,11 @@ export default function EmployeeDashboard() {
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
+
+      {profileData?.id_verification_status === "pending" && (
+        <VerificationBanner />
+      )}
+
       <AcceptJobBanner />
 
       {!isOverlay ? (
