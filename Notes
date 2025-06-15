@@ -81,3 +81,15 @@ edit profile
 Todo  for employee
 -make accept job model appear on  the manage job, dashboard and notification 
 -fectch the data and accept job 
+
+
+
+today  15th june 
+
+backend should let us know the possible values for verification banner 
+
+keys should be included for the profiledata endpoint tyo check for there's a new job  
+
+
+fectch data on verification  and also work on employee clock in 
+
