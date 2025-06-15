@@ -64,12 +64,12 @@ export default function EmployeeDashboard() {
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
-
-      {profileData?.id_verification_status === "pending" && (
-        <VerificationBanner />
-      )}
-      {profileData?.id_verification_status === "pending" && <AcceptJobToast />}
-
+      <div className="flex items-center gap-16">
+        {profileData?.id_verification_status === "pending" && (
+          <VerificationBanner />
+        )}
+        {profileData?.id_verification_status === "pending" && <AcceptJobToast />}
+      </div>
       {!isOverlay ? (
         <div>
           {isLoading || isUserJobsLoading ? (
@@ -226,11 +226,10 @@ export const JobCard = ({ job, appliedJobs }) => {
       <div className="mt-4">
         <button
           disabled={hasApplied}
-          className={`items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] px-[2rem] py-[0.375rem] md:py-[0.75rem] lg:py-[0.625rem] ${
-            hasApplied
+          className={`items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] px-[2rem] py-[0.375rem] md:py-[0.75rem] lg:py-[0.625rem] ${hasApplied
               ? "cursor-not-allowed bg-secondary-80 text-neutral-60"
               : "bg-white text-secondary-40 hover:bg-secondary-95"
-          }`}
+            }`}
         >
           <Link
             to={hasApplied ? "#" : `/employee/jobs/${job?.id}`}
