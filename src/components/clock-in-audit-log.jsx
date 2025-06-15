@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { projectOptions, statusOptions } from "../data/sample-data";
 import { StatusBadge } from "./status-badge";
 // import { ActionButtons } from "./actions-buttons";
-import { Clock3 } from "lucide-react";
+import { Check, Clock3, X } from "lucide-react";
 import { useGetJobPresenceMutation } from "../redux/employerSlice";
+import EmptyClockInAuditLog from "./clock-in-audit-log-empty";
 
 // Helper functions for date/time formatting
+
 const formatDate = (dateString) => {
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
@@ -109,6 +111,39 @@ export default function ClockInAuditLog() {
     return matchesProject && matchesStatus && matchesSearch;
   });
 
+  //   const placeholderData = [
+  //     {
+  //       id: 1,
+  //       employee: "John Doe",
+  //       project: "Project Alpha",
+  //       location: "New York",
+  //       date: formatDate(new Date()),
+  //       requestTime: formatTime(new Date()),
+  //       approvalTime: formatTime(new Date()),
+  //       status: "rejected",
+  //     },
+  //     {
+  //       id: 2,
+  //       employee: "Jane Smith",
+  //       project: "Project Beta",
+  //       location: "London",
+  //       date: formatDate(new Date()),
+  //       requestTime: formatTime(new Date()),
+  //       approvalTime: "Pending",
+  //       status: "approved",
+  //     },
+  //     {
+  //       id: 2,
+  //       employee: "Jane Smith",
+  //       project: "Project Beta",
+  //       location: "London",
+  //       date: formatDate(new Date()),
+  //       requestTime: formatTime(new Date()),
+  //       approvalTime: "Pending",
+  //       status: "pending",
+  //     },
+  //   ];
+
   // Pagination controls
   const PaginationControls = () => (
     <div className="mt-4 flex items-center justify-between">
@@ -142,7 +177,7 @@ export default function ClockInAuditLog() {
     </div>
   );
 
-  return (
+  return filteredData.length !== 0 ? (
     <div className="mt-8 min-h-screen rounded-xl bg-secondary-95 p-8">
       <div className="mx-auto max-w-7xl">
         {/* Header Section */}
@@ -274,9 +309,7 @@ export default function ClockInAuditLog() {
                     <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium uppercase tracking-wider text-neutral-40">
                       Project
                     </th>
-                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium uppercase tracking-wider text-neutral-40">
-                      Location
-                    </th>
+
                     <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium uppercase tracking-wider text-neutral-40">
                       Date
                     </th>
@@ -287,7 +320,7 @@ export default function ClockInAuditLog() {
                       Approval Time
                     </th>
                     <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium uppercase tracking-wider text-neutral-40">
-                      Status
+                      Action
                     </th>
                   </tr>
                 </thead>
@@ -300,9 +333,7 @@ export default function ClockInAuditLog() {
                       <td className="whitespace-nowrap px-6 py-4 text-sm text-neutral-50">
                         {record.project}
                       </td>
-                      <td className="whitespace-nowrap px-6 py-4 text-sm text-neutral-50">
-                        {record.location}
-                      </td>
+
                       <td className="whitespace-nowrap px-6 py-4 text-sm text-neutral-50">
                         {record.date}
                       </td>
@@ -313,7 +344,18 @@ export default function ClockInAuditLog() {
                         {record.approvalTime}
                       </td>
                       <td className="whitespace-nowrap px-6 py-4 text-sm text-neutral-50">
-                        <StatusBadge status={record.status} />
+                        {record.status !== "pending" ? (
+                          <StatusBadge status={record.status} />
+                        ) : (
+                          <div className="flex flex-row items-center justify-start gap-[0.2rem]">
+                            <button className="flex h-[2.5rem] w-[3rem] items-center justify-center rounded-md bg-success-40 text-white">
+                              <Check />
+                            </button>
+                            <button className="flex h-[2.5rem] w-[3rem] items-center justify-center rounded-md bg-error-40 text-white">
+                              <X />
+                            </button>
+                          </div>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -361,19 +403,17 @@ export default function ClockInAuditLog() {
             </div>
 
             {/* Pagination */}
-            <div className="border-t border-gray-200 px-6 py-4">
-              <PaginationControls />
-            </div>
 
-            {/* Empty State */}
-            {filteredData.length === 0 && (
-              <div className="p-12 text-center text-gray-500">
-                <p>No records found matching your filters.</p>
+            {filteredData.length !== 0 && (
+              <div className="border-t border-gray-200 px-6 py-4">
+                <PaginationControls />
               </div>
             )}
           </div>
         )}
       </div>
     </div>
+  ) : (
+    <EmptyClockInAuditLog />
   );
 }
