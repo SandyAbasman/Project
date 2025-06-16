@@ -249,6 +249,14 @@ export const profileSlice = createApi({
       }),
       providesTags: ["project"],
     }),
+    verifyUser: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/verify-user-id/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["profile"],
+    }),
   }),
 });
 
@@ -281,4 +289,5 @@ export const {
   useGetProjectMutation,
   useUpdateProjectMutation,
   useGetProjectByIdQuery,
+  useVerifyUserMutation
 } = profileSlice;

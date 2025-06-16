@@ -1,19 +1,35 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
+import { useVerifyUserMutation } from "../redux/profileSlice"; 
 
-export const VerifyIdentityModal = ({
-  setIsVerified,
-  setShowVerificationModal,
-}) => {
+export const VerifyIdentityModal = ({ setIsVerified, setShowVerificationModal }) => {
   const [idType, setIdType] = useState("");
   const [idNumber, setIdNumber] = useState("");
+  const [verifyUser] = useVerifyUserMutation();
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log({ idType, idNumber });
-    setIsVerified(true);
-    setShowVerificationModal(false);
-    setIdNumber("");
-    setIdType("");
+    if (!idType || !idNumber) return;
+
+    setLoading(true);
+    try {
+      await verifyUser({
+        id_type: idType,
+        id_number: idNumber,
+      }).unwrap();
+
+      toast.success("Verification successful");
+      setIsVerified(true);
+      setShowVerificationModal(false);
+      setIdNumber("");
+      setIdType("");
+    } catch (error) {
+      console.error(error);
+      toast.error("Verification failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -23,7 +39,7 @@ export const VerifyIdentityModal = ({
         style={{ maxHeight: "98vh" }}
       >
         <div className="flex flex-col items-center space-y-4 text-center">
-          <div className="">
+          <div>
             <svg
               width="36"
               height="38"
@@ -46,7 +62,7 @@ export const VerifyIdentityModal = ({
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="">
+        <form onSubmit={handleSubmit}>
           <div className="mb-8 space-y-8 rounded-md border p-4">
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">
@@ -83,16 +99,19 @@ export const VerifyIdentityModal = ({
           <div className="space-y-8">
             <button
               type="submit"
-              className="w-full rounded-full bg-PrimaryColor py-2 font-medium text-white hover:bg-PrimaryColor/90"
+              disabled={loading}
+              className={`w-full rounded-full bg-PrimaryColor py-2 font-medium text-white ${
+                loading ? "opacity-50 cursor-not-allowed" : "hover:bg-PrimaryColor/90"
+              }`}
             >
-              Submit & Continue to Dashboard
+              {loading ? "Submitting..." : "Submit & Continue to Dashboard"}
             </button>
             <button
+              type="button"
               onClick={() => {
                 setIsVerified(false);
                 setShowVerificationModal(false);
               }}
-              type="button"
               className="w-full rounded-full border border-PrimaryColor py-2 font-medium text-PrimaryColor"
             >
               Back
