@@ -1,9 +1,7 @@
-// import PageTitle from "../../components/PageTitle";
-import { Plus } from "lucide-react";
+import { Clock3, Plus } from "lucide-react";
 import Button from "../../components/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { useState, useEffect } from "react";
-// import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { Calendar, X, Briefcase, MapPin } from "lucide-react";
 import { TextArea } from "../../components/InputField";
 import { Form, Formik } from "formik";
@@ -191,12 +189,12 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
           <EmptyState
             img="/images/emptyJob.svg"
             description="No project available"
-            // subDescription={
-            //   <p>
-            //     Looks like you have not created any support yet. <br /> When
-            //     you do it will appear hear.
-            //   </p>
-            // }
+          // subDescription={
+          //   <p>
+          //     Looks like you have not created any support yet. <br /> When
+          //     you do it will appear hear.
+          //   </p>
+          // }
           />
         </div>
       )}
@@ -318,11 +316,25 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
           <h2 className="text-Semi-bold-Headline-Medium text-black">
             {project.job.title}
           </h2>
-          <div
+          <div className="flex items-center gap-2">
+            <Button className="flex items-center gap-2 text-Medium-Body-Large">
+              <Clock3 className="h-4 w-4" /> Clock-In</Button>
+
+            <div className="flex justify-center">
+              <Button
+                className={"flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer bg-white"}
+                type="submit"
+              >
+                
+                Update Projects
+              </Button>
+            </div>
+          </div>
+          {/* <div
             className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
-          </div>
+          </div> */}
         </div>
         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
           <p className="flex items-center gap-[0.2rem]">
@@ -436,16 +448,6 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
                   ))}
                 </div>
               )}
-
-              <div className="flex justify-center">
-                <Button
-                  disabled={isSubmitting}
-                  className={"w-[16.8125rem]"}
-                  type="submit"
-                >
-                  {isSubmitting ? "Please wait" : " Update Project"}
-                </Button>
-              </div>
             </Form>
           );
         }}
