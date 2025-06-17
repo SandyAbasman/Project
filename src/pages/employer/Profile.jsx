@@ -76,6 +76,8 @@ const ProfileData = ({ profileData }) => {
 
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { label: "First Name", value: profileData?.name },
+            { label: "Last Name", value: profileData?.last_name },
             { label: "Email", value: profileData?.email },
             { label: "Phone Number", value: profileData?.phone },
             { label: "Industry", value: profileData?.industry },

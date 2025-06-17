@@ -17,6 +17,8 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
   const validationSchema = Yup.object().shape({
     companyName: Yup.string().required("Company name is required"),
+    name: Yup.string().required("First name is required"),
+    last_name: Yup.string().required("Last name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
     phoneNumber: Yup.string().required("Phone number is required"),
     description: Yup.string().required("Description is required"),
@@ -32,6 +34,8 @@ const EditProfile = ({ setEditprofile, profileData }) => {
     try {
       const formattedData = {
         company_name: values.companyName,
+        name: values.name || "",
+        last_name: values.last_name || "",
         industry: values.industry,
         email: values.email,
         phone: values.phoneNumber,
@@ -128,12 +132,18 @@ const EditProfile = ({ setEditprofile, profileData }) => {
             linkedin: profileData.linkedin,
             facebook: profileData.facebook,
             twitter: profileData.twitter,
+            name: profileData.name,
+            last_name: profileData.last_name,
           }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {() => (
             <Form className="flex h-auto w-full flex-col gap-[1rem]">
+              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
+                <TextInput label="First Name" name="name" />
+                <TextInput label="Last Name" name="last_name" />
+              </div>
               <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
                 <TextInput
                   label="Company Name"

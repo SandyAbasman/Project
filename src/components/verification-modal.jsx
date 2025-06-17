@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { useVerifyUserMutation } from "../redux/profileSlice"; 
+import { useVerifyUserMutation } from "../redux/profileSlice";
 
-export const VerifyIdentityModal = ({ setIsVerified, setShowVerificationModal }) => {
+export const VerifyIdentityModal = ({
+  setIsVerified,
+  setShowVerificationModal,
+}) => {
   const [idType, setIdType] = useState("");
   const [idNumber, setIdNumber] = useState("");
   const [verifyUser] = useVerifyUserMutation();
@@ -14,19 +17,18 @@ export const VerifyIdentityModal = ({ setIsVerified, setShowVerificationModal })
 
     setLoading(true);
     try {
-      await verifyUser({
+      const res = await verifyUser({
         id_type: idType,
         id_number: idNumber,
       }).unwrap();
-
-      toast.success("Verification successful");
+      toast(`${res}`);
       setIsVerified(true);
       setShowVerificationModal(false);
       setIdNumber("");
       setIdType("");
     } catch (error) {
       console.error(error);
-      toast.error("Verification failed. Please try again.");
+      toast.error(`${error}`);
     } finally {
       setLoading(false);
     }
@@ -101,7 +103,9 @@ export const VerifyIdentityModal = ({ setIsVerified, setShowVerificationModal })
               type="submit"
               disabled={loading}
               className={`w-full rounded-full bg-PrimaryColor py-2 font-medium text-white ${
-                loading ? "opacity-50 cursor-not-allowed" : "hover:bg-PrimaryColor/90"
+                loading
+                  ? "cursor-not-allowed opacity-50"
+                  : "hover:bg-PrimaryColor/90"
               }`}
             >
               {loading ? "Submitting..." : "Submit & Continue to Dashboard"}
