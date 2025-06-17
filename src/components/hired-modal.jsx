@@ -7,12 +7,12 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
 
   const handleAction = async (status) => {
     try {
-      const res = await actOnJob({
+      await actOnJob({
         application_id: application.id,
         status: status,
       }).unwrap();
       // toast.error(`${res}`);
-      toast.success(`${res.detail}`);
+      toast.success(`Job accepted successfully`);
       setShowModal(false);
       closeModal(true);
     } catch (error) {

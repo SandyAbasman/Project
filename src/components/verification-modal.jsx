@@ -21,7 +21,7 @@ export const VerifyIdentityModal = ({
         id_type: idType,
         id_number: idNumber,
       }).unwrap();
-      toast(`${res}`);
+      toast.success(`${res}`);
       setIsVerified(true);
       setShowVerificationModal(false);
       setIdNumber("");
