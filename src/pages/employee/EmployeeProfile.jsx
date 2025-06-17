@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 import Button from "../../components/Button";
-import { Check, Edit } from "lucide-react";
+import { Check, Edit, Verified } from "lucide-react";
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployeeprofile";
 import Loading from "../../components/Loading";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import { VerificationBanner } from "../../components/verification-banner";
 
 const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
@@ -16,6 +17,14 @@ const EmployeeProfile = () => {
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
+
+      <div className="flex w-full items-center gap-16">
+        {profileData?.id_verification_status === "pending" ||
+          (profileData?.id_verification_status === "failed" && (
+            <VerificationBanner status={profileData?.id_verification_status} />
+          ))}
+        {/* <VerificationBanner status={profileData?.id_verification_status} /> */}
+      </div>
 
       {/* Edit profile toggle */}
       <div className="flex h-auto w-full items-center justify-between">
@@ -57,7 +66,7 @@ export const ProfileData = ({ profileData }) => {
       </div>
     );
   }
-  console.log(profileData);
+
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       <div className="flex w-full flex-row items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
@@ -73,9 +82,15 @@ export const ProfileData = ({ profileData }) => {
         </div>
 
         <div className="flex flex-col items-start justify-center gap-[0.25rem]">
-          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
-            {profileData?.name} {profileData?.last_name}
-          </h2>
+          <div className="flex items-center gap-[0.2rem]">
+            <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
+              {profileData?.name} {profileData?.last_name}
+            </h2>
+            {profileData?.id_verification_status === "success" && (
+              <Verified color="green" />
+            )}
+          </div>
+
           <p className="text-Regular-Body-Small text-neutral-60">
             {profileData?.current_role || "No job title"}
           </p>

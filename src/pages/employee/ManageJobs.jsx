@@ -234,6 +234,7 @@ const ManageJobs = () => {
 };
 
 const ApplicationCard = ({ application, onClick, setTakeAction }) => {
+  console.log(application);
   return (
     <div className="flex w-full flex-col gap-4 rounded-[1rem] bg-white p-[1rem] shadow-md md:p-6">
       <div className="flex flex-row items-start justify-between">
@@ -274,10 +275,13 @@ const ApplicationCard = ({ application, onClick, setTakeAction }) => {
 
       {application.status === "hired" ? (
         <button
+          disabled={application.acceptance_status === "accepted"}
           onClick={() => setTakeAction(true)}
-          className="self-start text-Semi-bold-Title-Small text-primary-40 underline md:text-Semi-bold-Title-Medium"
+          className={`${application.acceptance_status === "accepted" ? "text-neutral-40" : "text-primary-40 underline"} self-start text-Semi-bold-Title-Small md:text-Semi-bold-Title-Medium`}
         >
-          Take action
+          {application.acceptance_status === "accepted"
+            ? "Candidate Hired"
+            : "Take action"}
         </button>
       ) : (
         <button

@@ -12,7 +12,7 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
         status: status,
       }).unwrap();
       // toast.error(`${res}`);
-      toast.success(`Job accepted successfully`);
+      toast.success(`Job ${status} successfully`);
       setShowModal(false);
       closeModal(true);
     } catch (error) {

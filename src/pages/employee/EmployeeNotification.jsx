@@ -28,14 +28,16 @@ import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { HiredModal } from "../../components/hired-modal";
+// import { HiredModal } from "../../components/hired-modal";
 
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
-  const [takeAction, setTakeAction] = useState(false);
+
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
+
+  const navigate = useNavigate();
 
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
@@ -43,7 +45,7 @@ const Notification = () => {
   };
 
   const handleTakeAction = () => {
-    setTakeAction(true);
+    navigate("/employee/managejobs");
   };
 
   if (isLoading) {
@@ -112,12 +114,12 @@ const Notification = () => {
         />
       )}
 
-      {takeAction && (
+      {/* {takeAction && (
         <HiredModal
           applicationId={validNotifications?.job?.id}
           closeModal={() => setTakeAction(false)}
         />
-      )}
+      )} */}
     </div>
   );
 };
