@@ -20,6 +20,7 @@ import { useState } from "react";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import {
+  useActOnJobOfferMutation,
   useGetAppliedJobsQuery,
   useGetEmployeeNotificationsQuery,
   useLazySaveEmployeeJobsQuery,
@@ -28,24 +29,24 @@ import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-// import { HiredModal } from "../../components/hired-modal";
+
+import { toast } from "react-toastify";
 
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
-
+  const [takeAction, setTakeAction] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
-
-  const navigate = useNavigate();
 
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
     setIsOverlay(true);
   };
 
-  const handleTakeAction = () => {
-    navigate("/employee/managejobs");
+  const handleTakeAction = (notification) => {
+    setSelectedNotification(notification);
+    setTakeAction(true);
   };
 
   if (isLoading) {
@@ -56,14 +57,12 @@ const Notification = () => {
     );
   }
 
-  // filter out any notification whose user is null
+  // Filter valid notifications
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null && n.job.status === "active",
+    (n) => n.user != null && n.job?.status === "active",
   );
 
-  console.log(validNotifications);
-
-  if (!notificationsData?.unread_count || validNotifications.length === 0) {
+  if (validNotifications.length === 0) {
     return (
       <div className="h-auto w-full">
         <EmptyState
@@ -82,6 +81,7 @@ const Notification = () => {
     );
   }
 
+  console.log(selectedNotification);
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
@@ -99,7 +99,7 @@ const Notification = () => {
               notification={notification}
               onClick={() => {
                 notification.key === "hired"
-                  ? handleTakeAction()
+                  ? handleTakeAction(notification)
                   : handleNotificationClick(notification);
               }}
             />
@@ -114,12 +114,13 @@ const Notification = () => {
         />
       )}
 
-      {/* {takeAction && (
-        <HiredModal
-          applicationId={validNotifications?.job?.id}
-          closeModal={() => setTakeAction(false)}
-        />
-      )} */}
+      {takeAction ||
+        (selectedNotification?.acceptance_status === "pending" && (
+          <HiredModal
+            application={selectedNotification}
+            closeModal={() => setTakeAction(false)}
+          />
+        ))}
     </div>
   );
 };
@@ -200,7 +201,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 alt="location"
               />
               <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
-                {notification.job.location}
+                {notification.job?.location || "Location not specified"}
               </p>
             </div>
             <div className="hidden items-center gap-[0.5rem] md:flex">
@@ -233,15 +234,11 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
-      <div
-        className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]`}
-      >
-        {/* fix hieght for container  */}
-
+      <div className="my-[1rem] flex w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]">
         <div className="border-b border-b-primary-70 pb-[1rem]">
           <div className="flex items-start justify-between md:items-center">
             <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
-              {notification.title}
+              {notification?.title || "Notification"}
             </h2>
             <X
               onClick={onClose}
@@ -250,7 +247,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
-            {notification.job.user.company_name && (
+            {notification?.job?.user?.company_name && (
               <div className="flex items-center gap-[0.25rem]">
                 <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
                 <p className="text-Regular-Body-Large text-neutral-90">
@@ -262,42 +259,42 @@ const NotificationOverlay = ({ notification, onClose }) => {
             <div className="flex items-center gap-[0.25rem]">
               <MapPin className="h-[1.25rem] w-[1.25rem] text-primary-90" />
               <p className="text-Regular-Body-Large capitalize text-neutral-90">
-                {notification.job.location}
+                {notification?.job?.location || "Location not specified"}
               </p>
             </div>
             <div className="flex items-center gap-[0.5rem]">
               <Calendar className="h-[1.25rem] w-[1.25rem] text-primary-90" />
               <p className="text-Regular-Body-Large text-neutral-90">
-                {formatDate(notification.created_at)}
+                {formatDate(notification?.created_at)}
               </p>
             </div>
           </div>
         </div>
 
         <div
-          className={` ${
+          className={`px-4 ${
             displayCheckList
-              ? "scrollbar-hide max-h-[50vh] overflow-y-scroll"
+              ? "scrollbar-hide max-h-[50vh] overflow-y-auto"
               : "h-auto"
-          } flex flex-col gap-[1rem] px-4`}
+          }`}
         >
           {displayCheckList ? (
             <>
               <JobSection
                 title="Description"
-                content={notification.job.description}
+                content={notification?.job?.description}
               />
               <CheckListSection
                 title="Responsibilities"
-                items={notification.job.responsibilities}
+                items={notification?.job?.responsibilities}
               />
               <CheckListSection
                 title="Qualifications"
-                items={notification.job.qualifications}
+                items={notification?.job?.qualifications}
               />
               <CheckListSection
                 title="Compensation"
-                items={notification.job.compensation}
+                items={notification?.job?.compensation}
               />
             </>
           ) : (
@@ -314,21 +311,21 @@ const NotificationOverlay = ({ notification, onClose }) => {
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
-                <p>POSITION: {notification.job.title}</p>
+                <p>POSITION: {notification?.job?.title}</p>
                 <p>
-                  TYPE:
-                  {notification.job.type === "part_time"
-                    ? " Part Time"
-                    : notification.job.type === "full_time"
-                      ? " Full Time"
-                      : " Contract"}{" "}
+                  TYPE:{" "}
+                  {notification?.job?.type === "part_time"
+                    ? "Part Time"
+                    : notification?.job?.type === "full_time"
+                      ? "Full Time"
+                      : "Contract"}
                 </p>
               </div>
             </div>
           )}
         </div>
 
-        {notification.key === "new_job" && (
+        {notification?.key === "new_job" && (
           <div className="flex flex-col-reverse gap-3 md:flex-row md:justify-between">
             <Button
               disabled={isLoading}
@@ -342,18 +339,15 @@ const NotificationOverlay = ({ notification, onClose }) => {
             </Button>
             {hasApplied ? (
               <button
-                className={` ${hasApplied ? "flex w-full cursor-not-allowed items-center justify-center gap-[0.2rem] text-center text-primary-70 md:w-auto" : " "} `}
-                onClick={() => {
-                  navigate(`/employee/jobs/${notification.job.id}`);
-                }}
-                disabled={hasApplied}
+                className={`flex w-full cursor-not-allowed items-center justify-center gap-[0.2rem] text-center text-primary-70 md:w-auto`}
+                disabled
               >
-                {hasApplied ? "Applied" : "Apply for this Job"}
+                Applied
                 <Check className="h-[1.25rem] w-[1.25rem]" />
               </button>
             ) : (
               <button
-                className={`flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border border-primary-40 bg-white px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor text-primary-40 hover:border-primary-40 hover:bg-primary-20 md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem] lg:hover:text-OnPrimaryColor`}
+                className={`flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border border-primary-40 bg-white px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-primary-40 hover:border-primary-40 hover:bg-primary-20 md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem] lg:hover:text-OnPrimaryColor`}
                 onClick={() => {
                   navigate(`/employee/jobs/${notification.job.id}`);
                 }}
@@ -370,25 +364,22 @@ const NotificationOverlay = ({ notification, onClose }) => {
 };
 
 const CheckListSection = ({ title, items }) => {
-  // Determine list items: if it's a string then split on newline,
-  // otherwise if it's already an array, use it directly.
   let listItems = [];
-  if (!items) {
-    return null;
-  } else if (typeof items === "string") {
+
+  if (!items) return null;
+
+  if (typeof items === "string") {
     listItems = items.split("\n").filter((line) => line.trim() !== "");
   } else if (Array.isArray(items)) {
     listItems = items;
   }
 
   return (
-    <section className="checkListSection my-4">
-      <h3 className="checkListTitle mb-2 text-Semi-bold-Title-Large text-white">
-        {title}
-      </h3>
+    <section className="my-4">
+      <h3 className="mb-2 text-Semi-bold-Title-Large text-white">{title}</h3>
       <ul className="ml-6 list-disc space-y-1">
         {listItems.map((item, index) => (
-          <li key={index} className="checkListItem text-base text-neutral-80">
+          <li key={index} className="text-base text-neutral-80">
             {item}
           </li>
         ))}
@@ -397,19 +388,110 @@ const CheckListSection = ({ title, items }) => {
   );
 };
 
-const JobSection = ({ title, children, content }) => (
-  <section className="checkListSection my-4">
-    <h3 className="checkListTitle mb-2 text-Semi-bold-Title-Large text-white">
-      {title}
-    </h3>
-    {content ? (
-      <p className="whitespace-pre-line text-wrap text-sm text-neutral-80 sm:text-base">
-        {content}
-      </p>
-    ) : (
-      children
-    )}
+const JobSection = ({ title, content }) => (
+  <section className="my-4">
+    <h3 className="mb-2 text-Semi-bold-Title-Large text-white">{title}</h3>
+    <p className="whitespace-pre-line text-wrap text-sm text-neutral-80 sm:text-base">
+      {content}
+    </p>
   </section>
 );
 
 export default Notification;
+
+export const HiredModal = ({ closeModal, application }) => {
+  const [actOnJob, { isLoading }] = useActOnJobOfferMutation();
+
+  console.log(application);
+
+  const handleAction = async (status) => {
+    try {
+      await actOnJob({
+        application_id: application.application_id,
+        status: status,
+      }).unwrap();
+      // toast.error(`${res}`);
+      toast.success(`Job ${status} successfully`);
+
+      closeModal(true);
+    } catch (error) {
+      console.error("Failed to update job status:", error);
+      toast.error(
+        `${error} Check your profile or dashboard to verify your ID `,
+      );
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+      <div
+        className="w-full max-w-md space-y-4 rounded-2xl bg-white shadow-lg"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between rounded-tl-2xl rounded-tr-2xl bg-PrimaryColor p-4">
+          <div className="flex items-center gap-2">
+            <Bell className="text-success-100" />
+            <p className="text-Regular-Title-Large text-neutral-100">
+              You&apos;ve been hired
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              closeModal(true);
+            }}
+            className="text-success-100"
+          >
+            <X />
+          </button>
+        </div>
+        <div className="mt-8 flex flex-col space-y-6 p-4">
+          <h2 className="flex gap-2">
+            <img src="/images/gratulations.svg" alt="congratulations-icon" />
+            <span className="text-Regular-Title-Large text-neutral-40">
+              Congratulations,
+            </span>
+            <span className="text-Semi-bold-Title-Large text-neutral-20"></span>
+          </h2>
+          <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
+            <p>
+              You&apos;ve been selected for the job{" "}
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {application?.job?.title}
+              </span>
+              {`by `}
+              {application?.job?.user?.company_name}
+            </p>
+            <p>Please review the job details and confirm your availability.</p>
+          </div>
+          <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
+            <p className="flex items-center gap-2">
+              Location:
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {application?.job?.location} State, Nigeria
+              </span>
+            </p>
+          </div>
+          <p className="text-Regular-Body-Large text-neutral-40">
+            Tap Accept to confirm or Reject if you&apos;re unavailable.
+          </p>
+          <div className="flex items-center justify-between">
+            <button
+              onClick={() => handleAction("accepted")}
+              disabled={isLoading}
+              className="w-2/5 rounded-full bg-PrimaryColor px-4 py-3 text-success-100"
+            >
+              {isLoading ? "Loading..." : "Accept"}
+            </button>
+            <button
+              onClick={() => handleAction("rejected")}
+              disabled={isLoading}
+              className="w-2/5 rounded-full bg-red-600 px-4 py-3 text-success-100"
+            >
+              {isLoading ? "Loading..." : "Reject"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
