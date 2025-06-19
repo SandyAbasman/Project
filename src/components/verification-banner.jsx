@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, TriangleAlert } from "lucide-react";
 import { VerifyIdentityModal } from "./verification-modal";
+// import { VerifyIdentityModal } from "./verification-modal";
 // import { useNavigate } from "react-router";
 
 export const VerificationBanner = ({ status }) => {

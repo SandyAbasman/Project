@@ -1,12 +1,13 @@
 import { Link } from "react-router";
 import Button from "../../components/Button";
-import { Check, Edit, Verified } from "lucide-react";
+import { Verified } from "lucide-react";
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployeeprofile";
 import Loading from "../../components/Loading";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { VerificationBanner } from "../../components/verification-banner";
+
+import { VerificationButton } from "../../components/VerificationButton";
 
 const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
@@ -21,27 +22,29 @@ const EmployeeProfile = () => {
       <div className="flex w-full items-center gap-16">
         {/* {profileData?.id_verification_status === "pending" ||
           (profileData?.id_verification_status === "failed" && ( */}
-        <VerificationBanner status={profileData?.id_verification_status} />
+        {/* <VerificationButton status={profileData?.id_verification_status} /> */}
         {/* ))} */}
-        {/* <VerificationBanner status={profileData?.id_verification_status} /> */}
       </div>
-      {/* todo : make verification just a button  */}
+
       {/* Edit profile toggle */}
       <div className="flex h-auto w-full items-center justify-between">
         <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
           My Profile
         </h2>
 
-        <Link to={"#"}>
-          <Button
-            onClick={() => setEditprofile(!editProfile)}
-            className="flex bg-transparent text-primary-40"
-            disabled={editProfile}
-          >
-            <span>{editProfile ? <Check /> : <Edit />}</span>
-            {editProfile ? "Edit Mode" : "Edit Profile "}
-          </Button>
-        </Link>
+        <div className="flex items-center justify-end gap-[0.5rem]">
+          <VerificationButton status={profileData?.id_verification_status} />
+          <Link to={"#"}>
+            <button
+              onClick={() => setEditprofile(!editProfile)}
+              className={`${editProfile ? "border border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]`}
+              disabled={editProfile}
+            >
+              {/* <span>{editProfile ? <Check /> : <Edit />}</span> */}
+              {editProfile ? "Edit Mode" : "Edit Profile "}
+            </button>
+          </Link>
+        </div>
       </div>
 
       {editProfile ? (
