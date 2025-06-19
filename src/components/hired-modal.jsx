@@ -1,6 +1,7 @@
 import { Bell, X } from "lucide-react";
 import { useActOnJobOfferMutation } from "../redux/employeeSlice";
 import { toast } from "react-toastify";
+import { formatDate } from "../utils/date-formatter";
 
 export const HiredModal = ({ closeModal, setShowModal, application }) => {
   const [actOnJob, { isLoading }] = useActOnJobOfferMutation();
@@ -8,7 +9,7 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
   const handleAction = async (status) => {
     try {
       await actOnJob({
-        application_id: application.id || application.application_id,
+        application_id: application.id,
         status: status,
       }).unwrap();
       // toast.error(`${res}`);
@@ -69,6 +70,12 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
             <p>Please review the job details and confirm your availability.</p>
           </div>
           <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
+            <p className="flex items-center gap-2">
+              Start Date:
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {formatDate(application?.job?.start_date)}
+              </span>
+            </p>
             <p className="flex items-center gap-2">
               Location:
               <span className="text-Medium-Body-Large capitalize text-neutral-20">

@@ -19,13 +19,13 @@ const EmployeeProfile = () => {
       <EmployeeUpperLayout />
 
       <div className="flex w-full items-center gap-16">
-        {profileData?.id_verification_status === "pending" ||
-          (profileData?.id_verification_status === "failed" && (
-            <VerificationBanner status={profileData?.id_verification_status} />
-          ))}
+        {/* {profileData?.id_verification_status === "pending" ||
+          (profileData?.id_verification_status === "failed" && ( */}
+        <VerificationBanner status={profileData?.id_verification_status} />
+        {/* ))} */}
         {/* <VerificationBanner status={profileData?.id_verification_status} /> */}
       </div>
-
+      {/* todo : make verification just a button  */}
       {/* Edit profile toggle */}
       <div className="flex h-auto w-full items-center justify-between">
         <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">

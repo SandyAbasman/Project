@@ -182,6 +182,7 @@ const CreateJobs = () => {
     qualifications: Yup.string(),
     skills: Yup.array().of(Yup.string()),
     compensation: Yup.string(),
+    start_date: Yup.string().required("Start Date is required"),
   });
 
   const handlePayment = async (jobId) => {
@@ -408,6 +409,12 @@ const CreateJobs = () => {
                   name="salary"
                   type="number"
                   error={touched.salary && errors.salary}
+                />
+                <TextInput
+                  label="Start Date*"
+                  name="start_date"
+                  type="date"
+                  error={touched.start_date && errors.start_date}
                 />
               </div>
 

@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Check, TriangleAlert } from "lucide-react";
 import { VerifyIdentityModal } from "./verification-modal";
+// import { useNavigate } from "react-router";
 
 export const VerificationBanner = ({ status }) => {
   const [isVerified, setIsVerified] = useState(false);
   const [showVerificationModal, setShowVerificationModal] = useState(false);
+
+  // const navigate = useNavigate();
   return (
     <>
       <div
@@ -34,7 +37,11 @@ export const VerificationBanner = ({ status }) => {
         </div>
         {!isVerified && (
           <button
-            onClick={() => setShowVerificationModal(true)}
+            onClick={
+              () => setShowVerificationModal(true)
+
+              // navigate("/employee/verifyId")
+            }
             className="rounded-[6.25rem] bg-primary-40 px-[2rem] py-[0.7rem] text-center text-white"
           >
             Verify Now

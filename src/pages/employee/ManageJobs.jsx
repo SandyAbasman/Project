@@ -279,9 +279,7 @@ const ApplicationCard = ({ application, onClick, setTakeAction }) => {
           onClick={() => setTakeAction(true)}
           className={`${application.acceptance_status === "accepted" ? "text-neutral-40" : "text-primary-40 underline"} self-start text-Semi-bold-Title-Small md:text-Semi-bold-Title-Medium`}
         >
-          {application.acceptance_status === "accepted"
-            ? "Candidate Hired"
-            : "Take action"}
+          {application.acceptance_status === "accepted" ? " " : "Take action"}
         </button>
       ) : (
         <button

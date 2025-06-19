@@ -113,14 +113,21 @@ const Notification = () => {
           onClose={() => setIsOverlay(false)}
         />
       )}
-
-      {takeAction ||
-        (selectedNotification?.acceptance_status === "pending" && (
-          <HiredModal
-            application={selectedNotification}
-            closeModal={() => setTakeAction(false)}
-          />
-        ))}
+{/* todo: are you sure modesl */}
+      <div>
+        {selectedNotification?.application?.status === "pending" ? (
+          <>
+            {takeAction && (
+              <HiredModal
+                notification={selectedNotification}
+                closeModal={() => setTakeAction(false)}
+              />
+            )}
+          </>
+        ) : (
+          " "
+        )}
+      </div>
     </div>
   );
 };
@@ -399,15 +406,15 @@ const JobSection = ({ title, content }) => (
 
 export default Notification;
 
-export const HiredModal = ({ closeModal, application }) => {
+export const HiredModal = ({ closeModal, notification }) => {
   const [actOnJob, { isLoading }] = useActOnJobOfferMutation();
 
-  console.log(application);
+  console.log(notification);
 
   const handleAction = async (status) => {
     try {
       await actOnJob({
-        application_id: application.application_id,
+        application_id: notification?.application?.id,
         status: status,
       }).unwrap();
       // toast.error(`${res}`);
@@ -456,18 +463,24 @@ export const HiredModal = ({ closeModal, application }) => {
             <p>
               You&apos;ve been selected for the job{" "}
               <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {application?.job?.title}
+                {notification?.job?.title}
               </span>
               {`by `}
-              {application?.job?.user?.company_name}
+              {notification?.job?.user?.company_name}
             </p>
             <p>Please review the job details and confirm your availability.</p>
           </div>
           <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
             <p className="flex items-center gap-2">
+              Start Date:
+              <span className="text-Medium-Body-Large capitalize text-neutral-20">
+                {formatDate(notification?.job?.start_date)}
+              </span>
+            </p>
+            <p className="flex items-center gap-2">
               Location:
               <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {application?.job?.location} State, Nigeria
+                {notification?.job?.location} State, Nigeria
               </span>
             </p>
           </div>

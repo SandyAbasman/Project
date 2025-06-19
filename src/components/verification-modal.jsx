@@ -36,6 +36,7 @@ export const VerifyIdentityModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+      {/* <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]"> */}
       <div
         className="scrollbar-hide w-full max-w-2xl space-y-4 overflow-y-scroll rounded-2xl bg-white p-8 shadow-lg"
         style={{ maxHeight: "98vh" }}
