@@ -55,9 +55,10 @@ export default function BankAccounts() {
       <div className="">
 
         {accountsData?.length === 0 ? (
-          <div className="space-y-6 py-8 text-center text-gray-500">
-            <p>You are yet to add any account details.</p>
-            <Button onClick={() => setShowAddBank(true)}>Add Account</Button>
+          <div className="space-y-6 py-8 flex flex-col items-center text-center text-neutral-40 text-Regular-Title-Medium">
+            <img src="/images/empty-bank-account.svg" alt="star icon" />
+            <p>No bank account added yet</p>
+            <Button className="!py-3 !px-10" onClick={() => setShowAddBank(true)}>Add Account</Button>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
