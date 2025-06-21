@@ -126,29 +126,41 @@ const Payment = () => {
         />
       </div>
       <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:px-[2rem] md:py-4">
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
           </h1>
           <p className="mt-1 text-Regular-Body-Large text-neutral-40">
             Request for payments on completed projects
           </p>
-        </div>
+        </div> */}
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex flex-col gap-4 xl:flex-row">
+            <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
               <Tab
-                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
-                My Jobs
+                Job in progress
               </Tab>
               <Tab
-                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
-                Funds Withdrawal Settings
+                Payment Request
+              </Tab>
+              <Tab
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                selectedClassName="!bg-primary-40 !text-white"
+              >
+                Payment History
+              </Tab>
+              <Tab
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                selectedClassName="!bg-primary-40 !text-white"
+              >
+                Withdrawal Account
               </Tab>
             </TabList>
             <TabPanel>
@@ -170,7 +182,7 @@ const Payment = () => {
                     ?.map((payment) => (
                       <div
                         key={payment.id}
-                        className="rounded-xl bg-white p-6 shadow-lg"
+                        className="rounded-xl bg-white p-6 shadow"
                       >
                         <div className="flex items-start justify-between">
                           <div className="text-Regular-Body-Large">
