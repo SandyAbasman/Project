@@ -301,6 +301,10 @@ const Payment = () => {
              <h1>Payment History</h1>
             </TabPanel>
             <TabPanel>
+              <div className="space-y-1 !mb-[2rem]">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Withdrawal Account</h1>
+                <p className="text-Regular-Body-Large text-neutral-40">This is where your funds that have been paid by your employer will be sent to when you complete a project.</p>
+              </div>
               <WithdrawalSettings />
             </TabPanel>
            
