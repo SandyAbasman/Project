@@ -102,8 +102,7 @@ export function BankAccountModal({ onClose }) {
             <div className="mb-6 flex items-start gap-2 rounded-md bg-accent-95 p-3 text-[#663c00]">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent-40" />
               <p className="text-sm">
-                Kindly ensure that the account number you&apos;re adding belongs
-                to you.
+                Choose a major bank and kindly ensure that the account number you’re adding belongs to you
               </p>
             </div>
 
@@ -196,7 +195,7 @@ export function BankAccountModal({ onClose }) {
 
               <button
                 type="submit"
-                className="!mt-[3rem] flex w-full items-center justify-center gap-2 rounded-full bg-primary-40 py-3 text-primary-100 transition-colors hover:bg-[#5c8a10]"
+                className="!mt-[3rem] flex md:w-1/2 mx-auto items-center justify-center gap-2 rounded-full bg-primary-40 py-3 text-primary-100 transition-colors hover:bg-[#5c8a10]"
               >
                 <span>Save Bank Details</span>
                 <CircleCheck className="size-4" />
