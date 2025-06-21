@@ -295,8 +295,15 @@ const Payment = () => {
               )}
             </TabPanel>
             <TabPanel>
+              <h1>Payment Request</h1>
+            </TabPanel>
+            <TabPanel>
+             <h1>Payment History</h1>
+            </TabPanel>
+            <TabPanel>
               <WithdrawalSettings />
             </TabPanel>
+           
           </Tabs>
         </div>
       </section>
