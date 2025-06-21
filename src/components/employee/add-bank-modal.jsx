@@ -90,16 +90,16 @@ export function BankAccountModal({ onClose }) {
           style={{ maxHeight: "95vh" }}
         >
           <div className="p-2">
-            <div className="mb-4  flex items-center justify-between border-b-[0.2px] pb-2 md:pb-8">
-              <h2 className="text-Medium-Title-Medium capitalize text-primary-95 md:text-Medium-Headline-Large">
-                Add withdrawal bank account
-              </h2>
+            <div className="mb-4  flex items-center justify-end border-b-[0.2px] pb-2 md:pb-8">
+              
               <button onClick={onClose}>
                 <X className="text-primary-100" />
               </button>
             </div>
-
-            <div className="mb-6 flex items-start gap-2 rounded-md bg-accent-95 p-3 text-[#663c00]">
+            <h2 className="text-Medium-Title-Medium capitalize text-primary-95 md:text-Medium-Headline-Large !mb-6 mt-6 text-center">
+              Add withdrawal bank account
+            </h2>
+            <div className="mb-6 md:w-1/2 mx-auto flex items-start gap-2 rounded-md bg-accent-95 p-3 text-[#663c00]">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent-40" />
               <p className="text-sm">
                 Choose a major bank and kindly ensure that the account number you’re adding belongs to you
