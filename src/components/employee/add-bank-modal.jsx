@@ -8,6 +8,7 @@ import {
 } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
 import Loading from "../Loading";
+import SuccessModal from "../../pages/employer/SuccessModal";
 
 export function BankAccountModal({ onClose }) {
   const [createAccount] = useCreateAccountMutation();
@@ -15,14 +16,12 @@ export function BankAccountModal({ onClose }) {
     useGetBankNamesQuery();
   const [resolveAccountName] = useResolveAccountNameMutation();
 
-  // const [showPassword, setShowPassword] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [bankName, setBankName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [accountName, setAccountName] = useState("");
+  
 
-  // const togglePasswordVisibility = () => {
-  //   setShowPassword(!showPassword);
-  // };
 
   useEffect(() => {
     const fetchAccountName = async () => {
@@ -48,9 +47,6 @@ export function BankAccountModal({ onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // const formData = new FormData(e.target);
-    // // const securityAnswer = formData.get("security_answer")?.trim();
-
     if (!bankName || !accountNumber) {
       toast.error("Please fill in all fields.");
       return;
@@ -63,7 +59,7 @@ export function BankAccountModal({ onClose }) {
         // security_answer: securityAnswer,
       }).unwrap();
       toast.success("Bank account added successfully!");
-      onClose();
+      setShowSuccessModal(true)
     } catch (error) {
       toast.error("Failed to add bank account. Please try again.");
       console.error("Error adding bank account:", error);
@@ -204,6 +200,7 @@ export function BankAccountModal({ onClose }) {
           </div>
         </div>
       </div>
+      {showSuccessModal && <SuccessModal description="Withdrawal bank account added successfully!" onClose={onClose} />}
     </>
   );
 }
