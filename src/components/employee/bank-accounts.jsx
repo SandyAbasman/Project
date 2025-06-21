@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wallet, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
+import { Wallet, Trash2, Loader2, AlertTriangleIcon, Star } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import Button from "../Button";
 import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
-import { WithdrawalModal } from "./withdrawal-modal";
+// import { WithdrawalModal } from "./withdrawal-modal";
 
 export default function BankAccounts() {
   const { data: accountsData, isLoading } = useGetAccountsQuery();
@@ -87,12 +87,22 @@ export default function BankAccounts() {
                 </div>
 
                 <div className="mt-8 flex w-full justify-end space-x-2 self-center xl:mt-0">
-                  <button
+
+                  <button onClick={() => setShowWithdrawalModal(prevVal => !prevVal)}>
+                    {showWithdrawalModal ? (
+
+                    <img src="/images/filled-star.svg" alt="star icon" />
+                    ) : (
+                      <Star className="h-7 w-7 text-accent-60" />
+                    )}
+                  </button>
+
+                  {/* <button
                     className="!w-fit rounded-full bg-primary-40 px-4 py-1 text-primary-100 transition-colors hover:bg-[#5c8a10]"
                     onClick={() => setShowWithdrawalModal(true)}
                   >
                     Withdraw
-                  </button>
+                  </button> */}
 
                   <button
                     onClick={() => setConfirmDelete(account)}
@@ -100,7 +110,7 @@ export default function BankAccounts() {
                     aria-label="Delete account"
                     title="Delete account"
                   >
-                    <Trash2 className="h-5 w-5 text-error-50" />
+                    <Trash2 className="h-7 w-7 text-error-50" />
                   </button>
                 </div>
               </div>
@@ -112,12 +122,12 @@ export default function BankAccounts() {
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
       )}
-      {showWithdrawalModal && (
+      {/* {showWithdrawalModal && (
         <WithdrawalModal
           onClose={() => setShowWithdrawalModal(false)}
           accountsData={accountsData}
         />
-      )}
+      )} */}
 
       {confirmDelete && (
         <>
