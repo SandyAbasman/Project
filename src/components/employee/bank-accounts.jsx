@@ -53,9 +53,6 @@ export default function BankAccounts() {
   return (
     <div className="mx-auto w-full  overflow-hidden ">
       <div className="">
-        <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
-          Your Withdrawal Bank Accounts
-        </h2>
 
         {accountsData?.length === 0 ? (
           <div className="space-y-6 py-8 text-center text-gray-500">
@@ -67,7 +64,7 @@ export default function BankAccounts() {
             {accountsData.map((account) => (
               <div
                 key={account.id}
-                className="flex flex-col justify-between rounded-md bg-[#fafafa] px-4 py-8 xl:flex-row xl:items-center"
+                className="flex flex-col justify-between rounded-md px-4 py-4 xl:flex-row xl:items-center"
               >
                 <div className="flex items-center xl:w-1/2">
                   <div className="mr-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary-90">

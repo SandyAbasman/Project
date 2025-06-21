@@ -125,7 +125,7 @@ const Payment = () => {
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:px-[2rem] md:py-4">
+      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pt-[2rem] md:pb-[4rem]">
         {/* <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
@@ -244,10 +244,10 @@ const Payment = () => {
                               </div>
                             ) : (
                               <div className="flex items-center justify-center gap-2">
-                                  <Check className="h-5 w-5 text-[#343330]" />
+                                <Check className="h-5 w-5 text-[#343330]" />
                                 <p>Job Completed</p>
                               </div>
-                            
+
                             )}
                           </div>
                         </div>
@@ -284,12 +284,12 @@ const Payment = () => {
                   <EmptyState
                     img="/images/emptyJob.svg"
                     description="No payment available"
-                    // subDescription={
-                    //   <p>
-                    //     Looks like you have not created any support yet. <br /> When
-                    //     you do it will appear hear.
-                    //   </p>
-                    // }
+                  // subDescription={
+                  //   <p>
+                  //     Looks like you have not created any support yet. <br /> When
+                  //     you do it will appear hear.
+                  //   </p>
+                  // }
                   />
                 </div>
               )}
@@ -298,7 +298,7 @@ const Payment = () => {
               <h1>Payment Request</h1>
             </TabPanel>
             <TabPanel>
-             <h1>Payment History</h1>
+              <h1>Payment History</h1>
             </TabPanel>
             <TabPanel>
               <div className="space-y-1 !mb-[2rem]">
@@ -307,7 +307,7 @@ const Payment = () => {
               </div>
               <WithdrawalSettings />
             </TabPanel>
-           
+
           </Tabs>
         </div>
       </section>
