@@ -251,7 +251,7 @@ const Payment = () => {
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex justify-end">
+                        <div className="mt-4 flex">
                           <button
                             disabled={
                               payment?.status === "active" ||
@@ -261,7 +261,7 @@ const Payment = () => {
                               payment?.status !== "active" &&
                               handleReviewPayment(payment)
                             }
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
+                            className={`rounded-full w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
                           >
                             {!payment.payment_request ? (
                               <span>
