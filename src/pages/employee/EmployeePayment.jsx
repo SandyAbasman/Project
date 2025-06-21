@@ -235,12 +235,19 @@ const Payment = () => {
                             )}
                           </div>
                           <div
-                            className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                            className={`rounded-full px-3 py-2 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                           >
                             {payment?.status === "active" ? (
-                              <Info className="h-5 w-5 text-[#343330]" />
+                              <div className="flex items-center justify-center gap-2">
+                                <Info className="h-5 w-5 text-[#343330]" />
+                                <p>Ongoing</p>
+                              </div>
                             ) : (
-                              <Check className="h-5 w-5 text-[#343330]" />
+                              <div className="flex items-center justify-center gap-2">
+                                  <Check className="h-5 w-5 text-[#343330]" />
+                                <p>Job Completed</p>
+                              </div>
+                            
                             )}
                           </div>
                         </div>
