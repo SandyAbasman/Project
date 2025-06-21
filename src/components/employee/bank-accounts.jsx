@@ -51,8 +51,8 @@ export default function BankAccounts() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
-      <div className="p-6">
+    <div className="mx-auto w-full  overflow-hidden ">
+      <div className="">
         <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
           Your Withdrawal Bank Accounts
         </h2>

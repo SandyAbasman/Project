@@ -8,7 +8,7 @@ import BankAccounts from "./bank-accounts";
 export function WithdrawalSettings() {
 
   return (
-    <div className="mx-auto h-auto w-full rounded-lg bg-white md:px-4 shadow-md">
+    <div className="mx-auto h-auto w-full rounded-lg bg-white md:px-4 shadow-md !px-10 pb-8">
       <Tabs defaultIndex={0}>
         <div className="flex w-full flex-col items-center justify-between border-b-[0.5px] border-neutral-80 py-8 xl:flex-row">
           <h1 className="text-Medium-Title-Medium text-primary-10">Your Withdrawal Bank Accounts</h1>
@@ -22,12 +22,12 @@ export function WithdrawalSettings() {
             </Tab>
           </TabList>
         </div>
-        <div className="my-8 py-8">
-          <TabPanel className="">
+        
+          <TabPanel className="py-6">
             <BankAccounts />
           </TabPanel>
 
-        </div>
+        
       </Tabs>
     </div>
   );
