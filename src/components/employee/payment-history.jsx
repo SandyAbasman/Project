@@ -66,25 +66,25 @@ export default function PaymentHistory() {
     }
 
     const getStatusColor = (status) => {
-        return status === "Paid" ? "text-green-600" : "text-orange-500"
+        return status === "Paid" ? "text-success-40" : "text-accent-60"
     }
 
     return (
-        <div className="mx-auto h-auto w-full rounded-lg bg-white md:px-4 shadow-md !px-10 pb-8">
-            <div className="max-w-7xl mx-auto">
-                {/* Header */}
+        <div className="mx-auto h-auto w-full rounded-lg bg-white px-8 md:px-10 shadow-md py-8">
+            <div>
+               
                 <div className="flex items-center justify-between mb-8">
-                    <h1 className="text-2xl font-semibold text-gray-900">My payment history</h1>
+                    <h1 className="text-Medium-Title-Medium text-neutral-20">My payment history</h1>
 
                     <div className="flex items-center gap-4">
-                        {/* Date Filter */}
+
                         <div className="relative">
                             <button
                                 onClick={() => {
                                     setIsDateDropdownOpen(!isDateDropdownOpen)
                                     setIsStatusDropdownOpen(false)
                                 }}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             >
                                 <span>{dateFilter === "all" ? "Date" : dateFilter}</span>
                                 <ChevronDown className="w-4 h-4" />
@@ -97,7 +97,7 @@ export default function PaymentHistory() {
                                             setDateFilter("all")
                                             setIsDateDropdownOpen(false)
                                         }}
-                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-gray-700"
+                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
                                     >
                                         All Dates
                                     </button>
@@ -108,7 +108,7 @@ export default function PaymentHistory() {
                                                 setDateFilter(date)
                                                 setIsDateDropdownOpen(false)
                                             }}
-                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-gray-700"
+                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
                                         >
                                             {date}
                                         </button>
@@ -117,14 +117,14 @@ export default function PaymentHistory() {
                             )}
                         </div>
 
-                        {/* Status Filter */}
+
                         <div className="relative">
                             <button
                                 onClick={() => {
                                     setIsStatusDropdownOpen(!isStatusDropdownOpen)
                                     setIsDateDropdownOpen(false)
                                 }}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             >
                                 <span>{statusFilter === "all" ? "Status" : statusFilter}</span>
                                 <ChevronDown className="w-4 h-4" />
@@ -137,7 +137,7 @@ export default function PaymentHistory() {
                                             setStatusFilter("all")
                                             setIsStatusDropdownOpen(false)
                                         }}
-                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-gray-700"
+                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
                                     >
                                         All Status
                                     </button>
@@ -148,7 +148,7 @@ export default function PaymentHistory() {
                                                 setStatusFilter(status)
                                                 setIsStatusDropdownOpen(false)
                                             }}
-                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-gray-700"
+                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
                                         >
                                             {status}
                                         </button>
@@ -157,43 +157,43 @@ export default function PaymentHistory() {
                             )}
                         </div>
 
-                        {/* Export Button */}
+                       
                         <button
                             onClick={handleExport}
-                            className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                             Export
                         </button>
                     </div>
                 </div>
 
-                {/* Table */}
+
                 <div className="bg-white rounded-lg shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full">
-                            <thead className="bg-gray-50 border-b border-gray-200">
+                            <thead className="bg-primary-98">
                                 <tr>
-                                    <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Job Title</th>
-                                    <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Date</th>
-                                    <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Amount (₦)</th>
-                                    <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Status</th>
+                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Job Title</th>
+                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Date</th>
+                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Amount (₦)</th>
+                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Status</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
                                 {filteredData.length > 0 ? (
                                     filteredData.map((record) => (
                                         <tr key={record.id} className="hover:bg-gray-50">
-                                            <td className="py-4 px-6 text-sm text-gray-900">{record.jobTitle}</td>
-                                            <td className="py-4 px-6 text-sm text-gray-600">{record.date}</td>
-                                            <td className="py-4 px-6 text-sm text-gray-900">{formatAmount(record.amount)}</td>
+                                            <td className="py-4 px-6 text-Medium-Body-Large text-neutral-40">{record.jobTitle}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{record.date}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{formatAmount(record.amount)}</td>
                                             <td className="py-4 px-6">
-                                                <span className={`text-sm font-medium ${getStatusColor(record.status)}`}>{record.status}</span>
+                                                <span className={`text-Regular-Body-Large ${getStatusColor(record.status)}`}>{record.status}</span>
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={4} className="py-8 px-6 text-center text-gray-500">
+                                            <td colSpan={4} className="py-8 px-6 text-center text-neutral-40">
                                             No payment records found for the selected filters.
                                         </td>
                                     </tr>
@@ -203,8 +203,8 @@ export default function PaymentHistory() {
                     </div>
                 </div>
 
-                {/* Results count */}
-                <div className="mt-4 text-sm text-gray-600">
+            
+                <div className="mt-4 text-sm text-neutral-40">
                     Showing {filteredData.length} of {mockData.length} records
                 </div>
             </div>
