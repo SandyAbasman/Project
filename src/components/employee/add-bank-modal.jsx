@@ -20,7 +20,7 @@ export function BankAccountModal({ onClose }) {
   const [bankName, setBankName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [accountName, setAccountName] = useState("");
-  
+
 
 
   useEffect(() => {
@@ -60,6 +60,7 @@ export function BankAccountModal({ onClose }) {
       }).unwrap();
       toast.success("Bank account added successfully!");
       setShowSuccessModal(true)
+      // onClose();
     } catch (error) {
       toast.error("Failed to add bank account. Please try again.");
       console.error("Error adding bank account:", error);
@@ -87,7 +88,7 @@ export function BankAccountModal({ onClose }) {
         >
           <div className="p-2">
             <div className="mb-4  flex items-center justify-end border-b-[0.2px] pb-2 md:pb-8">
-              
+
               <button onClick={onClose}>
                 <X className="text-primary-100" />
               </button>
@@ -159,36 +160,6 @@ export function BankAccountModal({ onClose }) {
                   />
                 </div>
               )}
-
-              {/* <div>
-                <label
-                  htmlFor="security-question"
-                  className="block text-left text-sm mb-1.5 text-neutral-60"
-                >
-                  Your Security Question: What is your favorite food?
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    id="security-question"
-                    name="security_answer"
-                    placeholder="Enter your answer here"
-                    className="w-full p-3 rounded bg-white text-black pr-10"
-                  />
-                  <button
-                    type="button"
-                    onClick={togglePasswordVisibility}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-5 h-5" />
-                    ) : (
-                      <Eye className="w-5 h-5" />
-                    )}
-                  </button>
-                </div>
-              </div> */}
-
               <button
                 type="submit"
                 className="!mt-[3rem] flex md:w-1/2 mx-auto items-center justify-center gap-2 rounded-full bg-primary-40 py-3 text-primary-100 transition-colors hover:bg-[#5c8a10]"
@@ -200,7 +171,15 @@ export function BankAccountModal({ onClose }) {
           </div>
         </div>
       </div>
-      {showSuccessModal && <SuccessModal description="Withdrawal bank account added successfully!" onClose={onClose} />}
+      {showSuccessModal && (
+        <SuccessModal
+          onClose={() => {
+            setShowSuccessModal(false);
+            onClose();
+        }}
+          description="Your bank account has been added successfully!"
+        />
+      )}
     </>
   );
 }
