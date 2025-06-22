@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wallet, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
+import { Wallet, Trash2, Loader2, AlertTriangleIcon, Star } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import Button from "../Button";
 import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
-import { WithdrawalModal } from "./withdrawal-modal";
+// import { WithdrawalModal } from "./withdrawal-modal";
 
 export default function BankAccounts() {
   const { data: accountsData, isLoading } = useGetAccountsQuery();
@@ -51,23 +51,21 @@ export default function BankAccounts() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
-      <div className="p-6">
-        <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
-          Your Withdrawal Bank Accounts
-        </h2>
+    <div className="mx-auto w-full  overflow-hidden ">
+      <div className="">
 
         {accountsData?.length === 0 ? (
-          <div className="space-y-6 py-8 text-center text-gray-500">
-            <p>You are yet to add any account details.</p>
-            <Button onClick={() => setShowAddBank(true)}>Add Account</Button>
+          <div className="space-y-6 py-8 flex flex-col items-center text-center text-neutral-40 text-Regular-Title-Medium">
+            <img src="/images/empty-bank-account.svg" alt="star icon" />
+            <p>No bank account added yet</p>
+            <Button className="!py-3 !px-10" onClick={() => setShowAddBank(true)}>Add Account</Button>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
             {accountsData.map((account) => (
               <div
                 key={account.id}
-                className="flex flex-col justify-between rounded-md bg-[#fafafa] px-4 py-8 xl:flex-row xl:items-center"
+                className="flex flex-col justify-between rounded-md px-4 py-4 xl:flex-row xl:items-center"
               >
                 <div className="flex items-center xl:w-1/2">
                   <div className="mr-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary-90">
@@ -87,12 +85,22 @@ export default function BankAccounts() {
                 </div>
 
                 <div className="mt-8 flex w-full justify-end space-x-2 self-center xl:mt-0">
-                  <button
+
+                  <button onClick={() => setShowWithdrawalModal(prevVal => !prevVal)}>
+                    {showWithdrawalModal ? (
+
+                    <img src="/images/filled-star.svg" alt="star icon" />
+                    ) : (
+                      <Star className="h-7 w-7 text-accent-60" />
+                    )}
+                  </button>
+
+                  {/* <button
                     className="!w-fit rounded-full bg-primary-40 px-4 py-1 text-primary-100 transition-colors hover:bg-[#5c8a10]"
                     onClick={() => setShowWithdrawalModal(true)}
                   >
                     Withdraw
-                  </button>
+                  </button> */}
 
                   <button
                     onClick={() => setConfirmDelete(account)}
@@ -100,7 +108,7 @@ export default function BankAccounts() {
                     aria-label="Delete account"
                     title="Delete account"
                   >
-                    <Trash2 className="h-5 w-5 text-error-50" />
+                    <Trash2 className="h-7 w-7 text-error-50" />
                   </button>
                 </div>
               </div>
@@ -112,12 +120,12 @@ export default function BankAccounts() {
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
       )}
-      {showWithdrawalModal && (
+      {/* {showWithdrawalModal && (
         <WithdrawalModal
           onClose={() => setShowWithdrawalModal(false)}
           accountsData={accountsData}
         />
-      )}
+      )} */}
 
       {confirmDelete && (
         <>
