@@ -117,6 +117,14 @@ export const employerSlice = createApi({
       }),
       invalidatesTags: ["password"],
     }),
+    actOnPresence: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/act-job-presence/${payload.attendance_id}/`,
+
+        method: "PUT",
+        data: payload,
+      }),
+    }),
 
     getNotification: builder.query({
       query: () => ({
@@ -143,5 +151,6 @@ export const {
   useGetJobPresenceMutation,
   useGetNotificationQuery,
   useGetJobApplicationQuery,
+  useActOnPresenceMutation,
   useGetUserProfileQuery,
 } = employerSlice;

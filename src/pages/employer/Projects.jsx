@@ -91,7 +91,7 @@ const Project = () => {
           ))}
         </TabList>
         {isClockInModalActive ? (
-          <ClockInAuditLog />
+          <ClockInAuditLog projectId={selectedProjectId}  />
         ) : (
           ["ongoing", "completed"].map((_, idx) => (
             <TabPanel key={idx}>

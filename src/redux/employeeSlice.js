@@ -201,6 +201,20 @@ export const employeeSlice = createApi({
         data: payload,
       }),
     }),
+    clockIn: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/update-job-presence/${payload.project_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+    }),
+    getEmployeePresence: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/get-job-presence-history/${payload.project_id}/${0}/`,
+        method: "GET",
+        data: payload,
+      }),
+    }),
   }),
 });
 
@@ -228,4 +242,6 @@ export const {
   useGetUpcomingInterviewQuery,
   useGetAppliedJobsQuery,
   useActOnJobOfferMutation,
+  useClockInMutation,
+  useGetEmployeePresenceMutation,
 } = employeeSlice;

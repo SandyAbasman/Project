@@ -427,7 +427,7 @@ const EmployeeProject = () => {
           </div>
 
           {isClockinModalActive ? (
-            <EmployeeClockIn />
+            <EmployeeClockIn project={project} />
           ) : (
             <div>
               {project.updates.map((update, index) => {

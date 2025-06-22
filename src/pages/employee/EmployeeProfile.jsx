@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import Button from "../../components/Button";
-import { Verified } from "lucide-react";
+
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployeeprofile";
@@ -18,13 +18,6 @@ const EmployeeProfile = () => {
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
       <EmployeeUpperLayout />
-
-      <div className="flex w-full items-center gap-16">
-        {/* {profileData?.id_verification_status === "pending" ||
-          (profileData?.id_verification_status === "failed" && ( */}
-        {/* <VerificationButton status={profileData?.id_verification_status} /> */}
-        {/* ))} */}
-      </div>
 
       {/* Edit profile toggle */}
       <div className="flex h-auto w-full items-center justify-between">
@@ -90,7 +83,7 @@ export const ProfileData = ({ profileData }) => {
               {profileData?.name} {profileData?.last_name}
             </h2>
             {profileData?.id_verification_status === "success" && (
-              <Verified color="green" />
+              <img src="/images/blueTick.svg" />
             )}
           </div>
 
