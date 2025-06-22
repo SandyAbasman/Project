@@ -142,9 +142,16 @@ export default function EmployeeClockIn({ project }) {
                         : "--"}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-700">
-                      {entry.approval_time !== null
-                        ? formatNigeriaTime(entry.approval_time)
-                        : entry.approval_status}
+                      {entry.approval_status === "approved" ? (
+                        formatNigeriaTime(entry.approval_time)
+                      ) : (
+                        <p className="flex flex-col">
+                          <span>{entry.approval_status}</span>
+                          <span>
+                            ({formatNigeriaTime(entry.approval_time)}){" "}
+                          </span>
+                        </p>
+                      )}
                     </td>
                     <td className="px-6 py-4">
                       <span
