@@ -240,7 +240,7 @@ const Payment = () => {
                         <span>
                           {" "}
                           {payment?.payment_request?.employer_review ===
-                          "pending"
+                            "pending"
                             ? "Review Payment"
                             : "Review Payment"}
                         </span>
@@ -255,12 +255,12 @@ const Payment = () => {
             <EmptyState
               img="/images/emptyJob.svg"
               description="No payment available"
-              // subDescription={
-              //   <p>
-              //     Looks like you have not created any support yet. <br /> When
-              //     you do it will appear hear.
-              //   </p>
-              // }
+            // subDescription={
+            //   <p>
+            //     Looks like you have not created any support yet. <br /> When
+            //     you do it will appear hear.
+            //   </p>
+            // }
             />
           </div>
         )}
