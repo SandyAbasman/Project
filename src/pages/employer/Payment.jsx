@@ -111,16 +111,7 @@ const Payment = () => {
           }
         />
       </div>
-      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[1rem]">
-        <div className="mb-6 md:px-[1rem]">
-          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-            Manage Payments
-          </h1>
-          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-            Approve payments for employees on completed projects
-          </p>
-        </div>
-
+      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 py-8 md:px-[2rem] md:py-[3rem]">
         <div>
           <Tabs defaultIndex={0}>
             <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
@@ -150,9 +141,16 @@ const Payment = () => {
               </Tab>
               </TabList>
             <TabPanel>
-
+              <div className="mb-6">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Job Payment Requests
+                </h1>
+                <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+                  A suitable candidate has been selected for your job role. Please proceed to make the agreed payment to move forward.
+                </p>
+              </div>
               {paymentRequests ? (
-                <div className="space-y-4 md:px-[1rem]">
+                <div className="grid gap-[2rem] md:grid-cols-2">
                   {paymentRequests
                     ?.slice()
                     .sort((a, b) => {
@@ -234,7 +232,7 @@ const Payment = () => {
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex justify-end">
+                        <div className="mt-4 flex">
                           <button
                             disabled={
                               payment.payment_request === null ||
@@ -246,7 +244,7 @@ const Payment = () => {
                             //     ? "bg-neutral-80"
                             //     : "bg-primary-40"
                             // }`}
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            className={`rounded-full !w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                             onClick={() =>
                               payment.status === "completed"
                                 ? handleReviewPayment(payment)
@@ -289,6 +287,36 @@ const Payment = () => {
                   />
                 </div>
               )}
+            </TabPanel>
+            <TabPanel>
+              <div className="mb-6">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Talent Payment Requests
+                </h1>
+                <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+                  Review payment request from your employees
+                </p>
+              </div>
+            </TabPanel>
+            <TabPanel>
+              <div className="mb-6">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Transaction History
+                </h1>
+                <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+                  View complete log of every job payment you&apos;ve made.
+                </p>
+              </div>
+            </TabPanel>
+            <TabPanel>
+              <div className="mb-6">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Bulk Labor Requests & Invoices
+                </h1>
+                <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+                  View complete log of every bulk labor requests and invoices you’ve created. 
+                </p>
+              </div>
             </TabPanel>
           </Tabs>
           {/* <button className="flex-1 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large text-white">
