@@ -131,7 +131,7 @@ const Payment = () => {
                 className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
-               Transaction History
+                Transaction History
               </Tab>
               <Tab
                 className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
@@ -139,7 +139,7 @@ const Payment = () => {
               >
                 Bulk Labour Requests & Invoices
               </Tab>
-              </TabList>
+            </TabList>
             <TabPanel>
               <div className="mb-6">
                 <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
@@ -171,14 +171,19 @@ const Payment = () => {
                       >
                         <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
                           <div
-                            className={`rounded-full p-3 bg-accent-95 text-accent-20 hidden items-center justify-center md:flex`}
+                            className={`rounded-full px-3 py-2 ${payment.status === "active" ? "bg-accent-95 text-accent-20" : "bg-[#F5FCF7] border-success-90 border text-success-40"} hidden items-center justify-center md:flex`}
                           >
-                            
+                            {payment.status === "active" ? (
                               <div className="flex items-center justify-center gap-2">
-                                <Info className="h-5 w-5 text-[#343330]" />
+                                <Info className="h-5 w-5" />
                                 <p>Awaiting Payment</p>
                               </div>
-                         
+                            ) : (
+                              <div className="flex items-center justify-center gap-2">
+                                <CheckCircle2 className="h-5 w-5" />
+                                <p>Payment Completed</p>
+                              </div>
+                            )}
                           </div>
                           <div className="text-Regular-Body-Large">
                             {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
@@ -192,7 +197,7 @@ const Payment = () => {
                               <span className="text-neutral-10">Job Title:</span>{" "}
                               {payment?.title}
                             </p>
-                           
+
                             <p className="text-neutral-40">
                               <span className="text-neutral-10">Payment:</span>{" "}
                               {formatToNaira(payment?.salary)}
@@ -224,7 +229,7 @@ const Payment = () => {
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex">
+                        <div className="mt-14 flex">
                           <button
                             disabled={
                               payment.payment_request === null ||
@@ -262,7 +267,7 @@ const Payment = () => {
                             )}
                           </button>
                         </div>
-                        <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-success-9 mt-4 border border-success-90 rounded-lg">
+                        <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-[#F5FCF7] mt-4 border border-success-90 rounded-lg">
                           <CheckCircle2 className="h-4 w-4" />
                           <p>Job is now active. The selected candidate will be notified to begin work.</p>
                         </div>
@@ -293,6 +298,145 @@ const Payment = () => {
                   Review payment request from your employees
                 </p>
               </div>
+              {paymentRequests ? (
+                <div className="grid gap-[2rem] md:grid-cols-2">
+                  {paymentRequests
+                    ?.slice()
+                    .sort((a, b) => {
+                      const aCompleted = a.status === "completed";
+                      const bCompleted = b.status === "completed";
+
+                      // Completed items come first
+                      if (aCompleted && !bCompleted) return -1;
+                      if (!aCompleted && bCompleted) return 1;
+
+                      // For items with same status, maintain original order
+                      return 0;
+                    })
+                    .map((payment) => (
+                      <div
+                        key={payment.id}
+                        className="rounded-xl bg-white p-6 shadow"
+                      >
+                        <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
+                          <div
+                            className={`rounded-full px-3 py-2 ${payment.status === "active" ? "bg-accent-95 text-accent-20" : "bg-[#F5FCF7] border-success-90 border text-success-40"} hidden items-center justify-center md:flex`}
+                          >
+                            {payment.status === "active" ? (
+                              <div className="flex items-center justify-center gap-2">
+                                <Info className="h-5 w-5" />
+                                <p>Awaiting Payment</p>
+                              </div>
+                            ) : (
+                              <div className="flex items-center justify-center gap-2">
+                                <CheckCircle2 className="h-5 w-5" />
+                                <p>Payment Completed</p>
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-Regular-Body-Large">
+                            {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
+                    {payment?.user?.company_name}
+                  </h2> */}
+                            <p className="mb-1 text-Medium-Body-Large">
+                              <span className="text-neutral-20">Employee:</span>{" "}
+                              {payment?.user?.company_name}
+                            </p>
+                            <p className="mb-1 text-neutral-40">
+                              <span className="text-neutral-10">Job Title:</span>{" "}
+                              {payment?.title}
+                            </p>
+
+                            <p className="text-neutral-40">
+                              <span className="text-neutral-10">Payment:</span>{" "}
+                              {formatToNaira(payment?.salary)}
+                            </p>
+                            {payment?.payment_request && (
+                              <>
+                                <p className="text-neutral-40">
+                                  <span className={`text-neutral-10`}>
+                                    {`Employer Status: `}
+                                  </span>
+                                  <span
+                                    className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.payment_request?.employer_review}
+                                  </span>
+                                </p>
+                                <p className="text-neutral-40">
+                                  <span className="text-neutral-10">
+                                    Admin Status:{" "}
+                                  </span>
+
+                                  <span
+                                    className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.payment_request?.admin_review}
+                                  </span>
+                                </p>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <div className="mt-14 flex">
+                          <button
+                            disabled={
+                              payment.payment_request === null ||
+                              payment.status === "active" ||
+                              payment?.payment_request?.employer_review === "approved"
+                            }
+                            // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                            //   payment.status === "active"
+                            //     ? "bg-neutral-80"
+                            //     : "bg-primary-40"
+                            // }`}
+                            className={`rounded-full !w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            onClick={() =>
+                              payment.status === "completed"
+                                ? handleReviewPayment(payment)
+                                : null
+                            }
+                          >
+                            {!payment?.payment_request ? (
+                              <span>
+                                {payment?.status === "completed"
+                                  ? "Review Payment"
+                                  : payment?.status === "active"
+                                    ? "Review Payment"
+                                    : ""}
+                              </span>
+                            ) : (
+                              <span>
+                                {" "}
+                                {payment?.payment_request?.employer_review ===
+                                  "pending"
+                                  ? "Review Payment"
+                                  : "Review Payment"}
+                              </span>
+                            )}
+                          </button>
+                        </div>
+                        <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-[#F5FCF7] mt-4 border border-success-90 rounded-lg">
+                          <CheckCircle2 className="h-4 w-4" />
+                          <p>Job is now active. The selected candidate will be notified to begin work.</p>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <div className="h-auto w-full">
+                  <EmptyState
+                    img="/images/emptyJob.svg"
+                    description="No payment available"
+                  // subDescription={
+                  //   <p>
+                  //     Looks like you have not created any support yet. <br /> When
+                  //     you do it will appear hear.
+                  //   </p>
+                  // }
+                  />
+                </div>
+              )}
             </TabPanel>
             <TabPanel>
               <div className="mb-6">
@@ -310,7 +454,7 @@ const Payment = () => {
                   Bulk Labor Requests & Invoices
                 </h1>
                 <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-                  View complete log of every bulk labor requests and invoices you’ve created. 
+                  View complete log of every bulk labor requests and invoices you’ve created.
                 </p>
               </div>
             </TabPanel>
