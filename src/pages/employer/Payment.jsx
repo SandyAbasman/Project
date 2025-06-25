@@ -1,7 +1,7 @@
 // import Search from "../../components/Search";
 
 import { DashboardCard } from "./DashboardCard";
-import { Info, CheckCircle2 } from "lucide-react";
+import { Info, CheckCircle2, Check } from "lucide-react";
 import PaymentModal from "./payment-modal";
 import { useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
@@ -316,22 +316,16 @@ const Payment = () => {
                     .map((payment) => (
                       <div
                         key={payment.id}
-                        className="rounded-xl bg-white p-6 shadow"
+                        className="rounded-xl bg-white p-6 shadow-lg"
                       >
                         <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
                           <div
-                            className={`rounded-full px-3 py-2 ${payment.status === "active" ? "bg-accent-95 text-accent-20" : "bg-[#F5FCF7] border-success-90 border text-success-40"} hidden items-center justify-center md:flex`}
+                            className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} hidden items-center justify-center md:flex`}
                           >
                             {payment.status === "active" ? (
-                              <div className="flex items-center justify-center gap-2">
-                                <Info className="h-5 w-5" />
-                                <p>Awaiting Payment</p>
-                              </div>
+                              <Info className="h-5 w-5 text-[#343330]" />
                             ) : (
-                              <div className="flex items-center justify-center gap-2">
-                                <CheckCircle2 className="h-5 w-5" />
-                                <p>Payment Completed</p>
-                              </div>
+                              <Check className="h-5 w-5 text-[#343330]" />
                             )}
                           </div>
                           <div className="text-Regular-Body-Large">
@@ -346,7 +340,16 @@ const Payment = () => {
                               <span className="text-neutral-10">Job Title:</span>{" "}
                               {payment?.title}
                             </p>
-
+                            <p className="mb-1">
+                              <span className="text-neutral-10"> Job Status:</span>{" "}
+                              <span
+                                className={`${payment.status === "active" ? "text-accent-70" : "text-success-50"} capitalize`}
+                              >
+                                {payment.status === "active"
+                                  ? "Ongoing"
+                                  : "Completed"}
+                              </span>
+                            </p>
                             <p className="text-neutral-40">
                               <span className="text-neutral-10">Payment:</span>{" "}
                               {formatToNaira(payment?.salary)}
@@ -378,7 +381,7 @@ const Payment = () => {
                             )}
                           </div>
                         </div>
-                        <div className="mt-14 flex">
+                        <div className="mt-4 flex justify-end">
                           <button
                             disabled={
                               payment.payment_request === null ||
@@ -390,7 +393,7 @@ const Payment = () => {
                             //     ? "bg-neutral-80"
                             //     : "bg-primary-40"
                             // }`}
-                            className={`rounded-full !w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
+                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
                             onClick={() =>
                               payment.status === "completed"
                                 ? handleReviewPayment(payment)
@@ -415,10 +418,6 @@ const Payment = () => {
                               </span>
                             )}
                           </button>
-                        </div>
-                        <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-[#F5FCF7] mt-4 border border-success-90 rounded-lg">
-                          <CheckCircle2 className="h-4 w-4" />
-                          <p>Job is now active. The selected candidate will be notified to begin work.</p>
                         </div>
                       </div>
                     ))}
