@@ -13,6 +13,7 @@ import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
 import EmptyState from "../../components/EmptyState";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import PaymentsTable from "../../components/employer/payment-history/payment-table";
 
 const Payment = () => {
     const [selectedPayment, setSelectedPayment] = useState(null);
@@ -111,7 +112,7 @@ const Payment = () => {
                     }
                 />
             </div>
-            <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 py-8 px-2 md:py-[3rem]">
+            <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 py-8 px-4 2xl:px-[1.5rem] md:py-[3rem]">
                 <div>
                     <Tabs defaultIndex={0}>
                         <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
@@ -445,6 +446,8 @@ const Payment = () => {
                                 <p className="mt-1 text-Regular-Body-Large text-neutral-40">
                                     View complete log of every job payment you&apos;ve made.
                                 </p>
+
+                                <PaymentsTable />
                             </div>
                         </TabPanel>
                         <TabPanel>
