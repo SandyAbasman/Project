@@ -36,15 +36,15 @@ export function PaymentModal({ isOpen, onClose, payment, onPaymentSuccess }) {
     return (
         <Modal isOpen={isOpen} onClose={onClose} title="Process Payment">
             <div className="space-y-6">
-                <div className="bg-gray-50 p-4 rounded-lg">
-                    <p className="text-sm text-gray-600 mb-1">Payment for:</p>
-                    <p className="font-semibold text-gray-900">{payment.job}</p>
-                    <p className="text-2xl font-bold mt-2">₦{formatAmount(payment.amount)}</p>
+                <div className="bg-neutral-95 p-4 rounded-lg">
+                    <p className="text-neutral-40 text-Regular-Body-Large mb-1">Payment for:</p>
+                    <p className="text-neutral-20 text-Medium-Title-Large">{payment.job}</p>
+                    <p className="text-neutral-10 text-Semi-bold-Title-Large mt-2">₦{formatAmount(payment.amount)}</p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-8">
                     <div>
-                        <label htmlFor="cardNumber" className="block text-sm font-medium text-gray-700 mb-1">
+                        <label htmlFor="cardNumber" className="block text-neutral-20 text-Regular-Body-Large mb-1">
                             Card Number
                         </label>
                         <Input
@@ -81,11 +81,11 @@ export function PaymentModal({ isOpen, onClose, payment, onPaymentSuccess }) {
                     </div>
                 </div>
 
-                <div className="space-y-3">
-                    <Button onClick={handleProcessPayment} className="w-full bg-green-600 hover:bg-green-700 text-white">
+                <div className="space-y-3 !mt-10">
+                    <Button onClick={handleProcessPayment} className="w-full !rounded-full">
                         Pay ₦{formatAmount(payment.amount)}
                     </Button>
-                    <Button variant="outline" onClick={handleCancel} className="w-full bg-transparent">
+                    <Button variant="outline" onClick={handleCancel} className="w-full bg-transparent !rounded-full">
                         Cancel
                     </Button>
                 </div>
