@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react"
 
 export function Dropdown({ trigger, children, className = "" }) {
     const [isOpen, setIsOpen] = useState(false)
-    const dropdownRef = useRef < HTMLDivElement > (null)
+    const dropdownRef = useRef(null)
 
     useEffect(() => {
         function handleClickOutside(event) {
