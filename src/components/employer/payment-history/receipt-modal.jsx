@@ -23,35 +23,35 @@ export function ReceiptModal({ isOpen, onClose, payment }) {
             <div className="space-y-6">
                 <div className="flex justify-between items-start">
                     <div>
-                        <p className="text-sm text-gray-600">Transaction ID</p>
-                        <p className="font-medium text-green-600">{payment.transactionId}</p>
+                        <p className="text-Bold-Body-Large text-neutral-40">Transaction ID</p>
+                        <p className="text-Medium-Body-Large text-primary-40">{payment.transactionId}</p>
                     </div>
-                    <div className="text-right">
-                        <p className="text-sm text-gray-600">Date</p>
-                        <p className="font-medium">
+                    <div className="text-right text-neutral-40">
+                        <p className="text-Semi-bold-Body-Large">Date</p>
+                        <p className="text-Medium-Body-Large">
                             {payment.date.split(",")[0]} {payment.date.split(",")[1]?.trim().split(" ")[1]}
                         </p>
                     </div>
                 </div>
 
                 <div>
-                    <p className="text-sm text-gray-600 mb-1">Description</p>
-                    <p className="text-gray-900">{payment.description}</p>
+                    <p className="text-Bold-Body-Large text-neutral-40 mb-1">Description</p>
+                    <p className="text-neutral-40 text-Medium-Body-Large break-words">{payment.description}</p>
                 </div>
 
                 <div className="flex justify-between items-end">
                     <div>
-                        <p className="text-sm text-gray-600">Amount</p>
-                        <p className="text-xl font-semibold">N{formatAmount(payment.amount)}</p>
+                        <p className="text-Bold-Body-Large text-neutral-40">Amount</p>
+                        <p className="text-Semi-bold-Body-Large text-neutral-20 mt-1">N{formatAmount(payment.amount)}</p>
                     </div>
-                    <div className="text-right">
-                        <p className="text-sm text-gray-600">Status</p>
+                    <div className="">
+                        <p className="text-Semi-bold-Body-Large text-neutral-40 mb-1 text-right">Status</p>
                         <Badge variant={payment.status === "Paid" ? "paid" : "pending"}>{payment.status}</Badge>
                     </div>
                 </div>
 
                 {payment.status === "Paid" && (
-                    <Button onClick={handleDownloadReceipt} className="w-full bg-green-600 hover:bg-green-700 text-white">
+                    <Button onClick={handleDownloadReceipt} className="w-full bg-primary-40 hover:bg-primary-30 text-white rounded-full">
                         Download Receipt
                     </Button>
                 )}
