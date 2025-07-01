@@ -51,7 +51,7 @@ export function ReceiptModal({ isOpen, onClose, payment }) {
                 </div>
 
                 {payment.status === "Paid" && (
-                    <Button onClick={handleDownloadReceipt} className="w-full bg-primary-40 hover:bg-primary-30 text-white rounded-full">
+                    <Button onClick={handleDownloadReceipt} className="w-full bg-primary-40 hover:bg-primary-30 text-white !rounded-full !mt-8">
                         Download Receipt
                     </Button>
                 )}
