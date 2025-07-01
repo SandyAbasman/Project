@@ -222,7 +222,7 @@ export default function Index() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#FAFAFA] px-4 pt-[6rem] md:px-[1.5rem] md:pt-[1.31rem]">
+        <div className="flex-1 overflow-y-auto bg-[#fafafa] px-4 pt-[6rem] md:!px-0  md:pt-[1.31rem]">
           <Outlet />
         </div>
       </div>
