@@ -40,7 +40,7 @@ export function Modal({ isOpen, onClose, children, title }) {
                 <div className="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
                     <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                         {title && (
-                            <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center justify-between mb-6 border-b pb-4">
                                 <h3 className="text-Semi-bold-Headline-Small leading-6 text-neutral-10">{title}</h3>
                                 <button
                                     onClick={onClose}
