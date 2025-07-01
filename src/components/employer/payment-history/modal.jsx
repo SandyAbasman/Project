@@ -41,7 +41,7 @@ export function Modal({ isOpen, onClose, children, title }) {
                     <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                         {title && (
                             <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-lg font-semibold leading-6 text-gray-900">{title}</h3>
+                                <h3 className="text-Semi-bold-Headline-Small leading-6 text-neutral-10">{title}</h3>
                                 <button
                                     onClick={onClose}
                                     className="rounded-md bg-white text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
