@@ -117,10 +117,10 @@ export default function PaymentsTable() {
     }
 
     return (
-        <div className="w-full mx-auto p-6 bg-white mt-6">
+        <div className="w-full mx-auto p-6 bg-white mt-6 rounded-md">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
-                <h1 className="text-2xl font-semibold text-gray-900">All Past Payments & Fees</h1>
+                <h1 className="text-Medium-Title-Medium text-neutral-20">All Past Payments & Fees</h1>
                 <div className="flex items-center gap-4">
                     <Dropdown
                         trigger={
@@ -174,9 +174,9 @@ export default function PaymentsTable() {
                         <tbody className="divide-y divide-gray-200">
                             {sortedPayments.map((payment) => (
                                 <tr key={payment.id} className="hover:bg-gray-50">
-                                    <td className="px-6 py-4 text-sm text-gray-600">{payment.date}</td>
-                                    <td className="px-6 py-4 text-sm text-gray-900">{payment.job}</td>
-                                    <td className="px-6 py-4 text-sm text-gray-900">{formatAmount(payment.amount)}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-50">{payment.date}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-40">{payment.job}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-40">{formatAmount(payment.amount)}</td>
                                     <td className="px-6 py-4">
                                         <Badge variant={payment.status === "Paid" ? "paid" : "pending"}>{payment.status}</Badge>
                                     </td>
@@ -187,8 +187,7 @@ export default function PaymentsTable() {
                                             </Button>
                                             {payment.status === "Pending" && (
                                                 <Button                                                    
-                                                    onClick={() => handlePayNow(payment)}
-                                                    className="bg-green-600 hover:bg-green-700 text-white"
+                                                    onClick={() => handlePayNow(payment)}                                                    
                                                 >
                                                     Pay Now
                                                 </Button>
