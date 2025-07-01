@@ -117,7 +117,7 @@ export default function PaymentsTable() {
     }
 
     return (
-        <div className="w-full mx-auto p-6 bg-white mt-6 rounded-md">
+        <div className="w-full mx-auto p-6 bg-white rounded-md">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <h1 className="text-Medium-Title-Medium text-neutral-20">All Past Payments & Fees</h1>
