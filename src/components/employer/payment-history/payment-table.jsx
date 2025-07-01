@@ -6,7 +6,7 @@ import { Dropdown, DropdownItem } from "./dropdown"
 import { ReceiptModal } from "./receipt-modal"
 import { PaymentModal } from "./payment-modal"
 
-const initialPayments= [
+const initialPayments = [
     {
         id: "1",
         date: "May 21, 2025",
@@ -46,9 +46,9 @@ const initialPayments= [
 ]
 
 export default function PaymentsTable() {
-    const [payments, setPayments] = useState (initialPayments)
+    const [payments, setPayments] = useState(initialPayments)
     const [sortBy, setSortBy] = useState("date")
-    const [sortOrder, setSortOrder] = useState ("desc")
+    const [sortOrder, setSortOrder] = useState("desc")
     const [selectedPayment, setSelectedPayment] = useState(null)
     const [showReceiptModal, setShowReceiptModal] = useState(false)
     const [showPaymentModal, setShowPaymentModal] = useState(false)
@@ -109,7 +109,7 @@ export default function PaymentsTable() {
     }
 
     const handlePaymentSuccess = (paymentId) => {
-        setPayments((prev) => prev.map((p) => (p.id === paymentId ? { ...p, status: "Paid"} : p)))
+        setPayments((prev) => prev.map((p) => (p.id === paymentId ? { ...p, status: "Paid" } : p)))
     }
 
     const formatAmount = (amount) => {
@@ -117,7 +117,7 @@ export default function PaymentsTable() {
     }
 
     return (
-        <div className="w-full max-w-7xl mx-auto p-6 bg-white">
+        <div className="w-full mx-auto p-6 bg-white mt-6">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <h1 className="text-2xl font-semibold text-gray-900">All Past Payments & Fees</h1>
@@ -152,15 +152,7 @@ export default function PaymentsTable() {
                         </DropdownItem>
                     </Dropdown>
 
-                    <Button onClick={handleExport} className="flex items-center gap-2">
-                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                            />
-                        </svg>
+                    <Button onClick={handleExport} className="flex items-center gap-2">                       
                         Export
                     </Button>
                 </div>
@@ -170,13 +162,13 @@ export default function PaymentsTable() {
             <div className="bg-white rounded-lg border border-gray-200">
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className="bg-gray-50 border-b border-gray-200">
+                        <thead className="bg-primary-98 border-b border-gray-200">
                             <tr>
-                                <th className="px-6 py-4 text-left text-sm font-medium text-gray-600">Date</th>
-                                <th className="px-6 py-4 text-left text-sm font-medium text-gray-600">Job</th>
-                                <th className="px-6 py-4 text-left text-sm font-medium text-gray-600">Amount (N)</th>
-                                <th className="px-6 py-4 text-left text-sm font-medium text-gray-600">Status</th>
-                                <th className="px-6 py-4 text-left text-sm font-medium text-gray-600">Action</th>
+                                <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Date</th>
+                                <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Job</th>
+                                <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Amount (N)</th>
+                                <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Status</th>
+                                <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Action</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200">
@@ -189,13 +181,12 @@ export default function PaymentsTable() {
                                         <Badge variant={payment.status === "Paid" ? "paid" : "pending"}>{payment.status}</Badge>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex items-center gap-4">
                                             <Button variant="ghost" size="sm" onClick={() => handleViewReceipt(payment)}>
                                                 View
                                             </Button>
                                             {payment.status === "Pending" && (
-                                                <Button
-                                                    size="sm"
+                                                <Button                                                    
                                                     onClick={() => handlePayNow(payment)}
                                                     className="bg-green-600 hover:bg-green-700 text-white"
                                                 >
