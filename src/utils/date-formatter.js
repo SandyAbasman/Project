@@ -26,3 +26,7 @@ export function formatToNaira(amount) {
     currency: "NGN",
   });
 }
+
+export const formatAmount = (amount) => {
+        return amount.toLocaleString()
+    }
