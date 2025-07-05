@@ -1,0 +1,152 @@
+import { useState } from "react";
+import { formatAmount } from "../utils/date-formatter";
+import { Button } from "./employer/payment-history/button";
+
+const transactionLogs = [
+  {
+    id: "TX-000011",
+    job: "Architect",
+    talent: "Michael Adebayo",
+    employer: "Premium Homes Ltd",
+    amount: "100000",
+    status: "Paid",
+    date: "5/18/2025",
+  },
+  {
+    id: "TX-000010",
+    job: "Interior Designer",
+    talent: "Grace Okoro",
+    employer: "Luxury Interior",
+    amount: "250000",
+    status: "Paid",
+    date: "5/18/2025",
+  },
+  {
+    id: "TX-00009",
+    job: "Supervisor",
+    talent: "David Okafor",
+    employer: "Build Solutions",
+    amount: "500000",
+    status: "Paid",
+    date: "5/18/2025",
+  },
+  {
+    id: "TX-00008",
+    job: "Plumber",
+    talent: "John Okoye",
+    employer: "BuildPro Ltd",
+    amount: "150000",
+    status: "Pending",
+    date: "5/18/2025",
+  },
+];
+
+const PaymentTransactionLogTable = () => {
+      const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredLogs = transactionLogs.filter((tx) => {
+    const query = searchQuery.toLowerCase();
+    return (
+      tx.id.toLowerCase().includes(query) ||
+      tx.job.toLowerCase().includes(query) ||
+      tx.talent.toLowerCase().includes(query) ||
+      tx.employer.toLowerCase().includes(query) ||
+      tx.status.toLowerCase().includes(query) ||
+      tx.date.toLowerCase().includes(query)
+    );
+  })
+  return (
+    <div className="rounded-xl bg-white px-6 py-4">
+      <div className="mb-4 mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div>
+          <h4 className="text-Medium-Title-Medium text-neutral-20">
+            Payment Transaction Log
+          </h4>
+          <p className="text-sm text-neutral-40">
+            Complete transaction history for all payments
+          </p>
+        </div>
+        <div className="flex items-center gap-8 overflow-x-auto">
+          <input
+            type="text"
+            placeholder="Search"
+            value={searchQuery}
+            onChange={(e)=>setSearchQuery(e.target.value)}
+            className="rounded-md border border-neutral-30 px-3 py-1.5 text-sm focus:outline-none"
+          />
+          <Button className="!rounded-full">
+            Export
+          </Button>
+        </div>
+      </div>
+<div className="w-full overflow-x-auto">
+       <table className="min-w-full">
+        <thead className="w-full border-b border-gray-200 bg-primary-98">
+          <tr>
+            <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">
+              Transaction ID
+            </th>
+            <th className="hidden px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40 md:table-cell">
+              Job Title
+            </th>
+            <th className="hidden px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40 md:table-cell">
+              Talent
+            </th>
+            <th className="hidden px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40 md:table-cell">
+              Employer
+            </th>
+            <th className="hidden px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40 md:table-cell">
+              Amount (₦)
+            </th>
+            <th className="hidden px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40 md:table-cell">
+              Status
+            </th>
+            <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">
+              Date Paid
+            </th>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-gray-100">
+           {filteredLogs.length > 0 ? (
+            filteredLogs.map((tx) => (
+            <tr key={tx.id} className="hover:bg-gray-50">
+              <td className="px-6 py-4 text-sm text-neutral-40">{tx.id}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.job}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.talent}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.employer}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">
+                {formatAmount(tx.amount)}
+              </td>
+              <td className="hidden px-4 py-3 text-sm md:table-cell">
+                <span
+                  className={
+                    tx.status === "Paid"
+                      ? "text-success-40"
+                      : "text-accent-60"
+                  }
+                >
+                  {tx.status}
+                </span>
+              </td>
+              <td className="px-6 py-4 text-sm text-neutral-40">{tx.date}</td>
+            </tr>
+          ))
+          ) : (
+            <tr>
+              <td
+                colSpan={7}
+                className="px-4 py-6 text-center text-sm text-neutral-40"
+              >
+                No matching transactions found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+      </div>
+    </div>
+  );
+};
+
+export default PaymentTransactionLogTable;
