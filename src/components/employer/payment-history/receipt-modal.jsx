@@ -3,6 +3,7 @@
 import { Modal } from "./modal"
 import { Button } from "./button"
 import { Badge } from "./badge"
+import { formatDate } from "../../../utils/date-formatter"
 
 
 
@@ -15,21 +16,21 @@ export function ReceiptModal({ isOpen, onClose, payment }) {
 
     const handleDownloadReceipt = () => {
         // Simulate receipt download
-        console.log("Downloading receipt for:", payment.transactionId)
+        console.log("Downloading receipt for:", payment.id)
     }
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} title="Transaction Details">
+        <Modal size="xl" isOpen={isOpen} onClose={onClose} title="Transaction Details">
             <div className="space-y-6">
                 <div className="flex justify-between items-start">
                     <div>
                         <p className="text-Bold-Body-Large text-neutral-40">Transaction ID</p>
-                        <p className="text-Medium-Body-Large text-primary-40">{payment.transactionId}</p>
+                        <p className="text-Medium-Body-Large text-primary-40 w-4/5">{payment.id}</p>
                     </div>
                     <div className="text-right text-neutral-40">
                         <p className="text-Semi-bold-Body-Large">Date</p>
                         <p className="text-Medium-Body-Large">
-                            {payment.date.split(",")[0]} {payment.date.split(",")[1]?.trim().split(" ")[1]}
+                            {formatDate(payment.date)}
                         </p>
                     </div>
                 </div>
