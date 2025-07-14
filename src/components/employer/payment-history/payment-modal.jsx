@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Modal } from "./modal"
 import { Button } from "./button"
 import { Input } from "./input"
+import { formatToNaira } from "../../../utils/date-formatter"
 
 
 export function PaymentModal({ isOpen, onClose, payment, onPaymentSuccess }) {
@@ -39,7 +40,7 @@ export function PaymentModal({ isOpen, onClose, payment, onPaymentSuccess }) {
                 <div className="bg-neutral-95 p-4 rounded-lg">
                     <p className="text-neutral-40 text-Regular-Body-Large mb-1">Payment for:</p>
                     <p className="text-neutral-20 text-Medium-Title-Large">{payment.job}</p>
-                    <p className="text-neutral-10 text-Semi-bold-Title-Large mt-2">₦{formatAmount(payment.amount)}</p>
+                    <p className="text-neutral-10 text-Semi-bold-Title-Large mt-2">{formatToNaira(payment.amount)}</p>
                 </div>
 
                 <div className="space-y-8">

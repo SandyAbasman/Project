@@ -52,10 +52,10 @@ export const employerSlice = createApi({
     }),
 
     getUserJobs: builder.mutation({
-      query: (payload) => ({
-        url: `/jobs/get-user-jobs/${payload}/`,
+      query: ({ page, ...filters }) => ({
+        url: `/jobs/get-user-jobs/${page}/`,
         method: "POST",
-        data: payload,
+        data: filters,
       }),
       invalidatesTags: ["jobs"],
     }),

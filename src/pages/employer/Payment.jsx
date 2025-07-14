@@ -3,11 +3,13 @@
 import { DashboardCard } from "./DashboardCard";
 import { Info, CheckCircle2, Check } from "lucide-react";
 import PaymentModal from "./payment-modal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Upperlayout from "../../components/Upperlayout";
 import {
   useGetEmployerDashboardQuery,
   useGetJobsPaymentRequestsQuery,
+  useGetUserJobsMutation,
+  useGetPaymentRequestsQuery,
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
@@ -19,12 +21,18 @@ import BulkRequestInvoiceTable from "../../components/employer/bulk-labour-reque
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  // const [showAddFundsModal, setShowAddFundsModal] = useState(false);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
+  // const {data: talentPaymentRequests, isLoading: isTalentPaymentLoading} = useGetPaymentRequestsQuery();
+  // console.log(talentPaymentRequests, "talentPaymentRequests")
+  // Use the new getUserJobs mutation for payment requests
+  const [getUserJobs, { data: paymentRequests, isLoading: isPaymentLoading }] = useGetUserJobsMutation();
+  const {data: paymentHistoryData, isLoading: isPaymentHistoryLoading} = useGetJobsPaymentRequestsQuery();
+  // Fetch payment requests for the first page with paid: false on mount
+  useEffect(() => {
+    getUserJobs({ page: 0, paid: false });
+  }, []);
 
-  const { data: paymentRequests, isLoading: isPaymentLoading } =
-    useGetJobsPaymentRequestsQuery();
-  // console.log(paymentRequests, "paymentRequests");
+  // console.log(talentPaymentRequests, "paymentRequests");
 
   if (isLoading || isPaymentLoading)
     return (
@@ -153,128 +161,106 @@ const Payment = () => {
               </div>
               {paymentRequests ? (
                 <div className="grid gap-[2rem] md:grid-cols-2">
-                  {paymentRequests
-                    ?.slice()
-                    .sort((a, b) => {
-                      const aCompleted = a.status === "completed";
-                      const bCompleted = b.status === "completed";
-
-                      // Completed items come first
-                      if (aCompleted && !bCompleted) return -1;
-                      if (!aCompleted && bCompleted) return 1;
-
-                      // For items with same status, maintain original order
-                      return 0;
-                    })
-                    .map((payment) => (
-                      <div
-                        key={payment.id}
-                        className="rounded-xl bg-white p-6 shadow"
-                      >
-                        <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
-                          <div
-                            className={`rounded-full px-3 py-2 ${payment.status === "active" ? "bg-accent-95 text-accent-20" : "bg-[#F5FCF7] border-success-90 border text-success-40"} hidden items-center justify-center md:flex`}
-                          >
-                            {payment.status === "active" ? (
-                              <div className="flex items-center justify-center gap-2">
-                                <Info className="h-5 w-5" />
-                                <p>Awaiting Payment</p>
-                              </div>
-                            ) : (
-                              <div className="flex items-center justify-center gap-2">
-                                <CheckCircle2 className="h-5 w-5" />
-                                <p>Payment Completed</p>
-                              </div>
-                            )}
-                          </div>
-                          <div className="text-Regular-Body-Large">
-                            {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
+                  {paymentRequests.map((payment) => (
+                    <div
+                      key={payment.id}
+                      className="rounded-xl bg-white p-6 shadow"
+                    >
+                      <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
+                        <div
+                          className={`rounded-full px-3 py-2 ${payment.
+                            payment_complete
+                            === false ? "bg-accent-95 text-accent-20" : "bg-[#F5FCF7] border-success-90 border text-success-40"} hidden items-center justify-center md:flex`}
+                        >
+                          {payment.payment_complete === false ? (
+                            <div className="flex items-center justify-center gap-2">
+                              <Info className="h-5 w-5" />
+                              <p>Awaiting Payment</p>
+                            </div>
+                          ) : (
+                            <div className="flex items-center justify-center gap-2">
+                              <CheckCircle2 className="h-5 w-5" />
+                              <p>Payment Completed</p>
+                            </div>
+                          )}
+                        </div>
+                        <div className="text-Regular-Body-Large">
+                          {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
                     {payment?.user?.company_name}
                   </h2> */}
-                            <p className="mb-1 text-Medium-Body-Large">
-                              <span className="text-neutral-20">Employee:</span>{" "}
-                              {payment?.user?.company_name}
-                            </p>
-                            <p className="mb-1 text-neutral-40">
-                              <span className="text-neutral-10">Job Title:</span>{" "}
-                              {payment?.title}
-                            </p>
+                          <p className="mb-1 text-Medium-Body-Large">
+                            <span className="text-neutral-20">Employee:</span>{" "}
+                            {payment?.candidate_name || payment?.user?.company_name}
+                          </p>
+                          <p className="mb-1 text-neutral-40">
+                            <span className="text-neutral-10">Job Title:</span>{" "}
+                            {payment?.title}
+                          </p>
 
-                            <p className="text-neutral-40">
-                              <span className="text-neutral-10">Payment:</span>{" "}
-                              {formatToNaira(payment?.salary)}
-                            </p>
-                            {payment?.payment_request && (
-                              <>
-                                <p className="text-neutral-40">
-                                  <span className={`text-neutral-10`}>
-                                    {`Employer Status: `}
-                                  </span>
-                                  <span
-                                    className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                                  >
-                                    {payment?.payment_request?.employer_review}
-                                  </span>
-                                </p>
-                                <p className="text-neutral-40">
-                                  <span className="text-neutral-10">
-                                    Admin Status:{" "}
-                                  </span>
+                          <p className="text-neutral-40">
+                            <span className="text-neutral-10">Payment:</span>{" "}
+                            {formatToNaira(payment?.salary)}
+                          </p>
+                          {payment?.payment_request && (
+                            <>
+                              <p className="text-neutral-40">
+                                <span className={`text-neutral-10`}>
+                                  {`Employer Status: `}
+                                </span>
+                                <span
+                                  className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                >
+                                  {payment?.payment_request?.employer_review}
+                                </span>
+                              </p>
+                              <p className="text-neutral-40">
+                                <span className="text-neutral-10">
+                                  Admin Status:{" "}
+                                </span>
 
-                                  <span
-                                    className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
-                                  >
-                                    {payment?.payment_request?.admin_review}
-                                  </span>
-                                </p>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                        <div className="mt-14 flex">
-                          <button
-                            disabled={
-                              payment.payment_request === null ||
-                              payment.status === "active" ||
-                              payment?.payment_request?.employer_review === "approved"
-                            }
-                            // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
-                            //   payment.status === "active"
-                            //     ? "bg-neutral-80"
-                            //     : "bg-primary-40"
-                            // }`}
-                            className={`rounded-full !w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : ""}`}
-                            onClick={() =>
-                              payment.status === "completed"
-                                ? handleReviewPayment(payment)
-                                : null
-                            }
-                          >
-                            {!payment?.payment_request ? (
-                              <span>
-                                {payment?.status === "completed"
-                                  ? "Review Payment"
-                                  : payment?.status === "active"
-                                    ? "Review Payment"
-                                    : ""}
-                              </span>
-                            ) : (
-                              <span>
-                                {" "}
-                                {payment?.payment_request?.employer_review ===
-                                  "pending"
-                                  ? "Review Payment"
-                                  : "Review Payment"}
-                              </span>
-                            )}
-                          </button>
-                        </div>
-                        <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-[#F5FCF7] mt-4 border border-success-90 rounded-lg">
-                          <CheckCircle2 className="h-4 w-4" />
-                          <p>Job is now active. The selected candidate will be notified to begin work.</p>
+                                <span
+                                  className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                >
+                                  {payment?.payment_request?.admin_review}
+                                </span>
+                              </p>
+                            </>
+                          )}
                         </div>
                       </div>
-                    ))}
+                      <div className="mt-14 flex">
+                        <button
+                          disabled={
+                            payment.payment_request === null ||
+                            payment.status === "active" ||
+                            payment?.payment_request?.employer_review === "approved"
+                          }
+                          // className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${
+                          //   payment.status === "active"
+                          //     ? "bg-neutral-80"
+                          //     : "bg-primary-40"
+                          // }`}
+                          className={`rounded-full !w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.payment_complete === true || payment?.payment_request?.employer_review === "approved" || payment.payment_request === null ? "cursor-not-allowed bg-primary-70 text-white" : payment?.payment_complete === false ? "bg-primary-40" : ""}`}
+                          onClick={() =>
+                            payment.payment_complete === false
+                              ? handleReviewPayment(payment)
+                              : null
+                          }
+                        >
+                          {payment?.payment_complete === false ? (
+                            <span>Pay Now</span>
+                          ) : (
+                            <span>Processing...</span>
+                          )}
+                          
+                        </button>
+                      </div>
+                      <div className="flex gap-2 p-4 text-success-40 text-Regular-Body-Small bg-[#F5FCF7] mt-4 border border-success-90 rounded-lg">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <p>Job is now active. The selected candidate will be notified to begin work.</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : (
                 <div className="h-auto w-full">
@@ -449,7 +435,7 @@ const Payment = () => {
                 </p>
 
               </div>
-              <PaymentsTable />
+              <PaymentsTable paymentHistoryData={paymentHistoryData} />
             </TabPanel>
             <TabPanel>
               <div className="mb-6">
