@@ -5,6 +5,7 @@ import { Badge } from "./badge"
 import { Dropdown, DropdownItem } from "./dropdown"
 import { ReceiptModal } from "./receipt-modal"
 import { PaymentModal } from "./payment-modal"
+import { formatDate } from "../../../utils/date-formatter"
 
 const initialPayments = [
     {
@@ -45,13 +46,14 @@ const initialPayments = [
     },
 ]
 
-export default function PaymentsTable() {
+export default function PaymentsTable({ paymentHistoryData }) {
     const [payments, setPayments] = useState(initialPayments)
     const [sortBy, setSortBy] = useState("date")
     const [sortOrder, setSortOrder] = useState("desc")
     const [selectedPayment, setSelectedPayment] = useState(null)
     const [showReceiptModal, setShowReceiptModal] = useState(false)
     const [showPaymentModal, setShowPaymentModal] = useState(false)
+    console.log(paymentHistoryData, "paymentHistoryData")
 
     const sortedPayments = [...payments].sort((a, b) => {
         if (sortBy === "date") {
@@ -98,13 +100,30 @@ export default function PaymentsTable() {
         window.URL.revokeObjectURL(url)
     }
 
+    // Helper to map paymentHistoryData item to modal shape
+    const mapToModalPayment = (payment) => {
+        return {
+            id: payment.id,
+            date: payment.created_at || payment.date || '',
+            job: payment.title || payment.job || '',
+            amount: payment.salary || payment.amount || 0,
+            status: payment.payment_complete === true || payment.status === 'Paid' ? 'Paid' : 'Pending',
+            transactionId: payment.transaction_id || payment.transactionId || '',
+            description: payment.description || payment.job || '',
+        }
+    }
+
     const handleViewReceipt = (payment) => {
-        setSelectedPayment(payment)
+        // Find the payment in paymentHistoryData by id and map it
+        const found = paymentHistoryData?.find((p) => p.id === payment.id)
+        setSelectedPayment(mapToModalPayment(found || payment))
         setShowReceiptModal(true)
     }
 
     const handlePayNow = (payment) => {
-        setSelectedPayment(payment)
+        // Find the payment in paymentHistoryData by id and map it
+        const found = paymentHistoryData?.find((p) => p.id === payment.id)
+        setSelectedPayment(mapToModalPayment(found || payment))
         setShowPaymentModal(true)
     }
 
@@ -172,20 +191,20 @@ export default function PaymentsTable() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200">
-                            {sortedPayments.map((payment) => (
+                            {paymentHistoryData?.map((payment) => (
                                 <tr key={payment.id} className="hover:bg-gray-50">
-                                    <td className="px-6 py-4 text-sm text-neutral-50">{payment.date}</td>
-                                    <td className="px-6 py-4 text-sm text-neutral-40">{payment.job}</td>
-                                    <td className="px-6 py-4 text-sm text-neutral-40">{formatAmount(payment.amount)}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-50">{formatDate(payment.created_at)}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-40">{payment.title}</td>
+                                    <td className="px-6 py-4 text-sm text-neutral-40">{formatAmount(payment.salary)}</td>
                                     <td className="px-6 py-4">
-                                        <Badge variant={payment.status === "Paid" ? "paid" : "pending"}>{payment.status}</Badge>
+                                        <Badge variant={payment.payment_complete === true ? "paid" : "pending"}>{payment.payment_complete === true ? "Paid" : "Pending"}</Badge>
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-4">
                                             <Button variant="ghost" size="sm" onClick={() => handleViewReceipt(payment)}>
                                                 View
                                             </Button>
-                                            {payment.status === "Pending" && (
+                                            {payment.payment_complete === false && (
                                                 <Button                                                    
                                                     onClick={() => handlePayNow(payment)}                                                    
                                                 >
