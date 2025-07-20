@@ -387,9 +387,9 @@ const Payment = () => {
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex justify-center">
+                        <div className="mt-8 flex">
                           <button
-                            className="rounded-full bg-primary-40 px-4 py-2 text-Medium-Body-Small text-primary-100"
+                            className="rounded-full flex-1 bg-primary-40 px-4 py-2 text-Medium-Body-Small text-primary-100"
                           >
                             Request Payment
                           </button>
