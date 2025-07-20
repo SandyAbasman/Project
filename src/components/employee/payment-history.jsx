@@ -14,7 +14,7 @@ const mockData = [
     { id: 6, jobTitle: "Backend Developer", date: "May 10, 2025", amount: 200000, status: "Pending" },
 ]
 
-export default function PaymentHistory() {
+export default function PaymentHistory({ paymentRequests }) {
     const [dateFilter, setDateFilter] = useState("all")
     const [statusFilter, setStatusFilter] = useState("all")
     const [isDateDropdownOpen, setIsDateDropdownOpen] = useState(false)
@@ -180,14 +180,14 @@ export default function PaymentHistory() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
-                                {filteredData.length > 0 ? (
-                                    filteredData.map((record) => (
-                                        <tr key={record.id} className="hover:bg-gray-50">
-                                            <td className="py-4 px-6 text-Medium-Body-Large text-neutral-40">{record.jobTitle}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{record.date}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{formatAmount(record.amount)}</td>
+                                {paymentRequests.length > 0 ? (
+                                    paymentRequests.map((payment) => (
+                                        <tr key={payment.id} className="hover:bg-gray-50">
+                                            <td className="py-4 px-6 text-Medium-Body-Large text-neutral-40">{payment.job.title}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{payment.created_at}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{formatAmount(payment.job.salary)}</td>
                                             <td className="py-4 px-6">
-                                                <span className={`text-Regular-Body-Large ${getStatusColor(record.status)}`}>{record.status}</span>
+                                                <span className={`text-Regular-Body-Large ${getStatusColor(payment.payment_complete === true ? "Paid" : "Pending")}`}>{payment.payment_complete === true ? "Paid" : "Pending"}</span>
                                             </td>
                                         </tr>
                                     ))
