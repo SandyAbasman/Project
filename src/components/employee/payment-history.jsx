@@ -2,17 +2,8 @@
 
 import { ChevronDown } from "lucide-react"
 import { useState, useMemo } from "react"
+import { formatToNaira, formatDate } from "../../utils/date-formatter"
  
-
-
-const mockData = [
-    { id: 1, jobTitle: "Site Engineer", date: "May 20, 2025", amount: 100000, status: "Pending" },
-    { id: 2, jobTitle: "Site Engineer", date: "May 20, 2025", amount: 250000, status: "Paid" },
-    { id: 3, jobTitle: "Site Engineer", date: "May 20, 2025", amount: 100000, status: "Pending" },
-    { id: 4, jobTitle: "Site Engineer", date: "May 20, 2025", amount: 100000, status: "Pending" },
-    { id: 5, jobTitle: "Frontend Developer", date: "May 15, 2025", amount: 150000, status: "Paid" },
-    { id: 6, jobTitle: "Backend Developer", date: "May 10, 2025", amount: 200000, status: "Pending" },
-]
 
 export default function PaymentHistory({ paymentRequests }) {
     const [dateFilter, setDateFilter] = useState("all")
@@ -20,53 +11,43 @@ export default function PaymentHistory({ paymentRequests }) {
     const [isDateDropdownOpen, setIsDateDropdownOpen] = useState(false)
     const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false)
 
-    // Get unique dates and statuses for filter options
+    // Get unique dates and statuses for filtering
     const uniqueDates = useMemo(() => {
-        const dates = [...new Set(mockData.map((record) => record.date))]
-        return dates.sort()
-    }, [])
+        if (!paymentRequests) return []
+        const dates = [...new Set(paymentRequests.map(payment => formatDate(payment.created_at)))]
+        return dates
+    }, [paymentRequests])
 
     const uniqueStatuses = useMemo(() => {
-        return [...new Set(mockData.map((record) => record.status))]
-    }, [])
+        if (!paymentRequests) return []
+        const statuses = [...new Set(paymentRequests.map(payment => 
+            payment.payment_complete === true ? "Paid" : "Pending"
+        ))]
+        return statuses
+    }, [paymentRequests])
 
-    // Filter data based on selected filters
-    const filteredData = useMemo(() => {
-        return mockData.filter((record) => {
-            const dateMatch = dateFilter === "all" || record.date === dateFilter
-            const statusMatch = statusFilter === "all" || record.status === statusFilter
-            return dateMatch && statusMatch
+    // Filter payments based on selected filters
+    const filteredPayments = useMemo(() => {
+        if (!paymentRequests) return []
+        
+        return paymentRequests.filter(payment => {
+            const paymentStatus = payment.payment_complete === true ? "Paid" : "Pending"
+            const paymentDate = formatDate(payment.created_at)
+            
+            const statusMatch = statusFilter === "all" || paymentStatus === statusFilter
+            const dateMatch = dateFilter === "all" || paymentDate === dateFilter
+            
+            return statusMatch && dateMatch
         })
-    }, [dateFilter, statusFilter])
-
-    const handleExport = () => {
-        // Convert filtered data to CSV
-        const headers = ["Job Title", "Date", "Amount (₦)", "Status"]
-        const csvContent = [
-            headers.join(","),
-            ...filteredData.map((record) =>
-                [record.jobTitle, record.date, record.amount.toLocaleString(), record.status].join(","),
-            ),
-        ].join("\n")
-
-        // Create and download CSV file
-        const blob = new Blob([csvContent], { type: "text/csv" })
-        const url = window.URL.createObjectURL(blob)
-        const a = document.createElement("a")
-        a.href = url
-        a.download = "payment-history.csv"
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        window.URL.revokeObjectURL(url)
-    }
-
-    const formatAmount = (amount) => {
-        return amount.toLocaleString()
-    }
+    }, [paymentRequests, statusFilter, dateFilter])
 
     const getStatusColor = (status) => {
         return status === "Paid" ? "text-success-40" : "text-accent-60"
+    }
+
+    const handleExport = () => {
+        // Export functionality can be implemented here
+        console.log("Export functionality")
     }
 
     return (
@@ -80,10 +61,7 @@ export default function PaymentHistory({ paymentRequests }) {
 
                         <div className="relative">
                             <button
-                                onClick={() => {
-                                    setIsDateDropdownOpen(!isDateDropdownOpen)
-                                    setIsStatusDropdownOpen(false)
-                                }}
+                                onClick={() => setIsDateDropdownOpen(!isDateDropdownOpen)}
                                 className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             >
                                 <span>{dateFilter === "all" ? "Date" : dateFilter}</span>
@@ -120,10 +98,7 @@ export default function PaymentHistory({ paymentRequests }) {
 
                         <div className="relative">
                             <button
-                                onClick={() => {
-                                    setIsStatusDropdownOpen(!isStatusDropdownOpen)
-                                    setIsDateDropdownOpen(false)
-                                }}
+                                onClick={() => setIsStatusDropdownOpen(!isStatusDropdownOpen)}
                                 className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             >
                                 <span>{statusFilter === "all" ? "Status" : statusFilter}</span>
@@ -158,9 +133,8 @@ export default function PaymentHistory({ paymentRequests }) {
                         </div>
 
                        
-                        <button
-                            onClick={handleExport}
-                            className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        <button        
+                            className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2"
                         >
                             Export
                         </button>
@@ -180,12 +154,12 @@ export default function PaymentHistory({ paymentRequests }) {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
-                                {paymentRequests.length > 0 ? (
-                                    paymentRequests.map((payment) => (
+                                {filteredPayments.length > 0 ? (
+                                    filteredPayments.map((payment) => (
                                         <tr key={payment.id} className="hover:bg-gray-50">
                                             <td className="py-4 px-6 text-Medium-Body-Large text-neutral-40">{payment.job.title}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{payment.created_at}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{formatAmount(payment.job.salary)}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{formatDate(payment.created_at)}</td>
+                                            <td className="py-4 px-6 text-neutral-40">{formatToNaira(payment.job.salary)}</td>
                                             <td className="py-4 px-6">
                                                 <span className={`text-Regular-Body-Large ${getStatusColor(payment.payment_complete === true ? "Paid" : "Pending")}`}>{payment.payment_complete === true ? "Paid" : "Pending"}</span>
                                             </td>
@@ -205,7 +179,7 @@ export default function PaymentHistory({ paymentRequests }) {
 
             
                 <div className="mt-4 text-sm text-neutral-40">
-                    Showing {filteredData.length} of {mockData.length} records
+                    Showing {filteredPayments?.length} of {paymentRequests?.length} records
                 </div>
             </div>
         </div>

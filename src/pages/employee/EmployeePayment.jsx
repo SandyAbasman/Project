@@ -405,7 +405,7 @@ const Payment = () => {
                 <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Payment History</h1>
                 <p className="text-Regular-Body-Large text-neutral-40">Log of every payment you&apos;ve earned from jobs.</p>
               </div>
-              <PaymentHistory />
+              <PaymentHistory paymentRequests={paymentRequests} />
             </TabPanel>
             <TabPanel>
               <div className="space-y-1 !mb-[2rem]">
