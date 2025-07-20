@@ -9,7 +9,6 @@ import {
   useGetEmployerDashboardQuery,
   useGetJobsPaymentRequestsQuery,
   useGetUserJobsMutation,
-  useGetPaymentRequestsQuery,
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
