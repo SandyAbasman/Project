@@ -1,6 +1,6 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { DashboardCard } from "../employer/DashboardCard";
-import { Info, Check } from "lucide-react";
+import { Info, Check, CheckCircle2 } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 
@@ -10,12 +10,14 @@ import {
   useGetEmployeeJobsQuery,
   useGetEmployeePaymentDashboardQuery,
 } from "../../redux/employeeSlice";
+import { useGetPaymentRequestsQuery } from "../../redux/employerSlice";
 import { formatToNaira } from "../../utils/date-formatter";
 
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
 import EmptyState from "../../components/EmptyState";
+import PaymentHistory from "../../components/employee/payment-history";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -25,9 +27,9 @@ const Payment = () => {
     useGetEmployeePaymentDashboardQuery();
   const { data: employeeJobs, isLoading: employeeLoading } =
     useGetEmployeeJobsQuery();
+    const {data: paymentRequests} = useGetPaymentRequestsQuery();
 
-  console.log(employeeJobs);
-  console.log(paymentDashboardData);
+  console.log("paymentRequests", paymentRequests);
 
   const [requestPayment] = useRequestPaymentMutation();
   // const [proof, setProof] = useState("");
@@ -125,30 +127,42 @@ const Payment = () => {
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-2 md:px-[2rem] md:py-4">
-        <div className="mb-6">
+      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pt-[2rem] md:pb-[4rem]">
+        {/* <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
           </h1>
           <p className="mt-1 text-Regular-Body-Large text-neutral-40">
             Request for payments on completed projects
           </p>
-        </div>
+        </div> */}
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex flex-col gap-4 xl:flex-row">
+            <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
               <Tab
-                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
-                My Jobs
+                Job in progress
               </Tab>
               <Tab
-                className="flex-1 cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
-                Funds Withdrawal Settings
+                Request Payment
+              </Tab>
+              <Tab
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                selectedClassName="!bg-primary-40 !text-white"
+              >
+                Payment History
+              </Tab>
+              <Tab
+                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                selectedClassName="!bg-primary-40 !text-white"
+              >
+                Withdrawal Account
               </Tab>
             </TabList>
             <TabPanel>
@@ -170,7 +184,7 @@ const Payment = () => {
                     ?.map((payment) => (
                       <div
                         key={payment.id}
-                        className="rounded-xl bg-white p-6 shadow-lg"
+                        className="rounded-xl bg-white p-6 shadow"
                       >
                         <div className="flex items-start justify-between">
                           <div className="text-Regular-Body-Large">
@@ -204,9 +218,9 @@ const Payment = () => {
                                     Employer Status:{" "}
                                   </span>
                                   <span
-                                    className={`${payment?.payment_request?.employer_review === "rejected" ? "text-error-60" : payment?.payment_request?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                    className={`${payment?.employer_review === "rejected" ? "text-error-60" : payment?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
                                   >
-                                    {payment?.payment_request?.employer_review}
+                                    {payment?.employer_review}
                                   </span>
                                 </p>
                                 <p className="text-neutral-40">
@@ -214,25 +228,32 @@ const Payment = () => {
                                     Admin Status:{" "}
                                   </span>
                                   <span
-                                    className={`${payment?.payment_request?.admin_review === "rejected" ? "text-error-60" : payment?.payment_request?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                    className={`${payment?.admin_review === "rejected" ? "text-error-60" : payment?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
                                   >
-                                    {payment?.payment_request?.admin_review}
+                                    {payment?.admin_review}
                                   </span>
                                 </p>
                               </div>
                             )}
                           </div>
                           <div
-                            className={`rounded-full p-3 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                            className={`rounded-full px-3 py-2 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
                           >
                             {payment?.status === "active" ? (
-                              <Info className="h-5 w-5 text-[#343330]" />
+                              <div className="flex items-center justify-center gap-2">
+                                <Info className="h-5 w-5 text-[#343330]" />
+                                <p>Ongoing</p>
+                              </div>
                             ) : (
-                              <Check className="h-5 w-5 text-[#343330]" />
+                              <div className="flex items-center justify-center gap-2">
+                                <Check className="h-5 w-5 text-[#343330]" />
+                                <p>Job Completed</p>
+                              </div>
+
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex justify-end">
+                        <div className="mt-4 flex">
                           <button
                             disabled={
                               payment?.status === "active" ||
@@ -242,7 +263,7 @@ const Payment = () => {
                               payment?.status !== "active" &&
                               handleReviewPayment(payment)
                             }
-                            className={`rounded-full px-4 py-2 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-primary-70 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-60"}`}
+                            className={`rounded-full w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
                           >
                             {!payment.payment_request ? (
                               <span>
@@ -276,8 +297,136 @@ const Payment = () => {
               )}
             </TabPanel>
             <TabPanel>
+              <div className="mb-6">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                Request Payment
+                </h1>
+                <p className="mt-1 text-Regular-Body-Large text-neutral-40">
+                Once a job is completed, request your payment here.
+                </p>
+              </div>
+              {paymentRequests ? (
+                <div className="grid gap-[2rem] md:grid-cols-2">
+                  {paymentRequests
+                    ?.slice()
+                    .sort((a, b) => {
+                      const aCompleted = a.status === "completed";
+                      const bCompleted = b.status === "completed";
+
+                      // Completed items come first
+                      if (aCompleted && !bCompleted) return -1;
+                      if (!aCompleted && bCompleted) return 1;
+
+                      // For items with same status, maintain original order
+                      return 0;
+                    })
+                    .map((payment) => (
+                      <div
+                        key={payment.id}
+                        className="rounded-xl bg-white p-6 shadow-lg"
+                      >
+                        <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
+                          <div
+                            className={`rounded-full p-2 ${payment?.job?.status === "completed" ? "bg-[#F5FCF7] border-success-90 border text-success-40" : "bg-accent-95 text-accent-20"} hidden items-center justify-center md:flex`}
+                          >
+                      {payment?.job?.status === "completed" ? (
+                            <div className="flex items-center justify-center gap-2">
+                              <CheckCircle2 className="h-5 w-5" />
+                              <p>Job Completed</p>
+                            </div>
+                          ) : (
+                            <div className="flex items-center justify-center gap-2">
+                              <Info className="h-5 w-5" />
+                              <p>Pending Approval</p>
+                            </div>
+                          )}
+                          </div>
+                          <div className="text-Regular-Body-Large">
+                            {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
+                    {payment?.user?.company_name}
+                  </h2> */}
+                            <p className="mb-2 text-Medium-Title-Large text-primary-10">
+                              {payment?.job?.user?.company_name}
+                            </p>
+                            <p className="mb-1 text-neutral-40">
+                              <span className="text-neutral-10">Job Title:</span>{" "}
+                              {payment?.job?.title}
+                            </p>
+                          
+                            <p className="text-neutral-40">
+                              <span className="text-neutral-10">Payment:</span>{" "}
+                              <span className="text-primary-40">
+
+                              {formatToNaira(payment?.job?.salary)}
+                              </span>
+                            </p>
+                            {payment?.payment_request && (
+                              <>
+                                <p className="text-neutral-40">
+                                  <span className={`text-neutral-10`}>
+                                    {`Employer Status: `}
+                                  </span>
+                                  <span
+                                    className={`${payment?.employer_review === "rejected" ? "text-error-60" : payment?.employer_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.employer_review}
+                                  </span>
+                                </p>
+                                <p className="text-neutral-40">
+                                  <span className="text-neutral-10">
+                                    Admin Status:{" "}
+                                  </span>
+
+                                  <span
+                                    className={`${payment?.admin_review === "rejected" ? "text-error-60" : payment?.admin_review === "pending" ? "text-accent-60" : "text-success-40"} capitalize`}
+                                  >
+                                    {payment?.admin_review}
+                                  </span>
+                                </p>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <div className="mt-4 flex justify-center">
+                          <button
+                            className="rounded-full bg-primary-40 px-4 py-2 text-Medium-Body-Small text-primary-100"
+                          >
+                            Request Payment
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <div className="h-auto w-full">
+                  <EmptyState
+                    img="/images/emptyJob.svg"
+                    description="No payment available"
+                  // subDescription={
+                  //   <p>
+                  //     Looks like you have not created any support yet. <br /> When
+                  //     you do it will appear hear.
+                  //   </p>
+                  // }
+                  />
+                </div>
+              )}
+            </TabPanel>
+            <TabPanel>
+              <div className="space-y-1 !mb-[2rem]">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Payment History</h1>
+                <p className="text-Regular-Body-Large text-neutral-40">Log of every payment you&apos;ve earned from jobs.</p>
+              </div>
+              <PaymentHistory />
+            </TabPanel>
+            <TabPanel>
+              <div className="space-y-1 !mb-[2rem]">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Withdrawal Account</h1>
+                <p className="text-Regular-Body-Large text-neutral-40">This is where your funds that have been paid by your employer will be sent to when you complete a project.</p>
+              </div>
               <WithdrawalSettings />
             </TabPanel>
+
           </Tabs>
         </div>
       </section>
