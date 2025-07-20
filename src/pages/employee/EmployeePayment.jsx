@@ -38,7 +38,6 @@ const Payment = () => {
     try {
       const response = await requestPayment({
         job_id: jobId,
-        status: "approved",
       }).unwrap();
       console.log("Payment request response:", response);
       setResponseData(response);
@@ -69,8 +68,8 @@ const Payment = () => {
     setShowModal(true);
   };
 
-  console.log(paymentDashboardData);
-  console.log(responseData);
+  // console.log(paymentDashboardData);
+  // console.log(responseData);
 
   return (
     <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
@@ -128,14 +127,6 @@ const Payment = () => {
         />
       </div>
       <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pt-[2rem] md:pb-[4rem]">
-        {/* <div className="mb-6">
-          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-            Manage Payments
-          </h1>
-          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-            Request for payments on completed projects
-          </p>
-        </div> */}
 
         <div>
           <Tabs defaultIndex={0}>
@@ -286,12 +277,6 @@ const Payment = () => {
                   <EmptyState
                     img="/images/emptyJob.svg"
                     description="No payment available"
-                  // subDescription={
-                  //   <p>
-                  //     Looks like you have not created any support yet. <br /> When
-                  //     you do it will appear hear.
-                  //   </p>
-                  // }
                   />
                 </div>
               )}
@@ -325,7 +310,7 @@ const Payment = () => {
                         key={payment.id}
                         className="rounded-xl bg-white p-6 shadow-lg"
                       >
-                        <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
+                        <div className="flex flex-col gap-4 items-start xl:flex-row-reverse xl:justify-between">
                           <div
                             className={`rounded-full p-2 ${payment?.job?.status === "completed" ? "bg-[#F5FCF7] border-success-90 border text-success-40" : "bg-accent-95 text-accent-20"} hidden items-center justify-center md:flex`}
                           >
@@ -334,12 +319,14 @@ const Payment = () => {
                               <CheckCircle2 className="h-5 w-5" />
                               <p>Job Completed</p>
                             </div>
-                          ) : (
+                          ) : responseData?.payment_request?.employee_review === "pending" && (
                             <div className="flex items-center justify-center gap-2">
-                              <Info className="h-5 w-5" />
-                              <p>Pending Approval</p>
-                            </div>
-                          )}
+                                <Info className="h-5 w-5" />
+                                <p>Pending Approval</p>
+                              </div>
+                            
+                            )}
+                         
                           </div>
                           <div className="text-Regular-Body-Large">
                             {/* <h2 className="mb-2 text-Medium-Title-Large text-primary-10">
@@ -389,9 +376,10 @@ const Payment = () => {
                         </div>
                         <div className="mt-8 flex">
                           <button
-                            className="rounded-full flex-1 bg-primary-40 px-4 py-2 text-Medium-Body-Small text-primary-100"
+                          onClick={() => handleReviewPayment(payment?.job)}
+                            className={`rounded-full flex-1 bg-primary-40 px-4 py-2 text-Medium-Body-Small text-primary-100 ${responseData?.payment_request?.employee_review === "pending" ? "bg-primary-70 text-white" : "bg-primary-40"}  `}
                           >
-                            Request Payment
+                            {responseData?.payment_request?.employee_review === "pending" ? "Payment Requested" : "Request Payment"}
                           </button>
                         </div>
                       </div>
@@ -457,7 +445,7 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
         <div className="rounded-xl bg-primary-20 p-4 md:p-6">
           <div className="mb-6 flex w-full items-start justify-between border-b border-b-[#B3B3B3]">
             <h1 className="mb-4 text-Semi-bold-Title-Medium text-primary-100 md:text-Semi-bold-Headline-Small">
-              Review Payment Request
+              Submit Payment Request
             </h1>
             <button onClick={onClose}>
               <X className="text-primary-100" />
@@ -486,18 +474,6 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
               {formatToNaira(payment.salary)}
             </p>
           </div>
-
-          {/* <div className="mb-6">
-                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Proof of Work (URL or Description)</h3>
-                        <textarea
-                            name="proof"
-                            id="proof"
-                            rows={4}
-                            value={proof}
-                            onChange={(e) => setProof(e.target.value)}
-                            className="w-full rounded-lg bg-transparent border border-primary-70 text-primary-100 p-2 focus:outline-none focus:border-primary-40 focus:ring-1 focus:ring-primary-40"
-                        ></textarea>
-                    </div> */}
 
           <div className="flex justify-center md:justify-end">
             <button
