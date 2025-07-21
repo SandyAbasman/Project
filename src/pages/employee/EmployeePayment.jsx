@@ -1,7 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check, CheckCircle2 } from "lucide-react";
-import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
+import { WithdrawalSettings } from "../../components/employee/new-withdrawal-settings";
 import { useState } from "react";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
@@ -412,7 +412,7 @@ const Payment = () => {
                 <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Withdrawal Account</h1>
                 <p className="text-Regular-Body-Large text-neutral-40">This is where your funds that have been paid by your employer will be sent to when you complete a project.</p>
               </div>
-              <WithdrawalSettings />
+              <WithdrawalSettings userId={paymentRequests[0]?.user.id} />
             </TabPanel>
 
           </Tabs>
