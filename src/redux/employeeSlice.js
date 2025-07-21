@@ -163,9 +163,10 @@ export const employeeSlice = createApi({
     }),
 
     getAccounts: builder.query({
-      query: () => ({
-        url: `/payments/get-accounts/`,
+      query: (payload) => ({
+        url: `/payments/get-accounts/${payload.user_id}/`,
         method: "GET",
+        data: payload,
       }),
       providesTags: ["payments"],
     }),
@@ -192,6 +193,13 @@ export const employeeSlice = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["payments"],
+    }),
+    updateAccount: builder.mutation({
+      query: (payload) => ({
+        url: `/payments/update-account/${payload.account_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
     }),
 
     actOnJobOffer: builder.mutation({
@@ -244,4 +252,5 @@ export const {
   useActOnJobOfferMutation,
   useClockInMutation,
   useGetEmployeePresenceMutation,
+  useUpdateAccountMutation,
 } = employeeSlice;
