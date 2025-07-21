@@ -10,8 +10,8 @@ import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
 import { WithdrawalModal } from "./withdrawal-modal";
 
-export default function BankAccounts() {
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+export default function BankAccounts({ accountsData, isLoading }) {
+  // const { data: accountsData, isLoading } = useGetAccountsQuery();
   const [deleteAccount] = useDeleteAccountMutation();
   const [showAddBank, setShowAddBank] = useState(false);
   const [showWithdrawalModal, setShowWithdrawalModal] = useState(false);
@@ -64,7 +64,7 @@ export default function BankAccounts() {
           </div>
         ) : (
           <div className="flex flex-col gap-4">
-            {accountsData.map((account) => (
+            {accountsData?.map((account) => (
               <div
                 key={account.id}
                 className="flex flex-col justify-between rounded-md bg-[#fafafa] px-4 py-8 xl:flex-row xl:items-center"
