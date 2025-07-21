@@ -57,7 +57,7 @@ const PaymentTransactionLogTable = () => {
   })
   return (
     <div className="rounded-xl bg-white px-6 py-4">
-      <div className="mb-4 mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
           <h4 className="text-Medium-Title-Medium text-neutral-20">
             Payment Transaction Log

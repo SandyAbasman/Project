@@ -47,13 +47,14 @@ const AdminPendingPayoutsTable = () => {
   return (
     <div className="rounded-xl bg-white px-6 py-4">
       <div className="">
-        <div className="mb-4 mt-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between">
           <h4 className="text-Medium-Title-Medium text-neutral-20">
             Pending Talent Payouts
           </h4>
           <Button className="!rounded-full">Export</Button>
         </div>
-        <table className="w-full overflow-x-auto">
+        <div className="w-full overflow-x-auto">
+        <table className="min-w-full">
           <thead className="w-full border-b border-gray-200 bg-primary-98">
             <tr className="w-full">
               <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Talent</th>
@@ -96,9 +97,9 @@ const AdminPendingPayoutsTable = () => {
                 </td>
               </tr>
             ))}
-          </tbody>
-        </table>
-
+            </tbody>
+          </table>
+        </div>
         {/* Modal Mount */}
         {selectedPayment && (
           <ReviewPaymentModal

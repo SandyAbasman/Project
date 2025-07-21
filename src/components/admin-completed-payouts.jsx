@@ -44,7 +44,7 @@ const AdminCompletedPayoutsTable = () => {
   return (
     <div className="bg-white rounded-xl px-6 py-4">
                    <div className="">
-                    <div className="flex justify-between items-center mb-4 mt-4">
+                    <div className="flex justify-between items-center mb-4">
                         <div className="space-y-2">
 
                         <h4 className="text-Medium-Title-Medium text-neutral-20">Completed Payouts</h4>
@@ -52,7 +52,8 @@ const AdminCompletedPayoutsTable = () => {
                         </div>
                         <Button className="!rounded-full">Export</Button>
                     </div>
-                       <table className="w-full overflow-x-auto">
+                    <div className="w-full overflow-x-auto">
+                       <table className="min-w-full">
                            <thead className="bg-primary-98 border-b border-gray-200">
                                <tr>
                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Talent</th>
@@ -80,6 +81,7 @@ const AdminCompletedPayoutsTable = () => {
                                ))}
                            </tbody>
                        </table>
+                       </div>
                    </div>
                </div>
   )

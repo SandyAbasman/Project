@@ -58,15 +58,21 @@ const AdminPayment = () => {
               </Tab>
             </TabList>
 
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg">
+            <TabPanel>
+              <div className="bg-neutral-95 p-5 rounded-lg">
               <AdminPendingPayoutsTable />
+              </div>
             </TabPanel>
 
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg mt-7">
+            <TabPanel>
+              <div className="bg-neutral-95 p-5 rounded-lg">
               <AdminCompletedPayoutsTable />
+              </div>
             </TabPanel>
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg mt-7">
+            <TabPanel>
+              <div className="bg-neutral-95 p-5 rounded-lg">
               <PaymentTransactionLogTable />
+              </div>
             </TabPanel>
           </Tabs>
         </div>
