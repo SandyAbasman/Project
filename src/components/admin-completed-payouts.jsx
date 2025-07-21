@@ -1,46 +1,7 @@
-import { formatAmount } from "../utils/date-formatter"
+import { formatAmount, formatDate    } from "../utils/date-formatter"
 import { Button } from "./employer/payment-history/button"
 
-const initialPayments = [
-    {
-        id: "1",
-        date: "May 21, 2025",
-        job: "Residential Housing Development",
-        amount: "100,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "2",
-        date: "May 21, 2025",
-        job: "Site Supervisor",
-        amount: "150,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "3",
-        date: "May 21, 2025",
-        job: "Site Engineer",
-        amount: "250,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "4",
-        date: "May 21, 2025",
-        job: "Supervisor",
-        amount: "500,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    
-]
-const AdminCompletedPayoutsTable = () => {
+const AdminCompletedPayoutsTable = ({ data }) => {
   return (
     <div className="bg-white rounded-xl px-6 py-4">
                    <div className="">
@@ -66,16 +27,16 @@ const AdminCompletedPayoutsTable = () => {
                                </tr>
                            </thead>
                            <tbody className="divide-y divide-gray-200">
-                               {initialPayments.map((payment) => (
+                               {data.map((payment) => (
                                    <tr key={payment.id} className="hover:bg-gray-50">
-                                       <td className="px-6 py-4 text-sm text-neutral-50">{payment.Talent}</td>
-                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.job}</td>
-                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.employerName}</td>
+                                       <td className="px-6 py-4 text-sm text-neutral-50">{payment.user.name} {payment.user.last_name}</td>
+                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.job.title}</td>
+                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.user.company_name || "N/A"}</td>
                                        <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">
-                                          {formatAmount(payment.amount)}
+                                          {formatAmount(payment.job.salary)}
                                        </td>
-                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.status}</td>
-                                       <td className="px-6 py-4 text-sm text-neutral-40">{payment.date}</td>
+                                       <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{payment.payment_complete === true ? "Paid" : "Pending"}</td>
+                                       <td className="px-6 py-4 text-sm text-neutral-40">{formatDate(payment.created_at)}</td>
                                        
                                    </tr>
                                ))}
