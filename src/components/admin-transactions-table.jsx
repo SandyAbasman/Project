@@ -1,60 +1,30 @@
 import { useState } from "react";
-import { formatAmount } from "../utils/date-formatter";
+import { formatAmount, formatDate } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
+import Loading from "./Loading";
+import EmptyState from "./EmptyState";
 
-const transactionLogs = [
-  {
-    id: "TX-000011",
-    job: "Architect",
-    talent: "Michael Adebayo",
-    employer: "Premium Homes Ltd",
-    amount: "100000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-000010",
-    job: "Interior Designer",
-    talent: "Grace Okoro",
-    employer: "Luxury Interior",
-    amount: "250000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-00009",
-    job: "Supervisor",
-    talent: "David Okafor",
-    employer: "Build Solutions",
-    amount: "500000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-00008",
-    job: "Plumber",
-    talent: "John Okoye",
-    employer: "BuildPro Ltd",
-    amount: "150000",
-    status: "Pending",
-    date: "5/18/2025",
-  },
-];
 
-const PaymentTransactionLogTable = () => {
+const PaymentTransactionLogTable = ({ data, isLoading }) => {
       const [searchQuery, setSearchQuery] = useState("");
+      if (isLoading) {
+        return (
+          <div className="grid min-h-screen w-full place-items-center">
+            <Loading />
+          </div>
+        );
+      }
 
-  const filteredLogs = transactionLogs.filter((tx) => {
+  if(data.length === 0) return <EmptyState />
+  const filteredLogs = data?.filter((tx) => {
     const query = searchQuery.toLowerCase();
     return (
-      tx.id.toLowerCase().includes(query) ||
-      tx.job.toLowerCase().includes(query) ||
-      tx.talent.toLowerCase().includes(query) ||
-      tx.employer.toLowerCase().includes(query) ||
-      tx.status.toLowerCase().includes(query) ||
-      tx.date.toLowerCase().includes(query)
+      (tx.job?.title?.toLowerCase() || "").includes(query) ||
+      (tx.user?.name?.toLowerCase() || "").includes(query) ||
+      (tx.user?.company_name?.toLowerCase() || "").includes(query) ||
+      (tx.job?.salary?.toString().toLowerCase() || "").includes(query)
     );
-  })
+  });
   return (
     <div className="rounded-xl bg-white px-6 py-4">
       <div className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -112,24 +82,24 @@ const PaymentTransactionLogTable = () => {
             filteredLogs.map((tx) => (
             <tr key={tx.id} className="hover:bg-gray-50">
               <td className="px-6 py-4 text-sm text-neutral-40">{tx.id}</td>
-              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.job}</td>
-              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.talent}</td>
-              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.employer}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.job.title}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.user.name} {tx.user.last_name}</td>
+              <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.user.company_name || "N/A"}</td>
               <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">
-                {formatAmount(tx.amount)}
+                {formatAmount(tx.job.salary)}
               </td>
               <td className="hidden px-4 py-3 text-sm md:table-cell">
                 <span
                   className={
-                    tx.status === "Paid"
+                    tx.payment_complete === true
                       ? "text-success-40"
                       : "text-accent-60"
                   }
                 >
-                  {tx.status}
+                  {tx.payment_complete === true ? "Paid" : "Pending"}
                 </span>
               </td>
-              <td className="px-6 py-4 text-sm text-neutral-40">{tx.date}</td>
+              <td className="px-6 py-4 text-sm text-neutral-40">{formatDate(tx.created_at)}</td>
             </tr>
           ))
           ) : (
