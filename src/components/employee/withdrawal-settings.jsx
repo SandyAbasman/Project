@@ -7,9 +7,12 @@ import BankAccounts from "./bank-accounts";
 import { useGetAccountsQuery } from "../../redux/employeeSlice";
 import Loading from "../Loading";
 
-export function WithdrawalSettings() {
+export function WithdrawalSettings({ userId }) {
   const [showAddBank, setShowAddBank] = useState(false);
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+  const { data: accountsData, isLoading } = useGetAccountsQuery({
+    user_id: userId,
+  });
+  console.log(userId)
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -40,7 +43,7 @@ export function WithdrawalSettings() {
         </div>
         <div className="my-8 py-8">
           <TabPanel className="">
-            <BankAccounts />
+            <BankAccounts accountsData={accountsData} isLoading={isLoading} />
           </TabPanel>
           <TabPanel>
             <div className="rounded-lg border border-gray-100 bg-white p-6 shadow-sm md:p-3">
