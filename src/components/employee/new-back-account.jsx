@@ -3,6 +3,7 @@ import { Wallet, Trash2, Loader2, AlertTriangleIcon, Star } from "lucide-react";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
+  useUpdateAccountMutation,
 } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
 import Button from "../Button";
@@ -10,9 +11,12 @@ import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
 // import { WithdrawalModal } from "./withdrawal-modal";
 
-export default function BankAccounts() {
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+export default function BankAccounts({ userId }) {
+  const { data: accountsData, isLoading } = useGetAccountsQuery({
+    user_id: userId,
+  });
   const [deleteAccount] = useDeleteAccountMutation();
+  const [updateAccount] = useUpdateAccountMutation();
   const [showAddBank, setShowAddBank] = useState(false);
   const [showWithdrawalModal, setShowWithdrawalModal] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null);
@@ -86,14 +90,16 @@ export default function BankAccounts() {
 
                 <div className="mt-8 flex w-full justify-end space-x-2 self-center xl:mt-0">
 
-                  <button onClick={() => setShowWithdrawalModal(prevVal => !prevVal)}>
-                    {showWithdrawalModal ? (
-
-                    <img src="/images/filled-star.svg" alt="star icon" />
-                    ) : (
-                      <Star className="h-7 w-7 text-accent-60" />
-                    )}
-                  </button>
+                    <button onClick={() => updateAccount({
+                      account_id: account.id,
+                      default: !account.default
+                    })}>
+                      {account.default ? (
+                        <img src="/images/filled-star.svg" alt="star icon" />
+                      ) : (
+                        <Star className="h-7 w-7 text-accent-60" />
+                      )}
+                    </button>
 
                   {/* <button
                     className="!w-fit rounded-full bg-primary-40 px-4 py-1 text-primary-100 transition-colors hover:bg-[#5c8a10]"
