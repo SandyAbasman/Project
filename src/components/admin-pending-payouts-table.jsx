@@ -1,37 +1,42 @@
 import { useState } from "react";
-import { formatAmount } from "../utils/date-formatter";
+import { formatAmount, formatDate } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
 import { ReviewPaymentModal } from "./admin-review-payment-modal"; 
+import { useActOnRequestPaymentMutation } from "../redux/employerSlice";
 
-const initialPayments = [
-  {
-    id: "1",
-    date: "May 21, 2025",
-    job: "Residential Housing Development",
-    amount: "100,000",
-    status: "Payment Requested",
-    employerName: "Ayoola Ltd",
-    Talent: "Jude Okoye",
-  },
-  {
-    id: "2",
-    date: "May 21, 2025",
-    job: "Site Supervisor",
-    amount: "150,000",
-    status: "Payment Requested",
-    employerName: "Ayoola Ltd",
-    Talent: "Jude Okoye",
-  },
-  // ...more payments
-];
 
-const AdminPendingPayoutsTable = () => {
+const AdminPendingPayoutsTable = ({ data }) => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [requestPayment] = useActOnRequestPaymentMutation();
 
   const handleReviewClick = (payment) => {
     setSelectedPayment(payment);
     setIsModalOpen(true);
+  };
+
+
+  const handleApprovePaymentRequest = async (paymentId) => {
+
+    try {
+      const response = await requestPayment({
+        payment_request_id: paymentId,
+        status: "approved",
+      }).unwrap();
+      console.log("Payment request response:", response);
+      if (response) {
+        toast.success("Payment request  accpeted successfully!");
+      } else {
+        toast.error("Failed to approve payment. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error requesting payment:", error);
+      toast.error(
+        error.detail || "Failed to approve payment. Please try again.",
+      );
+    } finally {
+      handleCloseModal();
+    }
   };
 
   const handleCloseModal = () => {
@@ -39,10 +44,6 @@ const AdminPendingPayoutsTable = () => {
     setSelectedPayment(null);
   };
 
-  const handleConfirmPayment = () => {
-    console.log("Marked as Paid:", selectedPayment);
-    handleCloseModal();
-  };
 
   return (
     <div className="rounded-xl bg-white px-6 py-4">
@@ -68,25 +69,25 @@ const AdminPendingPayoutsTable = () => {
           </thead>
 
           <tbody className="divide-y divide-gray-200">
-            {initialPayments.map((payment) => (
+            {data.map((payment) => (
               <tr key={payment.id} className="hover:bg-gray-50">
                 <td className="px-6 py-4 text-sm text-neutral-50">
-                  {payment.Talent}
+                  {payment.user.name} {payment.user.last_name}
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.job}
+                  {payment.job.title}
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.employerName}
+                  {payment.user.company_name || "N/A"}
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {formatAmount(payment.amount)}
+                  {formatAmount(payment.job.salary)}
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.date}
+                  {formatDate(payment.created_at)}
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-sm text-accent-60">
-                  {payment.status}
+                  {payment.payment_complete === true ? "Paid" : "Pending"}
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-4">
@@ -105,21 +106,21 @@ const AdminPendingPayoutsTable = () => {
           <ReviewPaymentModal
             isOpen={isModalOpen}
             onClose={handleCloseModal}
-            onConfirm={handleConfirmPayment}
+            onConfirm={() => handleApprovePaymentRequest(selectedPayment.id)}
             talent={{
-              name: selectedPayment.Talent,
-              role: selectedPayment.job,
+              name: selectedPayment.user.name,
+              role: selectedPayment.job.title,
               bank: "Access Bank",
               accountNumber: "1234567890",
             }}
             job={{
-              title: selectedPayment.job,
-              employer: selectedPayment.employerName,
-              salary: formatAmount(selectedPayment.amount),
-              completionDate: selectedPayment.date,
+              title: selectedPayment.job.title,
+              employer: selectedPayment.user.company_name,
+              salary: formatAmount(selectedPayment.job.salary),
+              completionDate: formatDate(selectedPayment.created_at),
               description:
                 "This is a placeholder job description for " +
-                selectedPayment.job +
+                selectedPayment.job.title +
                 ".",
             }}
           />
