@@ -18,7 +18,7 @@ export default function Jobs() {
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getUserJobsData(page).unwrap();
+        await getUserJobsData({ page }).unwrap();
       } catch (error) {
         console.log(error);
       }

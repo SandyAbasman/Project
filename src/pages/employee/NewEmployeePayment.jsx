@@ -126,7 +126,7 @@ const Payment = () => {
           iconColor="bg-success-30"
         />
       </div>
-      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pt-[2rem] md:pb-[4rem]">
+      <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pb-[4rem] md:pt-[2rem]">
         {/* <div className="mb-6">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
             Manage Payments
@@ -138,27 +138,27 @@ const Payment = () => {
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
+            <TabList className="mb-8 flex items-center gap-10 overflow-x-auto">
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none xl:py-3"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
                 Job in progress
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Payment Request
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Payment History
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Withdrawal Account
@@ -248,7 +248,6 @@ const Payment = () => {
                                 <Check className="h-5 w-5 text-[#343330]" />
                                 <p>Job Completed</p>
                               </div>
-
                             )}
                           </div>
                         </div>
@@ -262,7 +261,7 @@ const Payment = () => {
                               payment?.status !== "active" &&
                               handleReviewPayment(payment)
                             }
-                            className={`rounded-full w-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
+                            className={`w-full rounded-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
                           >
                             {!payment.payment_request ? (
                               <span>
@@ -285,12 +284,12 @@ const Payment = () => {
                   <EmptyState
                     img="/images/emptyJob.svg"
                     description="No payment available"
-                  // subDescription={
-                  //   <p>
-                  //     Looks like you have not created any support yet. <br /> When
-                  //     you do it will appear hear.
-                  //   </p>
-                  // }
+                    // subDescription={
+                    //   <p>
+                    //     Looks like you have not created any support yet. <br /> When
+                    //     you do it will appear hear.
+                    //   </p>
+                    // }
                   />
                 </div>
               )}
@@ -299,20 +298,28 @@ const Payment = () => {
               <h1>Payment Request</h1>
             </TabPanel>
             <TabPanel>
-              <div className="space-y-1 !mb-[2rem]">
-                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Payment History</h1>
-                <p className="text-Regular-Body-Large text-neutral-40">Log of every payment you&apos;ve earned from jobs.</p>
+              <div className="!mb-[2rem] space-y-1">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Payment History
+                </h1>
+                <p className="text-Regular-Body-Large text-neutral-40">
+                  Log of every payment you&apos;ve earned from jobs.
+                </p>
               </div>
               <PaymentHistory />
             </TabPanel>
             <TabPanel>
-              <div className="space-y-1 !mb-[2rem]">
-                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Withdrawal Account</h1>
-                <p className="text-Regular-Body-Large text-neutral-40">This is where your funds that have been paid by your employer will be sent to when you complete a project.</p>
+              <div className="!mb-[2rem] space-y-1">
+                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+                  Withdrawal Account
+                </h1>
+                <p className="text-Regular-Body-Large text-neutral-40">
+                  This is where your funds that have been paid by your employer
+                  will be sent to when you complete a project.
+                </p>
               </div>
               <WithdrawalSettings />
             </TabPanel>
-
           </Tabs>
         </div>
       </section>

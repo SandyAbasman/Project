@@ -8,6 +8,8 @@ const PaymentModal = ({ payment, onClose }) => {
 
   // const [proof, setProof] = useState("");
 
+  console.log(payment);
+
   const handleApprovePaymentRequest = async (paymentId) => {
     try {
       const response = await requestPayment({
@@ -51,6 +53,7 @@ const PaymentModal = ({ payment, onClose }) => {
       onClose();
     }
   };
+
   return (
     <>
       <div

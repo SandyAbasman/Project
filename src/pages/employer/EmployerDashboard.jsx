@@ -23,7 +23,7 @@ export default function EmployerDashboard() {
   useEffect(() => {
     const getUserJobs = async () => {
       try {
-        await getUserJobsData(page).unwrap();
+        await getUserJobsData({ page }).unwrap();
       } catch (error) {
         console.log(error);
       }
