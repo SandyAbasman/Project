@@ -45,15 +45,20 @@ export default function Index() {
       icon: "/images/suitcase.svg",
     },
     {
+      name: "Bulk Labor Requests",
+      link: "/employer/bulk-labor-requests",
+      icon: "/images/UsersThree.svg",
+    },
+    {
       name: "Notifications",
       link: "/employer/notifications",
       icon: "/images/notifications.svg",
     },
-    {
-      name: "Blog",
-      link: "/employer/blog",
-      icon: "/images/newspaper.svg",
-    },
+    // {
+    //   name: "Blog",
+    //   link: "/employer/blog",
+    //   icon: "/images/newspaper.svg",
+    // },
     {
       name: "Projects",
       link: "/employer/projects",
@@ -79,6 +84,7 @@ export default function Index() {
       link: "/employer/settings",
       icon: "/images/settings.svg",
     },
+   
   ];
 
   const employeeNav = [
@@ -203,7 +209,7 @@ export default function Index() {
       )}
 
       <div
-        className={`fixed z-40 h-full w-64 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed z-40 h-full w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:block`}
       >
@@ -222,7 +228,7 @@ export default function Index() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#fafafa] px-4 pt-[6rem] 2xl:px-[1.5rem] md:pt-[1.31rem]">
+        <div className="flex-1 overflow-y-auto bg-[#fafafa] px-2 pt-[6rem] md:px-4 md:pt-[1.31rem] 2xl:px-[1.5rem]">
           <Outlet />
         </div>
       </div>

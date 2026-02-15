@@ -11,9 +11,9 @@ export const DashboardCard = ({
 }) => {
   return (
     <div
-      className={`flex h-[8.625rem] w-full flex-row items-center justify-between rounded-[0.5rem] p-[1rem] md:w-auto ${bg}`}
+      className={`flex w-full min-h-[7rem] flex-row items-center justify-between rounded-[0.5rem] p-3 md:h-[8.625rem] md:w-auto md:min-h-0 md:p-[1rem] ${bg}`}
     >
-      <div className="flex flex-shrink-0 flex-col gap-[0.625rem]">
+      <div className="flex flex-shrink-0 flex-col gap-1 md:gap-[0.625rem]">
         <p
           className={`text-nowrap text-Medium-Body-Small ${titleColor ? titleColor : "text-primary-10"} md:text-Medium-Body-Medium`}
         >
@@ -26,9 +26,15 @@ export const DashboardCard = ({
       </div>
 
       <div
-        className={`flex size-10 items-center justify-center rounded-full ${iconColor}`}
+        className={`flex size-9 shrink-0 items-center justify-center rounded-full md:size-10 ${iconColor}`}
       >
-        <img src={icon} alt={`${title} icon`} />
+        {typeof icon === "string" ? (
+          <img src={icon} alt={`${title} icon`} className="h-4 w-4 object-contain md:h-5 md:w-5" />
+        ) : (
+          <span className="flex items-center justify-center [&>svg]:size-4 [&>svg]:text-white md:[&>svg]:size-5">
+            {icon}
+          </span>
+        )}
       </div>
     </div>
   );

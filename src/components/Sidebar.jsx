@@ -22,8 +22,8 @@ export default function Sidebar({ Navcontent, closeSidebar }) {
                   isPending
                     ? "pending"
                     : isActive
-                      ? "flex h-auto w-full flex-row items-center gap-[0.625rem] self-stretch rounded-[0.5rem] bg-primary-40 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white"
-                      : "flex h-auto w-full flex-row items-center gap-[0.625rem] self-stretch bg-primary-10 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white"
+                      ? "flex h-auto w-full flex-row items-center gap-[0.625rem] self-stretch rounded-[0.5rem] bg-primary-40 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap"
+                      : "flex h-auto w-full flex-row items-center gap-[0.625rem] self-stretch bg-primary-10 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap"
                 }
               >
                 <img src={item.icon} className="h-[1.25rem] w-[1.25rem]" />
