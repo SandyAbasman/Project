@@ -13,7 +13,7 @@ import {
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "../employer/EmptyState";
 import EmployeeClockIn from "../../components/employee/employee-clockin";
 
 const useMediaQuery = (query) => {
@@ -280,7 +280,7 @@ const EmployeeProject = () => {
                     name="status"
                     value={values.status}
                     onChange={(e) => setFieldValue("status", e.target.value)}
-                    className="mt-1 block w-full rounded border p-2"
+                    className="select-arrow mt-1 block w-full rounded border p-2"
                   >
                     <option value="ongoing">Ongoing</option>
                     <option value="completed">Completed</option>

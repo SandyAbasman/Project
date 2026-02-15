@@ -557,7 +557,7 @@ const InterviewInviteModal = ({
                   <select
                     value={interviewType}
                     onChange={(e) => setInterviewType(e.target.value)}
-                    className="calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
+                    className="select-arrow calendar-white w-full rounded-[0.5rem] border border-primary-50 bg-inherit bg-white p-[0.5rem] text-neutral-40 md:p-[1rem]"
                   >
                     <option value="virtual">
                       <span className="text-black/50">Virtual</span>

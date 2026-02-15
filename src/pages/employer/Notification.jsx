@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 
 import { useState } from "react";
 

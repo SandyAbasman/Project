@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useField, Field } from "formik";
+import { ChevronDown } from "lucide-react";
 
 export const TextInput = ({
   label,
@@ -7,36 +8,56 @@ export const TextInput = ({
   className,
   icon,
   toggleShowpassword,
+  trailingIcon,
   ...props
 }) => {
   const [field, meta] = useField(props);
+  const hasRightIcon = icon || trailingIcon;
+  const isDateInput = props.type === "date";
+  const isSelect = props.as === "select";
+  const datePickerHideNative =
+    " [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full";
 
   return (
     <div className="flex w-full flex-col gap-[0.4rem]">
       <label
-        className="text-Regular-Body-Large text-neutral-40"
+        className="font-inter text-[14px] font-normal leading-[150%] text-neutral-60"
         htmlFor={props.id || props.name}
       >
         {label} <span className="">{subLabel}</span>
       </label>
-      <div className="relative">
+      <div className="relative grid">
         <Field
           {...field}
           {...props}
-          className={`${
+          className={`col-start-1 row-start-1 ${
             meta.touched && meta.error
               ? "border-accent-80"
               : "border-neutral-80"
-          } ${className || `py-[0.7rem]`} flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[1.5px] border-b bg-primary-100 px-[1rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none`}
+          } ${hasRightIcon ? "pr-12" : isSelect ? "pr-8 appearance-none" : ""} ${className || `py-[0.7rem]`} flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[1.5px] border-b bg-primary-100 px-[1rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none${isDateInput ? datePickerHideNative : ""}${isSelect ? " [&::-ms-expand]:hidden" : ""}`}
         />
         {icon ? (
           <button
             onClick={() => toggleShowpassword()}
             type="button"
-            className="absolute right-4 top-3 w-4"
+            className="absolute right-4 top-1/2 z-10 w-4 -translate-y-1/2"
           >
             {icon}
           </button>
+        ) : trailingIcon ? (
+          <span
+            className="pointer-events-none col-start-1 row-start-1 flex h-full w-12 items-center justify-center justify-self-end text-neutral-60 [&_svg]:block [&_svg]:shrink-0"
+            aria-hidden
+          >
+            {trailingIcon}
+          </span>
+        ) : isSelect ? (
+          <span
+            className="pointer-events-none col-start-1 row-start-1 flex h-full w-8 items-center justify-center justify-self-end text-neutral-60 [&_svg]:block [&_svg]:shrink-0"
+            aria-hidden
+          >
+            <ChevronDown size={20} />
+          </span>
         ) : null}
 
         {meta.touched && meta.error ? (
@@ -56,7 +77,7 @@ export const TextArea = (props) => {
   return (
     <div className="flex w-full flex-col gap-[0.4rem]">
       <label
-        className="text-Regular-Body-Large text-neutral-40"
+        className="font-inter text-[14px] font-normal leading-[150%] text-neutral-60"
         htmlFor={props.id || props.name}
       >
         {props.label}
@@ -83,8 +104,8 @@ export const SelectInput = ({ label, className, children, ...props }) => {
   return (
     <div className="flex w-full flex-col gap-[0.4rem]">
       <label
-        className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
-        htmlFor={name}
+        className="font-inter text-[14px] font-normal leading-[150%] text-neutral-60"
+        htmlFor={props.name}
       >
         {label}
       </label>

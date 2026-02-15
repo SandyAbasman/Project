@@ -105,7 +105,7 @@ const BlogPostCard = ({
               name="status"
               value={editFormData.status || ""}
               onChange={handleInputChange}
-              className="w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
+              className="select-arrow w-full rounded border p-2 text-neutral-40 focus:border-primary-40 focus:ring-2 focus:ring-primary-40"
             >
               <option value="published">Published</option>
               <option value="draft">Draft</option>

@@ -22,7 +22,7 @@ import { formatDate } from "../../utils/date-formatter";
 
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 
 const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);

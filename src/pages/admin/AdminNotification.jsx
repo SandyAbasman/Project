@@ -5,7 +5,7 @@ import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "../employer/EmptyState";
 import { useState } from "react";
 import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";

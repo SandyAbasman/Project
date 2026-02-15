@@ -11,7 +11,7 @@ import {
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 
 const Payment = () => {
     const [selectedPayment, setSelectedPayment] = useState(null);

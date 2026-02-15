@@ -19,12 +19,19 @@ export default function Index() {
   const userRole = localStorage.getItem("userData");
 
   useEffect(() => {
-    if (userRole) {
-      const { user_class: userClass } = JSON.parse(userRole);
-      console.log(userClass);
-      if (currentroute !== userClass) {
-        navigate("/login");
+    if (!userRole) return;
+    try {
+      const data = JSON.parse(userRole);
+      const userClass = data?.user_class?.toLowerCase?.() ?? "";
+      const routeRole = currentroute?.toLowerCase?.() ?? "";
+      const allowedRoles = ["employer", "employee", "admin"];
+      const isAllowedRole = allowedRoles.includes(routeRole);
+      const isUserRole = allowedRoles.includes(userClass);
+      if (isAllowedRole && isUserRole && routeRole !== userClass) {
+        navigate("/login", { replace: true });
       }
+    } catch {
+      // invalid userData – don’t block navigation
     }
   }, [userRole, currentroute, navigate]);
 

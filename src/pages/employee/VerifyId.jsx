@@ -81,7 +81,7 @@ export const VerifyId = ({ setIsVerified }) => {
               <select
                 value={idType}
                 onChange={(e) => setIdType(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
+                className="select-arrow w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
                 required
               >
                 <option value="">Select ID</option>
@@ -100,7 +100,7 @@ export const VerifyId = ({ setIsVerified }) => {
                 value={idNumber}
                 onChange={(e) => setIdNumber(e.target.value)}
                 placeholder="Enter your ID Number"
-                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
+                className="select-arrow w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
                 required
               />
             </div>

@@ -114,7 +114,7 @@ export function BankAccountModal({ onClose }) {
                 <select
                   id="bank-name"
                   name="bank_name"
-                  className="w-full rounded bg-white p-3 text-primary-10"
+                  className="select-arrow w-full rounded bg-white p-3 text-primary-10"
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                 >

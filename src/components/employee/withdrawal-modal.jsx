@@ -106,7 +106,7 @@ export function WithdrawalModal({ onClose, accountsData }) {
               <select
                 id="account"
                 name="account"
-                className="w-full rounded bg-white p-3 text-black"
+                className="select-arrow w-full rounded bg-white p-3 text-black"
                 value={selectedAccountId}
                 onChange={(e) => setSelectedAccountId(e.target.value)}
               >

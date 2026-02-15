@@ -13,7 +13,7 @@ import {
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatToNaira } from "../../utils/date-formatter";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import PaymentsTable from "../../components/employer/payment-history/payment-table";
 import BulkRequestInvoiceTable from "../../components/employer/bulk-labour-request/bulk-request-invoice-table";

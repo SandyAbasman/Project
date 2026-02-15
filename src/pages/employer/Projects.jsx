@@ -13,7 +13,7 @@ import { toast } from "react-toastify";
 
 import Loading from "../../components/Loading";
 import Upperlayout from "../../components/Upperlayout";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 import ClockInAuditLog from "../../components/clock-in-audit-log";
 
 const useMediaQuery = (query) => {
@@ -344,7 +344,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
                   name="status"
                   value={values.status}
                   onChange={(e) => setFieldValue("status", e.target.value)}
-                  className="mt-1 block w-full rounded border p-2"
+                  className="select-arrow mt-1 block w-full rounded border p-2"
                 >
                   <option value="ongoing">Ongoing</option>
                   <option value="completed">Completed</option>
