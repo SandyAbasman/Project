@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Plus, Users, TriangleAlert } from "lucide-react";
 import Upperlayout from "../../components/Upperlayout";
 import Button from "../../components/Button";
+import { EmptyState } from "./EmptyState";
 import { DashboardCard } from "./DashboardCard";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
@@ -71,7 +72,7 @@ const BulkLaborRequests = () => {
             to="/employer/bulk-labor-requests/create"
             className="hidden flex-shrink-0 md:block md:self-start"
           >
-            <Button className="flex items-center justify-center gap-[10px] !rounded-[100px] border border-primary-40 !bg-primary-100 !px-6 !py-3 text-Medium-Body-Large font-medium !text-primary-40 transition-colors hover:!bg-primary-95">
+            <Button className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
               <Plus size={20} />
               Create a Bulk Labor Request
             </Button>
@@ -83,7 +84,7 @@ const BulkLaborRequests = () => {
           to="/employer/bulk-labor-requests/create"
           className="flex w-full md:hidden"
         >
-          <Button className="flex w-full items-center justify-center gap-[10px] !rounded-[100px] border border-primary-40 !bg-primary-100 !px-6 !py-3 text-Medium-Body-Medium font-medium !text-primary-40 transition-colors hover:!bg-primary-95">
+          <Button className="flex w-full items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
             <Plus size={20} />
             Create a Bulk Labor Request
           </Button>
@@ -111,47 +112,22 @@ const BulkLaborRequests = () => {
 
             {/* Tab 1: View My Requests - Empty state */}
             <TabPanel>
-              <div className="flex w-full max-w-[410px] min-h-[448px] shrink-0 flex-col items-center justify-center gap-6 rounded-3xl border border-dashed border-neutral-60 bg-primary-100 p-6 md:min-h-0 md:max-w-none md:gap-4 md:rounded-lg md:border-2 md:border-neutral-80 md:px-6 md:py-8">
-                <img
-                  src="/images/folder-open.svg"
-                  alt=""
-                  className="h-8 w-8 shrink-0 text-neutral-60"
-                />
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-                    No Bulk Labor Request Yet
-                  </h2>
-                  <p className="max-w-md text-Regular-Body-Large text-neutral-40">
-                    When you submit a bulk labor request, it will appear here
-                    for easy tracking and management.
-                  </p>
-                </div>
-                <Link to="/employer/bulk-labor-requests/create">
-                  <Button className="flex items-center justify-center gap-[10px] !rounded-[100px] !bg-primary-40 !px-6 !py-3 text-Medium-Body-Large font-medium text-white hover:!bg-primary-50">
-                    <Plus size={20} />
-                    Submit Bulk Labor Request
-                  </Button>
-                </Link>
-              </div>
+              <EmptyState
+                title="No Bulk Labor Request Yet"
+                description="When you submit a bulk labor request, it will appear here for easy tracking and management."
+                action={{
+                  to: "/employer/bulk-labor-requests/create",
+                  label: "Submit Bulk Labor Request",
+                }}
+              />
             </TabPanel>
 
             {/* Tab 2: Completed Requests - Empty state */}
             <TabPanel>
-              <div className="flex w-full max-w-[410px] min-h-[448px] shrink-0 flex-col items-center justify-center gap-6 rounded-3xl border border-dashed border-neutral-60 bg-primary-100 p-6 md:min-h-0 md:max-w-none md:gap-4 md:rounded-lg md:border-2 md:border-neutral-80 md:px-6 md:py-8">
-                <img
-                  src="/images/folder-open.svg"
-                  alt=""
-                  className="h-8 w-8 shrink-0 text-neutral-60"
-                />
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-                    No Completed Requests Yet
-                  </h2>
-                  <p className="max-w-md text-Regular-Body-Large text-neutral-40">
-                    Your completed bulk labor requests will appear here.
-                  </p>
-                </div>
-              </div>
+              <EmptyState
+                title="No Completed Requests Yet"
+                description="Your completed bulk labor requests will appear here."
+              />
             </TabPanel>
           </Tabs>
         </section>
