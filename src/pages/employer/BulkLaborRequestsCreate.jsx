@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router";
-import { Formik, Form, Field } from "formik";
+import { Formik, Form, Field, FieldArray } from "formik";
 import * as Yup from "yup";
 import {
   ArrowLeft,
@@ -10,6 +10,9 @@ import {
   FileText,
   Image,
   Calendar,
+  ChevronUp,
+  ChevronDown,
+  X,
 } from "lucide-react";
 import Upperlayout from "../../components/Upperlayout";
 import { TextInput, TextArea } from "../../components/InputField";
@@ -25,7 +28,7 @@ const ACCEPTED_TYPES = [
 ];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
-const initialValues = {
+const initialRequestValues = {
   job_title: "",
   job_role: "",
   preferred_start_date: "",
@@ -33,10 +36,14 @@ const initialValues = {
   number_of_workers: "",
   location: "",
   notes: "",
+};
+
+const initialValues = {
+  requests: [initialRequestValues],
   agree_terms: false,
 };
 
-const validationSchema = Yup.object().shape({
+const requestSchema = Yup.object().shape({
   job_title: Yup.string().required("Job title is required"),
   job_role: Yup.string().required("Job role is required"),
   preferred_start_date: Yup.string().required("Preferred start date is required"),
@@ -49,6 +56,10 @@ const validationSchema = Yup.object().shape({
     .min(1, "At least 1 worker required"),
   location: Yup.string().required("Location is required"),
   notes: Yup.string(),
+});
+
+const validationSchema = Yup.object().shape({
+  requests: Yup.array().of(requestSchema).min(1, "At least one request is required"),
   agree_terms: Yup.boolean().oneOf(
     [true],
     "You must accept the terms and conditions"
@@ -57,50 +68,111 @@ const validationSchema = Yup.object().shape({
 
 const BulkLaborRequestsCreate = () => {
   const fileInputRef = useRef(null);
-  const [uploadedFiles, setUploadedFiles] = useState([]);
+  const [currentUploadRequestIndex, setCurrentUploadRequestIndex] = useState(0);
+  const [uploadedFilesByRequestIndex, setUploadedFilesByRequestIndex] = useState({ 0: [] }); // { requestIndex: { file, progress }[] }
   const [isDragging, setIsDragging] = useState(false);
+  const [dragRequestIndex, setDragRequestIndex] = useState(null);
+  const [uploadsExpandedByRequest, setUploadsExpandedByRequest] = useState({ 0: true });
 
   const handleFileSelect = (e) => {
     const files = e.target.files ? Array.from(e.target.files) : [];
-    addFiles(files);
+    addFiles(currentUploadRequestIndex, files);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const addFiles = (newFiles) => {
+  const addFiles = (requestIndex, newFiles) => {
     const valid = newFiles.filter((file) => {
       const validType = ACCEPTED_TYPES.includes(file.type);
       const validSize = file.size <= MAX_FILE_SIZE;
       return validType && validSize;
     });
-    setUploadedFiles((prev) => [...prev, ...valid]);
+    const newEntries = valid.map((file) => ({ file, progress: 0 }));
+    setUploadedFilesByRequestIndex((prev) => ({
+      ...prev,
+      [requestIndex]: [...(prev[requestIndex] ?? []), ...newEntries],
+    }));
   };
 
-  const removeFile = (index) => {
-    setUploadedFiles((prev) => prev.filter((_, i) => i !== index));
+  // Simulate upload completion so progress goes 0 → 100 (replace with real API later)
+  useEffect(() => {
+    const allEntries = Object.entries(uploadedFilesByRequestIndex).flatMap(([idx, list]) =>
+      (list ?? []).map((item) => ({ requestIndex: Number(idx), item }))
+    );
+    const incomplete = allEntries.filter(({ item }) => item.progress < 100);
+    if (incomplete.length === 0) return;
+    const t = setTimeout(() => {
+      setUploadedFilesByRequestIndex((prev) => {
+        const next = { ...prev };
+        Object.keys(next).forEach((key) => {
+          const list = next[key] ?? [];
+          next[key] = list.map((item) =>
+            item.progress < 100 ? { ...item, progress: 100 } : item
+          );
+        });
+        return next;
+      });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [uploadedFilesByRequestIndex]);
+
+  const removeFile = (requestIndex, fileIndex) => {
+    setUploadedFilesByRequestIndex((prev) => {
+      const list = (prev[requestIndex] ?? []).filter((_, i) => i !== fileIndex);
+      return { ...prev, [requestIndex]: list };
+    });
   };
 
-  const handleDragOver = (e) => {
+  const handleDragOver = (e, requestIndex) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(true);
+    setDragRequestIndex(requestIndex);
   };
 
   const handleDragLeave = (e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
+    setDragRequestIndex(null);
   };
 
-  const handleDrop = (e) => {
+  const handleDrop = (e, requestIndex) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
-    if (e.dataTransfer.files) addFiles(Array.from(e.dataTransfer.files));
+    setDragRequestIndex(null);
+    if (e.dataTransfer.files) addFiles(requestIndex, Array.from(e.dataTransfer.files));
+  };
+
+  const setUploadsExpanded = (requestIndex, value) => {
+    setUploadsExpandedByRequest((prev) => ({ ...prev, [requestIndex]: value }));
   };
 
   const handleSubmit = (values) => {
-    console.log("Bulk request form:", values, "files:", uploadedFiles);
+    console.log("Bulk request form:", values, "files by request:", uploadedFilesByRequestIndex);
     // Stub: navigate to preview or API later
+  };
+
+  const onRemoveRequest = (arrayHelpers, index) => {
+    arrayHelpers.remove(index);
+    setUploadedFilesByRequestIndex((prev) => {
+      const next = {};
+      Object.entries(prev).forEach(([key, list]) => {
+        const k = Number(key);
+        if (k < index) next[k] = list;
+        else if (k > index) next[k - 1] = list;
+      });
+      return next;
+    });
+    setUploadsExpandedByRequest((prev) => {
+      const next = {};
+      Object.entries(prev).forEach(([key, value]) => {
+        const k = Number(key);
+        if (k < index) next[k] = value;
+        else if (k > index) next[k - 1] = value;
+      });
+      return next;
+    });
   };
 
   const getFileIcon = (file) => {
@@ -116,7 +188,7 @@ const BulkLaborRequestsCreate = () => {
     <div className="flex min-h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit px-2 md:px-[1rem] 2xl:px-[1.5rem]">
       <Upperlayout />
       {/* Main content: fills remaining viewport (Figma 5278-22226) */}
-      <div className="flex w-full max-w-[1056px] flex-1 flex-col gap-[1.69rem] min-h-0">
+      <div className="flex w-full flex-1 flex-col gap-[1.69rem] min-h-0">
         {/* Header: title/subtitle left, actions right */}
         <div className="flex w-full flex-col items-stretch justify-between gap-4 md:flex-row md:flex-wrap md:items-center shrink-0">
         <div className="flex flex-1 flex-col gap-1">
@@ -129,7 +201,7 @@ const BulkLaborRequestsCreate = () => {
         </div>
         <div className="flex flex-shrink-0 flex-wrap items-center gap-2 md:gap-3">
           <Link
-            to="/employer/dashboard"
+            to="/employer/bulk-labor-requests"
             className="inline-flex items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Large font-medium text-primary-40 transition-colors hover:bg-primary-95"
           >
             <ArrowLeft size={20} />
@@ -146,21 +218,6 @@ const BulkLaborRequestsCreate = () => {
 
         {/* Form card (Figma 5278-22233) */}
         <div className="flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-80 bg-primary-100 min-h-0">
-        {/* Card header (Figma 5278-22235) */}
-        <div className="flex w-full items-start justify-between self-stretch rounded-lg bg-secondary-40 p-4">
-          <h2 className="text-Semi-bold-Headline-Small text-white">
-            Bulk Talent Request 1
-          </h2>
-          <button
-            type="button"
-            className="rounded p-1 text-white transition-colors hover:bg-secondary-30 hover:opacity-90"
-            aria-label="Remove request"
-          >
-            <Trash2 size={20} />
-          </button>
-        </div>
-
-        {/* Form body */}
         <div className="flex w-full flex-1 flex-col items-start gap-6 p-8">
           <Formik
             initialValues={initialValues}
@@ -169,9 +226,42 @@ const BulkLaborRequestsCreate = () => {
           >
             {({ errors, touched, values }) => (
               <Form className="flex w-full flex-col gap-6">
-                {/* Row 1: Job Title (select per Figma 5278-22242), Job Role */}
-                <div className="flex flex-col gap-4 md:flex-row md:gap-8">
-                  <TextInput label="Job Title*" name="job_title" as="select">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  className="hidden"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  multiple
+                  onChange={handleFileSelect}
+                  aria-hidden
+                />
+                <FieldArray name="requests">
+                  {(arrayHelpers) => (
+                    <>
+                      {values.requests?.map((request, requestIndex) => (
+                        <div key={requestIndex} className="flex w-full flex-col gap-6">
+                          {/* Card header (Figma 5278-22235) */}
+                          <div className="flex w-full items-start justify-between self-stretch rounded-lg bg-secondary-40 p-4">
+                            <h2 className="text-Semi-bold-Headline-Small text-white">
+                              Bulk Talent Request {requestIndex + 1}
+                            </h2>
+                            <button
+                              type="button"
+                              onClick={() => onRemoveRequest(arrayHelpers, requestIndex)}
+                              disabled={values.requests?.length === 1}
+                              className="rounded p-1 text-white transition-colors hover:bg-secondary-30 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+                              aria-label="Remove request"
+                            >
+                              <Trash2 size={20} />
+                            </button>
+                          </div>
+
+                          {/* Form body for this request */}
+                          <div className="flex w-full flex-col items-stretch gap-6">
+                            {/* Row 1: Job Title and Job Role on one row */}
+                            <div className="flex w-full flex-nowrap flex-row gap-4 md:gap-8">
+                              <div className="w-full min-w-0 flex-1">
+                                <TextInput label="Job Title*" name={`requests.${requestIndex}.job_title`} as="select">
                     <option value="">What is this job called?</option>
                     <option value="electrician">Electrician</option>
                     <option value="plumber">Plumber</option>
@@ -180,8 +270,10 @@ const BulkLaborRequestsCreate = () => {
                     <option value="general_laborer">General Laborer</option>
                     <option value="site_supervisor">Site Supervisor</option>
                     <option value="other">Other</option>
-                  </TextInput>
-                  <TextInput label="Job Role*" name="job_role" as="select">
+                                </TextInput>
+                              </div>
+                              <div className="w-full min-w-0 flex-1">
+                                <TextInput label="Job Role*" name={`requests.${requestIndex}.job_role`} as="select">
                     <option value="">Select Role</option>
                     <option value="electrician">Electrician</option>
                     <option value="plumber">Plumber</option>
@@ -190,126 +282,170 @@ const BulkLaborRequestsCreate = () => {
                     <option value="laborer">Laborer</option>
                     <option value="supervisor">Supervisor</option>
                     <option value="other">Other</option>
-                  </TextInput>
-                </div>
-
-                {/* Row 2: Preferred Start Date, Duration (date components per Figma 5278-22247, 5278-22249) */}
-                <div className="flex flex-col gap-4 md:flex-row md:gap-8">
-                  <TextInput
-                    label="Preferred Start Date*"
-                    name="preferred_start_date"
-                    type="date"
-                    placeholder="When should they start?"
-                    trailingIcon={<Calendar size={20} className="text-neutral-60" />}
-                  />
-                  <TextInput
-                    label="Duration*"
-                    name="duration"
-                    type="date"
-                    placeholder="How long will this job last?"
-                    trailingIcon={<Calendar size={20} className="text-neutral-60" />}
-                  />
-                </div>
-
-                {/* Number of Workers */}
-                <TextInput
-                  label="Number of Workers*"
-                  name="number_of_workers"
-                  type="number"
-                  min={1}
-                  placeholder="How many people do you need?"
-                />
-
-                {/* Location */}
-                <TextInput
-                  label="Location*"
-                  name="location"
-                  type="text"
-                  placeholder="Where is the job site?"
-                />
-
-                {/* Notes */}
-                <TextArea
-                  label="Notes / Special Requirements"
-                  name="notes"
-                  placeholder="Add any extra details"
-                />
-
-                {/* Upload Supporting Documents (Figma 5429-12959) */}
-                <div className="flex w-full flex-col gap-3">
-                  <h3 className="text-Medium-Body-Large text-primary-10">
-                    Upload Supporting Documents
-                  </h3>
-                  <div
-                    onDragOver={handleDragOver}
-                    onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}
-                    className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-neutral-80 bg-primary-100 py-10 px-4 ${
-                      isDragging ? "border-primary-40 bg-primary-98" : ""
-                    }`}
-                  >
-                    <img src="/images/UploadSimple.svg" alt="" className="h-10 w-10 text-neutral-60" aria-hidden />
-                    <p className="text-center text-Regular-Body-Small text-neutral-40">
-                      Upload any relevant documents such as project plans, site
-                      layouts, specifications, or other supporting materials
-                    </p>
-                    <p className="text-center text-Regular-Body-Small text-neutral-60">
-                      Accepted formats: PDF, DOC, DOCX, JPG, PNG (Max 10MB each)
-                    </p>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      className="hidden"
-                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                      multiple
-                      onChange={handleFileSelect}
-                    />
-                    <Button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
-                    >
-                      Browse Files
-                    </Button>
-                  </div>
-
-                  {/* Uploaded Files list */}
-                  {uploadedFiles.length > 0 && (
-                    <div className="flex w-full flex-col gap-2 rounded-lg border border-neutral-80 bg-primary-100 p-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-Medium-Body-Large text-primary-10">
-                          Uploaded Files ({uploadedFiles.length})
-                        </span>
-                      </div>
-                      <ul className="flex flex-col gap-2">
-                        {uploadedFiles.map((file, index) => (
-                          <li
-                            key={`${file.name}-${index}`}
-                            className="flex items-center justify-between gap-2 rounded border border-neutral-90 bg-primary-100 px-3 py-2"
-                          >
-                            <div className="flex items-center gap-2 min-w-0">
-                              {getFileIcon(file)}
-                              <span className="truncate text-Regular-Body-Small text-neutral-10">
-                                {file.name}
-                              </span>
+                                </TextInput>
+                              </div>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => removeFile(index)}
-                              className="flex-shrink-0 rounded p-1 text-neutral-60 hover:bg-neutral-90 hover:text-accent-60"
-                              aria-label={`Remove ${file.name}`}
-                            >
-                              <Trash2 size={18} />
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
 
-                {/* Terms and Conditions (Figma 5422-12590) */}
-                <div className="flex w-full max-w-[987px] min-h-[68px] flex-shrink-0 flex-col items-start gap-2 rounded-lg border border-secondary-95 bg-secondary-98 p-4">
+                            {/* Row 2: Preferred Start Date and Duration on one row */}
+                            <div className="flex w-full flex-nowrap flex-row gap-4 md:gap-8">
+                              <div className="w-full min-w-0 flex-1">
+                                <TextInput
+                                  label="Preferred Start Date*"
+                                  name={`requests.${requestIndex}.preferred_start_date`}
+                                  type="date"
+                                  placeholder="When should they start?"
+                                  trailingIcon={<Calendar size={20} className="text-neutral-60" />}
+                                />
+                              </div>
+                              <div className="w-full min-w-0 flex-1">
+                                <TextInput
+                                  label="Duration*"
+                                  name={`requests.${requestIndex}.duration`}
+                                  type="date"
+                                  placeholder="How long will this job last?"
+                                  trailingIcon={<Calendar size={20} className="text-neutral-60" />}
+                                />
+                              </div>
+                            </div>
+
+                            {/* Number of Workers */}
+                            <TextInput
+                              label="Number of Workers*"
+                              name={`requests.${requestIndex}.number_of_workers`}
+                              type="number"
+                              min={1}
+                              placeholder="How many people do you need?"
+                            />
+
+                            {/* Location */}
+                            <TextInput
+                              label="Location*"
+                              name={`requests.${requestIndex}.location`}
+                              type="text"
+                              placeholder="Where is the job site?"
+                            />
+
+                            {/* Notes */}
+                            <TextArea
+                              label="Notes / Special Requirements"
+                              name={`requests.${requestIndex}.notes`}
+                              placeholder="Add any extra details"
+                            />
+
+                            {/* Upload Supporting Documents (Figma 5429-12959) - per request */}
+                            <div className="flex w-full flex-col gap-3">
+                              <h3 className="text-Medium-Body-Large text-primary-10">
+                                Upload Supporting Documents
+                              </h3>
+                              <div
+                                onDragOver={(e) => handleDragOver(e, requestIndex)}
+                                onDragLeave={handleDragLeave}
+                                onDrop={(e) => handleDrop(e, requestIndex)}
+                                className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-neutral-80 bg-primary-100 py-10 px-4 ${
+                                  isDragging && dragRequestIndex === requestIndex ? "border-primary-40 bg-primary-98" : ""
+                                }`}
+                              >
+                                <img src="/images/UploadSimple.svg" alt="" className="h-10 w-10 text-neutral-60" aria-hidden />
+                                <p className="text-center text-Regular-Body-Small text-neutral-40">
+                                  Upload any relevant documents such as project plans, site
+                                  layouts, specifications, or other supporting materials
+                                </p>
+                                <p className="text-center text-Regular-Body-Small text-neutral-60">
+                                  Accepted formats: PDF, DOC, DOCX, JPG, PNG (Max 10MB each)
+                                </p>
+                                <Button
+                                  type="button"
+                                  onClick={() => {
+                                    setCurrentUploadRequestIndex(requestIndex);
+                                    fileInputRef.current?.click();
+                                  }}
+                                  className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+                                >
+                                  Browse Files
+                                </Button>
+                              </div>
+
+                              {/* Uploaded Files list (Figma 5429-12971) - per request */}
+                              {(uploadedFilesByRequestIndex[requestIndex] ?? []).length > 0 && (
+                                <div className="flex w-full flex-col rounded-lg border border-neutral-80 bg-primary-100">
+                                  <button
+                                    type="button"
+                                    onClick={() => setUploadsExpanded(requestIndex, !(uploadsExpandedByRequest[requestIndex] ?? true))}
+                                    className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-4 py-3 text-left transition-colors hover:bg-neutral-98"
+                                    aria-expanded={uploadsExpandedByRequest[requestIndex] ?? true}
+                                    aria-label={(uploadsExpandedByRequest[requestIndex] ?? true) ? "Collapse uploaded files" : "Expand uploaded files"}
+                                  >
+                                    <div className="flex items-center gap-4">
+                                      <span className="text-Medium-Body-Large text-primary-10">
+                                        Uploaded Files
+                                      </span>
+                                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary-40 px-1.5 text-Medium-Body-Small font-medium text-white">
+                                        {(uploadedFilesByRequestIndex[requestIndex] ?? []).length}
+                                      </span>
+                                    </div>
+                                    {(uploadsExpandedByRequest[requestIndex] ?? true) ? (
+                                      <ChevronUp size={20} className="shrink-0 text-neutral-40" />
+                                    ) : (
+                                      <ChevronDown size={20} className="shrink-0 text-neutral-40" />
+                                    )}
+                                  </button>
+                                  {(uploadsExpandedByRequest[requestIndex] ?? true) && (
+                                    <ul className="flex flex-col gap-2 p-4 pt-2">
+                                      {(uploadedFilesByRequestIndex[requestIndex] ?? []).map((entry, fileIndex) => (
+                                        <li
+                                          key={`${entry.file.name}-${fileIndex}`}
+                                          className="flex h-[73px] items-center gap-2 self-stretch rounded-lg bg-[#FBFBFB] px-4 py-4 transition-colors duration-150 hover:bg-neutral-95"
+                                        >
+                                          <div className="flex min-w-0 shrink-0 items-center gap-2 md:min-w-[140px]">
+                                            {getFileIcon(entry.file)}
+                                            <span className="truncate text-Regular-Body-Small text-neutral-60">
+                                              {entry.file.name}
+                                            </span>
+                                          </div>
+                                          <div className="flex flex-1 min-w-0 items-center justify-end gap-2">
+                                            <div className="h-2 w-24 min-w-[60px] max-w-[120px] shrink-0 overflow-hidden rounded-full bg-[#E6EEED]">
+                                              <div
+                                                className="h-full rounded-full bg-[#317765]"
+                                                style={{ width: `${entry.progress}%` }}
+                                                role="progressbar"
+                                                aria-valuenow={entry.progress}
+                                                aria-valuemin={0}
+                                                aria-valuemax={100}
+                                              />
+                                            </div>
+                                            <span className="shrink-0 text-Regular-Body-Small text-neutral-60">
+                                              {entry.progress}%
+                                            </span>
+                                          </div>
+                                          <button
+                                            type="button"
+                                            onClick={() => removeFile(requestIndex, fileIndex)}
+                                            className="flex-shrink-0 rounded p-1 text-neutral-60 hover:bg-neutral-90 hover:text-neutral-10"
+                                            aria-label={
+                                              entry.progress >= 100
+                                                ? `Remove ${entry.file.name}`
+                                                : `Cancel upload ${entry.file.name}`
+                                            }
+                                          >
+                                            {entry.progress >= 100 ? (
+                                              <Trash2 size={18} />
+                                            ) : (
+                                              <X size={18} />
+                                            )}
+                                          </button>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+
+                      {/* Terms and Conditions (Figma 5422-12590) - single block at end */}
+                <div className="flex w-full min-h-[68px] flex-shrink-0 flex-col items-start gap-2 rounded-lg border border-secondary-95 bg-secondary-98 p-4">
                   <label className="flex cursor-pointer items-start gap-2">
                     <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                       <Field
@@ -360,6 +496,7 @@ const BulkLaborRequestsCreate = () => {
                 <div className="flex w-full flex-shrink-0 justify-between items-start self-stretch py-4">
                   <Button
                     type="button"
+                    onClick={() => arrayHelpers.push({ ...initialRequestValues })}
                     className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
                   >
                     <Plus size={20} />
@@ -373,6 +510,9 @@ const BulkLaborRequestsCreate = () => {
                     <ArrowRight size={20} />
                   </Button>
                 </div>
+                    </>
+                  )}
+                </FieldArray>
               </Form>
             )}
           </Formik>
