@@ -189,36 +189,36 @@ const BulkLaborRequestsCreate = () => {
       <Upperlayout />
       {/* Main content: fills remaining viewport (Figma 5278-22226) */}
       <div className="flex w-full flex-1 flex-col gap-[1.69rem] min-h-0">
-        {/* Header: title/subtitle left, actions right */}
-        <div className="flex w-full flex-col items-stretch justify-between gap-4 md:flex-row md:flex-wrap md:items-center shrink-0">
-        <div className="flex flex-1 flex-col gap-1">
-          <h1 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Medium">
-            Submit a Request
-          </h1>
-          <p className="text-Regular-Body-Large text-neutral-40">
-            Request bulk talent or specialized resources for your project
-          </p>
-        </div>
-        <div className="flex flex-shrink-0 flex-wrap items-center gap-2 md:gap-3">
-          <Link
-            to="/employer/bulk-labor-requests"
-            className="inline-flex items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Large font-medium text-primary-40 transition-colors hover:bg-primary-95"
-          >
-            <ArrowLeft size={20} />
-            Back to Dashboard
-          </Link>
-          <Link
-            to="/employer/bulk-labor-requests"
-            className="inline-flex items-center justify-center rounded-[100px] bg-primary-40 px-6 py-3 text-Medium-Body-Large font-medium text-white transition-colors hover:bg-primary-50"
-          >
-            View My Requests
-          </Link>
-        </div>
+        {/* Header: mobile (Figma 5431-12671) – title/subtitle then buttons in one row; desktop – title left, buttons right */}
+        <div className="flex w-full flex-col items-stretch gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between shrink-0">
+          <div className="flex flex-1 flex-col gap-1 min-w-0">
+            <h1 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Medium">
+              Submit a Request
+            </h1>
+            <p className="text-Regular-Body-Large text-neutral-40">
+              Request bulk talent or specialized resources for your project
+            </p>
+          </div>
+          <div className="flex w-full flex-nowrap items-center justify-start gap-2 md:w-auto md:flex-shrink-0 md:gap-3">
+            <Link
+              to="/employer/bulk-labor-requests"
+              className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2.5 text-Medium-Body-Small font-medium text-primary-40 transition-colors hover:bg-primary-95 md:flex-initial md:gap-2 md:px-6 md:py-3 md:text-Medium-Body-Large"
+            >
+              <ArrowLeft size={18} className="shrink-0 md:h-5 md:w-5" />
+              <span className="truncate">Back to Dashboard</span>
+            </Link>
+            <Link
+              to="/employer/bulk-labor-requests"
+              className="inline-flex min-w-0 flex-1 items-center justify-center rounded-[100px] bg-primary-40 px-4 py-2.5 text-Medium-Body-Small font-medium text-white transition-colors hover:bg-primary-50 md:flex-initial md:px-6 md:py-3 md:text-Medium-Body-Large"
+            >
+              View My Requests
+            </Link>
+          </div>
         </div>
 
         {/* Form card (Figma 5278-22233) */}
         <div className="flex w-full flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-80 bg-primary-100 min-h-0">
-        <div className="flex w-full flex-1 flex-col items-start gap-6 p-8">
+        <div className="flex w-full flex-1 flex-col items-start gap-6 p-4 md:p-8">
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
@@ -240,26 +240,26 @@ const BulkLaborRequestsCreate = () => {
                     <>
                       {values.requests?.map((request, requestIndex) => (
                         <div key={requestIndex} className="flex w-full flex-col gap-6">
-                          {/* Card header (Figma 5278-22235) */}
-                          <div className="flex w-full items-start justify-between self-stretch rounded-lg bg-secondary-40 p-4">
-                            <h2 className="text-Semi-bold-Headline-Small text-white">
+                          {/* Card header (Figma 5278-22235 / mobile 5431-12688) */}
+                          <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-lg bg-secondary-40 p-3 md:p-4">
+                            <h2 className="min-w-0 flex-1 text-Semi-bold-Headline-Small text-white">
                               Bulk Talent Request {requestIndex + 1}
                             </h2>
                             <button
                               type="button"
                               onClick={() => onRemoveRequest(arrayHelpers, requestIndex)}
                               disabled={values.requests?.length === 1}
-                              className="rounded p-1 text-white transition-colors hover:bg-secondary-30 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white transition-colors hover:bg-secondary-30 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed md:h-auto md:w-auto md:p-1"
                               aria-label="Remove request"
                             >
-                              <Trash2 size={20} />
+                              <Trash2 size={20} className="shrink-0" />
                             </button>
                           </div>
 
                           {/* Form body for this request */}
                           <div className="flex w-full flex-col items-stretch gap-6">
-                            {/* Row 1: Job Title and Job Role on one row */}
-                            <div className="flex w-full flex-nowrap flex-row gap-4 md:gap-8">
+                            {/* Row 1: Job Title and Job Role – stacked on mobile, one row on desktop (Figma 5431-12691) */}
+                            <div className="flex w-full flex-col gap-4 md:flex-row md:flex-nowrap md:gap-8">
                               <div className="w-full min-w-0 flex-1">
                                 <TextInput label="Job Title*" name={`requests.${requestIndex}.job_title`} as="select">
                     <option value="">What is this job called?</option>
@@ -286,8 +286,8 @@ const BulkLaborRequestsCreate = () => {
                               </div>
                             </div>
 
-                            {/* Row 2: Preferred Start Date and Duration on one row */}
-                            <div className="flex w-full flex-nowrap flex-row gap-4 md:gap-8">
+                            {/* Row 2: Preferred Start Date and Duration – stacked on mobile, one row on desktop (Figma 5431-12691) */}
+                            <div className="flex w-full flex-col gap-4 md:flex-row md:flex-nowrap md:gap-8">
                               <div className="w-full min-w-0 flex-1">
                                 <TextInput
                                   label="Preferred Start Date*"
@@ -332,7 +332,7 @@ const BulkLaborRequestsCreate = () => {
                               placeholder="Add any extra details"
                             />
 
-                            {/* Upload Supporting Documents (Figma 5429-12959) - per request */}
+                            {/* Upload Supporting Documents (Figma 5429-12959 / mobile 5431-12716) */}
                             <div className="flex w-full flex-col gap-3">
                               <h3 className="text-Medium-Body-Large text-primary-10">
                                 Upload Supporting Documents
@@ -341,11 +341,11 @@ const BulkLaborRequestsCreate = () => {
                                 onDragOver={(e) => handleDragOver(e, requestIndex)}
                                 onDragLeave={handleDragLeave}
                                 onDrop={(e) => handleDrop(e, requestIndex)}
-                                className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-neutral-80 bg-primary-100 py-10 px-4 ${
+                                className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-neutral-80 bg-primary-100 px-4 py-6 md:py-10 ${
                                   isDragging && dragRequestIndex === requestIndex ? "border-primary-40 bg-primary-98" : ""
                                 }`}
                               >
-                                <img src="/images/UploadSimple.svg" alt="" className="h-10 w-10 text-neutral-60" aria-hidden />
+                                <img src="/images/UploadSimple.svg" alt="" className="h-10 w-10 shrink-0 text-neutral-60" aria-hidden />
                                 <p className="text-center text-Regular-Body-Small text-neutral-40">
                                   Upload any relevant documents such as project plans, site
                                   layouts, specifications, or other supporting materials
@@ -365,13 +365,13 @@ const BulkLaborRequestsCreate = () => {
                                 </Button>
                               </div>
 
-                              {/* Uploaded Files list (Figma 5429-12971) - per request */}
+                              {/* Uploaded Files list (Figma 5429-12971 / mobile 5431-12725) */}
                               {(uploadedFilesByRequestIndex[requestIndex] ?? []).length > 0 && (
                                 <div className="flex w-full flex-col rounded-lg border border-neutral-80 bg-primary-100">
                                   <button
                                     type="button"
                                     onClick={() => setUploadsExpanded(requestIndex, !(uploadsExpandedByRequest[requestIndex] ?? true))}
-                                    className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-4 py-3 text-left transition-colors hover:bg-neutral-98"
+                                    className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-3 py-2.5 text-left transition-colors hover:bg-neutral-98 md:px-4 md:py-3"
                                     aria-expanded={uploadsExpandedByRequest[requestIndex] ?? true}
                                     aria-label={(uploadsExpandedByRequest[requestIndex] ?? true) ? "Collapse uploaded files" : "Expand uploaded files"}
                                   >
@@ -390,20 +390,20 @@ const BulkLaborRequestsCreate = () => {
                                     )}
                                   </button>
                                   {(uploadsExpandedByRequest[requestIndex] ?? true) && (
-                                    <ul className="flex flex-col gap-2 p-4 pt-2">
+                                    <ul className="flex flex-col gap-2 p-3 pt-2 md:p-4 md:pt-2">
                                       {(uploadedFilesByRequestIndex[requestIndex] ?? []).map((entry, fileIndex) => (
                                         <li
                                           key={`${entry.file.name}-${fileIndex}`}
-                                          className="flex h-[73px] items-center gap-2 self-stretch rounded-lg bg-[#FBFBFB] px-4 py-4 transition-colors duration-150 hover:bg-neutral-95"
+                                          className="flex min-h-[73px] items-center gap-1.5 self-stretch rounded-lg bg-[#FBFBFB] px-3 py-3 transition-colors duration-150 hover:bg-neutral-95 md:gap-2 md:px-4 md:py-4"
                                         >
                                           <div className="flex min-w-0 shrink-0 items-center gap-2 md:min-w-[140px]">
                                             {getFileIcon(entry.file)}
-                                            <span className="truncate text-Regular-Body-Small text-neutral-60">
+                                            <span className="truncate font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-neutral-20">
                                               {entry.file.name}
                                             </span>
                                           </div>
                                           <div className="flex flex-1 min-w-0 items-center justify-end gap-2">
-                                            <div className="h-2 w-24 min-w-[60px] max-w-[120px] shrink-0 overflow-hidden rounded-full bg-[#E6EEED]">
+                                            <div className="h-1.5 w-16 min-w-[40px] max-w-[80px] shrink-0 overflow-hidden rounded-full bg-[#E6EEED] md:h-2 md:w-24 md:min-w-[60px] md:max-w-[120px]">
                                               <div
                                                 className="h-full rounded-full bg-[#317765]"
                                                 style={{ width: `${entry.progress}%` }}
@@ -413,14 +413,14 @@ const BulkLaborRequestsCreate = () => {
                                                 aria-valuemax={100}
                                               />
                                             </div>
-                                            <span className="shrink-0 text-Regular-Body-Small text-neutral-60">
+                                            <span className="shrink-0 font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-neutral-20">
                                               {entry.progress}%
                                             </span>
                                           </div>
                                           <button
                                             type="button"
                                             onClick={() => removeFile(requestIndex, fileIndex)}
-                                            className="flex-shrink-0 rounded p-1 text-neutral-60 hover:bg-neutral-90 hover:text-neutral-10"
+                                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-neutral-60 hover:bg-neutral-90 hover:text-neutral-10 md:h-auto md:w-auto md:p-1"
                                             aria-label={
                                               entry.progress >= 100
                                                 ? `Remove ${entry.file.name}`
@@ -444,9 +444,9 @@ const BulkLaborRequestsCreate = () => {
                         </div>
                       ))}
 
-                      {/* Terms and Conditions (Figma 5422-12590) - single block at end */}
-                <div className="flex w-full min-h-[68px] flex-shrink-0 flex-col items-start gap-2 rounded-lg border border-secondary-95 bg-secondary-98 p-4">
-                  <label className="flex cursor-pointer items-start gap-2">
+                      {/* Terms and Conditions (Figma 5422-12590 / mobile 5431-12771) */}
+                <div className="flex w-full min-h-[68px] flex-shrink-0 flex-col items-start gap-2 rounded-lg border border-secondary-95 bg-secondary-98 p-3 md:p-4">
+                  <label className="flex cursor-pointer items-start gap-2 py-0.5">
                     <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                       <Field
                         type="checkbox"
@@ -470,7 +470,7 @@ const BulkLaborRequestsCreate = () => {
                         />
                       )}
                     </span>
-                    <span className="text-Regular-Body-Large text-neutral-10">
+                    <span className="font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-neutral-20">
                       I agree to the{" "}
                       <Link
                         to="#"
@@ -482,32 +482,32 @@ const BulkLaborRequestsCreate = () => {
                     </span>
                   </label>
                   {touched.agree_terms && errors.agree_terms && (
-                    <div className="pt-1 text-xs font-normal leading-[150%] text-accent-60">
+                    <div className="pt-1 font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-accent-60">
                       {errors.agree_terms}
                     </div>
                   )}
-                  <p className="text-Regular-Body-Small text-neutral-40">
+                  <p className="font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-neutral-20">
                     Please read and accept our terms and conditions to proceed
                     with your request.
                   </p>
                 </div>
 
-                {/* Action buttons (Figma 5278-22261) */}
-                <div className="flex w-full flex-shrink-0 justify-between items-start self-stretch py-4">
+                {/* Action buttons (Figma 5278-22261 / mobile 5431-12776) – stacked on mobile, row on desktop */}
+                <div className="flex w-full flex-shrink-0 flex-col gap-3 py-4 md:flex-row md:justify-between md:items-start">
                   <Button
                     type="button"
                     onClick={() => arrayHelpers.push({ ...initialRequestValues })}
-                    className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+                    className="flex w-full items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-white py-3 text-Medium-Body-Large font-medium text-primary-40 md:w-auto md:gap-[0.62rem] md:py-3"
                   >
-                    <Plus size={20} />
+                    <Plus size={20} className="shrink-0" />
                     Add Another Request
                   </Button>
                   <Button
                     type="submit"
-                    className="flex items-center gap-2 bg-primary-40 text-white hover:bg-primary-50"
+                    className="flex w-full items-center justify-center gap-2 rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-50 md:w-auto"
                   >
                     Preview Request
-                    <ArrowRight size={20} />
+                    <ArrowRight size={20} className="shrink-0" />
                   </Button>
                 </div>
                     </>
