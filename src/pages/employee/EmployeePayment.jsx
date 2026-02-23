@@ -15,7 +15,7 @@ import { formatToNaira } from "../../utils/date-formatter";
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "../employer/EmptyState";
 import PaymentHistory from "../../components/employee/payment-history";
 
 const Payment = () => {

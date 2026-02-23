@@ -1,0 +1,113 @@
+import { useState } from "react";
+import { ArrowRight, Mail } from "lucide-react";
+import { Link } from "react-router";
+import Button from "../../../components/Button";
+
+const UpperBlog = ({ posts, formatDate, searchQuery }) => {
+  const mainPost = posts[0];
+  const sidebarPosts = posts.slice(1, 3);
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    console.log("Subscribed with email:", email);
+    setEmail("");
+  };
+
+  return (
+    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row">
+      {mainPost && (
+        <div className="flex w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
+          <img
+            src={mainPost?.image || "/images/blogImage.svg"}
+            className="w-full rounded-t-[0.5rem] object-cover"
+            alt="Main blog"
+          />
+          <div className="flex w-full flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
+            <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-[1.875rem]">
+              <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
+                {mainPost?.tags[0]?.text || "Hiring Tips"}
+              </p>
+              <p className="text-Regular-Body-Medium text-primary-10">
+                {formatDate(mainPost?.created_at)}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
+              <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+                {mainPost?.title}
+              </h2>
+              <p
+                className={`line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
+                  searchQuery ? "line-clamp-4" : ""
+                }`}
+              >
+                {mainPost?.content}
+              </p>
+              <Link to={`/admin/singleblog/${mainPost.id}`}>
+                <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
+                  Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
+                </p>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
+        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+          <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
+            Hot Reads for Employers
+          </h2>
+          <div className="flex w-full flex-col items-start gap-[1rem]">
+            {sidebarPosts.map((post) => (
+              <Link
+                className="w-full"
+                key={post.id}
+                to={`/admin/singleblog/${post.id}`}
+              >
+                <div className="flex w-full flex-col items-start gap-[1rem] rounded-[0.5rem] bg-primary-98 p-[1rem] md:flex-row">
+                  <img
+                    src={post.image || "/images/Imageblogsmall.svg"}
+                    className="h-auto w-full rounded-[0.5rem] md:h-[5rem] md:w-[5rem]"
+                    alt={post.title}
+                  />
+                  <div className="flex flex-col items-start gap-[0.5rem]">
+                    <h3 className="text-lg text-primary-10 md:text-Semi-bold-Body-Large">
+                      {post.title}
+                    </h3>
+                    <p className="text-Regular-Body-Large text-neutral-40">
+                      {formatDate(post.created_at)}
+                    </p>
+                    <p className="line-clamp-2 text-Regular-Body-Large text-neutral-40">
+                      {post.content}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
+          <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
+            <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
+          </h3>
+          <div className="flex w-full flex-col gap-[1rem]">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="flex h-[2.9375rem] w-full items-center rounded border border-neutral-80 px-[1rem] py-[0.8125rem] outline-none"
+            />
+            <Button className="w-full" onClick={handleSubscribe}>
+              Subscribe
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UpperBlog;

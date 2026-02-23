@@ -19,12 +19,19 @@ export default function Index() {
   const userRole = localStorage.getItem("userData");
 
   useEffect(() => {
-    if (userRole) {
-      const { user_class: userClass } = JSON.parse(userRole);
-      console.log(userClass);
-      if (currentroute !== userClass) {
-        navigate("/login");
+    if (!userRole) return;
+    try {
+      const data = JSON.parse(userRole);
+      const userClass = data?.user_class?.toLowerCase?.() ?? "";
+      const routeRole = currentroute?.toLowerCase?.() ?? "";
+      const allowedRoles = ["employer", "employee", "admin"];
+      const isAllowedRole = allowedRoles.includes(routeRole);
+      const isUserRole = allowedRoles.includes(userClass);
+      if (isAllowedRole && isUserRole && routeRole !== userClass) {
+        navigate("/login", { replace: true });
       }
+    } catch {
+      // invalid userData – don’t block navigation
     }
   }, [userRole, currentroute, navigate]);
 
@@ -45,15 +52,20 @@ export default function Index() {
       icon: "/images/suitcase.svg",
     },
     {
+      name: "Bulk Labor Requests",
+      link: "/employer/bulk-labor-requests",
+      icon: "/images/UsersThree.svg",
+    },
+    {
       name: "Notifications",
       link: "/employer/notifications",
       icon: "/images/notifications.svg",
     },
-    {
-      name: "Blog",
-      link: "/employer/blog",
-      icon: "/images/newspaper.svg",
-    },
+    // {
+    //   name: "Blog",
+    //   link: "/employer/blog",
+    //   icon: "/images/newspaper.svg",
+    // },
     {
       name: "Projects",
       link: "/employer/projects",
@@ -79,6 +91,7 @@ export default function Index() {
       link: "/employer/settings",
       icon: "/images/settings.svg",
     },
+   
   ];
 
   const employeeNav = [
@@ -203,14 +216,14 @@ export default function Index() {
       )}
 
       <div
-        className={`fixed z-40 h-full w-64 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed z-40 h-full w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:block`}
       >
         <Sidebar closeSidebar={toggleSidebar} Navcontent={navItems} />
       </div>
 
-      <div className="flex h-full flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between bg-primary-10 px-4 py-3 shadow-md md:hidden">
           <Profile />
 
@@ -222,7 +235,7 @@ export default function Index() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#fafafa] px-4 pt-[6rem] 2xl:px-[1.5rem] md:pt-[1.31rem]">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-[#fafafa] px-2 pt-[6rem] md:px-4 md:pt-[1.31rem] 2xl:px-[1.5rem]">
           <Outlet />
         </div>
       </div>

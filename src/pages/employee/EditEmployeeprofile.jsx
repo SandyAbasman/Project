@@ -315,7 +315,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 <Field
                   as="select"
                   name="can_start_immediately"
-                  className="w-fit rounded-lg border px-1 py-3"
+                  className="select-arrow w-fit rounded-lg border px-1 py-3"
                 >
                   <option value="Yes">Yes</option>
                   <option value="No">No</option>

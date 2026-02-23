@@ -21,7 +21,7 @@ import {
 import { formatDate } from "../../utils/date-formatter";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "../employer/EmptyState";
 
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);

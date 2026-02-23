@@ -1,0 +1,237 @@
+import { useLocation, useNavigate } from "react-router";
+import { File, SendHorizonal } from "lucide-react";
+import { useEffect, useState } from "react";
+import Button from "../../../components/Button";
+import { TextArea, TextInput } from "../../../components/InputField";
+import { Formik, Form } from "formik";
+import PageTitle from "../../../components/PageTitle";
+import Upperlayout from "../../../components/Upperlayout";
+import { toast } from "react-toastify";
+import { jobsSkill } from "../../../utils/constant";
+import {
+  useCreateJobMutation,
+  useEditJobMutation,
+  useLazyMakePaymentForJobQuery,
+} from "../../../redux/employerSlice";
+import { validationSchema } from "./validation";
+import { LOCATION_OPTIONS } from "./constants";
+import ChipInput from "./ChipInput";
+import SubmitForApprovalOverlay from "./SubmitForApprovalOverlay";
+
+const CreateJobs = () => {
+  const navigate = useNavigate();
+  const [isOverlay, setIsOverlay] = useState(false);
+  const [createJob, { isLoading }] = useCreateJobMutation();
+  const [EditJob] = useEditJobMutation();
+  const [jobId, setJobId] = useState(null);
+  const [triggerPayment] = useLazyMakePaymentForJobQuery();
+  const location = useLocation();
+  const person = location.state || {};
+
+  useEffect(() => {
+    document.body.classList.toggle("overflow-hidden", isOverlay);
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isOverlay]);
+
+  const handlePayment = async (id) => {
+    try {
+      const response = await triggerPayment({ job_id: id }).unwrap();
+      const paystackUrl = response;
+      if (paystackUrl) {
+        window.open(paystackUrl, "_blank");
+      } else {
+        toast.error("No Paystack link found in response.");
+      }
+      setIsOverlay(false);
+    } catch (error) {
+      toast.error("Payment failed. Please try again.");
+      setIsOverlay(false);
+    }
+  };
+
+  const handleSubmit = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      const response = await createJob(formattedData).unwrap();
+      setJobId(response.id);
+      setIsOverlay(true);
+      resetForm();
+    } catch (error) {
+      console.error("Submission error:", error);
+    }
+  };
+
+  const handleEditSubmit = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        job_id: person.id,
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      const response = await EditJob(formattedData).unwrap();
+      setJobId(response.id);
+      setIsOverlay(true);
+      resetForm();
+    } catch (error) {
+      console.error("Submission error:", error);
+    }
+  };
+
+  const handleSubmitDraft = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      await createJob(formattedData).unwrap();
+      resetForm();
+      navigate("/employer/dashboard");
+    } catch (error) {
+      console.error("Draft submission error:", error);
+    }
+  };
+
+  const handleSubmitEditDraft = async (values, { resetForm }) => {
+    try {
+      const formattedData = {
+        job_id: person.id,
+        ...values,
+        salary: values.salary,
+        status: "draft",
+        skills: values.skills.map((s) => s.toLowerCase()).join(","),
+      };
+      await EditJob(formattedData).unwrap();
+      resetForm();
+      navigate("/employer/dashboard");
+    } catch (error) {
+      console.error("Draft submission error:", error);
+    }
+  };
+
+  return (
+    <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
+      <Upperlayout />
+      <PageTitle
+        subTitle={
+          person.id ? " Continue  Editing Job " : "Create a new job posting"
+        }
+        tittle={person.id ? " Edit Job " : "Create New Job"}
+      />
+      <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
+        <Formik
+          initialValues={{
+            title: person.title || "",
+            location: person.location || "",
+            type: person.type || "",
+            salary: person.salary || "",
+            description: person.description || "",
+            responsibilities: person.responsibilities || "",
+            requirements: person.requirements || "",
+            qualifications: person.qualifications || "",
+            compensation: person.compensation || "",
+            skills:
+              person?.skills?.split(",").map((skill) => skill?.trim()) || [],
+            start_date: person.start_date || "",
+          }}
+          validationSchema={validationSchema}
+          onSubmit={person.id ? handleEditSubmit : handleSubmit}
+        >
+          {({ errors, touched, setFieldValue, values, resetForm }) => (
+            <Form className="flex w-full flex-col gap-6">
+              <TextInput label="Job Title*" name="title" type="text" />
+              <TextArea label="Job Description*" name="description" />
+              <TextArea label="Responsibilities" name="responsibilities" />
+              <ChipInput
+                label="Required Skills*"
+                value={values.skills}
+                onChange={(newSkills) => setFieldValue("skills", newSkills)}
+                suggestions={jobsSkill}
+              />
+              <TextArea label="Qualifications" name="qualifications" />
+              <TextArea label="Compensation" name="compensation" />
+              <TextArea label="Requirements" name="requirements" />
+              <div className="flex flex-col gap-4 md:flex-row md:gap-8">
+                <TextInput
+                  label="Location*"
+                  name="location"
+                  as="select"
+                  error={touched.location && errors.location}
+                >
+                  <option value="">Select Location</option>
+                  {LOCATION_OPTIONS.map((state) => (
+                    <option key={state} value={state}>
+                      {state.charAt(0).toUpperCase() +
+                        state.slice(1).replace("_", " ")}
+                    </option>
+                  ))}
+                </TextInput>
+                <TextInput
+                  label="Job Type*"
+                  name="type"
+                  as="select"
+                  error={touched.type && errors.type}
+                >
+                  <option value="">Select Job Type</option>
+                  <option value="full_time">Full Time</option>
+                  <option value="part_time">Part Time</option>
+                  <option value="contract">Contract</option>
+                </TextInput>
+              </div>
+              <div className="flex flex-col gap-4 md:flex-row md:gap-8">
+                <TextInput
+                  label=" Salary(₦)*"
+                  name="salary"
+                  type="number"
+                  error={touched.salary && errors.salary}
+                />
+                <TextInput
+                  label="Start Date*"
+                  name="start_date"
+                  type="date"
+                  error={touched.start_date && errors.start_date}
+                />
+              </div>
+              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-between">
+                <Button
+                  type="button"
+                  onClick={() =>
+                    person.id
+                      ? handleSubmitEditDraft(values, { resetForm })
+                      : handleSubmitDraft(values, { resetForm })
+                  }
+                  className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Saving..." : "Save As Draft"}
+                  <File className="h-5 w-5" />
+                </Button>
+                <Button className="flex" type="submit" disabled={isLoading}>
+                  {isLoading ? "Submitting..." : "Submit For Approval"}
+                  <SendHorizonal className="h-5 w-5" />
+                </Button>
+              </div>
+            </Form>
+          )}
+        </Formik>
+      </div>
+      {isOverlay && (
+        <SubmitForApprovalOverlay
+          setIsOverlay={setIsOverlay}
+          jobId={jobId}
+          handlePayment={handlePayment}
+        />
+      )}
+    </div>
+  );
+};
+
+export default CreateJobs;

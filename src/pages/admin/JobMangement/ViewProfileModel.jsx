@@ -1,0 +1,158 @@
+/* eslint-disable react/prop-types */
+import { useState } from "react";
+import { Mail, Phone, X } from "lucide-react";
+import { toast } from "react-toastify";
+import SuccessModal from "../../employer/SuccessModal";
+import { useUpdateApplicationMutation } from "../../../redux/adminSlice";
+import InterviewInviteModal from "./InterviewInviteModal";
+
+const ViewProfileModel = ({ candidate, setViewProfile }) => {
+  const [sheduleInterview, setSheduleInterview] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [updateApplication] = useUpdateApplicationMutation();
+
+  const handleScheduleInterview = async (data) => {
+    const { date, time, interviewType, interviewLink, message } = data;
+    const interviewDate = new Date(`${date}T${time}:00`).toISOString();
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "shortlisted",
+        interview_date: interviewDate,
+        interview_link: interviewType === "virtual" ? interviewLink : "",
+        message,
+      }).unwrap();
+
+      toast.success(`${res.status}`);
+
+      setSheduleInterview(false);
+      setSuccess(true);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+      console.log(error.message);
+    }
+  };
+
+  const handleHire = async () => {
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "hired",
+        message: "Candidate hired!",
+      }).unwrap();
+      window.location.reload();
+      toast.success(`${res.message}`);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+      console.log();
+    }
+  };
+
+  const handleReject = async () => {
+    try {
+      const res = await updateApplication({
+        application_id: candidate.id,
+        status: "rejected",
+        message: "Candidate rejected .",
+      }).unwrap();
+      window.location.reload();
+      toast.success(`${res.message}`);
+    } catch (error) {
+      toast.error(`${error.detail}`);
+    }
+  };
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-40 bg-black/50 md:hidden"
+        onClick={() => setViewProfile(false)}
+        role="presentation"
+        aria-hidden
+      />
+
+      <div className="fixed left-1/2 top-1/2 z-50 w-[95%] -translate-x-1/2 -translate-y-1/2 transform gap-[1.5rem] rounded-[1rem] bg-primary-30 p-[1.5rem] md:absolute md:left-auto md:right-14 md:top-28 md:w-[27.625rem] md:transform-none md:gap-[0rem]">
+        <div className="mb-[1.5rem] flex w-full items-center justify-between border-b border-b-primary-40 pb-[1.5rem] text-white md:mb-0">
+          <h3 className="text-Semi-bold-Title-Medium text-white">
+            Application Details
+          </h3>
+          <X className="cursor-pointer" onClick={() => setViewProfile(false)} />
+        </div>
+        <div className="mt-4 flex flex-col items-start gap-[1.5rem] self-stretch rounded-[0.5rem]">
+          <div className="flex items-center gap-3">
+            <img
+              src={candidate.user?.photo || "/no_photo.jpg"}
+              className="h-11 w-11 rounded-[6.25rem] sm:block"
+              alt="Candidate"
+            />
+
+            <div className="flex flex-col gap-[0.5rem]">
+              <h3 className="text-Medium-Title-Small text-primary-100">
+                {candidate?.user?.name}
+              </h3>
+              <p className="flex flex-row text-Regular-Body-Small text-neutral-80">
+                {candidate.user?.email}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-start gap-[1rem] self-stretch">
+            <h3 className="text-Medium-Body-Large text-neutral-80">
+              Contact Information
+            </h3>
+            <p className="flex gap-[0.5rem] text-Regular-Body-Large text-white">
+              <Mail className="h-[1.25rem] w-[1.25rem]" />{" "}
+              {candidate.user?.email || "N/A"}
+            </p>
+            <p className="flex gap-[0.5rem] text-Regular-Body-Large text-white">
+              <Phone className="h-[1.25rem] w-[1.25rem]" />{" "}
+              {candidate.user?.phone || "N/A"}
+            </p>
+          </div>
+          <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem] md:flex-nowrap">
+            <button
+              type="button"
+              onClick={() => setSheduleInterview(true)}
+              className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36"
+            >
+              Schedule Interview
+            </button>
+            <button
+              type="button"
+              onClick={handleHire}
+              className="w-[8.875rem] text-nowrap rounded-full bg-primary-40 px-[0.5rem] py-1.5 text-Medium-Body-Small text-white sm:w-36"
+            >
+              Hire
+            </button>
+            <button
+              type="button"
+              onClick={handleReject}
+              className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36"
+            >
+              Reject
+            </button>
+          </div>
+        </div>
+      </div>
+      {sheduleInterview && (
+        <InterviewInviteModal
+          setSheduleInterview={setSheduleInterview}
+          candidate={candidate}
+          onScheduleInterview={handleScheduleInterview}
+        />
+      )}
+      {success && (
+        <SuccessModal
+          setSuccess={setSuccess}
+          onClose={() => {
+            setSuccess(false);
+            window.location.reload();
+          }}
+          description="Candidate has been invited to an interview successfully"
+        />
+      )}
+    </>
+  );
+};
+
+export default ViewProfileModel;

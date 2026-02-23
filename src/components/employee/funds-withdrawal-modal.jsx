@@ -1,6 +1,6 @@
 import { useState } from "react";
 // import { ChevronDown, Eye, EyeOff, X } from "lucide-react";
-import { ChevronDown, X } from "lucide-react";
+import { X } from "lucide-react";
 
 export function FundsWithdrawalModal({ onClose }) {
   //   const [showPassword, setShowPassword] = useState(false);
@@ -61,7 +61,7 @@ export function FundsWithdrawalModal({ onClose }) {
                 <div className="relative">
                   <select
                     id="account-name"
-                    className="w-full appearance-none rounded bg-white p-3 pr-10 text-primary-10"
+                    className="select-arrow w-full rounded bg-white p-3 text-primary-10"
                     value={selectedAccount}
                     onChange={(e) => setSelectedAccount(e.target.value)}
                   >
@@ -73,7 +73,6 @@ export function FundsWithdrawalModal({ onClose }) {
                     <option value="account3">Adam Smith -****7870</option>
                     <option value="account4">Adam Smith -****7890</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-60" />
                 </div>
               </div>
 

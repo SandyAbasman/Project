@@ -4,7 +4,7 @@ import {
   useGetDashboardDataQuery,
   useGetProfileQuery,
 } from "../../redux/profileSlice";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "./EmptyState";
 import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
 import { Link, NavLink } from "react-router";
@@ -24,8 +24,8 @@ export default function EmployerDashboard() {
     const getUserJobs = async () => {
       try {
         await getUserJobsData({ page }).unwrap();
-      } catch (error) {
-        console.log(error);
+      } catch {
+        // getUserJobs error handled silently or via UI
       }
     };
     getUserJobs();
@@ -38,8 +38,6 @@ export default function EmployerDashboard() {
     closed: "bg-[#FBFBFB] text-[#484848]",
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
-
-  console.log(profileData);
 
   return isLoading ? (
     <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
@@ -158,7 +156,6 @@ export default function EmployerDashboard() {
 
                   const jobTitle = { name: person.title };
 
-                  console.log(person);
                   return (
                     <tr
                       className="h-auto w-full border-b text-Medium-Body-Small text-[#777] md:text-Medium-Body-Large"

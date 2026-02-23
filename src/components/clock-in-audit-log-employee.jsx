@@ -201,7 +201,7 @@ export default function ClockInAuditLogEmployee() {
             <select
               value={filters.project}
               onChange={(e) => handleFilterChange("project", e.target.value)}
-              className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-3 focus:border-green-500 focus:ring-2 focus:ring-green-500"
+              className="select-arrow w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:border-green-500 focus:ring-2 focus:ring-green-500"
             >
               {projectOptions.map((option) => (
                 <option key={option} value={option}>
@@ -209,14 +209,6 @@ export default function ClockInAuditLogEmployee() {
                 </option>
               ))}
             </select>
-            <svg
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <polyline points="6,9 12,15 18,9" />
-            </svg>
           </div>
 
           {/* Status Filter */}
@@ -224,7 +216,7 @@ export default function ClockInAuditLogEmployee() {
             <select
               value={filters.status}
               onChange={(e) => handleFilterChange("status", e.target.value)}
-              className="w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-3 focus:border-green-500 focus:ring-2 focus:ring-green-500"
+              className="select-arrow w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:border-green-500 focus:ring-2 focus:ring-green-500"
             >
               {statusOptions.map((option) => (
                 <option key={option} value={option}>
@@ -232,14 +224,6 @@ export default function ClockInAuditLogEmployee() {
                 </option>
               ))}
             </select>
-            <svg
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <polyline points="6,9 12,15 18,9" />
-            </svg>
           </div>
 
           {/* Search */}

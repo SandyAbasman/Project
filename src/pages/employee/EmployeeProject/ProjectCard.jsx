@@ -1,0 +1,72 @@
+/* eslint-disable react/prop-types */
+import { Calendar, Briefcase, MapPin, Plus } from "lucide-react";
+
+const ProjectCard = ({ project, onView, onUpdate }) => {
+  const imageUrl =
+    project.updates?.[0]?.media?.[0]?.url || "/images/projectImage.svg";
+  const startDate = new Date(project.created_at).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+
+  return (
+    <div className="my-4 flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[98%]">
+      <div className="relative w-full">
+        <img
+          src={imageUrl}
+          alt={project.job?.title}
+          className="h-[17.75rem] w-full object-cover"
+        />
+      </div>
+
+      <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
+        <div className="flex w-full items-center justify-between">
+          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
+            {project.job?.title}
+          </h3>
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => onView(project.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") onView(project.id);
+            }}
+          >
+            <p className="cursor-pointer text-Medium-Body-Medium text-primary-40 hover:underline">
+              View Details
+            </p>
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+          <p className="flex items-center gap-[0.2rem] normal-case">
+            <Briefcase className="size-[1rem]" />{" "}
+            {project.job?.user?.company_name}
+          </p>
+          <p className="flex items-center gap-[0.2rem] capitalize">
+            <MapPin className="size-[1rem]" /> {project?.job?.location}
+          </p>
+          <p className="flex items-center gap-[0.2rem]">
+            <Calendar className="size-[1rem]" />{" "}
+            {new Date(project.created_at).toLocaleDateString()}
+          </p>
+        </div>
+        <div className="flex items-center justify-between text-sm text-gray-500">
+          <span>Started {startDate}</span>
+          {project.status === "ongoing" ? (
+            <button
+              type="button"
+              onClick={() => onUpdate(project.id)}
+              className="flex items-center justify-center gap-[0.2rem] rounded-full bg-primary-40 px-[0.6rem] py-[0.2rem] text-sm text-white md:px-[1.5rem] md:py-[0.375rem]"
+            >
+              <Plus className="h-6 w-6" />
+              Update Projects
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProjectCard;

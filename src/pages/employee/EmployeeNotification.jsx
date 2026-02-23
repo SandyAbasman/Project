@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
-import EmptyState from "../../components/EmptyState";
+import { EmptyState } from "../employer/EmptyState";
 import Button from "../../components/Button";
 import { useState } from "react";
 

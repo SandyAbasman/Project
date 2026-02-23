@@ -10,6 +10,7 @@ A full-stack job marketplace web application connecting **employers** with **emp
 
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
+- [Page Folder Pattern](#page-folder-pattern)
 - [Implemented Features](#implemented-features)
 - [Environment Variables](#environment-variables)
 - [Getting Started](#getting-started)
@@ -114,21 +115,25 @@ uwaDev/
 │   │   ├── employee/              # Employee dashboard pages
 │   │   │   ├── ApplyForJob.jsx
 │   │   │   ├── EditEmployeeprofile.jsx
-│   │   │   ├── EditResume.jsx
+│   │   │   ├── EditResume.jsx      → re-export from EditResume/
+│   │   │   ├── EditResume/         # constants, validation, index
 │   │   │   ├── EmployeeBlog.jsx
 │   │   │   ├── EmployeeBlogID.jsx
 │   │   │   ├── EmployeeDashboard.jsx
 │   │   │   ├── EmployeeNotification.jsx
 │   │   │   ├── EmployeePayment.jsx
-│   │   │   ├── EmployeeProject.jsx
+│   │   │   ├── EmployeeProject.jsx → re-export from EmployeeProject/
+│   │   │   ├── EmployeeProject/    # constants, useMediaQuery, ProjectCard, etc.
 │   │   │   ├── EmployeeProfile.jsx
-│   │   │   ├── EmployeeSettings.jsx
+│   │   │   ├── EmployeeSettings.jsx → re-export from EmployeeSettings/
+│   │   │   ├── EmployeeSettings/   # tabs, NotificationSettings, PrivacyAndSecurity, Faq
 │   │   │   ├── EmployeeSupport.jsx
 │   │   │   ├── JobDetails.jsx
 │   │   │   ├── ManageJobs.jsx
 │   │   │   ├── NewEmployeePayment.jsx
 │   │   │   ├── Resume.jsx
-│   │   │   ├── SearchJobs.jsx
+│   │   │   ├── SearchJobs.jsx      → re-export from SearchJobs/
+│   │   │   ├── SearchJobs/         # constants, formatters, FilterComponent, JobCard
 │   │   │   ├── UpdateProject.jsx
 │   │   │   ├── VerifyId.jsx
 │   │   │   └── ViewProject.jsx
@@ -137,9 +142,13 @@ uwaDev/
 │   │   │   ├── AddFundsModal.jsx
 │   │   │   ├── Blog.jsx
 │   │   │   ├── BlogID.jsx
-│   │   │   ├── Blog.test.jsx
-│   │   │   ├── CreateJobs.jsx
+│   │   │   ├── BulkLaborRequests.jsx
+│   │   │   ├── BulkLaborRequestsCreate.jsx → re-export from BulkLaborRequestsCreate/
+│   │   │   ├── BulkLaborRequestsCreate/  # reference pattern: constants, validation, formatters, components
+│   │   │   ├── CreateJobs.jsx      → re-export from CreateJobs/
+│   │   │   ├── CreateJobs/         # constants, validation, ChipInput, SubmitForApprovalOverlay
 │   │   │   ├── DashboardCard.jsx
+│   │   │   ├── EmptyState.jsx
 │   │   │   ├── EditProfile.jsx
 │   │   │   ├── EmployerDashboard.jsx
 │   │   │   ├── JobCandidates.jsx
@@ -147,10 +156,13 @@ uwaDev/
 │   │   │   ├── new-payment-ui.jsx
 │   │   │   ├── Notification.jsx
 │   │   │   ├── payment-modal.jsx
-│   │   │   ├── Payment.jsx
+│   │   │   ├── Payment.jsx         → re-export from Payment/
+│   │   │   ├── Payment/            # constants, dashboard cards, tab panels
 │   │   │   ├── Profile.jsx
-│   │   │   ├── Projects.jsx
-│   │   │   ├── Settings.jsx
+│   │   │   ├── Projects.jsx        → re-export from Projects/
+│   │   │   ├── Projects/           # constants, useMediaQuery, ProjectCard, ViewProject
+│   │   │   ├── Settings.jsx        → re-export from Settings/
+│   │   │   ├── Settings/           # constants, validation, Accordion, Faq, NotificationSettings
 │   │   │   ├── SuccessModal.jsx
 │   │   │   └── Support.jsx
 │   │   │
@@ -160,14 +172,19 @@ uwaDev/
 │   │   │   ├── admin-dashboard-graph.tsx
 │   │   │   ├── AdminNotification.jsx
 │   │   │   ├── AdminPayment.jsx
-│   │   │   ├── AdminSupport.jsx
-│   │   │   ├── Blog.jsx
-│   │   │   ├── BlogPreview.jsx
+│   │   │   ├── AdminSupport.jsx    → re-export from AdminSupport/
+│   │   │   ├── AdminSupport/       # constants, FilterComponent, SupportCard, TicketDetails
+│   │   │   ├── Blog.jsx            → re-export from Blog/
+│   │   │   ├── Blog/               # BlogTabs, BlogPostCard, DeleteConfirmationDialog
+│   │   │   ├── BlogPreview.jsx     → re-export from BlogPreview/
+│   │   │   ├── BlogPreview/        # formatters, Filter, DropDown, UpperBlog, LowerBlog
 │   │   │   ├── Employers.jsx
 │   │   │   ├── Employees.jsx
-│   │   │   ├── JobMangement.jsx
+│   │   │   ├── JobMangement.jsx    → re-export from JobMangement/
+│   │   │   ├── JobMangement/      # constants, JobRow, CandidateTable, ViewProfileModel
 │   │   │   ├── old-admin-payment.jsx
-│   │   │   ├── ProjectManagement.jsx
+│   │   │   ├── ProjectManagement.jsx → re-export from ProjectManagement/
+│   │   │   ├── ProjectManagement/  # constants, useMediaQuery, ProjectCard, ViewProject
 │   │   │   └── ReviewJob.jsx
 │   │   │
 │   │   ├── landingpage/           # Public landing page sections
@@ -216,6 +233,34 @@ uwaDev/
 ├── vite.config.js
 └── README.md
 ```
+
+---
+
+## Page Folder Pattern
+
+Large, feature-heavy pages are implemented as **folder-based modules** so logic and UI stay organized without changing routes or imports.
+
+**Convention:**
+
+- **Folder:** `PageName/` (e.g. `Settings/`, `CreateJobs/`, `AdminSupport/`).
+- **Entry:** `PageName/index.jsx` holds page-level state, layout, and composition.
+- **Shared modules (optional):** `constants.js`, `validation.js`, `formatters.js` for that page.
+- **Components:** Focused JSX files (e.g. `NotificationSettings.jsx`, `JobPaymentRequestsTab.jsx`).
+- **Re-export:** The original `PageName.jsx` in the same directory contains only:
+  ```js
+  export { default } from "./PageName/index";
+  ```
+  So `App.jsx` and all existing imports keep using the same path (e.g. `./pages/employer/Settings`).
+
+**Reference implementation:** `src/pages/employer/BulkLaborRequestsCreate/` (constants, validation, formatters, step components, `index.jsx`).
+
+**Refactored pages (folder + re-export):**
+
+| Area    | Pages |
+|---------|--------|
+| Employer | Settings, Projects, CreateJobs, Payment, BulkLaborRequestsCreate |
+| Employee | EmployeeSettings, EmployeeProject, SearchJobs, EditResume |
+| Admin    | AdminSupport, JobMangement, ProjectManagement, Blog, BlogPreview |
 
 ---
 
@@ -413,4 +458,4 @@ npm run lint
 
 ---
 
-*README generated from project analysis. Last updated: February 2025*
+*README generated from project analysis. Last updated: February 2026*
