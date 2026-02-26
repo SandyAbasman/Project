@@ -4,6 +4,7 @@ import Upperlayout from "../../components/Upperlayout";
 import Button from "../../components/Button";
 import { EmptyState } from "./EmptyState";
 import { DashboardCard } from "./DashboardCard";
+import { BulkRequestHistoryTable } from "./BulkRequestHistoryTable";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 
@@ -110,16 +111,9 @@ const BulkLaborRequests = () => {
             </TabList>
             </div>
 
-            {/* Tab 1: View My Requests - Empty state */}
+            {/* Tab 1: View My Requests – filled state with dummy data per Figma 5278-22808 */}
             <TabPanel>
-              <EmptyState
-                title="No Bulk Labor Request Yet"
-                description="When you submit a bulk labor request, it will appear here for easy tracking and management."
-                action={{
-                  to: "/employer/bulk-labor-requests/create",
-                  label: "Submit Bulk Labor Request",
-                }}
-              />
+              <BulkRequestHistoryTable />
             </TabPanel>
 
             {/* Tab 2: Completed Requests - Empty state */}
