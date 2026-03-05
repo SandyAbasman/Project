@@ -13,7 +13,15 @@ const sizeClasses = {
   full: "sm:max-w-full"
 }
 
-export function Modal({ isOpen, onClose, children, title, size = "lg" }) {
+export function Modal({
+    isOpen,
+    onClose,
+    children,
+    title,
+    size = "lg",
+    panelClassName = "",
+    contentClassName = ""
+}) {
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden"
@@ -51,9 +59,9 @@ export function Modal({ isOpen, onClose, children, title, size = "lg" }) {
                 ></div>
 
                 <div
-                    className={`relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full ${sizeClasses[size]}`}
+                    className={`relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full ${sizeClasses[size]} ${panelClassName || "bg-white"}`}
                 >
-                    <div className="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                    <div className={`px-4 pb-4 pt-5 sm:p-6 sm:pb-4 ${contentClassName || "bg-white"}`}>
                         {title && (
                             <div className="mb-6 flex items-center justify-between border-b pb-4">
                                 <h3 className="text-Semi-bold-Headline-Small leading-6 text-neutral-10">
