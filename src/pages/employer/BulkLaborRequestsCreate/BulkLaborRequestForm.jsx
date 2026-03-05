@@ -25,6 +25,7 @@ const BulkLaborRequestForm = ({
   touched,
   validateForm,
   setStep,
+  setTouched,
 }) => {
   return (
     <>
@@ -105,7 +106,22 @@ const BulkLaborRequestForm = ({
                 type="button"
                 onClick={async () => {
                   const err = await validateForm();
-                  if (err && Object.keys(err).length > 0) return;
+                  if (err && Object.keys(err).length > 0) {
+                    // Mark all fields as touched so validation errors become visible
+                    setTouched?.({
+                      requests: values.requests?.map(() => ({
+                        job_title: true,
+                        job_role: true,
+                        preferred_start_date: true,
+                        duration: true,
+                        number_of_workers: true,
+                        location: true,
+                        notes: true,
+                      })) ?? [],
+                      agree_terms: true,
+                    });
+                    return;
+                  }
                   setStep("review");
                 }}
                 className="flex w-full items-center justify-center gap-2 rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 sm:text-Medium-Body-Large md:w-auto"

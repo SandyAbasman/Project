@@ -7,10 +7,12 @@ import { initialValues, ACCEPTED_TYPES, MAX_FILE_SIZE } from "./constants";
 import { validationSchema } from "./validation";
 import BulkLaborRequestReview from "./BulkLaborRequestReview";
 import BulkLaborRequestForm from "./BulkLaborRequestForm";
+import BulkRequestSubmittedModal from "./BulkRequestSubmittedModal";
 
 const BulkLaborRequestsCreate = () => {
   const fileInputRef = useRef(null);
   const [step, setStep] = useState("form");
+  const [submittedRequestId, setSubmittedRequestId] = useState(null);
   const [currentUploadRequestIndex, setCurrentUploadRequestIndex] = useState(0);
   const [uploadedFilesByRequestIndex, setUploadedFilesByRequestIndex] = useState({ 0: [] });
   const [isDragging, setIsDragging] = useState(false);
@@ -98,6 +100,8 @@ const BulkLaborRequestsCreate = () => {
 
   const handleSubmit = (values) => {
     console.log("Bulk request form:", values, "files by request:", uploadedFilesByRequestIndex);
+    // TODO: replace with API call; use response request ID when available
+    setSubmittedRequestId("B-0001");
   };
 
   const onRemoveRequest = (arrayHelpers, index) => {
@@ -172,7 +176,7 @@ const BulkLaborRequestsCreate = () => {
               validationSchema={validationSchema}
               onSubmit={handleSubmit}
             >
-              {({ errors, touched, values, validateForm }) => (
+              {({ errors, touched, values, validateForm, setTouched }) => (
                 <Form className="flex w-full min-w-0 flex-col gap-6">
                   {step === "review" ? (
                     <BulkLaborRequestReview
@@ -204,6 +208,7 @@ const BulkLaborRequestsCreate = () => {
                       touched={touched}
                       validateForm={validateForm}
                       setStep={setStep}
+                      setTouched={setTouched}
                     />
                   )}
                 </Form>
@@ -212,6 +217,12 @@ const BulkLaborRequestsCreate = () => {
           </div>
         </div>
       </div>
+
+      <BulkRequestSubmittedModal
+        isOpen={!!submittedRequestId}
+        onClose={() => setSubmittedRequestId(null)}
+        requestId={submittedRequestId ?? undefined}
+      />
     </div>
   );
 };
