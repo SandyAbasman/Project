@@ -18,18 +18,20 @@ const BulkLaborRequestReview = ({
     <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-6 overflow-y-auto">
         <div className="flex flex-col gap-1">
-          <h1 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Medium">
+          <h1 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
             Review Your Bulk Labor Request
           </h1>
-          <p className="text-Regular-Body-Large text-neutral-40">
+          <p className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
             Please review your bulk request carefully. You can submit multiple labor roles within one request.
           </p>
         </div>
 
         <ReviewSummaryCards totalWorkers={totalWorkers} laborTypeCount={laborTypeCount} />
 
-        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[16px] bg-secondary-90 p-6">
-          <h2 className="text-Semi-bold-Headline-Small text-primary-10">Labor Roles Requested:</h2>
+        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[16px] p-4 bg-secondary-90 md:p-6">
+          <h2 className="font-inter text-[1.375rem] font-medium leading-7 text-neutral-20">
+            Labor Roles Requested:
+          </h2>
           {values.requests?.map((request, idx) => (
             <ReviewRequestCard
               key={idx}

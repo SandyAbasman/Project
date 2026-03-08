@@ -85,7 +85,7 @@ export const TextArea = (props) => {
       <textarea
         className={`${
           meta.touched && meta.error ? "border-accent-80" : "border-neutral-80"
-        } ${` ${props.className} py-[0.7rem]`} flex h-[7.25rem] flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] border-[1.5px] bg-primary-100 px-[1rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none`}
+        } ${` ${props.className} py-[0.7rem]`} flex h-[7.25rem] w-full flex-shrink-0 flex-row items-start self-stretch rounded-[0.25rem] border-[1.5px] bg-primary-100 px-[1rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none`}
         placeholder={props.placeholder}
         {...field}
       />

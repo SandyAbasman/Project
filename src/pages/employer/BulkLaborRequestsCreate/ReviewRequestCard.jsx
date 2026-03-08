@@ -10,6 +10,7 @@ const ReviewRequestCard = ({
   onToggleUploads,
 }) => {
   const roleName = formatRoleLabel(request.job_title) || formatRoleLabel(request.job_role) || "Role";
+  const hasFiles = (uploadedFiles ?? []).length > 0;
 
   return (
     <div className="flex min-w-0 flex-col gap-4 rounded-[16px] bg-white p-6">
@@ -17,7 +18,7 @@ const ReviewRequestCard = ({
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-40 text-Medium-Body-Small font-medium text-white">
           {requestIndex + 1}
         </span>
-        <span className="min-w-0 truncate text-Semi-bold-Headline-Small text-primary-10">
+        <span className="min-w-0 truncate font-inter text-base font-semibold leading-6 tracking-[0.00938rem] text-neutral-20">
           {roleName}
         </span>
       </div>
@@ -28,7 +29,9 @@ const ReviewRequestCard = ({
             <img src="/images/suitcase.svg" alt="" className="h-4 w-4 opacity-70" style={{ filter: "brightness(0)" }} aria-hidden />
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Job Role</span>
+            <span className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
+              Job Role
+            </span>
             <span className="truncate text-Medium-Body-Small text-primary-10">{formatRoleLabel(request.job_role)}</span>
           </div>
         </div>
@@ -37,7 +40,9 @@ const ReviewRequestCard = ({
             <img src="/images/UsersThree.svg" alt="" className="h-4 w-4 opacity-70" style={{ filter: "brightness(0)" }} aria-hidden />
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Number of Workers</span>
+            <span className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
+              Number of Workers
+            </span>
             <span className="truncate text-Medium-Body-Small text-primary-10">{request.number_of_workers}</span>
           </div>
         </div>
@@ -46,7 +51,9 @@ const ReviewRequestCard = ({
             <Calendar className="h-4 w-4 text-neutral-60" />
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Start Date</span>
+            <span className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
+              Start Date
+            </span>
             <span className="truncate text-Medium-Body-Small text-primary-10">{formatDate(request.preferred_start_date)}</span>
           </div>
         </div>
@@ -55,7 +62,9 @@ const ReviewRequestCard = ({
             <Clock className="h-4 w-4 text-neutral-60" />
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Duration</span>
+            <span className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
+              Duration
+            </span>
             <span className="truncate text-Medium-Body-Small text-primary-10">{formatDuration(request.duration)}</span>
           </div>
         </div>
@@ -64,15 +73,19 @@ const ReviewRequestCard = ({
             <MapPin className="h-4 w-4 text-neutral-60" />
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Location</span>
+            <span className="font-inter text-base font-normal leading-6 tracking-[0.03125rem] text-neutral-40">
+              Location
+            </span>
             <span className="truncate text-Medium-Body-Small text-primary-10">{formatLocation(request.location)}</span>
           </div>
         </div>
       </div>
 
       <div className="flex min-w-0 flex-shrink-0 flex-col items-start gap-[10px] rounded-lg bg-secondary-40 p-4">
-        <h2 className="text-Semi-bold-Title-Medium text-white">Special Requirements</h2>
-        <p className="min-w-0 break-words text-Regular-Body-Medium text-white whitespace-pre-wrap">
+        <h2 className="font-inter text-base font-semibold leading-6 tracking-[0.00938rem] text-white">
+          Special Requirements
+        </h2>
+        <p className="w-full break-words text-Regular-Body-Small text-white whitespace-pre-wrap">
           {(request.notes ?? "").trim() || "None"}
         </p>
       </div>
@@ -80,9 +93,10 @@ const ReviewRequestCard = ({
       <div className="flex flex-col rounded-lg border border-neutral-80 bg-primary-100 overflow-hidden">
         <button
           type="button"
-          onClick={onToggleUploads}
-          className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-3 py-2.5 text-left transition-colors hover:bg-neutral-98 md:px-4 md:py-3"
-          aria-expanded={uploadsExpanded}
+          onClick={hasFiles ? onToggleUploads : undefined}
+          disabled={!hasFiles}
+          className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-3 py-2.5 text-left transition-colors hover:bg-neutral-98 disabled:hover:bg-primary-100 disabled:cursor-not-allowed disabled:opacity-60 md:px-4 md:py-3"
+          aria-expanded={hasFiles ? uploadsExpanded : false}
         >
           <div className="flex items-center gap-4">
             <span className="text-Medium-Body-Large text-primary-10">Uploaded Files</span>
@@ -90,13 +104,13 @@ const ReviewRequestCard = ({
               {(uploadedFiles ?? []).length}
             </span>
           </div>
-          {uploadsExpanded ? (
+          {uploadsExpanded && hasFiles ? (
             <ChevronUp size={20} className="shrink-0 text-neutral-40" />
           ) : (
             <ChevronDown size={20} className="shrink-0 text-neutral-40" />
           )}
         </button>
-        {uploadsExpanded && (
+        {uploadsExpanded && hasFiles && (
           <ul className="flex flex-col gap-2 p-3 pt-2 md:p-4 md:pt-2">
             {(uploadedFiles ?? []).map((entry, fileIndex) => (
               <li
