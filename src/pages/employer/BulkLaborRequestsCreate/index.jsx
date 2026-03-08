@@ -151,7 +151,7 @@ const BulkLaborRequestsCreate = () => {
             </div>
           )}
           {step === "form" && (
-            <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-nowrap md:w-auto md:flex-shrink-0 md:gap-3">
+            <div className="flex w-full flex-row gap-2 sm:flex-row sm:flex-nowrap md:w-auto md:flex-shrink-0 md:gap-3">
               <Link
                 to="/employer/bulk-labor-requests"
                 className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2.5 text-Medium-Body-Small font-medium text-primary-40 transition-colors hover:bg-primary-95 md:flex-initial md:gap-2 md:px-6 md:py-3 md:text-Medium-Body-Large"
@@ -169,7 +169,7 @@ const BulkLaborRequestsCreate = () => {
           )}
         </header>
 
-        <div className="flex w-full min-w-0 flex-1 flex-col justify-center overflow-hidden rounded-[16px] bg-white min-h-0 p-8 gap-6">
+        <div className="flex w-full min-w-0 flex-1 flex-col justify-center overflow-hidden rounded-[16px] bg-white min-h-0 gap-6 p-2 border border-neutral-90 sm:p-6 md:p-8">
           <div className="flex w-full min-w-0 flex-1 flex-col items-stretch justify-center gap-6 overflow-x-hidden overflow-y-auto min-h-0">
             <Formik
               initialValues={initialValues}

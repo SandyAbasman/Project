@@ -20,7 +20,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="3xl">
-      <div className="flex w-full max-w-[753px] min-h-0 flex-col items-center justify-center gap-6 rounded-4xl bg-white px-8">
+      <div className="flex w-full max-w-[753px] min-h-0 flex-col items-center justify-center gap-4 md:gap-6 rounded-2xl bg-white px-2 md:py-4  sm:px-6 md:px-8">
         {/* Header: close X only, top-right per Figma 5278-22707 */}
         <div className="flex justify-end items-center self-stretch pb-4 border-b-[0.5px] border-neutral-80">
           <button
@@ -34,14 +34,14 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
         </div>
 
         {/* Main content – per Figma 5278-22709: icon, title, subtitle, Request ID pill centered */}
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col gap-4 md:gap-6">
+          <div className="flex flex-col items-center gap-2 md:gap-4 text-center">
             {/* Icon per Figma 5278-22710: Success-95 background, 100px radius, 10px padding */}
             <div className="flex shrink-0 items-center justify-center gap-2.5 rounded-[100px] bg-[#E5F7E9] p-2.5">
               <img src="/images/CheckCircle.svg" alt="" className="h-8 w-8 shrink-0 object-contain" aria-hidden />
             </div>
             <div className="flex flex-col gap-1">
-              <h2 className="text-center font-inter text-Medium-Headline-Medium text-neutral-20">
+              <h2 className="text-center font-inter md:text-Medium-Headline-Medium text-Medium-Headline-Small font-semibold leading-6 tracking-[0.00938rem] text-neutral-20">
                 Bulk Labor Request Submitted!
               </h2>
               <p className="text-center font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
@@ -52,7 +52,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
 
           {/* Request ID pill per Figma 5278-22715 */}
           <div className="flex flex-col items-center gap-3">
-            <div className="flex w-[269px] flex-row items-center justify-center gap-2 rounded-[100px] border border-[#3B6768] bg-[#E8F1F1] px-2 py-3 font-inter">
+            <div className="flex w-[269px] flex-row items-center justify-center gap-2 rounded-[100px] border border-[#3B6768] bg-[#E8F1F1] md:px-2 md:py-3 px-1 py-2 font-inter">
               <span className="text-Regular-Body-Small text-neutral-40">Request ID: </span>
               <span className="font-inter text-Medium-Title-Large text-secondary-30">{requestId}</span>
             </div>
@@ -62,14 +62,14 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
             </p>
           </div>
 
-          <p className="mx-auto w-full max-w-[594px] text-center font-inter text-Regular-Body-Medium tracking-[0.25px] text-neutral-40">
+          <p className="mx-auto w-full max-w-[594px] text-center font-inter text-Regular-Body-Small md:text-Regular-Body-Medium tracking-[0.25px] text-neutral-40">
             Your bulk labor request has been submitted successfully. We will notify you as soon as
             our team starts processing your request. You can track its progress from your bulk
             labor request dashboard.
           </p>
 
           {/* Request Process Timeline and CTA in same section */}
-          <div className="flex self-stretch flex-col items-center justify-center gap-[22px] rounded-2xl bg-[#E8F1F1] p-6">
+          <div className="flex self-stretch flex-col items-center justify-center gap-[22px] rounded-2xl bg-[#E8F1F1] md:p-6 p-3">
             {/* Title row per Figma 5278-22726 */}
             <div className="flex w-full items-center gap-2.5 self-stretch border-b border-neutral-90 pb-2">
               <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
@@ -126,7 +126,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
             </ul>
 
             {/* CTA button – same div as Request Process Timeline */}
-            <div className="mt-6 w-full border-t border-neutral-90 pt-6">
+            <div className="md:mt-6 w-full md:border-t border-neutral-90 md:pt-6">
               <Button
                 type="button"
                 onClick={handleViewRequests}

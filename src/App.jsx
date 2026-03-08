@@ -73,6 +73,9 @@ const BulkLaborRequests = React.lazy(
 const BulkLaborRequestsCreate = React.lazy(
   () => import("./pages/employer/BulkLaborRequestsCreate"),
 );
+const AssignedTalents = React.lazy(
+  () => import("./pages/employer/AssignedTalents"),
+);
 const Blog = React.lazy(() => import("./pages/employer/Blog"));
 const BlogID = React.lazy(() => import("./pages/employer/BlogID.jsx"));
 const AdminBlogID = React.lazy(() => import("./pages/admin/AdminBlogID.jsx"));
@@ -271,6 +274,10 @@ function App() {
           <Route
             path="employer/bulk-labor-requests/create"
             element={<BulkLaborRequestsCreate />}
+          />
+          <Route
+            path="employer/bulk-labor-requests/:requestId/assigned-talents"
+            element={<AssignedTalents />}
           />
           <Route
             path="employer/job_candidates/:id"

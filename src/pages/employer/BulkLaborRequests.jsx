@@ -59,12 +59,12 @@ const BulkLaborRequests = () => {
       {/* Content - full width */}
       <div className="flex w-full flex-col items-start gap-4 self-stretch px-2 md:px-4 2xl:px-[1.5rem]">
         {/* Header - title + subtitle; on desktop Create is right-aligned */}
-        <div className="flex w-full flex-col gap-2 md:flex-row md:flex-wrap md:items-start md:justify-between">
-          <div className="flex flex-1 flex-col items-start gap-1 self-stretch">
-            <h1 className="text-Semi-bold-Headline-Large text-primary-10 md:text-Semi-bold-Headline-Medium">
+        <div className="flex w-full flex-col gap-4 md:gap-2 md:flex-row md:flex-wrap md:items-start md:justify-between">
+          <div className="flex flex-1 flex-col mb-4 md:mb-0 items-start gap-1 self-stretch">
+            <h1 className="text-Semi-bold-Headline-Small  text-primary-10 md:text-Semi-bold-Headline-Medium">
               My Request
             </h1>
-            <p className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
+            <p className="md:text-Regular-Body-Large text-Regular-Body-Small tracking-[0.5px] text-neutral-40">
               Request and manage bulk labor for your projects seamlessly.
             </p>
           </div>
@@ -92,18 +92,18 @@ const BulkLaborRequests = () => {
         </Link>
 
         {/* Tabs section – tab buttons outside content; panels below per Figma 5278-22799; full width to match dashboard cards */}
-        <section className="flex w-full flex-col justify-center rounded-2xl py-6 md:py-8 2xl:py-[2rem]">
+        <section className="flex w-full -mt-2 flex-col justify-center rounded-2xl pt-2 pb-6 md:mt-0 md:pt-6 md:pb-8 2xl:pt-8 2xl:pb-[2rem]">
           <Tabs defaultIndex={0}>
             <div className="flex flex-row flex-nowrap items-center gap-[10px] overflow-x-auto md:gap-4">
               <TabList className="flex flex-1 flex-row flex-nowrap items-center gap-[10px] overflow-x-auto md:gap-4">
                 <Tab
-                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none md:text-Medium-Body-Large"
+                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none sm:px-6 sm:py-3 md:text-Medium-Body-Large"
                   selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                 >
                   View My Requests
                 </Tab>
                 <Tab
-                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none md:text-Medium-Body-Large"
+                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none sm:px-6 sm:py-3 md:text-Medium-Body-Large"
                   selectedClassName="!bg-primary-40 !text-white"
                 >
                   Completed Requests
