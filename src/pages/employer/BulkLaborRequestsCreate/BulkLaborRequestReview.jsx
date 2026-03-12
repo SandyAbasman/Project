@@ -10,6 +10,7 @@ const BulkLaborRequestReview = ({
   getReviewUploadsExpanded,
   setReviewUploadsExpandedFor,
   onBack,
+  isSubmitting = false,
 }) => {
   const totalWorkers = values.requests?.reduce((sum, r) => sum + (Number(r.number_of_workers) || 0), 0) || 0;
   const laborTypeCount = values.requests?.length ?? 0;
@@ -57,10 +58,11 @@ const BulkLaborRequestReview = ({
         </Button>
         <Button
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 sm:text-Medium-Body-Large md:w-auto"
+          disabled={isSubmitting}
+          className="flex w-full items-center justify-center gap-2 rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 disabled:opacity-60 disabled:cursor-not-allowed sm:text-Medium-Body-Large md:w-auto"
         >
           <Check size={20} className="shrink-0" />
-          Submit Request
+          {isSubmitting ? "Submitting…" : "Submit Request"}
         </Button>
       </div>
     </div>

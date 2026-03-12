@@ -61,7 +61,7 @@ export function Modal({
                 <div
                     className={`relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full ${sizeClasses[size]} ${panelClassName || "bg-white"}`}
                 >
-                    <div className={`px-4 pb-4 pt-5 sm:p-6 sm:pb-4 ${contentClassName || "bg-white"}`}>
+                    <div className={contentClassName ? contentClassName : "px-4 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white"}>
                         {title && (
                             <div className="mb-6 flex items-center justify-between border-b pb-4">
                                 <h3 className="text-Semi-bold-Headline-Small leading-6 text-neutral-10">
