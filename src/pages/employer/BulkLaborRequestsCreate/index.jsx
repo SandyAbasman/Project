@@ -2,12 +2,18 @@ import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Formik, Form } from "formik";
 import { ArrowLeft, FileText, Image } from "lucide-react";
+import { toast } from "react-toastify";
 import Upperlayout from "../../../components/Upperlayout";
 import { initialValues, ACCEPTED_TYPES, MAX_FILE_SIZE } from "./constants";
 import { validationSchema } from "./validation";
 import BulkLaborRequestReview from "./BulkLaborRequestReview";
 import BulkLaborRequestForm from "./BulkLaborRequestForm";
 import BulkRequestSubmittedModal from "./BulkRequestSubmittedModal";
+import {
+  useCreateBulkLabourRequestMutation,
+  useUploadTalentRequestFileMutation,
+  useAcceptBulkLabourTermsMutation,
+} from "../../../redux/employerSlice";
 
 const BulkLaborRequestsCreate = () => {
   const fileInputRef = useRef(null);
@@ -98,10 +104,53 @@ const BulkLaborRequestsCreate = () => {
     setUploadsExpandedByRequest((prev) => ({ ...prev, [requestIndex]: value }));
   };
 
-  const handleSubmit = (values) => {
-    console.log("Bulk request form:", values, "files by request:", uploadedFilesByRequestIndex);
-    // TODO: replace with API call; use response request ID when available
-    setSubmittedRequestId("B-0001");
+  const [createBulkLabourRequest, { isLoading: isCreating }] = useCreateBulkLabourRequestMutation();
+  const [uploadTalentRequestFile, { isLoading: isUploading }] = useUploadTalentRequestFileMutation();
+  const [acceptBulkLabourTerms] = useAcceptBulkLabourTermsMutation();
+
+  function toDurationDays(duration, startDate) {
+    const n = Number(duration);
+    if (!Number.isNaN(n) && n >= 0) return n;
+    if (duration && startDate) {
+      const start = new Date(startDate);
+      const end = new Date(duration);
+      if (!Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime())) {
+        return Math.max(0, Math.ceil((end - start) / (24 * 60 * 60 * 1000)));
+      }
+    }
+    return 0;
+  }
+
+  const handleSubmit = async (values) => {
+    try {
+      const talent_requests = (values.requests || []).map((r) => ({
+        job_title: r.job_title,
+        job_role: r.job_role,
+        preferred_start_date: r.preferred_start_date,
+        duration_days: toDurationDays(r.duration, r.preferred_start_date),
+        number_of_workers: Number(r.number_of_workers) || 0,
+        budget: 0,
+        location: r.location ?? "",
+        notes: r.notes ?? "",
+      }));
+      const response = await createBulkLabourRequest({ talent_requests }).unwrap();
+      const bulkRequestId = response?.id;
+      const talentRequestIds = response?.talent_requests ?? [];
+      for (let i = 0; i < talentRequestIds.length; i++) {
+        const talentRequestId = talentRequestIds[i]?.id ?? talentRequestIds[i];
+        const fileEntries = uploadedFilesByRequestIndex[i] ?? [];
+        const files = fileEntries.map((e) => e?.file).filter(Boolean);
+        if (talentRequestId && files.length > 0) {
+          await uploadTalentRequestFile({ talent_request_id: talentRequestId, files }).unwrap();
+        }
+      }
+      if (bulkRequestId && values.agree_terms) {
+        await acceptBulkLabourTerms({ bulk_labour_request_id: bulkRequestId }).unwrap();
+      }
+      setSubmittedRequestId(response?.reference ?? response?.id ?? "");
+    } catch (error) {
+      toast.error(error?.data?.message || error?.message || "Failed to create bulk labour request.");
+    }
   };
 
   const onRemoveRequest = (arrayHelpers, index) => {
@@ -186,6 +235,7 @@ const BulkLaborRequestsCreate = () => {
                       getReviewUploadsExpanded={getReviewUploadsExpanded}
                       setReviewUploadsExpandedFor={setReviewUploadsExpandedFor}
                       onBack={() => setStep("form")}
+                      isSubmitting={isCreating || isUploading}
                     />
                   ) : (
                     <BulkLaborRequestForm

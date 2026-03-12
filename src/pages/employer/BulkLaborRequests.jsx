@@ -2,13 +2,37 @@ import { Link } from "react-router";
 import { Plus, Users, TriangleAlert } from "lucide-react";
 import Upperlayout from "../../components/Upperlayout";
 import Button from "../../components/Button";
-import { EmptyState } from "./EmptyState";
+import Loading from "../../components/Loading";
 import { DashboardCard } from "./DashboardCard";
 import { BulkRequestHistoryTable } from "./BulkRequestHistoryTable";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import { useGetBulkLabourDashboardQuery } from "../../redux/employerSlice";
 import "react-tabs/style/react-tabs.css";
 
+function formatPercent(percentageChange) {
+  if (percentageChange == null) return "0%";
+  const n = Number(percentageChange);
+  if (n > 0) return `+${n}%`;
+  if (n < 0) return `${n}%`;
+  return "0%";
+}
+
 const BulkLaborRequests = () => {
+  const { data: dashboardData, isLoading } = useGetBulkLabourDashboardQuery();
+
+  if (isLoading) {
+    return (
+      <div className="grid min-h-screen w-full place-items-center">
+        <Loading />
+      </div>
+    );
+  }
+
+  const total = dashboardData?.total_requests ?? { value: 0, percentage_change: 0 };
+  const pending = dashboardData?.pending_requests ?? { value: 0, percentage_change: 0 };
+  const underReview = dashboardData?.under_review ?? { value: 0, percentage_change: 0 };
+  const completed = dashboardData?.completed ?? { value: 0, percentage_change: 0 };
+
   return (
     <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:px-[1rem]">
       <Upperlayout />
@@ -17,8 +41,8 @@ const BulkLaborRequests = () => {
           <DashboardCard
             bg="bg-[#DDE7C7]"
             title="Total Requests"
-            number={4}
-            percent="+3%"
+            number={total.value}
+            percent={formatPercent(total.percentage_change)}
             icon={<Users />}
             numberColor="text-[#466804]"
             iconColor="bg-primary-40"
@@ -27,8 +51,8 @@ const BulkLaborRequests = () => {
           <DashboardCard
             bg="bg-[#D7E6E6]"
             title="Pending"
-            number={1}
-            percent="+22%"
+            number={pending.value}
+            percent={formatPercent(pending.percentage_change)}
             icon={<TriangleAlert />}
             numberColor="text-[#3B6768]"
             iconColor="bg-secondary-50"
@@ -38,8 +62,8 @@ const BulkLaborRequests = () => {
             bg="bg-[#FFD8B9]"
             title="Under Review"
             titleColor="text-[#351300]"
-            number={5}
-            percent="+3%"
+            number={underReview.value}
+            percent={formatPercent(underReview.percentage_change)}
             icon="/images/WarningCircle.svg"
             numberColor="text-[#842900]"
             iconColor="bg-accent-30"
@@ -48,8 +72,8 @@ const BulkLaborRequests = () => {
           <DashboardCard
             bg="bg-[#C6ECCF]"
             title="Completed"
-            number={0}
-            percent="0%"
+            number={completed.value}
+            percent={formatPercent(completed.percentage_change)}
             icon="/images/check.svg"
             numberColor="text-[#008C3C]"
             iconColor="bg-success-30"
@@ -112,17 +136,14 @@ const BulkLaborRequests = () => {
             </div>
 
             <div className="mt-4 w-full self-stretch">
-              {/* Tab 1: View My Requests – filled state with dummy data per Figma 5278-22808 */}
+              {/* Tab 1: View My Requests – all requests */}
               <TabPanel>
                 <BulkRequestHistoryTable />
               </TabPanel>
 
-              {/* Tab 2: Completed Requests - Empty state */}
+              {/* Tab 2: Completed Requests – only completed */}
               <TabPanel>
-                <EmptyState
-                  title="No Completed Requests Yet"
-                  description="Your completed bulk labor requests will appear here."
-                />
+                <BulkRequestHistoryTable statusFilter="completed" />
               </TabPanel>
             </div>
           </Tabs>

@@ -1,3 +1,5 @@
+import { nigerianStates } from "../../../utils/constant";
+
 export const ACCEPTED_TYPES = [
   "application/pdf",
   "application/msword",
@@ -8,6 +10,12 @@ export const ACCEPTED_TYPES = [
 ];
 
 export const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+
+/** Location options for bulk labour form: 36 states of Nigeria (value = slug, label = display name) */
+export const LOCATION_OPTIONS = nigerianStates.map((state) => ({
+  value: state.toLowerCase().replace(/\s+/g, "_"),
+  label: state,
+}));
 
 export const initialRequestValues = {
   job_title: "",

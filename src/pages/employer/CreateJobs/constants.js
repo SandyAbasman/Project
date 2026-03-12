@@ -1,38 +1,11 @@
-export const LOCATION_OPTIONS = [
-  "abia",
-  "adamawa",
-  "akwa_ibom",
-  "anambra",
-  "bauchi",
-  "bayelsa",
-  "benue",
-  "borno",
-  "cross_river",
-  "delta",
-  "ebonyi",
-  "edo",
-  "ekiti",
-  "enugu",
-  "gombe",
-  "imo",
-  "jigawa",
-  "kaduna",
-  "kano",
-  "katsina",
-  "kebbi",
-  "kogi",
-  "kwara",
-  "lagos",
-  "nasarawa",
-  "niger",
-  "ogun",
-  "ondo",
-  "osun",
-  "oyo",
-  "plateau",
-  "rivers",
-  "sokoto",
-  "taraba",
-  "yobe",
-  "zamfara",
-];
+import { nigerianStates } from "../../../utils/constant";
+
+/**
+ * Location options for Create Job form: 36 states of Nigeria.
+ * value: slug for API (lowercase, spaces → underscore)
+ * label: display name from shared constant
+ */
+export const LOCATION_OPTIONS = nigerianStates.map((state) => ({
+  value: state.toLowerCase().replace(/\s+/g, "_"),
+  label: state,
+}));

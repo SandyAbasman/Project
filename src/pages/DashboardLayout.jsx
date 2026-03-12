@@ -164,6 +164,11 @@ export default function Index() {
       icon: "/images/briefcase.svg",
     },
     {
+      name: "Bulk Labor Requests",
+      link: "/admin/bulk-labor-requests",
+      icon: "/images/UsersThree.svg",
+    },
+    {
       name: "Notification",
       link: "/admin/notification",
       icon: "/images/notifications.svg",

@@ -69,7 +69,7 @@ export function ViewInvoiceModal({
             <h1 className="font-inter text-Semi-bold-Headline-Large text-white">
               INVOICE
             </h1>
-            <p className="mt-1 font-inter text-Regular-Body-Large text-white/90">
+            <p className="mt-1 font-inter text-Regular-Body-Large text-white">
               Bulk Labor Request Services
             </p>
           </div>
@@ -133,7 +133,7 @@ export function ViewInvoiceModal({
                 Payment Terms: {paymentTerms}
               </p>
               <p className="font-inter text-base font-normal text-neutral-20 leading-6  tracking-[0.03125rem]">
-                Status: <span className="text-accent-60">{status}</span>
+                Status: <span className="text-accent-30">{status}</span>
               </p>
             </div>
           </div>
@@ -223,14 +223,15 @@ export function ViewInvoiceModal({
            <div className="flex flex-col gap-2">
            <div className="flex justify-between font-inter text-base font-normal leading-6 text-neutral-40 tracking-[0.03125rem]">
               <span>Subtotal:</span>
-              <span>N{formatAmount(subtotal)}</span>
+              <span>₦{formatAmount(subtotal)}</span>
             </div>
-            <div className="flex justify-between font-inter text-[1.375rem] font-medium leading-7 text-neutral-10">
+            <div className="flex justify-between font-inter text-[1.375rem] font-medium leading-7 text-neutral-20">
               <span>Total Amount:</span>
-              <span className="text-secondary-40">N{formatAmount(total)}</span>
+              <span className="text-neutral-20">₦{formatAmount(total)}</span>
             </div>
             </div> 
-              {/* Action buttons */}
+              {/* Action buttons – hidden when used in admin (no onPartialPayment/onPayFull) */}
+          {(onPartialPayment != null || onPayFull != null) && (
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <Button
               type="button"
@@ -247,17 +248,18 @@ export function ViewInvoiceModal({
               Pay Full Amount (N{formatAmount(total)})
             </Button>
           </div>
+          )}
             
           </div>
 
-        
-
-          {/* Footer disclaimer */}
+          {/* Footer disclaimer – employer only, hidden on admin */}
+          {(onPartialPayment != null || onPayFull != null) && (
           <p className="text-center font-inter text-xs font-normal leading-4 text-neutral-60 tracking-[0.025rem]">
             Once payment is confirmed, talent assignment will begin immediately.
             You will receive talent profiles and contact information within
             24-48 hours.
           </p>
+          )}
         </div>
       </div>
     </Modal>

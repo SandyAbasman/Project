@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const employerSlice = createApi({
   reducerPath: "employerApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["employer", "jobs", "password", "profile", "payments"],
+  tagTypes: ["employer", "jobs", "password", "profile", "payments", "bulkLabour"],
 
   endpoints: (builder) => ({
     createJob: builder.mutation({
@@ -133,6 +133,61 @@ export const employerSlice = createApi({
       }),
       providesTags: ["profile"],
     }),
+
+    getBulkLabourDashboard: builder.query({
+      query: () => ({
+        url: `/bulk-labour/dashboard/`,
+        method: "GET",
+      }),
+      providesTags: ["bulkLabour"],
+    }),
+
+    getBulkLabourRequests: builder.query({
+      query: ({ page, status }) => ({
+        url: `/bulk-labour/list-bulk-labour-requests/${page}/`,
+        method: "GET",
+        ...(status && { params: { status } }),
+      }),
+      providesTags: ["bulkLabour"],
+    }),
+
+    createBulkLabourRequest: builder.mutation({
+      query: (payload) => ({
+        url: `/bulk-labour/create-bulk-labour-request/`,
+        method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    uploadTalentRequestFile: builder.mutation({
+      query: ({ talent_request_id, files }) => {
+        const formData = new FormData();
+        (files || []).forEach((file) => formData.append("files", file));
+        return {
+          url: `/bulk-labour/upload-talent-request-file/${talent_request_id}/`,
+          method: "POST",
+          data: formData,
+        };
+      },
+    }),
+
+    acceptBulkLabourTerms: builder.mutation({
+      query: ({ bulk_labour_request_id }) => ({
+        url: `/bulk-labour/accept-terms/${bulk_labour_request_id}/`,
+        method: "POST",
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    exportBulkLabourRequests: builder.mutation({
+      query: (payload = {}) => ({
+        url: `/bulk-labour/export-bulk-labour-requests/`,
+        method: "POST",
+        data: payload,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -153,4 +208,10 @@ export const {
   useGetJobApplicationQuery,
   useActOnPresenceMutation,
   useGetUserProfileQuery,
+  useGetBulkLabourDashboardQuery,
+  useGetBulkLabourRequestsQuery,
+  useCreateBulkLabourRequestMutation,
+  useUploadTalentRequestFileMutation,
+  useAcceptBulkLabourTermsMutation,
+  useExportBulkLabourRequestsMutation,
 } = employerSlice;

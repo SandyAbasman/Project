@@ -3,7 +3,7 @@ import { getToken, removeToken } from "../../utils/token";
 
 const axiosBaseQuery =
   ({ baseUrl } = { baseUrl: "" }) =>
-  async ({ url, method, data, params, headers }) => {
+  async ({ url, method, data, params, headers, responseType }) => {
     const token = getToken();
     if (token) {
       axios.defaults.headers.common.Authorization = `Bearer ${token}`;
@@ -15,6 +15,7 @@ const axiosBaseQuery =
         data,
         params,
         headers,
+        responseType,
         withCredentials: true,
       });
       return { data: result.data };

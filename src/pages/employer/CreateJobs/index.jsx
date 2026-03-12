@@ -167,10 +167,9 @@ const CreateJobs = () => {
                   error={touched.location && errors.location}
                 >
                   <option value="">Select Location</option>
-                  {LOCATION_OPTIONS.map((state) => (
-                    <option key={state} value={state}>
-                      {state.charAt(0).toUpperCase() +
-                        state.slice(1).replace("_", " ")}
+                  {LOCATION_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
                     </option>
                   ))}
                 </TextInput>

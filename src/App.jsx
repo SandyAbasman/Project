@@ -100,6 +100,18 @@ const EmployeeProfile = React.lazy(
 );
 const JobDetails = React.lazy(() => import("./pages/employee/JobDetails"));
 const AdminPayment = React.lazy(() => import("./pages/admin/AdminPayment.jsx"));
+const AdminBulkLaborRequests = React.lazy(
+  () => import("./pages/admin/AdminBulkLaborRequests.jsx"),
+);
+const AdminBulkRequestDetail = React.lazy(
+  () => import("./pages/admin/AdminBulkRequestDetail.jsx"),
+);
+const AdminBulkRequestSendResponse = React.lazy(
+  () => import("./pages/admin/AdminBulkRequestSendResponse.jsx"),
+);
+const AdminBulkRequestAwaitingPayment = React.lazy(
+  () => import("./pages/admin/AdminBulkRequestAwaitingPayment.jsx"),
+);
 const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
 const BlogPreview = React.lazy(() => import("./pages/admin/BlogPreview.jsx"));
 
@@ -308,6 +320,22 @@ function App() {
           />
           <Route path="admin/support" element={<AdminSupport />} />
           <Route path="admin/payment" element={<AdminPayment />} />
+          <Route
+            path="admin/bulk-labor-requests"
+            element={<AdminBulkLaborRequests />}
+          />
+          <Route
+            path="admin/bulk-labor-requests/:requestId"
+            element={<AdminBulkRequestDetail />}
+          />
+          <Route
+            path="admin/bulk-labor-requests/:requestId/send-response"
+            element={<AdminBulkRequestSendResponse />}
+          />
+          <Route
+            path="admin/bulk-labor-requests/:requestId/awaiting-payment"
+            element={<AdminBulkRequestAwaitingPayment />}
+          />
           <Route path="admin/reviewJob/:id" element={<ReviewJob />} />
           <Route path="admin/blogpreview" element={<BlogPreview />} />
           <Route path="admin/singleblog/:id" element={<AdminBlogID />} />

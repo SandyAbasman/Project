@@ -1,6 +1,7 @@
 import { Calendar, ChevronDown, ChevronUp, Trash2, X } from "lucide-react";
 import { TextInput, TextArea } from "../../../components/InputField";
 import Button from "../../../components/Button";
+import { LOCATION_OPTIONS } from "./constants";
 
 const BulkRequestFormBlock = ({
   requestIndex,
@@ -98,9 +99,15 @@ const BulkRequestFormBlock = ({
         <TextInput
           label="Location*"
           name={`requests.${requestIndex}.location`}
-          type="text"
-          placeholder="Where is the job site?"
-        />
+          as="select"
+        >
+          <option value="">Select location (state)</option>
+          {LOCATION_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </TextInput>
         <TextArea
           label="Notes / Special Requirements"
           name={`requests.${requestIndex}.notes`}
