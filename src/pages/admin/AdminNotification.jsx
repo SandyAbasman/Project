@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { useEffect, useState } from "react";
 import { Bell, ChevronRight, CircleAlert } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
@@ -6,7 +7,7 @@ import mapPinicon from "../../assets/MapPinicon.svg";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { EmptyState } from "../employer/EmptyState";
-import { useState } from "react";
+import Button from "../../components/Button";
 import {
   useGetAdminNotificationsQuery,
   useViewNotificationsMutation,
@@ -23,8 +24,7 @@ const formatDate = (isoString) => {
       month: "long",
       day: "numeric",
     });
-  } catch (error) {
-    console.error("Error formatting date:", error);
+  } catch {
     return "Invalid Date";
   }
 };
@@ -35,8 +35,11 @@ const NoNotificationsMessage = ({ type }) => (
   </div>
 );
 
+const NOTIFICATIONS_PAGE_SIZE = 10;
+
 const AdminNotification = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [page, setPage] = useState(0);
   const {
     data: notificationData,
     isLoading,
@@ -50,8 +53,11 @@ const AdminNotification = () => {
     }
   };
 
-  const allNotifications = (notificationData?.notifications || []).filter(
-    (n) => n.job?.user != null && n.job?.payment_complete === true,
+  const notificationsList = Array.isArray(notificationData?.notifications)
+    ? notificationData.notifications
+    : [];
+  const allNotifications = notificationsList.filter(
+    (n) => n && n.job?.user != null && n.job?.payment_complete === true,
   );
 
   const jobsNotifications = allNotifications.filter((n) =>
@@ -65,6 +71,24 @@ const AdminNotification = () => {
   const accountNotifications = allNotifications.filter(
     (n) => n.key === "account_update",
   );
+
+  useEffect(() => {
+    setPage(0);
+  }, [activeTab]);
+
+  const paginate = (list) => {
+    const totalPages = Math.max(1, Math.ceil(list.length / NOTIFICATIONS_PAGE_SIZE));
+    const slice = list.slice(
+      page * NOTIFICATIONS_PAGE_SIZE,
+      (page + 1) * NOTIFICATIONS_PAGE_SIZE,
+    );
+    return { slice, totalPages };
+  };
+
+  const allPaginated = paginate(allNotifications);
+  const jobsPaginated = paginate(jobsNotifications);
+  const applicationsPaginated = paginate(applicationsNotifications);
+  const accountPaginated = paginate(accountNotifications);
 
   if (isLoading)
     return (
@@ -122,13 +146,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {allNotifications.length > 0 ? (
-                allNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                    onClick={() => handleNotificationClick(notification)}
-                  />
-                ))
+                <>
+                  {allPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {allPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {allPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= allPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(allPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="All" />
               )}
@@ -139,13 +188,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {jobsNotifications.length > 0 ? (
-                jobsNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                    onClick={() => handleNotificationClick(notification)}
-                  />
-                ))
+                <>
+                  {jobsPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {jobsPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {jobsPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= jobsPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(jobsPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Jobs" />
               )}
@@ -156,12 +230,37 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {applicationsNotifications.length > 0 ? (
-                applicationsNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                  />
-                ))
+                <>
+                  {applicationsPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                    />
+                  ))}
+                  {applicationsPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {applicationsPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= applicationsPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(applicationsPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Applications" />
               )}
@@ -172,13 +271,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {accountNotifications.length > 0 ? (
-                accountNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                    onClick={() => handleNotificationClick(notification)}
-                  />
-                ))
+                <>
+                  {accountPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {accountPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {accountPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= accountPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(accountPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Account" />
               )}

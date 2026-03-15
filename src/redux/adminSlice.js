@@ -46,7 +46,7 @@ export const adminSlice = createApi({
     }),
     getEmployees: builder.mutation({
       query: (payload) => ({
-        url: `/admin/get-users/${0}/`,
+        url: `/admin/get-users/${payload?.page ?? 0}/`,
         method: "POST",
         data: payload,
       }),
@@ -54,7 +54,7 @@ export const adminSlice = createApi({
     }),
     getEmployers: builder.mutation({
       query: (payload) => ({
-        url: `/admin/get-users-employers/${0}/`,
+        url: `/admin/get-users-employers/${payload?.page ?? 0}/`,
         method: "POST",
         data: payload,
       }),
@@ -102,7 +102,7 @@ export const adminSlice = createApi({
     }),
     getAdminProject: builder.mutation({
       query: (payload) => ({
-        url: `/admin/get-projects/${0}/`,
+        url: `/admin/get-projects/${payload?.page ?? 0}/`,
         method: "POST",
         data: payload,
       }),

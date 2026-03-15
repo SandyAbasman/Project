@@ -17,6 +17,8 @@ const formatDate = (dateString) => {
   });
 };
 
+const PAGE_SIZE = 10;
+
 export default function ClockInAuditLog() {
   const [currentPage, setCurrentPage] = useState(1);
   const [filters] = useState({
@@ -32,7 +34,8 @@ export default function ClockInAuditLog() {
     const fetchData = async () => {
       try {
         const response = await getJobPresence().unwrap();
-        setJobPresenceData(response || []);
+        const list = Array.isArray(response) ? response : response?.results ?? response?.data ?? [];
+        setJobPresenceData(list);
       } catch (error) {
         console.error("Failed to fetch job presence data:", error);
       }
@@ -40,6 +43,10 @@ export default function ClockInAuditLog() {
 
     fetchData();
   }, [getJobPresence]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filters.project, filters.status, filters.search]);
 
   const handleAction = async (id, status) => {
     try {
@@ -59,14 +66,21 @@ export default function ClockInAuditLog() {
       filters.project === "All Projects" || record.project === filters.project;
     const matchesStatus =
       filters.status === "All Statuses" ||
-      record.status === filters.status.toLowerCase();
+      (record.approval_status ?? record.status) === filters.status.toLowerCase();
+    const search = (filters.search || "").toLowerCase();
     const matchesSearch =
-      filters.search === "" ||
-      record.employee.toLowerCase().includes(filters.search.toLowerCase()) ||
-      record.project.toLowerCase().includes(filters.search.toLowerCase());
+      !search ||
+      (record.user?.name && record.user.name.toLowerCase().includes(search)) ||
+      (record.project?.job?.title && record.project.job.title.toLowerCase().includes(search)) ||
+      (record.employee && record.employee.toLowerCase().includes(search)) ||
+      (record.project && typeof record.project === "string" && record.project.toLowerCase().includes(search));
 
     return matchesProject && matchesStatus && matchesSearch;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE));
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const paginatedData = filteredData.slice(startIndex, startIndex + PAGE_SIZE);
 
   const PaginationControls = () => (
     <div className="mt-4 flex items-center justify-between">
@@ -83,12 +97,17 @@ export default function ClockInAuditLog() {
       </button>
 
       <span className="text-Medium-Body-Large text-neutral-50">
-        Page {currentPage}
+        Page {currentPage} of {totalPages}
       </span>
 
       <button
-        onClick={() => setCurrentPage((prev) => prev + 1)}
-        className="hover:bg-primary-700 rounded-lg bg-PrimaryColor px-4 py-2 text-white"
+        onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+        disabled={currentPage >= totalPages}
+        className={`rounded-lg px-4 py-2 ${
+          currentPage >= totalPages
+            ? "cursor-not-allowed bg-gray-200 text-gray-500"
+            : "hover:bg-primary-700 bg-PrimaryColor text-white"
+        }`}
       >
         Next
       </button>
@@ -151,7 +170,7 @@ export default function ClockInAuditLog() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 bg-white">
-                {filteredData.map((record) => (
+                {paginatedData.map((record) => (
                   <tr key={record.id} className="hover:bg-gray-50">
                     <td className="whitespace-nowrap px-6 py-4 text-Medium-Body-Large text-neutral-50">
                       {record?.user?.name}

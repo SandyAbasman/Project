@@ -7,8 +7,11 @@ import { useGetExportMutation } from "../../../redux/adminSlice";
 import FilterComponent from "./FilterComponent";
 import SupportCard from "./SupportCard";
 
+const SUPPORT_PAGE_SIZE = 10;
+
 const AdminSupport = () => {
   const [tickets, setTickets] = useState([]);
+  const [page, setPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
@@ -36,7 +39,8 @@ const AdminSupport = () => {
       };
 
       const response = await getSupports(params).unwrap();
-      setTickets(response);
+      const list = Array.isArray(response) ? response : response?.results ?? response?.data ?? [];
+      setTickets(list);
     } catch (error) {
       console.error("Error fetching tickets:", error);
     }
@@ -51,6 +55,17 @@ const AdminSupport = () => {
   useEffect(() => {
     fetchTickets();
   }, [fetchTickets]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchQuery, selectedCategory, selectedStatus, selectedPriority]);
+
+  const totalPages = Math.max(1, Math.ceil(tickets.length / SUPPORT_PAGE_SIZE));
+  const paginatedTickets = tickets.slice(
+    page * SUPPORT_PAGE_SIZE,
+    (page + 1) * SUPPORT_PAGE_SIZE,
+  );
+  const showPagination = tickets.length > 0;
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -106,7 +121,7 @@ const AdminSupport = () => {
       />
 
       <div className="flex w-full flex-col gap-[4rem]">
-        {tickets.map((ticket) => (
+        {paginatedTickets.map((ticket) => (
           <SupportCard
             key={ticket.id}
             ticket={ticket}
@@ -114,6 +129,29 @@ const AdminSupport = () => {
           />
         ))}
       </div>
+      {showPagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <Button
+            type="button"
+            disabled={page === 0}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Previous
+          </Button>
+          <span className="font-inter text-Regular-Body-Small text-neutral-40">
+            Page {page + 1} of {totalPages}
+          </span>
+          <Button
+            type="button"
+            disabled={page >= totalPages - 1}
+            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

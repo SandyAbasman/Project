@@ -3,8 +3,9 @@ import { formatToNaira } from "../../../utils/date-formatter";
 import { EmptyState } from "../EmptyState";
 import { SECTION_TITLES } from "./constants";
 
-const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment }) => {
-  if (!paymentRequests) {
+const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination }) => {
+  const list = Array.isArray(paymentRequests) ? paymentRequests : [];
+  if (!list.length) {
     return (
       <div className="h-auto w-full">
         <EmptyState img="/images/emptyJob.svg" description="No payment available" />
@@ -12,9 +13,9 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment }) => {
     );
   }
 
-  const sortedPayments = paymentRequests
-    ?.slice()
-    ?.sort((a, b) => {
+  const sortedPayments = list
+    .slice()
+    .sort((a, b) => {
       const aCompleted = a.status === "completed";
       const bCompleted = b.status === "completed";
       if (aCompleted && !bCompleted) return -1;
@@ -125,6 +126,29 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment }) => {
           </div>
         ))}
       </div>
+      {pagination && (
+        <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <button
+            type="button"
+            disabled={!pagination.hasPrev}
+            onClick={pagination.onPrev}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Previous
+          </button>
+          <span className="text-Regular-Body-Small text-neutral-40">
+            Page {pagination.page + 1} of {pagination.totalPages}
+          </span>
+          <button
+            type="button"
+            disabled={!pagination.hasNext}
+            onClick={pagination.onNext}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 };

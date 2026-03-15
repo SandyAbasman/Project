@@ -18,9 +18,9 @@ export default function PaymentsTable() {
     const [showReceiptModal, setShowReceiptModal] = useState(false)
     const [showPaymentModal, setShowPaymentModal] = useState(false)
     const [paid, setPaid] = useState(false)
-    const [page] = useState(0)
+    const [page, setPage] = useState(0)
 
-    const [getUserJobs, { data: paymentHistoryData, isLoading }] = useGetUserJobsMutation()
+    const [getUserJobs, { data: paymentHistoryRaw, isLoading }] = useGetUserJobsMutation()
 
     // Fetch data on mount and when filters change
     useEffect(() => {
@@ -32,6 +32,20 @@ export default function PaymentsTable() {
             date_end: dateEnd ? new Date(dateEnd).toISOString() : undefined,
         })
     }, [status, dateStart, dateEnd, page, getUserJobs, paid])
+
+    useEffect(() => {
+        setPage(0)
+    }, [status, dateStart, dateEnd, paid])
+
+    const paymentHistoryData = Array.isArray(paymentHistoryRaw)
+        ? paymentHistoryRaw
+        : Array.isArray(paymentHistoryRaw?.results)
+            ? paymentHistoryRaw.results
+            : paymentHistoryRaw?.data ?? []
+    const totalCount = paymentHistoryRaw?.count ?? paymentHistoryRaw?.total ?? paymentHistoryData.length
+    const pageSize = 10
+    const totalPages = Math.max(1, Math.ceil(totalCount / pageSize))
+    const showPagination = paymentHistoryData.length > 0
 
     const handleSort = (type) => {
         if (sortBy === type) {
@@ -67,8 +81,7 @@ export default function PaymentsTable() {
         setShowPaymentModal(true)
     }
 
-    const handlePaymentSuccess = (paymentId) => {
-        // Optionally refetch or update local state
+    const handlePaymentSuccess = () => {
         getUserJobs({
             page,
             paid: paid,
@@ -303,6 +316,29 @@ export default function PaymentsTable() {
                     )}
                 </div>
             </div>
+            {showPagination && (
+                <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                    <button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Previous
+                    </button>
+                    <span className="text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {totalPages}
+                    </span>
+                    <button
+                        type="button"
+                        disabled={page >= totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Next
+                    </button>
+                </div>
+            )}
             </div>
 
             {/* Modals */}

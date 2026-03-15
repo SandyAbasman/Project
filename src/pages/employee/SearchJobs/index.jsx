@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import EmployeeUpperLayout from "../../../components/EmployeeUpperLayout";
 import Loading from "../../../components/Loading";
+import Button from "../../../components/Button";
 import { useGetSearchJobsMutation } from "../../../redux/employeeSlice";
 import { typeMapping } from "./constants";
 import { SORT_OPTIONS } from "./constants";
@@ -8,32 +9,70 @@ import FilterComponent from "./FilterComponent";
 import DropDown from "./DropDown";
 import JobCard from "./JobCard";
 
+const SEARCH_JOBS_PAGE_SIZE = 10;
+
 const SearchJobs = () => {
+  const [page, setPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLocation, setSelectedLocation] = useState("All Location");
   const [selectedType, setSelectedType] = useState("All type");
   const [sortBy, setSortBy] = useState("Newest");
 
-  const [triggerSearch, { data: jobs, isLoading, isError, error }] =
+  const [triggerSearch, { data: jobsResponse, isLoading, isError, error }] =
     useGetSearchJobsMutation();
 
-  const handleSearch = useCallback(async () => {
-    const payload = {
-      text: searchQuery,
-      location: selectedLocation === "All Location" ? "" : selectedLocation,
-      type: typeMapping[selectedType] || "",
-    };
-    try {
-      await triggerSearch(payload).unwrap();
-    } catch (err) {
-      console.error("Search error caught:", err);
-    }
-  }, [searchQuery, selectedLocation, selectedType, triggerSearch]);
+  const jobs = Array.isArray(jobsResponse)
+    ? jobsResponse
+    : (jobsResponse?.results ?? jobsResponse?.data ?? []);
+  const totalCount =
+    typeof jobsResponse?.count === "number"
+      ? jobsResponse.count
+      : typeof jobsResponse?.total === "number"
+        ? jobsResponse.total
+        : null;
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / SEARCH_JOBS_PAGE_SIZE))
+      : null;
+  const hasNextPage =
+    totalPages != null ? page < totalPages - 1 : jobs.length >= SEARCH_JOBS_PAGE_SIZE;
+  const hasPrevPage = page > 0;
+  const showPagination = jobs.length > 0 && (hasNextPage || hasPrevPage);
+
+  const handleSearch = useCallback(
+    async (pageIndex = 0) => {
+      const payload = {
+        page: pageIndex,
+        text: searchQuery,
+        location: selectedLocation === "All Location" ? "" : selectedLocation,
+        type: typeMapping[selectedType] || "",
+      };
+      try {
+        await triggerSearch(payload).unwrap();
+      } catch (err) {
+        console.error("Search error caught:", err);
+      }
+    },
+    [searchQuery, selectedLocation, selectedType, triggerSearch]
+  );
+
+  const onSearch = useCallback(() => {
+    setPage(0);
+    handleSearch(0);
+  }, [handleSearch]);
 
   useEffect(() => {
-    handleSearch();
+    handleSearch(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const goToPage = useCallback(
+    (nextPage) => {
+      setPage(nextPage);
+      handleSearch(nextPage);
+    },
+    [handleSearch]
+  );
 
   const sortedJobs = [...(jobs || [])].sort((a, b) => {
     try {
@@ -72,7 +111,7 @@ const SearchJobs = () => {
         setSelectedLocation={setSelectedLocation}
         selectedType={selectedType}
         setSelectedType={setSelectedType}
-        onSearch={handleSearch}
+        onSearch={onSearch}
       />
 
       <div className="flex w-full flex-col justify-between gap-3 md:flex-row md:items-center md:gap-4">
@@ -109,11 +148,37 @@ const SearchJobs = () => {
       )}
 
       {!isLoading && sortedJobs.length > 0 && (
-        <div className="flex w-full flex-col gap-4 md:gap-5">
-          {sortedJobs.map((job) => (
-            <JobCard key={job?.id} job={job} />
-          ))}
-        </div>
+        <>
+          <div className="flex w-full flex-col gap-4 md:gap-5">
+            {sortedJobs.map((job) => (
+              <JobCard key={job?.id} job={job} />
+            ))}
+          </div>
+          {showPagination && (
+            <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+              <Button
+                type="button"
+                disabled={!hasPrevPage}
+                onClick={() => goToPage(Math.max(0, page - 1))}
+                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              >
+                Previous
+              </Button>
+              <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                Page {page + 1}
+                {totalPages != null ? ` of ${totalPages}` : ""}
+              </span>
+              <Button
+                type="button"
+                disabled={!hasNextPage}
+                onClick={() => goToPage(page + 1)}
+                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              >
+                Next
+              </Button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

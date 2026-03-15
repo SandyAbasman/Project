@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { formatAmount } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
-import { ReviewPaymentModal } from "./admin-review-payment-modal"; 
+import PaginationBtn from "./Button";
+import { ReviewPaymentModal } from "./admin-review-payment-modal";
+
+const PAGE_SIZE = 10;
 
 const initialPayments = [
   {
@@ -26,8 +29,16 @@ const initialPayments = [
 ];
 
 const AdminPendingPayoutsTable = () => {
+  const [page, setPage] = useState(0);
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const totalPages = Math.max(1, Math.ceil(initialPayments.length / PAGE_SIZE));
+  const paginatedPayments = initialPayments.slice(
+    page * PAGE_SIZE,
+    (page + 1) * PAGE_SIZE,
+  );
+  const showPagination = initialPayments.length > 0;
 
   const handleReviewClick = (payment) => {
     setSelectedPayment(payment);
@@ -69,7 +80,7 @@ const AdminPendingPayoutsTable = () => {
               <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
             </div>
           </div>
-          {initialPayments.map((payment) => (
+          {paginatedPayments.map((payment) => (
             <div
               key={payment.id}
               className="flex items-center justify-between border-b border-neutral-90 py-2"
@@ -117,7 +128,7 @@ const AdminPendingPayoutsTable = () => {
                 <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
             </div>
           </div>
-          {initialPayments.map((payment) => (
+          {paginatedPayments.map((payment) => (
             <div
               key={payment.id}
               className="flex items-center justify-between border-b border-neutral-90 py-2"
@@ -153,6 +164,29 @@ const AdminPendingPayoutsTable = () => {
           ))}
         </div>
       </div>
+      {showPagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <PaginationBtn
+            type="button"
+            disabled={page === 0}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Previous
+          </PaginationBtn>
+          <span className="font-inter text-Regular-Body-Small text-neutral-40">
+            Page {page + 1} of {totalPages}
+          </span>
+          <PaginationBtn
+            type="button"
+            disabled={page >= totalPages - 1}
+            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Next
+          </PaginationBtn>
+        </div>
+      )}
 
         {/* Modal Mount */}
         {selectedPayment && (

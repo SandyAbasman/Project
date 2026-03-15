@@ -23,9 +23,12 @@ import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
 import { EmptyState } from "../employer/EmptyState";
 
+const SUPPORT_PAGE_SIZE = 10;
+
 const EmployeeSupport = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [supports, setSupports] = useState([]);
+  const [page, setPage] = useState(0);
   // const [searchText, setSearchText] = useState("");
   // const [statusFilter, setStatusFilter] = useState("All Statuses");
 
@@ -41,7 +44,8 @@ const EmployeeSupport = () => {
       };
 
       const response = await getSupports(params).unwrap();
-      setSupports(response);
+      const list = Array.isArray(response) ? response : response?.results ?? response?.data ?? [];
+      setSupports(list);
     } catch (error) {
       console.error("Error fetching supports:", error);
     }
@@ -51,6 +55,14 @@ const EmployeeSupport = () => {
   useEffect(() => {
     fetchSupports();
   }, [fetchSupports]);
+
+  const supportsList = Array.isArray(supports) ? supports : [];
+  const totalPages = Math.max(1, Math.ceil(supportsList.length / SUPPORT_PAGE_SIZE));
+  const paginatedSupports = supportsList.slice(
+    page * SUPPORT_PAGE_SIZE,
+    (page + 1) * SUPPORT_PAGE_SIZE,
+  );
+  const showPagination = supportsList.length > 0;
   if (isLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -76,7 +88,7 @@ const EmployeeSupport = () => {
           </Button>
         </div>
 
-        {supports?.length === 0 && (
+        {supportsList.length === 0 && (
           <div className="h-auto w-full">
             <EmptyState
               img="/images/emptyJob.svg"
@@ -93,10 +105,33 @@ const EmployeeSupport = () => {
 
         {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
-          {supports?.map((ticket) => (
+          {paginatedSupports.map((ticket) => (
             <SupportCard key={ticket.id} ticket={ticket} />
           ))}
         </div>
+        {showPagination && (
+          <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+            <button
+              type="button"
+              disabled={page === 0}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Previous
+            </button>
+            <span className="text-Regular-Body-Small text-neutral-40">
+              Page {page + 1} of {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={page >= totalPages - 1}
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
 
       {isOverlay && (

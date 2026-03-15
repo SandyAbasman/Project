@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatAmount } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
+import PaginationBtn from "./Button";
+
+const PAGE_SIZE = 10;
 
 const transactionLogs = [
   {
@@ -42,7 +45,8 @@ const transactionLogs = [
 ];
 
 const PaymentTransactionLogTable = () => {
-      const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(0);
 
   const filteredLogs = transactionLogs.filter((tx) => {
     const query = searchQuery.toLowerCase();
@@ -54,7 +58,16 @@ const PaymentTransactionLogTable = () => {
       tx.status.toLowerCase().includes(query) ||
       tx.date.toLowerCase().includes(query)
     );
-  })
+  });
+
+  const totalPages = Math.max(1, Math.ceil(filteredLogs.length / PAGE_SIZE));
+  const paginatedLogs = filteredLogs.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const showPagination = filteredLogs.length > 0;
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchQuery]);
+
   return (
     <div className="rounded-xl bg-white px-6 py-4">
       <div className="mb-4 mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -108,8 +121,8 @@ const PaymentTransactionLogTable = () => {
         </thead>
 
         <tbody className="divide-y divide-gray-100">
-           {filteredLogs.length > 0 ? (
-            filteredLogs.map((tx) => (
+           {paginatedLogs.length > 0 ? (
+            paginatedLogs.map((tx) => (
             <tr key={tx.id} className="hover:bg-gray-50">
               <td className="px-6 py-4 text-sm text-neutral-40">{tx.id}</td>
               <td className="hidden px-6 py-4 text-sm text-neutral-40 md:table-cell">{tx.job}</td>
@@ -145,6 +158,29 @@ const PaymentTransactionLogTable = () => {
         </tbody>
       </table>
       </div>
+      {showPagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <PaginationBtn
+            type="button"
+            disabled={page === 0}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Previous
+          </PaginationBtn>
+          <span className="font-inter text-Regular-Body-Small text-neutral-40">
+            Page {page + 1} of {totalPages}
+          </span>
+          <PaginationBtn
+            type="button"
+            disabled={page >= totalPages - 1}
+            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Next
+          </PaginationBtn>
+        </div>
+      )}
     </div>
   );
 };

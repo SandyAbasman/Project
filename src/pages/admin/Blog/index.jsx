@@ -9,18 +9,22 @@ import {
 } from "../../../redux/profileSlice";
 import Loading from "../../../components/Loading";
 import AdminUpperLayout from "../../../components/AdminUpperLayout";
+import Button from "../../../components/Button";
 import BlogTabs from "./BlogTabs";
 import BlogPostCard from "./BlogPostCard";
 import DeleteConfirmationDialog from "./DeleteConfirmationDialog";
 
+const BLOG_POSTS_PAGE_SIZE = 10;
+
 const Blog = () => {
   const [activeTab, setActiveTab] = useState("all");
+  const [page, setPage] = useState(0);
+  const [totalCount, setTotalCount] = useState(null);
   const [blogPosts, setBlogPosts] = useState([]);
   const [editingPostId, setEditingPostId] = useState(null);
   const [editFormData, setEditFormData] = useState({});
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [page] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const [getBlog] = useGetBlogAdminMutation();
@@ -30,8 +34,14 @@ const Blog = () => {
   const fetchBlogPosts = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await getBlog(page).unwrap();
-      setBlogPosts(res);
+      const res = await getBlog({ page }).unwrap();
+      const list = Array.isArray(res) ? res : (res?.results ?? res?.data ?? []);
+      setBlogPosts(list);
+      if (typeof res?.count === "number" || typeof res?.total === "number") {
+        setTotalCount(typeof res?.count === "number" ? res.count : res.total);
+      } else {
+        setTotalCount(null);
+      }
     } catch (error) {
       console.error("Error fetching blog posts:", error);
     } finally {
@@ -42,6 +52,19 @@ const Blog = () => {
   useEffect(() => {
     fetchBlogPosts();
   }, [fetchBlogPosts]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [activeTab]);
+
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / BLOG_POSTS_PAGE_SIZE))
+      : null;
+  const hasNext =
+    totalPages != null ? page < totalPages - 1 : (blogPosts?.length ?? 0) >= BLOG_POSTS_PAGE_SIZE;
+  const hasPrev = page > 0;
+  const showPagination = (blogPosts?.length ?? 0) > 0;
 
   const filteredPosts = blogPosts.filter((post) => {
     if (activeTab === "all") return true;
@@ -214,6 +237,30 @@ const Blog = () => {
                   />
                 ))}
               </div>
+              {showPagination && (
+                <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                  <Button
+                    type="button"
+                    disabled={!hasPrev}
+                    onClick={() => setPage((p) => Math.max(0, p - 1))}
+                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                  >
+                    Previous
+                  </Button>
+                  <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                    Page {page + 1}
+                    {totalPages != null ? ` of ${totalPages}` : ""}
+                  </span>
+                  <Button
+                    type="button"
+                    disabled={!hasNext}
+                    onClick={() => setPage((p) => p + 1)}
+                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                  >
+                    Next
+                  </Button>
+                </div>
+              )}
 
               {deleteConfirmId && (
                 <DeleteConfirmationDialog

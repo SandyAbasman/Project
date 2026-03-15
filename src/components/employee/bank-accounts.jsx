@@ -50,6 +50,8 @@ export default function BankAccounts() {
     );
   }
 
+  const accounts = Array.isArray(accountsData) ? accountsData : [];
+
   return (
     <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
       <div className="p-6">
@@ -57,14 +59,14 @@ export default function BankAccounts() {
           Your Withdrawal Bank Accounts
         </h2>
 
-        {accountsData?.length === 0 ? (
+        {accounts.length === 0 ? (
           <div className="space-y-6 py-8 text-center text-gray-500">
             <p>You are yet to add any account details.</p>
             <Button onClick={() => setShowAddBank(true)}>Add Account</Button>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
-            {accountsData.map((account) => (
+            {accounts.map((account) => (
               <div
                 key={account.id}
                 className="flex flex-col justify-between rounded-md bg-[#fafafa] px-4 py-8 xl:flex-row xl:items-center"

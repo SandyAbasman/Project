@@ -10,20 +10,42 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Loading from "../../components/Loading";
 import { toast } from "react-toastify";
 
+const EMPLOYERS_PAGE_SIZE = 10;
+
 function Employers() {
+  const [page, setPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [isExporting, setIsExporting] = useState(false);
   const [deleteEmployerId, setDeleteEmployerId] = useState(null);
   const [getExport] = useGetExportMutation();
 
-  const [getEmployers, { data: employers, isLoading }] =
+  const [getEmployers, { data: employersResponse, isLoading }] =
     useGetEmployersMutation();
   const [updateUsers] = useUpdateUsersMutation();
+
+  const employers = Array.isArray(employersResponse)
+    ? employersResponse
+    : (employersResponse?.results ?? employersResponse?.data ?? []);
+  const totalCount =
+    typeof employersResponse?.count === "number"
+      ? employersResponse.count
+      : typeof employersResponse?.total === "number"
+        ? employersResponse.total
+        : null;
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / EMPLOYERS_PAGE_SIZE))
+      : null;
+  const hasNext =
+    totalPages != null ? page < totalPages - 1 : (employers?.length ?? 0) >= EMPLOYERS_PAGE_SIZE;
+  const hasPrev = page > 0;
+  const showPagination = (employers?.length ?? 0) > 0 && (hasNext || hasPrev);
 
   const fetchEmployers = useCallback(async () => {
     try {
       const body = {
+        page,
         text: searchQuery,
         role: null,
         user_class: "employer",
@@ -32,7 +54,11 @@ function Employers() {
     } catch (error) {
       console.error("Error fetching employers:", error);
     }
-  }, [searchQuery, getEmployers]);
+  }, [page, searchQuery, getEmployers]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchQuery]);
 
   useEffect(() => {
     fetchEmployers();
@@ -186,6 +212,30 @@ function Employers() {
           />
         ))}
       </div>
+      {showPagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <Button
+            type="button"
+            disabled={!hasPrev}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Previous
+          </Button>
+          <span className="font-inter text-Regular-Body-Small text-neutral-40">
+            Page {page + 1}
+            {totalPages != null ? ` of ${totalPages}` : ""}
+          </span>
+          <Button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => setPage((p) => p + 1)}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Next
+          </Button>
+        </div>
+      )}
 
       {/* Delete Confirmation Modal */}
       {deleteEmployerId && (

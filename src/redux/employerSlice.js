@@ -46,16 +46,19 @@ export const employerSlice = createApi({
     }),
 
     getJobsPaymentRequests: builder.query({
-      query: () => ({
-        url: `/payments/get-jobs-with-payment-request/${0}/`,
-        method: "GET",
-      }),
+      query: (arg) => {
+        const page = typeof arg === "object" ? arg?.page ?? 0 : (arg ?? 0);
+        return {
+          url: `/payments/get-jobs-with-payment-request/${page}/`,
+          method: "GET",
+        };
+      },
       providesTags: ["payments"],
       refetchOnMountOrArgChange: 30,
     }),
 
     getUserJobs: builder.mutation({
-      query: ({ page, ...filters }) => ({
+      query: ({ page = 0, ...filters }) => ({
         url: `/jobs/get-user-jobs/${page}/`,
         method: "POST",
         data: filters,

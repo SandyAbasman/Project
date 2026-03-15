@@ -13,9 +13,6 @@ const AdminPayment = () => {
   const [showModal, setShowModal] = useState(false);
   const { data: payments, isLoading } = useGetJobsPaymentRequestsQuery();
 
-
-  console.log(payments);
-
   if (isLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">

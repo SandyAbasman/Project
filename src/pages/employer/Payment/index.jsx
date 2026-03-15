@@ -15,6 +15,8 @@ import TalentPaymentRequestsTab from "./TalentPaymentRequestsTab";
 import TransactionHistoryTab from "./TransactionHistoryTab";
 import BulkLabourTab from "./BulkLabourTab";
 
+const PAYMENT_REQUESTS_PAGE_SIZE = 10;
+
 const tabClass =
   "cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-center text-Medium-Body-Large font-medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
 const tabSelectedClass = "!bg-primary-40 !text-white !border-primary-40";
@@ -22,14 +24,24 @@ const tabSelectedClass = "!bg-primary-40 !text-white !border-primary-40";
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [jobsPage, setJobsPage] = useState(0);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
-  const [getUserJobs, { data: paymentRequests, isLoading: isPaymentLoading }] =
+  const [getUserJobs, { data: paymentRequestsRaw, isLoading: isPaymentLoading }] =
     useGetUserJobsMutation();
   const { data: paymentHistoryData } = useGetJobsPaymentRequestsQuery();
 
   useEffect(() => {
-    getUserJobs({ page: 0, paid: false });
-  }, []);
+    getUserJobs({ page: jobsPage, paid: false });
+  }, [jobsPage, getUserJobs]);
+
+  const paymentRequestsList = Array.isArray(paymentRequestsRaw)
+    ? paymentRequestsRaw
+    : Array.isArray(paymentRequestsRaw?.results)
+      ? paymentRequestsRaw.results
+      : paymentRequestsRaw?.data ?? [];
+  const paymentRequestsTotal = paymentRequestsRaw?.count ?? paymentRequestsRaw?.total ?? paymentRequestsList.length;
+  const paymentRequestsTotalPages = Math.max(1, Math.ceil(paymentRequestsTotal / PAYMENT_REQUESTS_PAGE_SIZE));
+  const showPaymentRequestsPagination = paymentRequestsList.length > 0;
 
   if (isLoading || isPaymentLoading)
     return (
@@ -78,14 +90,38 @@ const Payment = () => {
             </TabList>
             <TabPanel>
               <JobPaymentRequestsTab
-                paymentRequests={paymentRequests}
+                paymentRequests={paymentRequestsList}
                 onReviewPayment={handleReviewPayment}
+                pagination={
+                  showPaymentRequestsPagination
+                    ? {
+                        page: jobsPage,
+                        totalPages: paymentRequestsTotalPages,
+                        onPrev: () => setJobsPage((p) => Math.max(0, p - 1)),
+                        onNext: () => setJobsPage((p) => p + 1),
+                        hasPrev: jobsPage > 0,
+                        hasNext: jobsPage < paymentRequestsTotalPages - 1,
+                      }
+                    : null
+                }
               />
             </TabPanel>
             <TabPanel>
               <TalentPaymentRequestsTab
-                paymentRequests={paymentRequests}
+                paymentRequests={paymentRequestsList}
                 onReviewPayment={handleReviewPayment}
+                pagination={
+                  showPaymentRequestsPagination
+                    ? {
+                        page: jobsPage,
+                        totalPages: paymentRequestsTotalPages,
+                        onPrev: () => setJobsPage((p) => Math.max(0, p - 1)),
+                        onNext: () => setJobsPage((p) => p + 1),
+                        hasPrev: jobsPage > 0,
+                        hasNext: jobsPage < paymentRequestsTotalPages - 1,
+                      }
+                    : null
+                }
               />
             </TabPanel>
             <TabPanel>

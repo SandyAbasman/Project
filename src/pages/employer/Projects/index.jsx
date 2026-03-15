@@ -12,17 +12,38 @@ import ProjectList from "./ProjectList";
 import ViewProject from "./ViewProject";
 import UpdateProject from "./UpdateProject";
 
+const PROJECTS_PAGE_SIZE = 10;
+
 const Project = () => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isClockInModalActive, setIsClockInModalActive] = useState(false);
   const [mode, setMode] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState("ongoing");
+  const [projectsPage, setProjectsPage] = useState(0);
   const [getProjects, { data: projects = [], isLoading }] =
     useGetProjectMutation();
 
   useEffect(() => {
     getProjects({ text: "", status: selectedStatus });
   }, [selectedStatus, getProjects]);
+
+  useEffect(() => {
+    setProjectsPage(0);
+  }, [selectedStatus]);
+
+  const projectsList = Array.isArray(projects)
+    ? projects
+    : Array.isArray(projects?.results)
+      ? projects.results
+      : Array.isArray(projects?.data)
+        ? projects.data
+        : [];
+  const totalPages = Math.max(1, Math.ceil(projectsList.length / PROJECTS_PAGE_SIZE));
+  const paginatedProjects = projectsList.slice(
+    projectsPage * PROJECTS_PAGE_SIZE,
+    (projectsPage + 1) * PROJECTS_PAGE_SIZE,
+  );
+  const showPagination = projectsList.length > 0;
 
   if (isLoading) {
     return (
@@ -92,18 +113,43 @@ const Project = () => {
                     }
                   />
                 ) : (
-                  <ProjectList
-                    projects={projects}
-                    isLoading={isLoading}
-                    onView={(id) => {
-                      setSelectedProjectId(id);
-                      setMode("view");
-                    }}
-                    onUpdate={(id) => {
-                      setSelectedProjectId(id);
-                      setMode("update");
-                    }}
-                  />
+                  <>
+                    <ProjectList
+                      projects={paginatedProjects}
+                      isLoading={isLoading}
+                      onView={(id) => {
+                        setSelectedProjectId(id);
+                        setMode("view");
+                      }}
+                      onUpdate={(id) => {
+                        setSelectedProjectId(id);
+                        setMode("update");
+                      }}
+                    />
+                    {showPagination && (
+                      <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                        <Button
+                          type="button"
+                          disabled={projectsPage === 0}
+                          onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
+                          className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        >
+                          Previous
+                        </Button>
+                        <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                          Page {projectsPage + 1} of {totalPages}
+                        </span>
+                        <Button
+                          type="button"
+                          disabled={projectsPage >= totalPages - 1}
+                          onClick={() => setProjectsPage((p) => Math.min(totalPages - 1, p + 1))}
+                          className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        >
+                          Next
+                        </Button>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </TabPanel>

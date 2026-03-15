@@ -134,7 +134,7 @@ export const profileSlice = createApi({
 
     getBlogAdmin: builder.mutation({
       query: (payload) => ({
-        url: `/blog/get-posts-admin/${payload}/`,
+        url: `/blog/get-posts-admin/${typeof payload === "object" ? (payload?.page ?? 0) : payload}/`,
         method: "POST",
         data: payload,
       }),

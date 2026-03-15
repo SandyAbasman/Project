@@ -22,10 +22,13 @@ import {
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
-
+import Button from "../../components/Button";
 import Upperlayout from "../../components/Upperlayout";
 
+const NOTIFICATIONS_PAGE_SIZE = 10;
+
 const Notification = () => {
+  const [page, setPage] = useState(0);
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } = useGetNotificationQuery();
@@ -48,10 +51,17 @@ const Notification = () => {
   }
 
   // filter out any notification whose user is null and job is active (employer notifications)
-  const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null && n.job?.status === "active",
+  const notificationsList = Array.isArray(notificationsData?.notifications)
+    ? notificationsData.notifications
+    : [];
+  const validNotifications = notificationsList.filter(
+    (n) => n && n.user != null && n.job?.status === "active",
   );
-
+  const totalPages = Math.max(1, Math.ceil(validNotifications.length / NOTIFICATIONS_PAGE_SIZE));
+  const paginatedNotifications = validNotifications.slice(
+    page * NOTIFICATIONS_PAGE_SIZE,
+    (page + 1) * NOTIFICATIONS_PAGE_SIZE,
+  );
   const unreadCount = notificationsData?.unread_count ?? validNotifications.length;
 
   if (validNotifications.length === 0) {
@@ -84,7 +94,7 @@ const Notification = () => {
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
-          {validNotifications.map((notification) => (
+          {paginatedNotifications.map((notification) => (
             <NotificationCard
               key={notification.id}
               notification={notification}
@@ -92,6 +102,29 @@ const Notification = () => {
             />
           ))}
         </div>
+        {totalPages > 1 && (
+          <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+            <Button
+              type="button"
+              disabled={page === 0}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+            >
+              Previous
+            </Button>
+            <span className="font-inter text-Regular-Body-Small text-neutral-40">
+              Page {page + 1} of {totalPages}
+            </span>
+            <Button
+              type="button"
+              disabled={page >= totalPages - 1}
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+            >
+              Next
+            </Button>
+          </div>
+        )}
       </div>
 
       {isOverlay && (
@@ -184,7 +217,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 alt="location"
               />
               <p className={`text-Regular-Body-Small capitalize md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
-                {notification.job.location}
+                {notification?.job?.location ?? "Location not specified"}
               </p>
             </div>
             <div className="hidden items-center gap-[0.5rem] md:flex">
@@ -208,11 +241,7 @@ const NotificationCard = ({ notification, onClick }) => {
 const NotificationOverlay = ({ notification, onClose }) => {
   const [displayCheckList, setDisplayCheckList] = useState(false);
 
-  // const { data: appliedJobs } = useGetAppliedJobsQuery();
-
-  // const hasApplied = appliedJobs?.some(
-  //   (appliedJob) => appliedJob === notification?.job?.id,
-  // );
+  if (!notification) return null;
 
   return (
     <div
@@ -230,7 +259,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
         <div className="border-b border-b-primary-70 pb-[1rem]">
           <div className="flex items-start justify-between md:items-center">
             <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
-              {notification.title}
+              {notification?.title ?? "Notification"}
             </h2>
             <X
               onClick={onClose}
@@ -239,7 +268,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
-            {notification.job.user.company_name && (
+            {notification?.job?.user?.company_name && (
               <div className="flex items-center gap-[0.25rem]">
                 <Briefcase className="h-[1.25rem] w-[1.25rem] text-primary-90" />
                 <p className="text-Regular-Body-Large text-neutral-90">
@@ -251,13 +280,13 @@ const NotificationOverlay = ({ notification, onClose }) => {
             <div className="flex items-center gap-[0.25rem]">
               <MapPin className="h-[1.25rem] w-[1.25rem] text-primary-90" />
               <p className="text-Regular-Body-Large capitalize text-neutral-90">
-                {notification.job.location}
+                {notification?.job?.location ?? "Location not specified"}
               </p>
             </div>
             <div className="flex items-center gap-[0.5rem]">
               <Calendar className="h-[1.25rem] w-[1.25rem] text-primary-90" />
               <p className="text-Regular-Body-Large text-neutral-90">
-                {formatDate(notification.created_at)}
+                {formatDate(notification?.created_at)}
               </p>
             </div>
           </div>
@@ -274,19 +303,19 @@ const NotificationOverlay = ({ notification, onClose }) => {
             <>
               <JobSection
                 title="Description"
-                content={notification.job.description}
+                content={notification?.job?.description}
               />
               <CheckListSection
                 title="Responsibilities"
-                items={notification.job.responsibilities}
+                items={notification?.job?.responsibilities}
               />
               <CheckListSection
                 title="Qualifications"
-                items={notification.job.qualifications}
+                items={notification?.job?.qualifications}
               />
               <CheckListSection
                 title="Compensation"
-                items={notification.job.compensation}
+                items={notification?.job?.compensation}
               />
             </>
           ) : (
@@ -303,12 +332,12 @@ const NotificationOverlay = ({ notification, onClose }) => {
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
-                <p>POSITION: {notification.job.title}</p>
+                <p>POSITION: {notification?.job?.title}</p>
                 <p>
                   TYPE:
-                  {notification.job.type === "part_time"
+                  {notification?.job?.type === "part_time"
                     ? " Part Time"
-                    : notification.job.type === "full_time"
+                    : notification?.job?.type === "full_time"
                       ? " Full Time"
                       : " Contract"}{" "}
                 </p>
