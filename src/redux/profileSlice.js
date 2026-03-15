@@ -15,6 +15,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getProfile: builder.query({
@@ -23,6 +24,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getJobExperience: builder.query({
@@ -31,6 +33,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getEducation: builder.query({
@@ -39,6 +42,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     updateProfile: builder.mutation({
@@ -130,7 +134,7 @@ export const profileSlice = createApi({
 
     getBlogAdmin: builder.mutation({
       query: (payload) => ({
-        url: `/blog/get-posts-admin/${payload}/`,
+        url: `/blog/get-posts-admin/${typeof payload === "object" ? (payload?.page ?? 0) : payload}/`,
         method: "POST",
         data: payload,
       }),
@@ -152,6 +156,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: (result, error, blog_id) => [{ type: "blog", id: blog_id }],
+      refetchOnMountOrArgChange: 30,
     }),
 
     updateBlogPost: builder.mutation({
@@ -221,7 +226,8 @@ export const profileSlice = createApi({
         method: "GET",
         data: payload,
       }),
-      invalidatesTags: ["profile"],
+      providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getProject: builder.mutation({
@@ -248,6 +254,7 @@ export const profileSlice = createApi({
         method: "GET",
       }),
       providesTags: ["project"],
+      refetchOnMountOrArgChange: 30,
     }),
     verifyUser: builder.mutation({
       query: (payload) => ({

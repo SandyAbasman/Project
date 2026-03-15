@@ -33,6 +33,7 @@ export const employerSlice = createApi({
         method: "GET",
       }),
       providesTags: ["payments"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getPaymentRequests: builder.query({
@@ -41,18 +42,23 @@ export const employerSlice = createApi({
         method: "GET",
       }),
       providesTags: ["payments"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getJobsPaymentRequests: builder.query({
-      query: () => ({
-        url: `/payments/get-jobs-with-payment-request/${0}/`,
-        method: "GET",
-      }),
+      query: (arg) => {
+        const page = typeof arg === "object" ? arg?.page ?? 0 : (arg ?? 0);
+        return {
+          url: `/payments/get-jobs-with-payment-request/${page}/`,
+          method: "GET",
+        };
+      },
       providesTags: ["payments"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getUserJobs: builder.mutation({
-      query: ({ page, ...filters }) => ({
+      query: ({ page = 0, ...filters }) => ({
         url: `/jobs/get-user-jobs/${page}/`,
         method: "POST",
         data: filters,
@@ -74,7 +80,8 @@ export const employerSlice = createApi({
         url: `/jobs/get-job-applications/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["jobs"],
+      providesTags: ["jobs"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getUserProfile: builder.query({
@@ -82,7 +89,8 @@ export const employerSlice = createApi({
         url: `/profile/get-user/${payload.user_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["jobs"],
+      providesTags: ["jobs"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     makePaymentForJob: builder.query({
@@ -90,7 +98,8 @@ export const employerSlice = createApi({
         url: `/payments/make-job-payment/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["jobs"],
+      providesTags: ["jobs"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getJobItem: builder.query({
@@ -98,7 +107,8 @@ export const employerSlice = createApi({
         url: `/jobs/get-job-item/${payload.job_id}/`,
         method: "GET",
       }),
-      invalidatesTags: ["jobs"],
+      providesTags: ["jobs"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     changeEmployerPassword: builder.mutation({
@@ -132,6 +142,37 @@ export const employerSlice = createApi({
         method: "GET",
       }),
       providesTags: ["profile"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    viewNotifications: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/view-notifications/`,
+        method: "PUT",
+        data: payload,
+      }),
+      async onQueryStarted(payload, { dispatch, queryFulfilled }) {
+        const ids = payload?.notification_ids || [];
+        if (ids.length === 0) return;
+        const patchResult = dispatch(
+          employerSlice.util.updateQueryData("getNotification", undefined, (draft) => {
+            if (!draft?.notifications) return;
+            draft.notifications.forEach((n) => {
+              if (n && ids.includes(n.id)) {
+                n.is_read = true;
+              }
+            });
+            if (typeof draft.unread_count === "number" && draft.unread_count > 0) {
+              draft.unread_count = Math.max(0, draft.unread_count - ids.length);
+            }
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
     }),
 
     getBulkLabourDashboard: builder.query({
@@ -140,6 +181,7 @@ export const employerSlice = createApi({
         method: "GET",
       }),
       providesTags: ["bulkLabour"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getBulkLabourRequests: builder.query({
@@ -149,12 +191,85 @@ export const employerSlice = createApi({
         ...(status && { params: { status } }),
       }),
       providesTags: ["bulkLabour"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourRequestDetails: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/bulk-labour/get-request-details/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourTalentRequests: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/bulk-labour/get-talent-requests/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourRequestDetails: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/bulk-labour/get-request-details/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourPaymentSummary: builder.query({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/get-payment-summary/${bulk_labour_request_id}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourPayments: builder.query({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/get-payments/${bulk_labour_request_id}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourInvoices: builder.query({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/get-invoices/${bulk_labour_request_id}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getBulkLabourMessages: builder.query({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/get-messages/${bulk_labour_request_id}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => (id ? [{ type: "bulkLabour", id }] : ["bulkLabour"]),
+      refetchOnMountOrArgChange: 30,
     }),
 
     createBulkLabourRequest: builder.mutation({
       query: (payload) => ({
         url: `/bulk-labour/create-bulk-labour-request/`,
         method: "POST",
+        data: payload,
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    updateBulkLabourRequest: builder.mutation({
+      query: ({ id, ...payload }) => ({
+        url: `/bulk-labour/list-bulk-labour-requests/${id}/`,
+        method: "PUT",
         data: payload,
       }),
       invalidatesTags: ["bulkLabour"],
@@ -172,10 +287,51 @@ export const employerSlice = createApi({
       },
     }),
 
+    updateTalentRequest: builder.mutation({
+      query: ({ talent_request_id, ...payload }) => ({
+        url: `/bulk-labour/update-talent-request/${talent_request_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    deleteBulkLabourRequest: builder.mutation({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/delete-bulk-labour-request/${bulk_labour_request_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    deleteTalentRequest: builder.mutation({
+      query: (talent_request_id) => ({
+        url: `/bulk-labour/delete-talent-request/${talent_request_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    deleteTalentRequestUpload: builder.mutation({
+      query: (upload_id) => ({
+        url: `/bulk-labour/delete-talent-request-upload/${upload_id}/`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
     acceptBulkLabourTerms: builder.mutation({
-      query: ({ bulk_labour_request_id }) => ({
+      query: (bulk_labour_request_id) => ({
         url: `/bulk-labour/accept-terms/${bulk_labour_request_id}/`,
-        method: "POST",
+        method: "PUT",
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    rejectBulkLabourTerms: builder.mutation({
+      query: (bulk_labour_request_id) => ({
+        url: `/bulk-labour/reject-terms/${bulk_labour_request_id}/`,
+        method: "PUT",
       }),
       invalidatesTags: ["bulkLabour"],
     }),
@@ -185,8 +341,25 @@ export const employerSlice = createApi({
         url: `/bulk-labour/export-bulk-labour-requests/`,
         method: "POST",
         data: payload,
-        responseType: "blob",
       }),
+    }),
+
+    sendBulkLabourMessage: builder.mutation({
+      query: ({ bulk_labour_request_id, message }) => ({
+        url: `/bulk-labour/send-message/${bulk_labour_request_id}/`,
+        method: "POST",
+        data: { message: message ?? "" },
+      }),
+      invalidatesTags: ["bulkLabour"],
+    }),
+
+    makeBulkLabourPayment: builder.mutation({
+      query: ({ bulk_labour_request_id, amount }) => ({
+        url: `/bulk-labour/make-payment/${bulk_labour_request_id}/`,
+        method: "POST",
+        data: amount != null ? { amount: Number(amount) } : {},
+      }),
+      invalidatesTags: ["bulkLabour"],
     }),
   }),
 });
@@ -205,13 +378,28 @@ export const {
   useActOnRequestPaymentMutation,
   useGetJobPresenceMutation,
   useGetNotificationQuery,
+  useViewNotificationsMutation,
   useGetJobApplicationQuery,
   useActOnPresenceMutation,
   useGetUserProfileQuery,
   useGetBulkLabourDashboardQuery,
   useGetBulkLabourRequestsQuery,
+  useGetBulkLabourTalentRequestsQuery,
+  useGetBulkLabourRequestDetailsQuery,
+  useGetBulkLabourPaymentSummaryQuery,
+  useGetBulkLabourPaymentsQuery,
+  useGetBulkLabourInvoicesQuery,
+  useGetBulkLabourMessagesQuery,
   useCreateBulkLabourRequestMutation,
+  useUpdateBulkLabourRequestMutation,
+  useDeleteBulkLabourRequestMutation,
   useUploadTalentRequestFileMutation,
+  useUpdateTalentRequestMutation,
+  useDeleteTalentRequestMutation,
+  useDeleteTalentRequestUploadMutation,
   useAcceptBulkLabourTermsMutation,
+  useRejectBulkLabourTermsMutation,
+  useSendBulkLabourMessageMutation,
+  useMakeBulkLabourPaymentMutation,
   useExportBulkLabourRequestsMutation,
 } = employerSlice;

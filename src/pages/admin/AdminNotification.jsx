@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { useEffect, useState } from "react";
 import { Bell, ChevronRight, CircleAlert } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
@@ -6,8 +7,11 @@ import mapPinicon from "../../assets/MapPinicon.svg";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { EmptyState } from "../employer/EmptyState";
-import { useState } from "react";
-import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
+import Button from "../../components/Button";
+import {
+  useGetAdminNotificationsQuery,
+  useViewNotificationsMutation,
+} from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 
@@ -20,8 +24,7 @@ const formatDate = (isoString) => {
       month: "long",
       day: "numeric",
     });
-  } catch (error) {
-    console.error("Error formatting date:", error);
+  } catch {
     return "Invalid Date";
   }
 };
@@ -32,23 +35,30 @@ const NoNotificationsMessage = ({ type }) => (
   </div>
 );
 
+const NOTIFICATIONS_PAGE_SIZE = 10;
+
 const AdminNotification = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [page, setPage] = useState(0);
   const {
     data: notificationData,
     isLoading,
     isError,
-  } = useGetEmployeeNotificationsQuery();
+  } = useGetAdminNotificationsQuery();
+  const [viewNotifications] = useViewNotificationsMutation();
 
-  // const allNotifications = notificationData?.notifications || [];
+  const handleNotificationClick = (notification) => {
+    if (notification?.id) {
+      viewNotifications({ notification_ids: [notification.id] });
+    }
+  };
 
-  console.log(notificationData);
-
-  const allNotifications = (notificationData?.notifications || []).filter(
-    (n) => n.job.user != null && n.job.payment_complete === true,
+  const notificationsList = Array.isArray(notificationData?.notifications)
+    ? notificationData.notifications
+    : [];
+  const allNotifications = notificationsList.filter(
+    (n) => n && n.job?.user != null && n.job?.payment_complete === true,
   );
-
-  console.log(allNotifications);
 
   const jobsNotifications = allNotifications.filter((n) =>
     ["job_application", "job_approved", "new_job"].includes(n.key),
@@ -61,6 +71,24 @@ const AdminNotification = () => {
   const accountNotifications = allNotifications.filter(
     (n) => n.key === "account_update",
   );
+
+  useEffect(() => {
+    setPage(0);
+  }, [activeTab]);
+
+  const paginate = (list) => {
+    const totalPages = Math.max(1, Math.ceil(list.length / NOTIFICATIONS_PAGE_SIZE));
+    const slice = list.slice(
+      page * NOTIFICATIONS_PAGE_SIZE,
+      (page + 1) * NOTIFICATIONS_PAGE_SIZE,
+    );
+    return { slice, totalPages };
+  };
+
+  const allPaginated = paginate(allNotifications);
+  const jobsPaginated = paginate(jobsNotifications);
+  const applicationsPaginated = paginate(applicationsNotifications);
+  const accountPaginated = paginate(accountNotifications);
 
   if (isLoading)
     return (
@@ -118,12 +146,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {allNotifications.length > 0 ? (
-                allNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                  />
-                ))
+                <>
+                  {allPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {allPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {allPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= allPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(allPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="All" />
               )}
@@ -134,12 +188,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {jobsNotifications.length > 0 ? (
-                jobsNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                  />
-                ))
+                <>
+                  {jobsPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {jobsPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {jobsPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= jobsPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(jobsPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Jobs" />
               )}
@@ -150,12 +230,37 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {applicationsNotifications.length > 0 ? (
-                applicationsNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                  />
-                ))
+                <>
+                  {applicationsPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                    />
+                  ))}
+                  {applicationsPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {applicationsPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= applicationsPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(applicationsPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Applications" />
               )}
@@ -166,12 +271,38 @@ const AdminNotification = () => {
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {accountNotifications.length > 0 ? (
-                accountNotifications.map((notification) => (
-                  <NotificationCard
-                    key={notification.id}
-                    notification={notification}
-                  />
-                ))
+                <>
+                  {accountPaginated.slice.map((notification) => (
+                    <NotificationCard
+                      key={notification.id}
+                      notification={notification}
+                      onClick={() => handleNotificationClick(notification)}
+                    />
+                  ))}
+                  {accountPaginated.totalPages > 1 && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1} of {accountPaginated.totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={page >= accountPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(accountPaginated.totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <NoNotificationsMessage type="Account" />
               )}
@@ -297,9 +428,9 @@ const NotificationCard = ({ notification, onClick }) => {
   const notificationStyles = {
     job_application: "bg-[#ECF1DF] border border-[#466804]",
     job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
-    new_job: "bg-[#E0F2FE] border border-[#0284C7]",
-    job_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-    application_status: "bg-[#FEF9C3] border border-[#CA8A04]",
+    new_job: "bg-[#FFEAE4] border border-[#C10012]",
+    job_status: "bg-[#FFEBDB] border border-[#A83A00]",
+    application_status: "bg-[#ECF1DF] border border-[#466804]",
     application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
     account_update: "bg-[#FFEAE4] border border-[#C10012]",
     default: "bg-gray-100 border border-gray-300",
@@ -307,9 +438,9 @@ const NotificationCard = ({ notification, onClick }) => {
   const iconStyles = {
     job_application: "bg-[#466804]",
     job_approved: "bg-[#A83A00]",
-    new_job: "bg-[#0284C7]",
-    job_status: "bg-[#CA8A04]",
-    application_status: "bg-[#CA8A04]",
+    new_job: "bg-[#C10012]",
+    job_status: "bg-[#A83A00]",
+    application_status: "bg-[#466804]",
     application_deadline: "bg-[#C10012]",
     account_update: "bg-[#C10012]",
     default: "bg-gray-500",
@@ -331,18 +462,18 @@ const NotificationCard = ({ notification, onClick }) => {
 
   const location = notification.job?.location || "N/A";
   const formattedDate = formatDate(notification.created_at);
+  const isRead = notification?.is_read === true || notification?.read === true;
+  const cardStyle = isRead ? "bg-neutral-95 border border-neutral-90" : (notificationStyles[notification.key] || notificationStyles.default);
+  const iconStyle = isRead ? "bg-neutral-60" : (iconStyles[notification.key] || iconStyles.default);
+
   return (
     <div
-      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
-        notificationStyles[notification.key] || ""
-      }`}
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${cardStyle}`}
       onClick={onClick}
     >
       <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
         <span
-          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
-            iconStyles[notification.key] || ""
-          }`}
+          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
         >
           {notification.key === "account_update" ? (
             <CircleAlert className="h-[2rem] w-[2rem] text-white" />
@@ -354,12 +485,12 @@ const NotificationCard = ({ notification, onClick }) => {
         <div className="flex flex-col gap-[1rem]">
           <div className="flex flex-col gap-[0.25rem]">
             <div className="flex items-center justify-between">
-              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
+              <p className={`text-wrap text-Semi-bold-Body-Small md:text-nowrap md:text-Semi-bold-Body-Large ${isRead ? "text-neutral-50" : "text-primary-10"}`}>
                 {notification.title}
               </p>
-              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
+              <ChevronRight className={`md:hidden md:h-[1.5rem] md:w-[1.5rem] ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
             </div>
-            <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+            <p className={`w-[80%] text-Regular-Body-Small md:text-Regular-Body-Large ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
               {notification.description}
             </p>
           </div>
@@ -371,7 +502,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="company"
               />
-              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+              <p className={`text-Regular-Body-Small md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {companyName}
               </p>
             </div>
@@ -381,7 +512,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
+              <p className={`text-Regular-Body-Small capitalize md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {location}
               </p>
             </div>
@@ -391,14 +522,14 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="date"
               />
-              <p className="text-Regular-Body-Medium text-neutral-40">
+              <p className={`text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {formattedDate}
               </p>
             </div>
           </div>
         </div>
       </div>
-      <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] text-neutral-40 md:block" />
+      <ChevronRight className={`hidden h-[1.5rem] w-[1.5rem] md:block ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
     </div>
   );
 };

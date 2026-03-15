@@ -13,9 +13,6 @@ const AdminPayment = () => {
   const [showModal, setShowModal] = useState(false);
   const { data: payments, isLoading } = useGetJobsPaymentRequestsQuery();
 
-
-  console.log(payments);
-
   if (isLoading)
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -37,21 +34,21 @@ const AdminPayment = () => {
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex items-center gap-10 overflow-x-auto">
+            <TabList className="mb-8 flex flex-nowrap items-center gap-4 overflow-x-auto pb-2 md:gap-10">
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
                 Pending payouts
               </Tab>
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Completed Payouts
               </Tab>
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 All Transactions

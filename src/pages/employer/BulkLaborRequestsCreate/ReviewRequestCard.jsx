@@ -5,12 +5,14 @@ const ReviewRequestCard = ({
   request,
   requestIndex,
   uploadedFiles,
+  existingUploads = [],
   onRemoveFile,
   uploadsExpanded,
   onToggleUploads,
 }) => {
   const roleName = formatRoleLabel(request.job_title) || formatRoleLabel(request.job_role) || "Role";
   const hasFiles = (uploadedFiles ?? []).length > 0;
+  const hasExistingFiles = (existingUploads ?? []).length > 0;
 
   return (
     <div className="flex min-w-0 flex-col gap-4 rounded-[16px] bg-white p-6">
@@ -89,6 +91,45 @@ const ReviewRequestCard = ({
           {(request.notes ?? "").trim() || "None"}
         </p>
       </div>
+
+      {hasExistingFiles && (
+        <div className="flex flex-col rounded-lg border border-neutral-80 bg-primary-100 overflow-hidden">
+          <div className="flex w-full items-center justify-between gap-2 border-b border-neutral-80 bg-primary-100 px-3 py-2.5 text-left md:px-4 md:py-3">
+            <div className="flex items-center gap-4">
+              <span className="text-Medium-Body-Large text-primary-10">Previously Uploaded Files</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary-40 px-1.5 text-Medium-Body-Small font-medium text-white">
+                {existingUploads.length}
+              </span>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-2 p-3 pt-2 md:p-4 md:pt-2">
+            {existingUploads.map((upload, idx) => (
+              <li
+                key={upload?.id ?? upload?.url ?? idx}
+                className="flex min-h-[73px] items-center gap-2 self-stretch rounded-lg bg-[#FBFBFB] px-3 py-3 md:px-4 md:py-4"
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <FileText className="h-5 w-5 shrink-0 text-neutral-60" />
+                  {upload?.url ? (
+                    <a
+                      href={upload.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="truncate text-Regular-Body-Small text-primary-40 underline hover:text-primary-50"
+                    >
+                      {upload?.name ?? upload?.file_name ?? `File ${idx + 1}`}
+                    </a>
+                  ) : (
+                    <span className="truncate text-Regular-Body-Small text-neutral-20">
+                      {upload?.name ?? upload?.file_name ?? `File ${idx + 1}`}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex flex-col rounded-lg border border-neutral-80 bg-primary-100 overflow-hidden">
         <button

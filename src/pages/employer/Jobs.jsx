@@ -9,10 +9,11 @@ import { NavLink } from "react-router";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import Upperlayout from "../../components/Upperlayout";
 
+const JOBS_PAGE_SIZE = 10;
+
 export default function Jobs() {
-  const [page] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [getUserJobsData, { data: userJobs, isLoading }] =
+  const [page, setPage] = useState(0);
+  const [getUserJobsData, { data: userJobsRaw, isLoading }] =
     useGetUserJobsMutation();
 
   useEffect(() => {
@@ -25,6 +26,14 @@ export default function Jobs() {
     };
     getUserJobs();
   }, [getUserJobsData, page]);
+
+  const userJobs = Array.isArray(userJobsRaw)
+    ? userJobsRaw
+    : Array.isArray(userJobsRaw?.results)
+      ? userJobsRaw.results
+      : userJobsRaw?.data ?? [];
+  const totalCount = userJobsRaw?.count ?? userJobsRaw?.total ?? userJobs.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / JOBS_PAGE_SIZE));
 
   const statusStyles = {
     active: " text-[#00571B] ",
@@ -154,11 +163,11 @@ export default function Jobs() {
               columns={Jobtablecolumns}
               dataSource={userJobs}
               pagination={{
-                current: currentPage,
-                pageSize: 10,
+                current: page + 1,
+                pageSize: JOBS_PAGE_SIZE,
                 responsive: true,
-                total: userJobs?.length,
-                onChange: (page) => setCurrentPage(page),
+                total: totalCount,
+                onChange: (p) => setPage(Math.max(0, p - 1)),
                 className: "responsive-pagination",
               }}
               scroll={{ x: true }}

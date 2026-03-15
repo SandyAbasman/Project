@@ -12,26 +12,40 @@ import { TAB_LABELS, STATUS_VALUES } from "./constants";
 import ProjectList from "./ProjectList";
 import ViewProject from "./ViewProject";
 
+const PROJECTS_PAGE_SIZE = 10;
+
 const ProjectManagement = () => {
+  const [projectsPage, setProjectsPage] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [mode, setMode] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState("ongoing");
   const [isExporting, setIsExporting] = useState(false);
 
-  const [getProjects, { data: projects = [], isLoading }] =
+  const [getProjects, { data: projectsResponse = [], isLoading }] =
     useGetAdminProjectMutation();
   const [deleteProject] = useDeleteProjectMutation();
   const [getExport] = useGetExportMutation();
+
+  const projects = Array.isArray(projectsResponse) ? projectsResponse : (projectsResponse?.results ?? projectsResponse?.data ?? []);
+  const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PAGE_SIZE));
+  const paginatedProjects = projects.slice(
+    projectsPage * PROJECTS_PAGE_SIZE,
+    (projectsPage + 1) * PROJECTS_PAGE_SIZE,
+  );
+  const showPagination = projects.length > 0;
 
   useEffect(() => {
     getProjects({ text: "", status: selectedStatus });
   }, [selectedStatus, getProjects]);
 
+  useEffect(() => {
+    setProjectsPage(0);
+  }, [selectedStatus]);
+
   const handleDeleteProject = async (projectId) => {
     try {
       await deleteProject(projectId).unwrap();
-      const res = await getProjects({ text: "", status: selectedStatus });
-      console.log(res);
+      await getProjects({ text: "", status: selectedStatus });
     } catch (err) {
       console.error("Failed to delete project:", err);
     }
@@ -103,15 +117,40 @@ const ProjectManagement = () => {
                   onClose={() => setMode(null)}
                 />
               ) : mode === "update" ? null : (
-                <ProjectList
-                  projects={projects}
-                  isLoading={isLoading}
-                  onView={(id) => {
-                    setSelectedProjectId(id);
-                    setMode("view");
-                  }}
-                  onDelete={handleDeleteProject}
-                />
+                <>
+                  <ProjectList
+                    projects={paginatedProjects}
+                    isLoading={isLoading}
+                    onView={(id) => {
+                      setSelectedProjectId(id);
+                      setMode("view");
+                    }}
+                    onDelete={handleDeleteProject}
+                  />
+                  {showPagination && (
+                    <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={projectsPage === 0}
+                        onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {projectsPage + 1} of {totalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={projectsPage >= totalPages - 1}
+                        onClick={() => setProjectsPage((p) => Math.min(totalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </TabPanel>

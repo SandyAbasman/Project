@@ -28,21 +28,40 @@ export function MakePartialPaymentModal({
 }) {
   const balance = remainingBalance ?? totalInvoice;
   const [inputValue, setInputValue] = useState("");
-  const amount = useMemo(() => {
-    const parsed = parseFloat(String(inputValue).replace(/,/g, ""));
-    if (Number.isNaN(parsed) || parsed <= 0) return null;
-    return Math.min(parsed, balance);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { amount, exceedsBalance, errorMessage } = useMemo(() => {
+    const raw = String(inputValue).replace(/,/g, "").trim();
+    if (!raw) return { amount: null, exceedsBalance: false, errorMessage: "" };
+    const parsed = parseFloat(raw);
+    if (Number.isNaN(parsed)) return { amount: null, exceedsBalance: false, errorMessage: "Enter a valid amount." };
+    if (parsed <= 0) return { amount: null, exceedsBalance: false, errorMessage: "Amount must be greater than 0." };
+    if (parsed > balance) {
+      return {
+        amount: null,
+        exceedsBalance: true,
+        errorMessage: `Amount cannot exceed the remaining balance (₦${formatAmount(balance)}).`,
+      };
+    }
+    return { amount: parsed, exceedsBalance: false, errorMessage: "" };
   }, [inputValue, balance]);
 
-  const displayAmount = amount ?? balance;
-  const isValid = amount !== null && amount > 0;
+  const displayAmount = amount ?? 0;
+  const isValid = amount !== null && amount > 0 && !exceedsBalance;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!isValid) return;
-    onConfirm?.(amount);
-    setInputValue("");
-    onClose?.();
+    if (!isValid || amount == null) return;
+    setIsSubmitting(true);
+    try {
+      const result = onConfirm?.(amount);
+      if (result && typeof result.then === "function") await result;
+      setInputValue("");
+      onClose?.();
+    } catch {
+      // Error handled by parent (e.g. toast); keep modal open to retry
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
@@ -51,10 +70,10 @@ export function MakePartialPaymentModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} size="4xl">
+    <Modal isOpen={isOpen} onClose={handleClose} size="5xl">
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
         {/* Orange header */}
-        <div className="flex items-center justify-between gap-4 bg-accent-50 px-6 py-4 sm:px-8">
+        <div className="flex items-center justify-between gap-4 bg-accent-50 px-4 py-4 sm:px-8">
           <h2 className="font-inter text-Semi-bold-Headline-Small text-white">
             Make Partial Payment
           </h2>
@@ -68,7 +87,7 @@ export function MakePartialPaymentModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6 bg-white px-6 py-6 sm:px-8 sm:py-8">
+        <form onSubmit={handleSubmit} className="space-y-6 bg-white px-4 py-6 sm:px-8 sm:py-8">
           {/* Payment Summary – styled per Figma (node 5383-67909) */}
           <div
             className="flex flex-col justify-center items-center gap-2 self-stretch rounded-lg border-[0.5px] border-neutral-90 bg-neutral-98 p-4"
@@ -114,8 +133,19 @@ export function MakePartialPaymentModal({
               placeholder="Enter amount to pay"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="w-full rounded-lg border border-neutral-90 bg-white px-4 py-3 font-inter text-sm font-normal text-neutral-10 placeholder:text-neutral-60 focus:border-primary-40 focus:outline-none focus:ring-1 focus:ring-primary-40"
+              className={`w-full rounded-lg border bg-white px-4 py-3 font-inter text-sm font-normal text-neutral-10 placeholder:text-neutral-60 focus:outline-none focus:ring-1 ${
+                errorMessage
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500"
+                  : "border-neutral-90 focus:border-primary-40 focus:ring-primary-40"
+              }`}
+              aria-invalid={!!errorMessage}
+              aria-describedby={errorMessage ? "partial-payment-error" : undefined}
             />
+            {errorMessage && (
+              <p id="partial-payment-error" className="mt-1.5 font-inter text-sm text-red-600" role="alert">
+                {errorMessage}
+              </p>
+            )}
           </div>
 
           {/* Note */}
@@ -145,10 +175,10 @@ export function MakePartialPaymentModal({
             </Button>
             <Button
               type="submit"
-              disabled={!isValid}
+              disabled={!isValid || isSubmitting}
               className="flex h-full w-[25rem] items-center justify-center rounded-[6.25rem] bg-primary-40 px-6 py-2.5 font-inter text-Medium-Body-Medium text-white hover:bg-primary-50 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Pay ₦{formatAmount(displayAmount)}
+              {isSubmitting ? "Processing…" : `Pay ₦${formatAmount(displayAmount)}`}
             </Button>
           </div>
         </form>

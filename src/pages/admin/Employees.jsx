@@ -10,7 +10,10 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Loading from "../../components/Loading";
 import { toast } from "react-toastify";
 
+const EMPLOYEES_PAGE_SIZE = 10;
+
 function Employees() {
+  const [page, setPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
@@ -18,13 +21,32 @@ function Employees() {
   const [deleteEmployeeId, setDeleteEmployeeId] = useState(null);
   const [getExport] = useGetExportMutation();
 
-  const [getEmployees, { data: employees, isLoading }] =
+  const [getEmployees, { data: employeesResponse, isLoading }] =
     useGetEmployeesMutation();
   const [updateUsers] = useUpdateUsersMutation();
+
+  const employees = Array.isArray(employeesResponse)
+    ? employeesResponse
+    : (employeesResponse?.results ?? employeesResponse?.data ?? []);
+  const totalCount =
+    typeof employeesResponse?.count === "number"
+      ? employeesResponse.count
+      : typeof employeesResponse?.total === "number"
+        ? employeesResponse.total
+        : null;
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / EMPLOYEES_PAGE_SIZE))
+      : null;
+  const hasNext =
+    totalPages != null ? page < totalPages - 1 : (employees?.length ?? 0) >= EMPLOYEES_PAGE_SIZE;
+  const hasPrev = page > 0;
+  const showPagination = (employees?.length ?? 0) > 0 && (hasNext || hasPrev);
 
   const fetchEmployees = useCallback(async () => {
     try {
       const body = {
+        page,
         text: searchQuery,
         role:
           selectedCategory !== "All Categories"
@@ -35,7 +57,11 @@ function Employees() {
     } catch (error) {
       console.error("Error fetching employees:", error);
     }
-  }, [searchQuery, selectedCategory, getEmployees]);
+  }, [page, searchQuery, selectedCategory, getEmployees]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchQuery, selectedCategory]);
 
   useEffect(() => {
     fetchEmployees();
@@ -107,8 +133,6 @@ function Employees() {
       setDeleteEmployeeId(null);
     }
   };
-
-  console.log(employees);
 
   // Filter employees based on search text, category and status
   const filteredEmployees = employees?.filter((employee) => {
@@ -200,6 +224,30 @@ function Employees() {
           />
         ))}
       </div>
+      {showPagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+          <Button
+            type="button"
+            disabled={!hasPrev}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Previous
+          </Button>
+          <span className="font-inter text-Regular-Body-Small text-neutral-40">
+            Page {page + 1}
+            {totalPages != null ? ` of ${totalPages}` : ""}
+          </span>
+          <Button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => setPage((p) => p + 1)}
+            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+          >
+            Next
+          </Button>
+        </div>
+      )}
 
       {/* Delete Confirmation Modal */}
       {deleteEmployeeId && (

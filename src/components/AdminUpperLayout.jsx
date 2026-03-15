@@ -1,9 +1,9 @@
 // import Search from "./Search";
 import { Link } from "react-router";
-import { useGetNotificationQuery } from "../redux/employerSlice";
+import { useGetAdminNotificationsQuery } from "../redux/adminSlice";
 
 const AdminUpperLayout = () => {
-  const { data: notificationData } = useGetNotificationQuery();
+  const { data: notificationData } = useGetAdminNotificationsQuery();
 
   return (
     <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white py-[1rem] md:flex md:px-[2rem]">

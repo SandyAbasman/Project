@@ -4,13 +4,22 @@ import { Modal } from "../../../components/employer/payment-history/modal";
 import Button from "../../../components/Button";
 
 const TIMELINE_STEPS = [
-  { title: "Pending Review", subtitle: "Request submitted, awaiting review" },
-  { title: "Under Review", subtitle: "Admin is currently reviewing your request" },
-  { title: "Approved", subtitle: "Request is confirmed and sourcing is in progress" },
-  { title: "Completed", subtitle: "Laborers have been fully assigned" },
+  { id: "pending_review", title: "Pending Review", subtitle: "Request submitted, awaiting review" },
+  { id: "under_review", title: "Under Review", subtitle: "Admin is currently reviewing your request" },
+  { id: "awaiting_payment", title: "Awaiting Payment", subtitle: "Payment required to proceed" },
+  { id: "paid", title: "Approved", subtitle: "Request is confirmed and sourcing is in progress" },
+  { id: "completed", title: "Completed", subtitle: "Laborers have been fully assigned" },
 ];
 
-const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) => {
+const STATUS_TO_LABEL = {
+  pending_review: "Pending Review",
+  under_review: "Under Review",
+  awaiting_payment: "Awaiting Payment",
+  paid: "Paid",
+  completed: "Completed",
+};
+
+const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: apiStatus = "pending_review" }) => {
   const navigate = useNavigate();
 
   const handleViewRequests = () => {
@@ -20,12 +29,12 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="3xl">
-      <div className="flex w-full max-w-[753px] min-h-0 flex-col items-center justify-center gap-4 md:gap-6 rounded-2xl bg-white px-2 md:py-4  sm:px-6 md:px-8">
+      <div className="flex w-full max-w-[753px] min-h-0 flex-col items-center justify-center gap-4 rounded-2xl bg-white px-4 md:gap-6 md:py-4 sm:px-6 md:px-8">
         {/* Header: close X only, top-right per Figma 5278-22707 */}
         <div className="flex justify-end items-center self-stretch pb-4 border-b-[0.5px] border-neutral-80">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleViewRequests}
             className="rounded-md p-1 text-neutral-60 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40"
             aria-label="Close"
           >
@@ -58,7 +67,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
             </div>
             <p className="text-center font-inter text-Medium-Body-Small">
               <span className="text-neutral-40">Status: </span>
-              <span className="text-success-50">Completed</span>
+              <span className="text-accent-50">{STATUS_TO_LABEL[apiStatus] ?? apiStatus}</span>
             </p>
           </div>
 
@@ -78,23 +87,24 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
             </div>
             <ul className="flex w-full flex-col gap-3" role="list">
               {TIMELINE_STEPS.map((step, index) => {
-                const isPendingReview = index === 0;
+                const isActive = step.id === apiStatus;
+                const activeIndex = TIMELINE_STEPS.findIndex((s) => s.id === apiStatus);
+                const isPast = activeIndex >= 0 && index < activeIndex;
+                const showCheck = isActive || isPast;
                 return (
                   <li
-                    key={index}
+                    key={step.id}
                     className={`flex items-start gap-4 rounded-xl p-4 shadow-sm ${
-                      isPendingReview ? "bg-secondary-40" : "border border-neutral-90 bg-white"
+                      isActive ? "bg-secondary-40" : "border border-neutral-90 bg-white"
                     }`}
                   >
                     <span
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 shadow ${
-                        isPendingReview
-                          ? "border-neutral-80 bg-white"
-                          : "border-neutral-90 bg-[#F3F3F3]"
+                        isActive ? "border-neutral-80 bg-white" : "border-neutral-90 bg-[#F3F3F3]"
                       }`}
                       aria-hidden
                     >
-                      {isPendingReview ? (
+                      {showCheck ? (
                         <img src="/images/CheckCircle.svg" alt="" className="h-4 w-4 shrink-0 object-contain" aria-hidden />
                       ) : (
                         <AlertCircle className="h-4 w-4 text-neutral-20" strokeWidth={2} />
@@ -103,7 +113,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <span
                         className={
-                          isPendingReview
+                          isActive
                             ? "text-Semi-bold-Body-Medium text-white"
                             : "text-Semi-bold-Body-Medium text-neutral-20"
                         }
@@ -112,7 +122,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "B-0001" }) =>
                       </span>
                       <span
                         className={
-                          isPendingReview
+                          isActive
                             ? "text-Regular-Body-Small text-secondary-98"
                             : "text-Regular-Body-Small text-neutral-40"
                         }

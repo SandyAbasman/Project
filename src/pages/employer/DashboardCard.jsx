@@ -11,7 +11,7 @@ export const DashboardCard = ({
 }) => {
   return (
     <div
-      className={`flex w-full min-h-[7rem] flex-row items-center justify-between rounded-[0.5rem] p-3 md:h-[8.625rem] md:w-auto md:min-h-0 md:p-[1rem] ${bg}`}
+      className={`flex w-full min-h-[138px] flex-row items-center justify-between rounded-[0.5rem] p-4 md:min-h-0 md:h-[8.625rem] md:w-auto md:p-[1rem] ${bg}`}
     >
       <div className="flex flex-shrink-0 flex-col gap-1 md:gap-[0.625rem]">
         <p

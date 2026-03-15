@@ -13,10 +13,12 @@ import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import { DashboardCard } from "./DashboardCard";
 import { VerificationBanner } from "../../components/verification-banner";
 
+const DASHBOARD_JOBS_PAGE_SIZE = 10;
+
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
-  const [page] = useState(0);
-  const [getUserJobsData, { data: userJobs }] = useGetUserJobsMutation();
+  const [page, setPage] = useState(0);
+  const [getUserJobsData, { data: userJobsResponse }] = useGetUserJobsMutation();
 
   const { data: profileData } = useGetProfileQuery();
 
@@ -30,6 +32,24 @@ export default function EmployerDashboard() {
     };
     getUserJobs();
   }, [getUserJobsData, page]);
+
+  const userJobs = Array.isArray(userJobsResponse)
+    ? userJobsResponse
+    : (userJobsResponse?.results ?? userJobsResponse?.data ?? []);
+  const totalCount =
+    typeof userJobsResponse?.count === "number"
+      ? userJobsResponse.count
+      : typeof userJobsResponse?.total === "number"
+        ? userJobsResponse.total
+        : null;
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / DASHBOARD_JOBS_PAGE_SIZE))
+      : null;
+  const hasNext =
+    totalPages != null ? page < totalPages - 1 : (userJobs?.length ?? 0) >= DASHBOARD_JOBS_PAGE_SIZE;
+  const hasPrev = page > 0;
+  const showPagination = (userJobs?.length ?? 0) > 0 && (hasNext || hasPrev);
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
@@ -142,7 +162,7 @@ export default function EmployerDashboard() {
                     Action
                   </th>
                 </tr>
-                {userJobs?.slice(0, 6).map((person, index) => {
+                {userJobs.map((person, index) => {
                   const colorStatus = statusStyles[person.status];
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
@@ -199,6 +219,30 @@ export default function EmployerDashboard() {
               </tbody>
             </table>
           </div>
+          {showPagination && (
+            <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+              <Button
+                type="button"
+                disabled={!hasPrev}
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              >
+                Previous
+              </Button>
+              <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                Page {page + 1}
+                {totalPages != null ? ` of ${totalPages}` : ""}
+              </span>
+              <Button
+                type="button"
+                disabled={!hasNext}
+                onClick={() => setPage((p) => p + 1)}
+                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              >
+                Next
+              </Button>
+            </div>
+          )}
         </div>
       )}
 

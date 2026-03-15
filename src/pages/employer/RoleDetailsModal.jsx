@@ -105,7 +105,7 @@ export function RoleDetailsModal({ isOpen, onClose, roles = DEFAULT_ROLE_DETAILS
   const list = Array.isArray(roles) && roles.length > 0 ? roles : DEFAULT_ROLE_DETAILS;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="4xl">
+    <Modal isOpen={isOpen} onClose={onClose} size="5xl">
       <div className="flex w-full flex-col gap-6 rounded-2xl bg-white py-2">
         <div className="flex items-center justify-between border-b border-neutral-90 pb-4">
           <h2 className="font-inter text-Semi-bold-Headline-Small tracking-[0.15px] text-neutral-20">

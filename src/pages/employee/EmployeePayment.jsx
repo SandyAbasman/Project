@@ -3,7 +3,7 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
-
+import Button from "../../components/Button";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
 import {
@@ -18,7 +18,11 @@ import { toast } from "react-toastify";
 import { EmptyState } from "../employer/EmptyState";
 import PaymentHistory from "../../components/employee/payment-history";
 
+const EMPLOYEE_JOBS_PAGE_SIZE = 10;
+
 const Payment = () => {
+  const [jobsPage, setJobsPage] = useState(0);
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [responseData, setResponseData] = useState([]);
@@ -26,9 +30,6 @@ const Payment = () => {
     useGetEmployeePaymentDashboardQuery();
   const { data: employeeJobs, isLoading: employeeLoading } =
     useGetEmployeeJobsQuery();
-
-  console.log(employeeJobs);
-  console.log(paymentDashboardData);
 
   const [requestPayment] = useRequestPaymentMutation();
   // const [proof, setProof] = useState("");
@@ -40,7 +41,7 @@ const Payment = () => {
         status: "approved",
       }).unwrap();
       console.log("Payment request response:", response);
-      setResponseData(response);
+      setResponseData(response ?? []);
       if (response) {
         toast.success("Payment request submitted successfully!");
       } else {
@@ -68,13 +69,25 @@ const Payment = () => {
     setShowModal(true);
   };
 
-  console.log(paymentDashboardData);
-  console.log(responseData);
+  const jobsList = Array.isArray(employeeJobs) ? employeeJobs : [];
+  const sortedJobs = [...jobsList].sort((a, b) => {
+    const aCompleted = a.status === "completed";
+    const bCompleted = b.status === "completed";
+    if (aCompleted && !bCompleted) return -1;
+    if (!aCompleted && bCompleted) return 1;
+    return 0;
+  });
+  const jobsTotalPages = Math.max(1, Math.ceil(sortedJobs.length / EMPLOYEE_JOBS_PAGE_SIZE));
+  const paginatedJobs = sortedJobs.slice(
+    jobsPage * EMPLOYEE_JOBS_PAGE_SIZE,
+    (jobsPage + 1) * EMPLOYEE_JOBS_PAGE_SIZE,
+  );
+  const showJobsPagination = sortedJobs.length > 0 && jobsTotalPages > 1;
 
   return (
     <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
-      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
@@ -137,50 +150,38 @@ const Payment = () => {
         </div> */}
 
         <div>
-          <Tabs defaultIndex={0}>
+          <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
             <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
                 Job in progress
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Payment Request
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Payment History
               </Tab>
               <Tab
-                className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
+                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white"
               >
                 Withdrawal Account
               </Tab>
             </TabList>
             <TabPanel>
-              {employeeJobs ? (
-                <div className="grid gap-[2rem] md:grid-cols-2">
-                  {employeeJobs
-                    ?.slice()
-                    .sort((a, b) => {
-                      const aCompleted = a.status === "completed";
-                      const bCompleted = b.status === "completed";
-
-                      // Completed items come first
-                      if (aCompleted && !bCompleted) return -1;
-                      if (!aCompleted && bCompleted) return 1;
-
-                      // For items with same status, maintain original order
-                      return 0;
-                    })
-                    ?.map((payment) => (
+              {jobsList.length > 0 ? (
+                <>
+                  <div className="grid gap-[2rem] md:grid-cols-2">
+                  {paginatedJobs.map((payment) => (
                       <div
                         key={payment.id}
                         className="rounded-xl bg-white p-6 shadow"
@@ -279,7 +280,31 @@ const Payment = () => {
                         </div>
                       </div>
                     ))}
-                </div>
+                  </div>
+                  {showJobsPagination && (
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={jobsPage === 0}
+                        onClick={() => setJobsPage((p) => Math.max(0, p - 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {jobsPage + 1} of {jobsTotalPages}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={jobsPage >= jobsTotalPages - 1}
+                        onClick={() => setJobsPage((p) => Math.min(jobsTotalPages - 1, p + 1))}
+                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="h-auto w-full">
                   <EmptyState

@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useParams, useLocation } from "react-router";
-import { ArrowLeft, Calendar, Check, Eye, FileText, X } from "lucide-react";
+import { toast } from "react-toastify";
+import { ArrowLeft, Calendar, Check, Eye, X } from "lucide-react";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import { Modal } from "../../components/employer/payment-history/modal";
 import { ViewInvoiceModal } from "../../components/employer/ViewInvoiceModal";
+import { formatDate, formatLocation } from "../employer/BulkLaborRequestsCreate/formatters";
+import {
+  useGetBulkLabourRequestDetailsQuery,
+  useGetBulkLabourPaymentSummaryQuery,
+  useGetBulkLabourPaymentsQuery,
+  useGetBulkLabourInvoicesQuery,
+  useGetBulkLabourMessagesQuery,
+  useSendBulkLabourMessageMutation,
+} from "../../redux/employerSlice";
 
 /**
  * Admin Payment Management for a bulk labor request. Design: Figma 5356:52814
@@ -19,54 +29,249 @@ export function AdminBulkRequestAwaitingPayment() {
   const [showReminderModal, setShowReminderModal] = useState(false);
   const [reminderMessage, setReminderMessage] = useState("");
 
-  const id = requestId ?? request?.id ?? "B-0019";
-  const employer = request?.employer ?? "ABC Ltd";
-  const rolesLabel = request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ?? "Plumber";
+  const bulkRequestId = requestId ?? request?.id ?? null;
+  const id = bulkRequestId ?? "B-0019";
 
-  // Dummy payment tracking data (no API yet)
-  const totalAmount = 200000;
-  const amountPaid = 100000;
-  const outstanding = totalAmount - amountPaid;
-  const paymentHistory = [
-    { amount: 50000, method: "Card Payment", date: "7/7/2025" },
-    { amount: 50000, method: "Bank Transfer", date: "7/7/2025" },
-  ];
+  const { data: requestDetails } = useGetBulkLabourRequestDetailsQuery(bulkRequestId, {
+    skip: !bulkRequestId,
+  });
+  const { data: paymentSummary } = useGetBulkLabourPaymentSummaryQuery(bulkRequestId, {
+    skip: !bulkRequestId,
+  });
+
+  const talentRequests = requestDetails?.talent_requests ?? [];
+  const firstTalent = talentRequests[0];
+
+  const requestIdDisplay =
+    requestDetails?.reference ?? request?.reference ?? request?.id ?? requestId ?? "—";
+  const employer =
+    requestDetails?.user?.company_name ??
+    (([requestDetails?.user?.name, requestDetails?.user?.last_name].filter(Boolean).join(" ") || request?.employer) ?? "—");
+  const rolesLabel =
+    firstTalent?.job_role ?? firstTalent?.job_title ?? request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ?? "—";
+  const locationLabel = formatLocation(firstTalent?.location ?? request?.location ?? "") || "—";
+  const dateSubmitted = requestDetails?.created_at
+    ? new Date(requestDetails.created_at).toLocaleDateString(undefined, { year: "numeric", month: "2-digit", day: "2-digit" })
+    : "—";
+  const startDateLabel = firstTalent?.preferred_start_date
+    ? formatDate(firstTalent.preferred_start_date)
+    : "—";
+  const totalRoles = talentRequests.length || 0;
+  const totalRequested = talentRequests.reduce((sum, tr) => sum + (Number(tr?.number_of_workers) || 0), 0) || 0;
+  const totalAvailable = talentRequests.reduce(
+    (sum, tr) => sum + (Number(tr?.availability?.available_workers) || 0),
+    0
+  );
+  const shortfall = Math.max(0, totalRequested - totalAvailable);
+  const roleLabelForCount = firstTalent?.job_role ?? firstTalent?.job_title ?? "Workers";
+  const specialRequirements = firstTalent?.notes ?? requestDetails?.notes ?? "";
+
+  const invoiceAmount = useMemo(() => {
+    const fromDetails =
+      requestDetails?.total_amount ??
+      requestDetails?.invoice_amount ??
+      (Array.isArray(requestDetails?.invoices) &&
+        requestDetails.invoices.length > 0 &&
+        (requestDetails.invoices[0].total ?? requestDetails.invoices[0].amount));
+    if (fromDetails != null && Number(fromDetails) >= 0) return Number(fromDetails);
+    const fromTalentBudgets = (requestDetails?.talent_requests ?? []).reduce(
+      (sum, tr) => sum + (Number(tr?.budget) || 0),
+      0
+    );
+    if (fromTalentBudgets > 0) return fromTalentBudgets;
+    return paymentSummary?.total_amount ?? 0;
+  }, [requestDetails, paymentSummary?.total_amount]);
+
+  const totalAmount = paymentSummary?.total_amount ?? invoiceAmount ?? 0;
+  const amountPaid = paymentSummary?.total_payments_made ?? 0;
+  const outstanding = paymentSummary?.outstanding_amount ?? Math.max(0, totalAmount - amountPaid);
+  const paymentStatus = useMemo(() => {
+    if (outstanding <= 0 && totalAmount > 0) return "Paid";
+    if (amountPaid > 0) return "Part Payment";
+    return "Awaiting Payment";
+  }, [totalAmount, amountPaid, outstanding]);
+
+  const { data: paymentsData } = useGetBulkLabourPaymentsQuery(bulkRequestId, {
+    skip: !bulkRequestId,
+  });
+  const { data: invoicesData } = useGetBulkLabourInvoicesQuery(bulkRequestId, {
+    skip: !bulkRequestId,
+  });
+  const { data: messagesData } = useGetBulkLabourMessagesQuery(bulkRequestId, {
+    skip: !bulkRequestId,
+  });
+  const mostRecentMessage = useMemo(() => {
+    const list = Array.isArray(messagesData)
+      ? messagesData
+      : messagesData?.results ?? messagesData?.messages ?? [];
+    if (list.length === 0) return "";
+    const sorted = [...list].sort((a, b) => {
+      const aAt = a?.created_at ? new Date(a.created_at).getTime() : 0;
+      const bAt = b?.created_at ? new Date(b.created_at).getTime() : 0;
+      return bAt - aAt;
+    });
+    return sorted[0]?.message ?? "";
+  }, [messagesData]);
+  const [sendPaymentReminder, { isLoading: isSendingReminder }] =
+    useSendBulkLabourMessageMutation();
+  const paymentHistory = useMemo(() => {
+    const list = Array.isArray(paymentsData) ? paymentsData : paymentsData?.results ?? paymentsData?.data ?? [];
+    return list.map((p) => ({
+      id: p.id,
+      amount: Number(p.amount) || 0,
+      method: p.status ? String(p.status).replace(/_/g, " ") : "Payment",
+      date: (p.confirmed_at ?? p.created_at)
+        ? new Date(p.confirmed_at ?? p.created_at).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+          })
+        : "—",
+    }));
+  }, [paymentsData]);
+
+  const paymentHistoryTimeline = useMemo(() => {
+    const apiTimeline = requestDetails?.timeline ?? [];
+    const items = apiTimeline.map((entry) => {
+      const text = entry?.text ?? "";
+      const dateStr = entry?.created_at
+        ? new Date(entry.created_at).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        : "—";
+      const isPayment =
+        /payment|paid|initiated.*payment|NGN/i.test(text) &&
+        !/awaiting|pending|invoice generated/i.test(text);
+      const isPending =
+        /awaiting payment|invoice generated|pending/i.test(text);
+      if (isPayment) {
+        return {
+          key: entry.id ?? text,
+          type: "payment",
+          title: text,
+          subtitle: dateStr,
+          borderClass: "border-success-40",
+          bgClass: "bg-success-98",
+          iconBgClass: "bg-success-40",
+          icon: "check",
+        };
+      }
+      if (isPending) {
+        return {
+          key: entry.id ?? text,
+          type: "pending",
+          title: text,
+          subtitle: dateStr,
+          borderClass: "border-accent-60",
+          bgClass: "bg-accent-98",
+          iconBgClass: "bg-accent-60",
+          icon: "calendar",
+        };
+      }
+      return {
+        key: entry.id ?? text,
+        type: "event",
+        title: text,
+        subtitle: dateStr,
+        borderClass: "border-neutral-90",
+        bgClass: "bg-neutral-95",
+        iconBgClass: "bg-neutral-40",
+        icon: "check",
+      };
+    });
+    return items;
+  }, [requestDetails?.timeline]);
+
+  const adminResponseText =
+    requestDetails?.admin_responses?.[0]?.message ??
+    requestDetails?.admin_responses?.[0]?.response ??
+    "";
+
+  const invoicesList = useMemo(() => {
+    return Array.isArray(invoicesData) ? invoicesData : invoicesData?.results ?? invoicesData?.data ?? [];
+  }, [invoicesData]);
+
+  const invoiceServices = useMemo(() => {
+    return invoicesList.map((inv) => {
+      const tr = talentRequests.find((t) => t.id === inv.talent_request_id);
+      return {
+        role: tr?.job_role ?? tr?.job_title ?? "—",
+        talents: Number(tr?.number_of_workers) ?? 0,
+        duration: tr?.duration_days ? `${tr.duration_days} days` : "—",
+        amount: Number(inv.amount) ?? 0,
+        invoiceId: inv.id,
+        invoiceReference: inv.reference,
+      };
+    });
+  }, [invoicesList, talentRequests]);
+
+  const invoiceTotalFromApi = useMemo(
+    () => invoiceServices.reduce((sum, s) => sum + (Number(s.amount) || 0), 0),
+    [invoiceServices]
+  );
+
+  const adminResponseUploads = useMemo(() => {
+    const responses = requestDetails?.admin_responses ?? [];
+    return responses.flatMap((ar) =>
+      (ar.uploads ?? []).map((u) => ({
+        url: u.file_url ?? u.url ?? u.file,
+        name: u.file_name ?? u.name ?? u.original_filename ?? "admin-response-attachment",
+      }))
+    ).filter((u) => u.url);
+  }, [requestDetails?.admin_responses]);
 
   const invoiceForModal = {
     billTo: employer,
-    requestId: id,
-    submittedDate: "2025-07-02",
-    dueDate: "2025-07-09",
+    requestId: requestIdDisplay,
+    submittedDate: dateSubmitted,
+    dueDate: startDateLabel,
     paymentTerms: "Net 7 days",
-    status: "Awaiting Payment",
-    services: [{ role: rolesLabel, talents: 5, duration: "3 months", amount: 250000 }],
-    adminResponse: "We have 5 plumbers available for your request.",
-    available: 5,
-    requested: 5,
-    subtotal: 250000,
-    total: 250000,
+    status: paymentStatus,
+    services: invoiceServices.length > 0 ? invoiceServices : talentRequests.map((tr) => ({
+      role: tr.job_role ?? tr.job_title ?? "—",
+      talents: Number(tr.number_of_workers) || 0,
+      duration: tr.duration_days ? `${tr.duration_days} days` : "—",
+      amount: Number(tr.budget) || 0,
+    })),
+    adminResponse: adminResponseText,
+    available: totalAvailable,
+    requested: totalRequested,
+    subtotal: invoiceServices.length > 0 ? invoiceTotalFromApi : invoiceAmount,
+    total: invoiceServices.length > 0 ? invoiceTotalFromApi : invoiceAmount,
+    paymentSummary: paymentSummary ? {
+      total_amount: paymentSummary.total_amount,
+      total_payments_made: paymentSummary.total_payments_made,
+      outstanding_amount: paymentSummary.outstanding_amount,
+    } : null,
+    paymentHistory,
+    adminResponseUploads,
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit px-4 md:gap-6 md:px-4 md:p-6 2xl:px-6">
       <AdminUpperLayout />
 
       <div className="w-full space-y-6">
         {/* Page Header – Payment Management */}
-        <div className="flex w-full flex-col gap-2">
-          <div className="flex w-full items-start justify-between gap-4">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-Semi-bold-Headline-Medium leading-9 text-primary-10">
+        {/* Figma 5481-14660 mobile: gap-16 title/description, gap-24 to button; desktop unchanged */}
+        <div className="flex w-full flex-col gap-6 md:gap-2">
+          <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-start sm:justify-between md:gap-4">
+            <div className="flex flex-col gap-4 md:gap-1">
+              <h1 className="font-inter text-[24px] font-semibold leading-8 text-primary-10 md:text-Semi-bold-Headline-Medium md:leading-9">
                 Payment Management
               </h1>
-              <p className="text-Regular-Body-Large text-neutral-40">
+              <p className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:text-Regular-Body-Large">
                 Manage invoices and payment history for this bulk request. All bulk order payments
                 are tracked here separately from regular job payments.
               </p>
             </div>
             <Link
               to="/admin/bulk-labor-requests"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large font-medium tracking-[0.5px] text-primary-40 hover:bg-primary-100"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-2.5 font-inter text-[12px] font-medium tracking-[0.4px] text-primary-40 hover:bg-primary-100 sm:w-auto md:py-3 md:tracking-[0.5px] md:text-Medium-Body-Large"
             >
               <ArrowLeft size={20} className="shrink-0" aria-hidden />
               Back to Dashboard
@@ -76,7 +281,7 @@ export function AdminBulkRequestAwaitingPayment() {
 
         {/* Bulk Request Overview Card */}
         <div className="w-full overflow-hidden rounded-2xl border border-neutral-90 bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-90 bg-secondary-40 px-4 py-4">
+          <div className="flex flex-col gap-3 border-b border-neutral-90 bg-secondary-40 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <h2
               className="font-semibold leading-6 tracking-[0.00938rem] text-white"
               style={{ fontFamily: "Inter", fontSize: "var(--Title-Medium-Size, 1rem)" }}
@@ -86,81 +291,95 @@ export function AdminBulkRequestAwaitingPayment() {
             <button
               type="button"
               onClick={() => setShowInvoiceModal(true)}
-              className="inline-flex h-11 w-[22.875rem] max-w-full items-center justify-center gap-2.5 rounded-[6.25rem] border border-secondary-40 bg-primary-100 px-6 py-2 text-Medium-Body-Large font-medium text-secondary-40 hover:bg-secondary-98"
+              className={`inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] border px-6 py-2 text-Medium-Body-Small font-medium sm:w-auto sm:min-w-[12rem] md:text-Medium-Body-Large ${
+                paymentStatus === "Paid"
+                  ? "border-primary-40 bg-white text-primary-40 hover:bg-primary-98"
+                  : "border-secondary-40 bg-primary-100 text-secondary-40 hover:bg-secondary-98"
+              }`}
             >
               <Eye size={20} className="shrink-0" />
               View Invoice
             </button>
           </div>
-          <div className="flex w-full flex-col gap-8 p-6">
-            <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Invoice Amount</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">₦250,000</span>
+          <div className="flex w-full flex-col gap-6 px-4 py-4 md:gap-[24px] md:p-4 md:px-6">
+            <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Invoice Amount</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+                  ₦{invoiceAmount.toLocaleString()}
+                </span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Request ID</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">{id}</span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Request ID</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{requestIdDisplay}</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Small text-neutral-40">Status</span>
-                <span className="inline-flex w-fit rounded-full bg-accent-30/20 px-3 py-1 text-Medium-Body-Large font-medium text-accent-30">
-                  Awaiting Payment
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Small text-neutral-40">Status</span>
+                <span
+                  className={`inline-flex w-fit rounded-full px-3 py-1 text-Medium-Body-Large font-medium ${
+                    paymentStatus === "Paid"
+                      ? "bg-success-95 text-success-40"
+                      : paymentStatus === "Part Payment"
+                        ? "bg-accent-95 text-accent-60"
+                        : "bg-accent-30/20 text-accent-30"
+                  }`}
+                >
+                  {paymentStatus}
                 </span>
               </div>
             </div>
-            <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Job Role</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">{rolesLabel}</span>
+            <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Job Role</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{rolesLabel}</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Employer</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">{employer}</span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Employer</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{employer}</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Total Roles</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">1</span>
-              </div>
-            </div>
-            <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Date Submitted</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">2025-07-02</span>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Location</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">Lekki, Lagos</span>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Start Date</span>
-                <span className="text-Medium-Title-Medium text-neutral-20">June 26th, 2025</span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Total Roles</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{totalRoles}</span>
               </div>
             </div>
-            <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Total Requested</span>
-                <span className="text-Medium-Title-Medium text-secondary-40">5 Plumbers</span>
+            <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Date Submitted</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{dateSubmitted}</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Available</span>
-                <span className="text-Medium-Title-Medium text-success-40">5 Plumbers</span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Location</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{locationLabel}</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Regular-Body-Large text-neutral-40">Shortfall</span>
-                <span className="text-Medium-Title-Medium text-error-50">0</span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Start Date</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{startDateLabel}</span>
               </div>
             </div>
-            <div className="rounded-lg border border-neutral-90 bg-primary-100 p-4">
-              <h3 className="mb-2 text-Semi-bold-Title-Medium text-neutral-20">
+            <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Total Requested</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-secondary-40">
+                  {totalRequested} {roleLabelForCount}{totalRequested !== 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Available:</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-success-40">
+                  {totalAvailable} {roleLabelForCount}{totalAvailable !== 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Shortfall:</span>
+                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-error-50">{shortfall}</span>
+              </div>
+            </div>
+            <div className="rounded-lg border border-secondary-40 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
+              <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                 Special Requirements
               </h3>
-              <p className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
-                All workers must have prior experience working on high-rise construction sites and
-                must possess valid safety certification. Workers are required to bring their own
-                personal protective equipment (PPE), including helmets, safety boots, and
-                reflective vests. Preference will be given to candidates who can start within 48
-                hours and are familiar with using scaffolding equipment.
+              <p className="mt-1 font-inter whitespace-pre-line text-Regular-Body-Large tracking-[0.5px] text-neutral-30">
+                {specialRequirements || "—"}
               </p>
             </div>
           </div>
@@ -170,11 +389,11 @@ export function AdminBulkRequestAwaitingPayment() {
         <div className="overflow-hidden rounded-2xl border border-neutral-90 bg-white">
           <div className="bg-secondary-40 px-4 py-4">
             <h2 className="text-Semi-bold-Title-Medium text-white">
-              Payment Tracking - B-6417
+              Payment Tracking - {requestIdDisplay}
             </h2>
           </div>
-          <div className="flex flex-col gap-6 p-4">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col gap-6 p-4 md:p-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Large text-neutral-40">Total Amount</span>
                 <span className="text-Medium-Title-Medium text-neutral-20">
@@ -195,8 +414,16 @@ export function AdminBulkRequestAwaitingPayment() {
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-40">Status</span>
-                <span className="text-Medium-Title-Medium font-medium text-error-50">
-                  Part Payment
+                <span
+                  className={`text-Medium-Title-Medium font-medium ${
+                    paymentStatus === "Paid"
+                      ? "text-success-40"
+                      : paymentStatus === "Part Payment"
+                        ? "text-error-50"
+                        : "text-neutral-40"
+                  }`}
+                >
+                  {paymentStatus === "Paid" ? "Fully Paid" : paymentStatus}
                 </span>
               </div>
             </div>
@@ -205,70 +432,93 @@ export function AdminBulkRequestAwaitingPayment() {
               <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-90">
                 <div
                   className="h-full rounded-full bg-success-40"
-                  style={{ width: `${(amountPaid / totalAmount) * 100}%` }}
+                  style={{ width: `${totalAmount > 0 ? (amountPaid / totalAmount) * 100 : 0}%` }}
                 />
               </div>
             </div>
             <div className="flex flex-col gap-3">
               <span className="text-Semi-bold-Title-Medium text-neutral-20">Payment History</span>
               <ul className="flex flex-col gap-2">
-                {paymentHistory.map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-center justify-between gap-4 rounded-lg border border-neutral-90 bg-secondary-95 px-4 py-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success-40">
-                        <Check size={16} className="text-white" strokeWidth={3} aria-hidden />
-                      </div>
-                      <span className="text-Regular-Body-Large text-neutral-40">
-                        <span className="font-medium text-neutral-20">
-                          ₦{item.amount.toLocaleString()}
-                        </span>{" "}
-                        Paid via {item.method}
-                      </span>
-                    </div>
-                    <span className="text-Regular-Body-Large text-neutral-40">{item.date}</span>
+                {paymentHistory.length === 0 ? (
+                  <li className="rounded-lg border border-neutral-90 bg-secondary-95 px-4 py-3 text-Regular-Body-Large text-neutral-40">
+                    No payments yet.
                   </li>
-                ))}
+                ) : (
+                  paymentHistory.map((item, index) => (
+                    <li
+                      key={item.id ?? `payment-${index}`}
+                      className="flex items-center justify-between gap-4 rounded-lg border border-neutral-90 bg-secondary-95 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success-40">
+                          <Check size={16} className="text-white" strokeWidth={3} aria-hidden />
+                        </div>
+                        <span className="text-Regular-Body-Large text-neutral-40">
+                          <span className="font-medium text-neutral-20">
+                            ₦{item.amount.toLocaleString()}
+                          </span>{" "}
+                          Paid via {item.method}
+                        </span>
+                      </div>
+                      <span className="text-Regular-Body-Large text-neutral-40">{item.date}</span>
+                    </li>
+                  ))
+                )}
               </ul>
             </div>
-            <Button
-              type="button"
-              onClick={() => setShowReminderModal(true)}
-              className="w-full rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-50"
-            >
-              Send a Payment Reminder to Employer
-            </Button>
+            {paymentStatus !== "Paid" && (
+              <Button
+                type="button"
+                onClick={() => setShowReminderModal(true)}
+                className="w-full rounded-[100px] bg-primary-40 py-3 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 md:text-Medium-Body-Large"
+              >
+                Send a Payment Reminder to Employer
+              </Button>
+            )}
           </div>
         </div>
 
-        {/* Payment History Timeline Card – Figma 5356:52892 */}
-        <div className="overflow-hidden rounded-2xl    bg-secondary-98">
-          <div className=" px-4 py-4">
+        {/* Payment History Timeline Card – from request details + get-payments */}
+        <div className="overflow-hidden rounded-2xl bg-secondary-98">
+          <div className="px-4 py-4 md:px-6">
             <h2 className="text-Semi-bold-Title-Medium text-neutral-20">Payment History</h2>
           </div>
-          <div className="flex flex-col gap-4 p-4">
-            <div className="flex items-start gap-4 rounded-lg border-l-4 border-secondary-40 bg-secondary-95 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-40">
-                <FileText size={20} className="text-white" aria-hidden />
+          <div className="flex flex-col gap-4 p-4 md:p-6">
+            {paymentHistoryTimeline.length === 0 ? (
+              <div className="rounded-lg border-l-4 border-neutral-90 bg-neutral-95 p-4 text-Regular-Body-Large text-neutral-40">
+                No payment history yet.
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Medium-Title-Medium text-neutral-20">Invoice Sent</span>
-                <span className="text-Regular-Body-Large text-neutral-40">2025-06-26</span>
-              </div>
-            </div>
-            <div className="flex items-start gap-4 rounded-lg border-l-4 border-accent-60 bg-accent-98 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-60">
-                <Calendar size={20} className="text-white" aria-hidden />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-Medium-Title-Medium text-neutral-20">Payment Pending</span>
-                <span className="text-Regular-Body-Large text-accent-30">
-                  Awaiting payment from employer
-                </span>
-              </div>
-            </div>
+            ) : (
+              paymentHistoryTimeline.map((item) => (
+                <div
+                  key={item.key}
+                  className={`flex items-start gap-4 rounded-lg border-l-4 p-4 ${item.borderClass} ${item.bgClass}`}
+                >
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.iconBgClass}`}
+                  >
+                    {item.icon === "check" && (
+                      <Check size={20} className="text-white" strokeWidth={3} aria-hidden />
+                    )}
+                    {item.icon === "calendar" && (
+                      <Calendar size={20} className="text-white" aria-hidden />
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-Medium-Title-Medium text-neutral-20">{item.title}</span>
+                    <span
+                      className={
+                        item.type === "pending"
+                          ? "text-Regular-Body-Large text-accent-30"
+                          : "text-Regular-Body-Large text-neutral-40"
+                      }
+                    >
+                      {item.subtitle}
+                    </span>
+                  </div>
+                </div>
+              ))
+            )}
             <p className="w-full rounded-lg  text-Regular-Body-Small text-secondary-50">
              <span className="text-black font-medium py-2">Note:</span>  Employer will be notified automatically when payment is marked as paid. All
               bulk order payments are tracked separately from regular job payments.
@@ -289,7 +539,7 @@ export function AdminBulkRequestAwaitingPayment() {
           setShowReminderModal(false);
           setReminderMessage("");
         }}
-        size="4xl"
+        size="5xl"
         panelClassName="overflow-hidden rounded-2xl bg-white "
         contentClassName="p-0 sm:p-0"
       >
@@ -326,28 +576,54 @@ export function AdminBulkRequestAwaitingPayment() {
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Bulk Request ID:</span>
-                <span className="text-Medium-Title-Medium font-semibold text-neutral-20">{id}</span>
+                <span className="text-Medium-Title-Medium font-semibold text-neutral-20">{requestIdDisplay}</span>
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Status</span>
-                <span className="text-Regular-Body-Small text-error-70">Outstanding Balance</span>
+                <span
+                  className={
+                    outstanding > 0
+                      ? "text-Regular-Body-Small text-error-70"
+                      : "text-Regular-Body-Small text-neutral-20"
+                  }
+                >
+                  {outstanding > 0 ? "Outstanding Balance" : paymentStatus}
+                </span>
               </div>
             </div>
-            {/* Row 2: Invoice Total | Amount Paid | Outstanding Balance */}
+            {/* Row 2: Invoice Total | Amount Paid | Outstanding Balance (from get-payment-summary) */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Invoice Total</span>
-                <span className="text-Medium-Body-Medium text-neutral-20">₦{totalAmount.toLocaleString()}</span>
+                <span className="text-Medium-Body-Medium text-neutral-20">
+                  ₦{(paymentSummary?.total_amount ?? invoiceAmount ?? 0).toLocaleString()}
+                </span>
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Amount Paid</span>
-                <span className="text-Medium-Title-Medium text-success-50">₦{amountPaid.toLocaleString()}</span>
+                <span className="text-Medium-Title-Medium text-success-50">
+                  ₦{(paymentSummary?.total_payments_made ?? 0).toLocaleString()}
+                </span>
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Outstanding Balance</span>
-                <span className="text-Regular-Body-Small text-error-70">₦{outstanding.toLocaleString()}</span>
+                <span className="text-Regular-Body-Small text-error-70">
+                  ₦{(paymentSummary?.outstanding_amount ?? outstanding).toLocaleString()}
+                </span>
               </div>
             </div>
+            {mostRecentMessage ? (
+              <div className="flex flex-col gap-2">
+                <span className="text-Medium-Body-Large text-neutral-20">
+                  Most recent reminder
+                </span>
+                <div className="rounded-lg border border-neutral-90 bg-neutral-98 px-4 py-3">
+                  <p className="whitespace-pre-wrap font-inter text-Regular-Body-Large text-neutral-40">
+                    {mostRecentMessage}
+                  </p>
+                </div>
+              </div>
+            ) : null}
             <div className="flex flex-col gap-2">
               <label htmlFor="reminder-message" className="text-Medium-Body-Large text-neutral-20">
                 Reminder Message:
@@ -363,13 +639,26 @@ export function AdminBulkRequestAwaitingPayment() {
             </div>
             <Button
               type="button"
-              onClick={() => {
-                setShowReminderModal(false);
-                setReminderMessage("");
+              disabled={!bulkRequestId || isSendingReminder}
+              onClick={async () => {
+                if (!bulkRequestId) return;
+                try {
+                  await sendPaymentReminder({
+                    bulk_labour_request_id: bulkRequestId,
+                    message: reminderMessage.trim(),
+                  }).unwrap();
+                  toast.success("Payment reminder sent.");
+                  setShowReminderModal(false);
+                  setReminderMessage("");
+                } catch (err) {
+                  toast.error(
+                    err?.data?.message ?? err?.message ?? "Failed to send payment reminder."
+                  );
+                }
               }}
-              className="w-full rounded-[100px] bg-primary-50 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-60"
+              className="w-full rounded-[100px] bg-primary-50 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-60 disabled:opacity-50"
             >
-              Send Reminder
+              {isSendingReminder ? "Sending…" : "Send Reminder"}
             </Button>
           </div>
         </div>

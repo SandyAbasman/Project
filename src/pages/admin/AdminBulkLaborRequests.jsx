@@ -1,50 +1,257 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import { ChevronDown, Users, TriangleAlert } from "lucide-react";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
+import Loading from "../../components/Loading";
 import { DashboardCard } from "../employer/DashboardCard";
-
-const ADMIN_BULK_DUMMY_REQUESTS = [
-  { id: "B-0019", employer: "ABC Ltd", rolesRequested: "Plumber (20), Painter (10),\nEngineers (10)", status: "Pending" },
-  { id: "B-0019", employer: "XYZ Co.", rolesRequested: "Plumber (20), Painter (10),\nEngineers (10)", status: "Awaiting Payment" },
-  { id: "B-0017", employer: "BuildPro Ltd", rolesRequested: "Painters", status: "Awaiting Payment" },
-  { id: "B-0019", employer: "FKC Ltd", rolesRequested: "Plumbers", status: "Paid" },
-  { id: "B-0019", employer: "FKC Ltd", rolesRequested: "Plumbers", status: "Completed" },
-];
+import {
+  useGetAdminBulkLabourDashboardQuery,
+  useGetAdminBulkLabourListQuery,
+  useGetAdminBulkLabourPaymentSummaryQuery,
+} from "../../redux/adminSlice";
 
 const ADMIN_STATUS_STYLES = {
-  Pending: "text-error-30",
-  "Awaiting Payment": "text-accent-30",
-  Paid: "text-success-40",
-  Completed: "text-neutral-10",
+  pending_review: "text-error-30",
+  under_review: "text-accent-60",
+  awaiting_payment: "text-accent-30",
+  paid: "text-success-40",
+  completed: "text-neutral-10",
+  offer_accepted: "text-success-40",
+  offer_rejected: "text-error-50",
+  part_payment: "text-accent-60",
+  offer_accepted_awaiting_payment: "text-accent-60",
 };
 
+const API_STATUS_TO_LABEL = {
+  pending_review: "Pending Review",
+  under_review: "Under Review",
+  awaiting_payment: "Awaiting Payment",
+  paid: "Paid",
+  completed: "Completed",
+};
+
+const STATUS_FILTER_OPTIONS = [
+  { value: "", label: "All Statuses" },
+  { value: "pending_review", label: "Pending Review" },
+  { value: "under_review", label: "Under Review" },
+  { value: "awaiting_payment", label: "Awaiting Payment" },
+  { value: "paid", label: "Paid" },
+  { value: "completed", label: "Completed" },
+];
+
+function formatRoles(jobRoles) {
+  if (!Array.isArray(jobRoles)) return "—";
+  return jobRoles
+    .map((r) => (typeof r === "string" ? r : r?.name ?? r?.role ?? ""))
+    .filter(Boolean)
+    .join(", ") || "—";
+}
+
+function formatEmployer(user) {
+  if (!user) return "—";
+  if (user.company_name) return user.company_name;
+  const name = [user.name, user.last_name].filter(Boolean).join(" ").trim();
+  return name || user.email || "—";
+}
+
+function formatDate(isoString) {
+  if (!isoString) return "—";
+  try {
+    return new Date(isoString).toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    });
+  } catch {
+    return isoString;
+  }
+}
+
+function formatPercent(percentageChange) {
+  if (percentageChange == null || percentageChange === 0) return "0%";
+  const n = Number(percentageChange);
+  return n > 0 ? `+${n}%` : `${n}%`;
+}
+
+/** Renders one table row; fetches payment summary for Offer Accepted and shows status from get-payment-summary:
+ *  - outstanding_amount === total_amount (and > 0) → "Offer Accepted / Awaiting Payment"
+ *  - outstanding_amount > 0 but !== total_amount → "Part Payment"
+ *  - else → row.statusLabel (e.g. Offer Accepted, Paid)
+ */
+function AdminBulkLabourRequestRow({ row, onView }) {
+  const needSummary = row.statusStyleKey === "offer_accepted";
+  const { data: paymentSummary } = useGetAdminBulkLabourPaymentSummaryQuery(row.id, {
+    skip: !row.id || !needSummary,
+  });
+  const totalAmount = Number(paymentSummary?.total_amount) ?? 0;
+  const outstanding = Number(paymentSummary?.outstanding_amount) ?? 0;
+  let displayStatus = row.statusLabel;
+  let displayStyleKey = row.statusStyleKey;
+  if (needSummary && outstanding > 0) {
+    if (totalAmount > 0 && outstanding === totalAmount) {
+      displayStatus = "Offer Accepted / Awaiting Payment";
+      displayStyleKey = "offer_accepted_awaiting_payment";
+    } else {
+      displayStatus = "Part Payment";
+      displayStyleKey = "part_payment";
+    }
+  }
+  const isViewDisabled = row.statusStyleKey === "offer_rejected";
+
+  return (
+    <tr className="border-b border-neutral-90">
+      <td className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Regular-Body-Large">
+        {row.reference}
+      </td>
+      <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
+        {row.dateCreated}
+      </td>
+      <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
+        {row.employer}
+      </td>
+      <td className="hidden whitespace-pre-line break-words px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
+        {row.rolesRequested}
+      </td>
+      <td className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-4 sm:py-4 sm:text-Regular-Body-Large" style={{ textAlign: "center" }}>
+        <span className={ADMIN_STATUS_STYLES[displayStyleKey] ?? "text-neutral-40"}>
+          {displayStatus}
+        </span>
+      </td>
+      <td className="px-0 py-2 sm:px-4 sm:py-4">
+        <button
+          type="button"
+          onClick={() => !isViewDisabled && onView(row)}
+          disabled={isViewDisabled}
+          className={`flex w-[4.75rem] items-center justify-center gap-2.5 rounded-lg border px-2 py-1.5 text-Medium-Body-Small font-medium sm:w-[8.875rem] sm:p-2.5 sm:text-Medium-Body-Large ${
+            isViewDisabled
+              ? "cursor-not-allowed border-neutral-90 bg-neutral-80 text-neutral-50"
+              : "border border-neutral-95 bg-primary-40 text-white hover:bg-primary-50"
+          }`}
+        >
+          View
+        </button>
+      </td>
+    </tr>
+  );
+}
+
 const AdminBulkLaborRequests = () => {
-  const hasRequests = ADMIN_BULK_DUMMY_REQUESTS.length > 0;
+  const [page, setPage] = useState(0);
+  const [statusFilter, setStatusFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+
   const navigate = useNavigate();
+  const { data: dashboardData } = useGetAdminBulkLabourDashboardQuery();
+  const {
+    data: listData,
+    isLoading: isLoadingList,
+    isError: isListError,
+    error: listError,
+  } = useGetAdminBulkLabourListQuery({
+    page,
+    status: statusFilter || undefined,
+    search: searchQuery || undefined,
+  });
+  const total = dashboardData?.total_requests ?? { value: 0, percentage_change: 0 };
+  const pending = dashboardData?.pending_requests ?? { value: 0, percentage_change: 0 };
+  const underReview = dashboardData?.under_review ?? { value: 0, percentage_change: 0 };
+  const completed = dashboardData?.completed ?? { value: 0, percentage_change: 0 };
+
+  const rawList = (() => {
+    if (Array.isArray(listData)) return listData;
+    if (listData && typeof listData === "object") {
+      const known =
+        listData.results ??
+        listData.data ??
+        listData.items ??
+        listData.bulk_labour_requests ??
+        listData.list;
+      if (Array.isArray(known)) return known;
+      const firstArray = Object.values(listData).find((v) => Array.isArray(v));
+      return firstArray ?? [];
+    }
+    return [];
+  })();
+
+  const rows = rawList.map((item) => {
+    const baseLabel = API_STATUS_TO_LABEL[item.status] ?? item.status;
+    const termsAccepted = item.terms_accepted === true;
+    const termsRejected = item.terms_rejected === true;
+    const paymentComplete = item.payment_complete === true;
+    let statusLabel = baseLabel;
+    let statusStyleKey = item.status;
+    if (paymentComplete) {
+      statusLabel = "Paid";
+      statusStyleKey = "paid";
+    } else if (termsAccepted) {
+      statusLabel = "Offer Accepted";
+      statusStyleKey = "offer_accepted";
+    } else if (termsRejected) {
+      statusLabel = "Offer Rejected";
+      statusStyleKey = "offer_rejected";
+    }
+    return {
+      id: item.id,
+      reference: item.reference ?? item.id,
+      dateCreated: formatDate(item.created_at),
+      employer: formatEmployer(item.user),
+      rolesRequested: formatRoles(item.job_roles),
+      status: item.status,
+      statusLabel,
+      statusStyleKey,
+      _raw: item,
+    };
+  });
+
+  const handleExport = () => {
+    const headers = ["Request ID", "Date Created", "Employer", "Roles Requested", "Status"];
+    const csvContent = [
+      headers.join(","),
+      ...rows.map((row) =>
+        [
+          row.reference,
+          row.dateCreated,
+          row.employer,
+          row.rolesRequested,
+          row.statusLabel,
+        ].join(",")
+      ),
+    ].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "admin-bulk-labour-requests.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  };
 
   const handleView = (row) => {
-    if (row.status === "Pending") {
-      navigate(`/admin/bulk-labor-requests/${row.id}`, { state: { request: row } });
-    } else if (row.status === "Awaiting Payment") {
+    // Use Payment Management view (Figma 5402:70232) for both awaiting_payment and paid
+    if (row.status === "awaiting_payment" || row.statusStyleKey === "paid") {
       navigate(`/admin/bulk-labor-requests/${row.id}/awaiting-payment`, {
-        state: { request: row },
+        state: { request: row._raw },
       });
+    } else {
+      navigate(`/admin/bulk-labor-requests/${row.id}`, { state: { request: row._raw } });
     }
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit px-4 md:gap-6 md:px-4 md:p-6 2xl:px-6">
       <AdminUpperLayout />
 
       <div className="flex w-full flex-col gap-4">
-        {/* Summary cards row */}
+        {/* Summary cards row – data from GET /admin/bulk-labour/dashboard/ */}
         <section className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <DashboardCard
             bg="bg-[#DDE7C7]"
             title="All Requests"
-            number={40}
-            percent="+3%"
+            number={total.value}
+            percent={formatPercent(total.percentage_change)}
             icon={<Users />}
             numberColor="text-[#466804]"
             iconColor="bg-primary-40"
@@ -53,8 +260,8 @@ const AdminBulkLaborRequests = () => {
           <DashboardCard
             bg="bg-[#D7E6E6]"
             title="Pending Reviews"
-            number={10}
-            percent="+22%"
+            number={pending.value}
+            percent={formatPercent(pending.percentage_change)}
             icon={<TriangleAlert />}
             numberColor="text-[#3B6768]"
             iconColor="bg-secondary-50"
@@ -64,8 +271,8 @@ const AdminBulkLaborRequests = () => {
             bg="bg-[#FFD8B9]"
             title="Under Review"
             titleColor="text-[#351300]"
-            number={5}
-            percent="+3%"
+            number={underReview.value}
+            percent={formatPercent(underReview.percentage_change)}
             icon="/images/WarningCircle.svg"
             numberColor="text-[#842900]"
             iconColor="bg-accent-30"
@@ -74,8 +281,8 @@ const AdminBulkLaborRequests = () => {
           <DashboardCard
             bg="bg-[#C6ECCF]"
             title="Completed Requests"
-            number={15}
-            percent="0%"
+            number={completed.value}
+            percent={formatPercent(completed.percentage_change)}
             icon="/images/check.svg"
             numberColor="text-[#008C3C]"
             iconColor="bg-success-30"
@@ -95,113 +302,150 @@ const AdminBulkLaborRequests = () => {
         </header>
 
         {/* Search & filter card */}
-        <section className="flex w-full flex-col gap-4 rounded-2xl bg-white px-3 py-4 md:px-4 md:py-4">
+        <section className="flex w-full flex-col gap-4 rounded-2xl bg-white px-4 py-4 md:px-4">
           <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full md:max-w-[730px]">
               <input
                 type="text"
                 placeholder="Search by employer name or request ID"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setPage(0);
+                }}
                 className="h-[62px] w-full rounded-[4px] border border-neutral-90 bg-primary-100 px-4 pr-10 text-[14px] text-neutral-60 outline-none"
               />
-              <img
-                src="/images/search.svg"
-                alt="Search"
-                className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2"
-              />
+              <button
+                type="button"
+                onClick={() => setPage(0)}
+                className="absolute right-4 top-1/2 -translate-y-1/2"
+                aria-label="Search"
+              >
+                <img src="/images/search.svg" alt="" className="h-5 w-5 opacity-60" />
+              </button>
             </div>
-            <div className="w-full md:w-[257px]">
-              <div className="flex h-[62px] w-full items-center justify-between rounded-[8px] border border-neutral-90 bg-white px-[10px]">
-                <span className="text-Regular-Body-Large text-neutral-60 tracking-[0.5px]">
-                  All Statuses
-                </span>
-                <ChevronDown className="h-5 w-5 shrink-0 text-neutral-60" aria-hidden />
-              </div>
+            <div className="relative w-full md:w-[257px]">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="h-[62px] w-full appearance-none rounded-[8px] border border-neutral-90 bg-white pl-[10px] pr-10 text-Regular-Body-Large text-neutral-60 tracking-[0.5px] outline-none"
+              >
+                {STATUS_FILTER_OPTIONS.map((opt) => (
+                  <option key={opt.value || "all"} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-60"
+                aria-hidden
+              />
             </div>
           </div>
         </section>
 
-        {/* Bulk Labor Requests table (Figma 5356:52099) or empty state */}
-        {hasRequests ? (
-          <section className="w-full rounded-2xl bg-white p-4 md:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-transparent pb-4 pt-2">
-              <h2 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
-                Bulk Labor Requests
-              </h2>
-              <Button className="rounded-[100px] bg-primary-40 px-6 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-50">
-                Export
-              </Button>
-            </div>
-            <div className="overflow-x-auto pt-0">
-              <table className="w-full min-w-[600px] border-collapse">
-                <thead>
-                  <tr className="bg-primary-98">
-                    <th className="p-2.5 text-left text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 md:p-4">
-                      Request ID
-                    </th>
-                    <th className="p-2.5 text-left text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 md:p-4">
-                      Employer
-                    </th>
-                    <th className="p-2.5 text-left text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 md:p-4">
-                      Roles Requested
-                    </th>
-                    <th className="p-2.5 text-left text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 md:p-4">
-                      Status
-                    </th>
-                    <th className="p-2.5 text-left text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 md:p-4">
-                      Action
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ADMIN_BULK_DUMMY_REQUESTS.map((row, index) => (
-                    <tr key={`${row.id}-${row.employer}-${index}`} className="border-b border-neutral-90">
-                      <td className="p-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:p-4">
-                        {row.id}
-                      </td>
-                      <td className="p-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:p-4">
-                        {row.employer}
-                      </td>
-                      <td className="whitespace-pre-line p-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:p-4">
-                        {row.rolesRequested}
-                      </td>
-                      <td className="p-2.5 text-Regular-Body-Large tracking-[0.5px] md:p-4">
-                        <span className={ADMIN_STATUS_STYLES[row.status] ?? "text-neutral-40"}>
-                          {row.status}
-                        </span>
-                      </td>
-                      <td className="p-2.5 md:p-4">
-                        <Button
-                          type="button"
-                          onClick={() => handleView(row)}
-                          className="min-w-[8.875rem] rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2 text-Medium-Body-Large font-medium text-white hover:bg-primary-50"
-                        >
-                          View
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {/* Bulk Labor Requests table – same layout and style as employer BulkRequestHistoryTable */}
+        {isListError ? (
+          <section className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-neutral-90 bg-white px-4 py-16 md:py-20">
+            <p className="text-center text-Regular-Body-Large text-accent-60">
+              Failed to load bulk labour requests.
+            </p>
+            <p className="text-center text-Regular-Body-Small text-neutral-40">
+              {listError?.data?.message || listError?.message || "Please try again later."}
+            </p>
           </section>
         ) : (
-          <section className="flex w-full items-center justify-center rounded-2xl border-2 border-dashed border-neutral-80 bg-primary-100 px-4 py-16 md:py-20">
-            <div className="flex max-w-md flex-col items-center justify-center gap-3 text-center">
-              <img
-                src="/images/folder-open.svg"
-                alt="No bulk labor requests"
-                className="h-10 w-10 shrink-0 text-neutral-60"
-                aria-hidden
-              />
-              <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-                No Bulk Labor Request Order Yet
-              </h2>
-              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                You have not received bulk labor request from an employer yet. When you do, it will
-                appear here for easy tracking and management.
-              </p>
+          <div className="w-full rounded-2xl p-2 md:bg-neutral-95 md:p-[24px]">
+            <div className="w-full rounded-2xl bg-white px-0 py-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-90 pb-4 pt-2">
+                <h2 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
+                  Bulk Labor Requests
+                </h2>
+                <Button
+                  type="button"
+                  onClick={handleExport}
+                  className="rounded-[100px] border border-primary-40 bg-primary-40 px-8 py-3 text-Medium-Body-Large font-medium text-white hover:bg-primary-50"
+                >
+                  Export
+                </Button>
+              </div>
+              <div className="overflow-x-auto pt-2">
+                {isLoadingList ? (
+                  <div className="flex min-h-[200px] items-center justify-center py-12">
+                    <Loading />
+                  </div>
+                ) : (
+                  <>
+                <table className="w-full min-w-0 border-collapse sm:min-w-[600px]">
+                  <thead>
+                    <tr className="bg-primary-98 ">
+                      <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                        Request ID
+                      </th>
+                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                        Date Created
+                      </th>
+                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                        Employer
+                      </th>
+                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                        Roles Requested
+                      </th>
+                      <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium" style={{ textAlign: "center" }}>
+                        Status
+                      </th>
+                      <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                        Action
+                      </th>
+                    </tr>
+                  </thead>
+                <tbody>
+                  {rows.length === 0 ? (
+                    <tr>
+                      <td
+                        colSpan={6}
+                        className="px-0 py-12 text-center font-inter text-Regular-Body-Medium text-neutral-40 sm:px-4"
+                      >
+                        No bulk labour requests yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    rows.map((row) => (
+                      <AdminBulkLabourRequestRow
+                        key={row.id}
+                        row={row}
+                        onView={handleView}
+                      />
+                    ))
+                  )}
+                </tbody>
+              </table>
+              <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                <Button
+                  type="button"
+                  disabled={page === 0}
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                >
+                  Previous
+                </Button>
+                <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                  Page {page + 1}
+                </span>
+                <Button
+                  type="button"
+                  disabled={rows.length === 0}
+                  onClick={() => setPage((p) => p + 1)}
+                  className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                >
+                  Next
+                </Button>
+              </div>
+                  </>
+                )}
+              </div>
             </div>
-          </section>
+          </div>
         )}
       </div>
     </div>
