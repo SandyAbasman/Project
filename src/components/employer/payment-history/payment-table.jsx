@@ -108,8 +108,98 @@ export default function PaymentsTable() {
         }
     }) || []
 
+    const handleExport = () => {
+        const csvContent = [
+            ["Date", "Job", "Amount (N)", "Status", "Transaction ID"],
+            ...sortedPayments.map((payment) => [
+                formatDate(payment.created_at),
+                payment.title,
+                formatAmount(payment.salary),
+                payment.payment_complete === true ? "Paid" : "Pending",
+                payment.transaction_id,
+            ]),
+        ]
+            .map((row) => row.join(","))
+            .join("\n")
+        const blob = new Blob([csvContent], { type: "text/csv" })
+        const url = window.URL.createObjectURL(blob)
+        const a = document.createElement("a")
+        a.href = url
+        a.download = "payments.csv"
+        a.click()
+        window.URL.revokeObjectURL(url)
+    }
+
     return (
-        <div className="w-full mx-auto p-6 bg-white rounded-md">
+        <div className="w-full mx-auto p-4 md:p-6 bg-white rounded-md">
+            {/* Mobile: All Past Payments & Fees per Figma 5008:11258 – Date, Amount (N), Action */}
+            <div className="md:hidden">
+                <div className="flex items-center justify-between pb-4 pt-2">
+                    <h1 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">All Past Payments & Fees</h1>
+                    <button
+                        type="button"
+                        onClick={handleExport}
+                        className="flex h-[42px] items-center justify-between rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30"
+                    >
+                        Export
+                    </button>
+                </div>
+                {isLoading ? (
+                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 text-center text-Regular-Body-Large text-neutral-40">Loading…</div>
+                ) : (
+                    <div className="flex flex-col gap-2 rounded-2xl bg-white">
+                        <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
+                            <div className="min-w-[84px] px-2.5 py-2.5">
+                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Date</span>
+                            </div>
+                            <div className="min-w-[82px] px-2.5 py-2.5">
+                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
+                            </div>
+                            <div className="min-w-[91px] px-2.5 py-2.5">
+                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+                            </div>
+                        </div>
+                        {sortedPayments.length === 0 ? (
+                            <div className="border-b border-neutral-90 py-8 text-center text-Regular-Body-Large text-neutral-40">No payments yet.</div>
+                        ) : (
+                            sortedPayments.map((payment) => (
+                                <div
+                                    key={payment.id}
+                                    className="flex items-center justify-between border-b border-neutral-90 py-2"
+                                >
+                                    <div className="min-w-[84px] px-2.5 py-2.5">
+                                        <span className="text-Medium-Body-Large tracking-[0.5px] text-neutral-50">{formatDate(payment.created_at)}</span>
+                                    </div>
+                                    <div className="min-w-[82px] px-2.5 py-2.5">
+                                        <span className="text-sm text-Medium-Body-Large text-neutral-40">{formatAmount(payment.salary)}</span>
+                                    </div>
+                                    <div className="flex min-w-[91px] flex-col items-start gap-2 py-2.5">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleViewReceipt(payment)}
+                                            className="w-full rounded-lg border border-neutral-95 bg-white px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-neutral-20 hover:bg-neutral-98"
+                                        >
+                                            View
+                                        </button>
+                                        {payment.payment_complete === false && (
+                                            <button
+                                                type="button"
+                                                onClick={() => handlePayNow(payment)}
+                                                className="w-full rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                                            >
+                                                Pay Now
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+                )}
+            </div>
+
+            {/* Desktop: full table with filters */}
+            <div className="hidden md:block">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <h1 className="text-Medium-Title-Medium text-neutral-20">All Past Payments & Fees</h1>
@@ -163,28 +253,7 @@ export default function PaymentsTable() {
                         placeholder="End Date"
                     />
 
-                    <Button onClick={() => {
-                        // Export CSV
-                        const csvContent = [
-                            ["Date", "Job", "Amount (N)", "Status", "Transaction ID"],
-                            ...sortedPayments.map((payment) => [
-                                formatDate(payment.created_at),
-                                payment.title,
-                                formatAmount(payment.salary),
-                                payment.payment_complete === true ? "Paid" : "Pending",
-                                payment.transaction_id,
-                            ]),
-                        ]
-                            .map((row) => row.join(","))
-                            .join("\n")
-                        const blob = new Blob([csvContent], { type: "text/csv" })
-                        const url = window.URL.createObjectURL(blob)
-                        const a = document.createElement("a")
-                        a.href = url
-                        a.download = "payments.csv"
-                        a.click()
-                        window.URL.revokeObjectURL(url)
-                    }} className="flex items-center gap-2">
+                    <Button onClick={handleExport} className="flex items-center gap-2">
                         Export
                     </Button>
                 </div>
@@ -233,6 +302,7 @@ export default function PaymentsTable() {
                         </table>
                     )}
                 </div>
+            </div>
             </div>
 
             {/* Modals */}

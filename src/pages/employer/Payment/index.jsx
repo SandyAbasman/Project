@@ -16,7 +16,7 @@ import TransactionHistoryTab from "./TransactionHistoryTab";
 import BulkLabourTab from "./BulkLabourTab";
 
 const tabClass =
-  "px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
+  "cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-center text-Medium-Body-Large font-medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
 const tabSelectedClass = "!bg-primary-40 !text-white !border-primary-40";
 
 const Payment = () => {
@@ -50,28 +50,28 @@ const Payment = () => {
       <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 py-8 px-4 2xl:px-[1.5rem] md:py-[3rem]">
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
+            <TabList className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
               <Tab
-                className={`${tabClass} hover:text-primary-40`}
+                className={tabClass}
                 selectedClassName={tabSelectedClass}
               >
                 {TAB_LABELS.JOB_PAYMENT_REQUESTS}
               </Tab>
               <Tab
-                className={`${tabClass} hover:bg-primary-40 hover:text-white`}
-                selectedClassName="!bg-primary-40 !text-white"
+                className={tabClass}
+                selectedClassName={tabSelectedClass}
               >
                 {TAB_LABELS.TALENT_PAYMENT_REQUESTS}
               </Tab>
               <Tab
-                className={`${tabClass} hover:bg-primary-40 hover:text-white`}
-                selectedClassName="!bg-primary-40 !text-white"
+                className={tabClass}
+                selectedClassName={tabSelectedClass}
               >
                 {TAB_LABELS.TRANSACTION_HISTORY}
               </Tab>
               <Tab
-                className={`${tabClass} hover:bg-primary-40 hover:text-white`}
-                selectedClassName="!bg-primary-40 !text-white"
+                className={tabClass}
+                selectedClassName={tabSelectedClass}
               >
                 {TAB_LABELS.BULK_LABOUR}
               </Tab>

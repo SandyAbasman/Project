@@ -14,8 +14,9 @@ import {
   useLazyMakePaymentForJobQuery,
 } from "../../../redux/employerSlice";
 import { validationSchema } from "./validation";
-import { LOCATION_OPTIONS } from "./constants";
+import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
 import ChipInput from "./ChipInput";
+import RoleTypeahead from "../BulkLaborRequestsCreate/RoleTypeahead";
 import SubmitForApprovalOverlay from "./SubmitForApprovalOverlay";
 
 const CreateJobs = () => {
@@ -147,7 +148,12 @@ const CreateJobs = () => {
         >
           {({ errors, touched, setFieldValue, values, resetForm }) => (
             <Form className="flex w-full flex-col gap-6">
-              <TextInput label="Job Title*" name="title" type="text" />
+              <RoleTypeahead
+                name="title"
+                label="Job Title*"
+                suggestions={JOB_ROLE_SUGGESTIONS}
+                placeholder="What is this job called? Start typing..."
+              />
               <TextArea label="Job Description*" name="description" />
               <TextArea label="Responsibilities" name="responsibilities" />
               <ChipInput

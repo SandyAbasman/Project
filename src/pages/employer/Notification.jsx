@@ -16,7 +16,10 @@ import { useState } from "react";
 
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
-import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
+import {
+  useGetNotificationQuery,
+  useViewNotificationsMutation,
+} from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
 
@@ -25,10 +28,13 @@ import Upperlayout from "../../components/Upperlayout";
 const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
-  const { data: notificationsData, isLoading } =
-    useGetEmployeeNotificationsQuery();
+  const { data: notificationsData, isLoading } = useGetNotificationQuery();
+  const [viewNotifications] = useViewNotificationsMutation();
 
   const handleNotificationClick = (notification) => {
+    if (notification?.id) {
+      viewNotifications({ notification_ids: [notification.id] });
+    }
     setSelectedNotification(notification);
     setIsOverlay(true);
   };
@@ -41,14 +47,14 @@ const Notification = () => {
     );
   }
 
-  // filter out any notification whose user is null
+  // filter out any notification whose user is null and job is active (employer notifications)
   const validNotifications = (notificationsData?.notifications || []).filter(
-    (n) => n.user != null && n.job.status === "active",
+    (n) => n.user != null && n.job?.status === "active",
   );
 
-  console.log(validNotifications);
+  const unreadCount = notificationsData?.unread_count ?? validNotifications.length;
 
-  if (!notificationsData?.unread_count || validNotifications.length === 0) {
+  if (validNotifications.length === 0) {
     return (
       <div className="h-auto w-full">
         <EmptyState
@@ -73,8 +79,8 @@ const Notification = () => {
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
         <PageTitle
           tittle="Notifications"
-          subTitle={`Unread Notifications `}
-          number={`${validNotifications.length}`}
+          subTitle="Unread Notifications"
+          number={String(unreadCount)}
         />
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
@@ -91,7 +97,10 @@ const Notification = () => {
       {isOverlay && (
         <NotificationOverlay
           notification={selectedNotification}
-          onClose={() => setIsOverlay(false)}
+          onClose={() => {
+            setIsOverlay(false);
+            setSelectedNotification(null);
+          }}
         />
       )}
     </div>
@@ -117,19 +126,22 @@ const iconStyles = {
   application_status: "bg-[#466804]",
 };
 
+const readCardStyle = "bg-neutral-95 border border-neutral-90";
+const readIconStyle = "bg-neutral-60";
+
 const NotificationCard = ({ notification, onClick }) => {
+  const isRead = notification?.is_read === true || notification?.read === true;
+  const cardStyle = isRead ? readCardStyle : (notificationStyles[notification.key] || "");
+  const iconStyle = isRead ? readIconStyle : (iconStyles[notification.key] || "");
+
   return (
     <div
-      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
-        notificationStyles[notification.key] || ""
-      }`}
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${cardStyle}`}
       onClick={onClick}
     >
       <div className="flex h-full w-full flex-row gap-[1rem] md:items-stretch">
         <span
-          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
-            iconStyles[notification.key] || ""
-          }`}
+          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
         >
           {notification.key === "account_update" ? (
             <CircleAlert className="h-[2rem] w-[2rem] text-white" />
@@ -141,12 +153,12 @@ const NotificationCard = ({ notification, onClick }) => {
         <div className="flex w-full flex-col gap-[1rem]">
           <div className="flex w-full flex-col gap-[0.25rem]">
             <div className="flex w-full items-center justify-between">
-              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
+              <p className={`text-wrap text-Semi-bold-Body-Small md:text-nowrap md:text-Semi-bold-Body-Large ${isRead ? "text-neutral-50" : "text-primary-10"}`}>
                 {notification.title}
               </p>
-              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
+              <ChevronRight className={`md:hidden md:h-[1.5rem] md:w-[1.5rem] ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
             </div>
-            <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+            <p className={`w-[80%] text-Regular-Body-Small md:text-Regular-Body-Large ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
               {notification.description}
             </p>
           </div>
@@ -159,7 +171,7 @@ const NotificationCard = ({ notification, onClick }) => {
                   className="h-[1rem] w-[1rem]"
                   alt="company"
                 />
-                <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+                <p className={`text-Regular-Body-Small md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                   {notification?.job?.user?.company_name}
                 </p>
               </div>
@@ -171,7 +183,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
+              <p className={`text-Regular-Body-Small capitalize md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {notification.job.location}
               </p>
             </div>
@@ -181,14 +193,14 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="date"
               />
-              <p className="text-Regular-Body-Medium text-neutral-40">
+              <p className={`text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {formatDate(notification.created_at)}
               </p>
             </div>
           </div>
         </div>
       </div>
-      <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] text-neutral-40 md:block" />
+      <ChevronRight className={`hidden h-[1.5rem] w-[1.5rem] md:block ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
     </div>
   );
 };
@@ -203,9 +215,15 @@ const NotificationOverlay = ({ notification, onClose }) => {
   // );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div
         className={`my-[1rem] flex h-auto w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]`}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* fix hieght for container  */}
 

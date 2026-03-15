@@ -1,6 +1,6 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { DashboardCard } from "../employer/DashboardCard";
-import { Info, Check } from "lucide-react";
+import { Eye, Info, Check } from "lucide-react";
 import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 
@@ -73,8 +73,24 @@ const Payment = () => {
 
   return (
     <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
-      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
+
+      {/* Payment Management bar – Figma 5402-70234 */}
+      <div className="flex w-full flex-shrink-0 items-center justify-between gap-4 rounded-[16px] bg-secondary-40 p-4">
+        <p className="shrink-0 font-inter text-base font-semibold leading-6 tracking-[0.15px] text-white whitespace-nowrap">
+          Payment Management
+        </p>
+        <button
+          type="button"
+          onClick={() => setActiveTabIndex(2)}
+          className="flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-2 font-inter text-base font-medium leading-6 tracking-[0.5px] text-primary-40 hover:bg-primary-98 focus:outline-none focus:ring-2 focus:ring-primary-40"
+          aria-label="View invoice"
+        >
+          <Eye className="h-5 w-5 shrink-0" />
+          View Invoice
+        </button>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           bg="bg-[#DDE7C7]"
@@ -137,7 +153,7 @@ const Payment = () => {
         </div> */}
 
         <div>
-          <Tabs defaultIndex={0}>
+          <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
             <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
               <Tab
                 className="px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"

@@ -3,6 +3,23 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    chunkSizeWarningLimit: 1600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('@reduxjs/toolkit') || id.includes('/redux')) {
+              return 'redux-vendor'
+            }
+            if (id.includes('html2canvas') || id.includes('jspdf')) {
+              return 'pdf-vendor'
+            }
+          }
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: "jsdom",

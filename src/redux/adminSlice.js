@@ -6,7 +6,7 @@ const baseURL = import.meta.env.VITE_API_BASEURL;
 export const adminSlice = createApi({
   reducerPath: "adminApi",
   baseQuery: axiosBaseQuery({ baseUrl: baseURL }),
-  tagTypes: ["Admin", "Dashboard", "Jobs", "project", "export"],
+  tagTypes: ["Admin", "Dashboard", "Jobs", "project", "export", "adminBulkLabour", "user", "adminNotifications"],
 
   endpoints: (builder) => ({
     AcceptJobApplication: builder.mutation({
@@ -23,7 +23,8 @@ export const adminSlice = createApi({
         url: `/admin/get-dashboard-stats/`,
         method: "GET",
       }),
-      invalidatesTags: ["Dashboard"],
+      providesTags: ["Dashboard"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getDashboardGraph: builder.query({
@@ -31,7 +32,8 @@ export const adminSlice = createApi({
         url: `/admin/get-dashboard-graph/`,
         method: "GET",
       }),
-      invalidatesTags: ["Dashboard"],
+      providesTags: ["Dashboard"],
+      refetchOnMountOrArgChange: 30,
     }),
 
     getJobsAll: builder.mutation({
@@ -72,7 +74,7 @@ export const adminSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      invalidatesTags: ["jobs"],
+      invalidatesTags: ["Jobs"],
     }),
     updateUsers: builder.mutation({
       query: (payload) => ({
@@ -123,6 +125,135 @@ export const adminSlice = createApi({
       }),
       invalidatesTags: ["export"],
     }),
+
+    getAdminBulkLabourDashboard: builder.query({
+      query: () => ({
+        url: `/admin/bulk-labour/dashboard/`,
+        method: "GET",
+      }),
+      providesTags: ["adminBulkLabour"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getAdminBulkLabourList: builder.query({
+      query: ({ page = 0, status, search }) => {
+        const params = {};
+        if (status != null && status !== "") params.status = status;
+        if (search != null && search !== "") params.search = search;
+        return {
+          url: `/admin/bulk-labour/list-bulk-labour-requests/${page}/`,
+          method: "GET",
+          params: Object.keys(params).length ? params : undefined,
+        };
+      },
+      providesTags: ["adminBulkLabour"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getAdminBulkLabourRequestDetails: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/admin/bulk-labour/get-request-details/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) =>
+        id ? [{ type: "adminBulkLabour", id }] : ["adminBulkLabour"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    getAdminBulkLabourTalentRequests: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/admin/bulk-labour/get-talent-requests/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) =>
+        id ? [{ type: "adminBulkLabour", id }] : ["adminBulkLabour"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    setAdminTalentAvailability: builder.mutation({
+      query: ({ talent_request_id, ...payload }) => ({
+        url: `/admin/bulk-labour/set-talent-availability/${talent_request_id}/`,
+        method: "PUT",
+        data: payload,
+      }),
+      invalidatesTags: ["adminBulkLabour"],
+    }),
+
+    exportAdminBulkLabourRequests: builder.mutation({
+      query: (payload = {}) => ({
+        url: `/admin/bulk-labour/export-bulk-labour-requests/`,
+        method: "POST",
+        data: payload,
+      }),
+    }),
+
+    respondToAdminBulkLabourRequest: builder.mutation({
+      query: ({ bulk_labour_request_id, formData }) => ({
+        url: `/admin/bulk-labour/respond-to-request/${bulk_labour_request_id}/`,
+        method: "POST",
+        data: formData,
+        headers: { "Content-Type": "multipart/form-data" },
+      }),
+      invalidatesTags: ["adminBulkLabour"],
+    }),
+
+    createAdminBulkLabourInvoices: builder.mutation({
+      query: ({ bulk_labour_request_id, items }) => ({
+        url: `/admin/bulk-labour/create-invoices/${bulk_labour_request_id}/`,
+        method: "POST",
+        data: items,
+      }),
+      invalidatesTags: ["adminBulkLabour"],
+    }),
+
+    getAdminBulkLabourPaymentSummary: builder.query({
+      query: (bulkLabourRequestId) => ({
+        url: `/bulk-labour/get-payment-summary/${bulkLabourRequestId}/`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) =>
+        id ? [{ type: "adminBulkLabour", id }] : ["adminBulkLabour"],
+    }),
+
+    getAdminNotifications: builder.query({
+      query: () => ({
+        url: `/profile/get-notifications/`,
+        method: "GET",
+      }),
+      providesTags: ["adminNotifications"],
+      refetchOnMountOrArgChange: 30,
+    }),
+
+    viewNotifications: builder.mutation({
+      query: (payload) => ({
+        url: `/profile/view-notifications/`,
+        method: "PUT",
+        data: payload,
+      }),
+      async onQueryStarted(payload, { dispatch, queryFulfilled }) {
+        const ids = payload?.notification_ids || [];
+        if (ids.length === 0) return;
+        const patchResult = dispatch(
+          adminSlice.util.updateQueryData("getAdminNotifications", undefined, (draft) => {
+            if (!draft?.notifications) return;
+            draft.notifications.forEach((n) => {
+              if (n && ids.includes(n.id)) {
+                n.is_read = true;
+              }
+            });
+            if (typeof draft.unread_count === "number" && draft.unread_count > 0) {
+              draft.unread_count = Math.max(0, draft.unread_count - ids.length);
+            }
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+    }),
+
   }),
 });
 
@@ -141,4 +272,15 @@ export const {
   useGetAdminProjectMutation,
   useDeleteProjectMutation,
   useGetExportMutation,
+  useGetAdminBulkLabourDashboardQuery,
+  useGetAdminBulkLabourListQuery,
+  useGetAdminBulkLabourRequestDetailsQuery,
+  useGetAdminBulkLabourTalentRequestsQuery,
+  useSetAdminTalentAvailabilityMutation,
+  useRespondToAdminBulkLabourRequestMutation,
+  useCreateAdminBulkLabourInvoicesMutation,
+  useGetAdminBulkLabourPaymentSummaryQuery,
+  useExportAdminBulkLabourRequestsMutation,
+  useGetAdminNotificationsQuery,
+  useViewNotificationsMutation,
 } = adminSlice;

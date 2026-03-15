@@ -44,60 +44,115 @@ const AdminPendingPayoutsTable = () => {
     handleCloseModal();
   };
 
-  return (
-    <div className="rounded-xl bg-white px-6 py-4">
-      <div className="">
-        <div className="mb-4 mt-4 flex items-center justify-between">
-          <h4 className="text-Medium-Title-Medium text-neutral-20">
-            Pending Talent Payouts
-          </h4>
-          <Button className="!rounded-full">Export</Button>
-        </div>
-        <table className="w-full overflow-x-auto">
-          <thead className="w-full border-b border-gray-200 bg-primary-98">
-            <tr className="w-full">
-              <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Talent</th>
-              <th className="hidden md:table-cell px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Job Title</th>
-              <th className="hidden md:table-cell px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Employer</th>
-              <th className="hidden md:table-cell px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Amount (N)</th>
-              <th className="hidden md:table-cell px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Date Completed</th>
-              <th className="hidden md:table-cell px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Status</th>
-              <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">Action</th>
-            </tr>
-          </thead>
+  const exportBtnClass =
+    "flex items-center justify-center rounded-[100px] bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50";
 
-          <tbody className="divide-y divide-gray-200">
-            {initialPayments.map((payment) => (
-              <tr key={payment.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 text-sm text-neutral-50">
-                  {payment.Talent}
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.job}
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.employerName}
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {formatAmount(payment.amount)}
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-sm text-neutral-40">
-                  {payment.date}
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-sm text-accent-60">
-                  {payment.status}
-                </td>
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-4">
-                    <Button size="sm" onClick={() => handleReviewClick(payment)}>
-                      Review & Pay
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+  return (
+    <div className="rounded-2xl bg-white p-4 md:p-6">
+      <div className="flex items-center justify-between pb-4 pt-2">
+        <h4 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+          Pending Talent Payouts
+        </h4>
+        <button type="button" className={exportBtnClass}>
+          Export
+        </button>
+      </div>
+
+      {/* Mobile: Talent + Action only per Figma 4982:11356 */}
+      <div className="md:hidden">
+        <div className="flex flex-col gap-2 rounded-2xl bg-white">
+          <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
+            <div className="min-w-[150px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Talent</span>
+            </div>
+            <div className="min-w-[142px] shrink-0 px-2.5 py-2.5 text-right">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+            </div>
+          </div>
+          {initialPayments.map((payment) => (
+            <div
+              key={payment.id}
+              className="flex items-center justify-between border-b border-neutral-90 py-2"
+            >
+              <div className="min-w-[150px] shrink-0 px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.Talent}</span>
+              </div>
+              <div className="min-w-[142px] shrink-0 px-2.5 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleReviewClick(payment)}
+                  className="w-full shrink-0 whitespace-nowrap rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                >
+                  Review & Pay
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop: full table per Figma 4963:31046 */}
+      <div className="hidden md:block">
+        <div className="flex flex-col gap-2 rounded-2xl bg-white">
+          <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
+            <div className="min-w-[150px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Talent</span>
+            </div>
+            <div className="min-w-[143px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Job Title</span>
+            </div>
+            <div className="min-w-[137px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Employer</span>
+            </div>
+            <div className="min-w-[118px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
+            </div>
+            <div className="min-w-[125px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Date Completed</span>
+            </div>
+            <div className="min-w-[118px] px-2.5 py-2.5">
+              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Status</span>
+            </div>
+<div className="min-w-[142px] shrink-0 px-2.5 py-2.5">
+                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+            </div>
+          </div>
+          {initialPayments.map((payment) => (
+            <div
+              key={payment.id}
+              className="flex items-center justify-between border-b border-neutral-90 py-2"
+            >
+              <div className="min-w-[150px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.Talent}</span>
+              </div>
+              <div className="min-w-[143px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.job}</span>
+              </div>
+              <div className="min-w-[137px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.employerName}</span>
+              </div>
+              <div className="min-w-[118px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{formatAmount(payment.amount)}</span>
+              </div>
+              <div className="min-w-[125px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.date}</span>
+              </div>
+              <div className="min-w-[118px] px-2.5 py-2.5">
+                <span className="text-Regular-Body-Large tracking-[0.5px] text-accent-60">{payment.status}</span>
+              </div>
+              <div className="min-w-[142px] shrink-0 px-2.5 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleReviewClick(payment)}
+                  className="w-full shrink-0 whitespace-nowrap rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                >
+                  Review & Pay
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
         {/* Modal Mount */}
         {selectedPayment && (
@@ -123,7 +178,6 @@ const AdminPendingPayoutsTable = () => {
             }}
           />
         )}
-      </div>
     </div>
   );
 };

@@ -21,4 +21,5 @@ export const validationSchema = Yup.object().shape({
     [true],
     "You must accept the terms and conditions"
   ),
+  response: Yup.string(),
 });

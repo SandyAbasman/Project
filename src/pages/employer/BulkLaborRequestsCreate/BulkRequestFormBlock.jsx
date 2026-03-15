@@ -1,7 +1,8 @@
 import { Calendar, ChevronDown, ChevronUp, Trash2, X } from "lucide-react";
 import { TextInput, TextArea } from "../../../components/InputField";
 import Button from "../../../components/Button";
-import { LOCATION_OPTIONS } from "./constants";
+import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
+import RoleTypeahead from "./RoleTypeahead";
 
 const BulkRequestFormBlock = ({
   requestIndex,
@@ -43,28 +44,20 @@ const BulkRequestFormBlock = ({
       <div className="flex w-full flex-col items-stretch gap-6">
         <div className="flex w-full flex-col gap-4 md:flex-row md:flex-nowrap md:gap-8">
           <div className="w-full min-w-0 flex-1">
-            <TextInput label="Job Title*" name={`requests.${requestIndex}.job_title`} as="select">
-              <option value="">What is this job called?</option>
-              <option value="electrician">Electrician</option>
-              <option value="plumber">Plumber</option>
-              <option value="carpenter">Carpenter</option>
-              <option value="painter">Painter</option>
-              <option value="general_laborer">General Laborer</option>
-              <option value="site_supervisor">Site Supervisor</option>
-              <option value="other">Other</option>
-            </TextInput>
+            <RoleTypeahead
+              name={`requests.${requestIndex}.job_title`}
+              label="Job Title*"
+              suggestions={JOB_ROLE_SUGGESTIONS}
+              placeholder="What is this job called? Start typing..."
+            />
           </div>
           <div className="w-full min-w-0 flex-1">
-            <TextInput label="Job Role*" name={`requests.${requestIndex}.job_role`} as="select">
-              <option value="">Select Role</option>
-              <option value="electrician">Electrician</option>
-              <option value="plumber">Plumber</option>
-              <option value="carpenter">Carpenter</option>
-              <option value="painter">Painter</option>
-              <option value="laborer">Laborer</option>
-              <option value="supervisor">Supervisor</option>
-              <option value="other">Other</option>
-            </TextInput>
+            <RoleTypeahead
+              name={`requests.${requestIndex}.job_role`}
+              label="Job Role*"
+              suggestions={JOB_ROLE_SUGGESTIONS}
+              placeholder="Select role. Start typing..."
+            />
           </div>
         </div>
 

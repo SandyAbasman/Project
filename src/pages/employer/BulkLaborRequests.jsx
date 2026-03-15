@@ -34,10 +34,10 @@ const BulkLaborRequests = () => {
   const completed = dashboardData?.completed ?? { value: 0, percentage_change: 0 };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:px-[1rem]">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit px-4 md:px-[1rem]">
       <Upperlayout />
-      {/* Summary cards - full width per Figma 5278-22168 */}
-      <div className="grid w-full grid-cols-1 gap-4 px-2 md:grid-cols-2 md:px-[1rem] lg:grid-cols-4 2xl:px-[1.5rem]">
+      {/* Summary cards – Figma 5441-15146 mobile: gap-y-[22px], cards h-138px p-16; desktop unchanged */}
+      <div className="grid w-full grid-cols-1 gap-x-4 gap-y-[22px] px-0.5 md:grid-cols-2 md:gap-4 md:px-[1rem] lg:grid-cols-4 2xl:px-[1.5rem]">
           <DashboardCard
             bg="bg-[#DDE7C7]"
             title="Total Requests"
@@ -81,15 +81,15 @@ const BulkLaborRequests = () => {
           />
       </div>
       {/* Content - full width */}
-      <div className="flex w-full flex-col items-start gap-4 self-stretch px-2 md:px-4 2xl:px-[1.5rem]">
+      <div className="flex w-full flex-col items-start gap-4 self-stretch px-4 md:px-4 2xl:px-[1.5rem]">
         {/* Header - title + subtitle; on desktop Create is right-aligned */}
         <div className="flex w-full flex-col gap-4 md:gap-2 md:flex-row md:flex-wrap md:items-start md:justify-between">
           <div className="flex flex-1 flex-col mb-4 md:mb-0 items-start gap-1 self-stretch">
-            <h1 className="text-Semi-bold-Headline-Small  text-primary-10 md:text-Semi-bold-Headline-Medium">
-              My Request
+            <h1 className="font-inter text-[32px] font-semibold leading-10 text-primary-10 md:text-Semi-bold-Headline-Medium">
+              My Requests
             </h1>
-            <p className="md:text-Regular-Body-Large text-Regular-Body-Small tracking-[0.5px] text-neutral-40">
-              Request and manage bulk labor for your projects seamlessly.
+            <p className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:text-Regular-Body-Large">
+              Track and manage your submitted requests
             </p>
           </div>
           {/* Desktop: Create right-aligned */}

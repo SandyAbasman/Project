@@ -1,4 +1,14 @@
 import { nigerianStates } from "../../../utils/constant";
+import constructionProfessionalsData from "../../../data/construction-professionals.json";
+
+/** All roles for job title / job role typeahead (construction professionals, artisans, plant operators, allied services), deduplicated */
+const allRoles = [
+  ...(constructionProfessionalsData.constructionProfessionals ?? []),
+  ...(constructionProfessionalsData.artisans ?? []),
+  ...(constructionProfessionalsData.plantEquipmentOperators ?? []),
+  ...(constructionProfessionalsData.alliedServices ?? []),
+];
+export const JOB_ROLE_SUGGESTIONS = [...new Set(allRoles)].sort((a, b) => a.localeCompare(b));
 
 export const ACCEPTED_TYPES = [
   "application/pdf",
@@ -30,4 +40,5 @@ export const initialRequestValues = {
 export const initialValues = {
   requests: [initialRequestValues],
   agree_terms: false,
+  response: "",
 };

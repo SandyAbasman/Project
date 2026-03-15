@@ -6,6 +6,7 @@ import ReviewRequestCard from "./ReviewRequestCard";
 const BulkLaborRequestReview = ({
   values,
   uploadedFilesByRequestIndex,
+  existingUploadsByRequestIndex,
   removeFile,
   getReviewUploadsExpanded,
   setReviewUploadsExpandedFor,
@@ -29,7 +30,7 @@ const BulkLaborRequestReview = ({
 
         <ReviewSummaryCards totalWorkers={totalWorkers} laborTypeCount={laborTypeCount} />
 
-        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[16px] p-4 bg-secondary-90 md:p-6">
+        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[16px] bg-secondary-90 px-4 py-4 md:p-6">
           <h2 className="font-inter text-[1.375rem] font-medium leading-7 text-neutral-20">
             Labor Roles Requested:
           </h2>
@@ -39,9 +40,12 @@ const BulkLaborRequestReview = ({
               request={request}
               requestIndex={idx}
               uploadedFiles={uploadedFilesByRequestIndex[idx]}
+              existingUploads={existingUploadsByRequestIndex?.[idx] ?? []}
               onRemoveFile={removeFile}
               uploadsExpanded={getReviewUploadsExpanded(idx)}
-              onToggleUploads={() => setReviewUploadsExpandedFor(idx, !getReviewUploadsExpanded(idx))}
+              onToggleUploads={() =>
+                setReviewUploadsExpandedFor(idx, !getReviewUploadsExpanded(idx))
+              }
             />
           ))}
         </div>

@@ -7,7 +7,10 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { EmptyState } from "../employer/EmptyState";
 import { useState } from "react";
-import { useGetEmployeeNotificationsQuery } from "../../redux/employeeSlice";
+import {
+  useGetAdminNotificationsQuery,
+  useViewNotificationsMutation,
+} from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 
@@ -38,17 +41,18 @@ const AdminNotification = () => {
     data: notificationData,
     isLoading,
     isError,
-  } = useGetEmployeeNotificationsQuery();
+  } = useGetAdminNotificationsQuery();
+  const [viewNotifications] = useViewNotificationsMutation();
 
-  // const allNotifications = notificationData?.notifications || [];
-
-  console.log(notificationData);
+  const handleNotificationClick = (notification) => {
+    if (notification?.id) {
+      viewNotifications({ notification_ids: [notification.id] });
+    }
+  };
 
   const allNotifications = (notificationData?.notifications || []).filter(
-    (n) => n.job.user != null && n.job.payment_complete === true,
+    (n) => n.job?.user != null && n.job?.payment_complete === true,
   );
-
-  console.log(allNotifications);
 
   const jobsNotifications = allNotifications.filter((n) =>
     ["job_application", "job_approved", "new_job"].includes(n.key),
@@ -122,6 +126,7 @@ const AdminNotification = () => {
                   <NotificationCard
                     key={notification.id}
                     notification={notification}
+                    onClick={() => handleNotificationClick(notification)}
                   />
                 ))
               ) : (
@@ -138,6 +143,7 @@ const AdminNotification = () => {
                   <NotificationCard
                     key={notification.id}
                     notification={notification}
+                    onClick={() => handleNotificationClick(notification)}
                   />
                 ))
               ) : (
@@ -170,6 +176,7 @@ const AdminNotification = () => {
                   <NotificationCard
                     key={notification.id}
                     notification={notification}
+                    onClick={() => handleNotificationClick(notification)}
                   />
                 ))
               ) : (
@@ -297,9 +304,9 @@ const NotificationCard = ({ notification, onClick }) => {
   const notificationStyles = {
     job_application: "bg-[#ECF1DF] border border-[#466804]",
     job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
-    new_job: "bg-[#E0F2FE] border border-[#0284C7]",
-    job_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-    application_status: "bg-[#FEF9C3] border border-[#CA8A04]",
+    new_job: "bg-[#FFEAE4] border border-[#C10012]",
+    job_status: "bg-[#FFEBDB] border border-[#A83A00]",
+    application_status: "bg-[#ECF1DF] border border-[#466804]",
     application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
     account_update: "bg-[#FFEAE4] border border-[#C10012]",
     default: "bg-gray-100 border border-gray-300",
@@ -307,9 +314,9 @@ const NotificationCard = ({ notification, onClick }) => {
   const iconStyles = {
     job_application: "bg-[#466804]",
     job_approved: "bg-[#A83A00]",
-    new_job: "bg-[#0284C7]",
-    job_status: "bg-[#CA8A04]",
-    application_status: "bg-[#CA8A04]",
+    new_job: "bg-[#C10012]",
+    job_status: "bg-[#A83A00]",
+    application_status: "bg-[#466804]",
     application_deadline: "bg-[#C10012]",
     account_update: "bg-[#C10012]",
     default: "bg-gray-500",
@@ -331,18 +338,18 @@ const NotificationCard = ({ notification, onClick }) => {
 
   const location = notification.job?.location || "N/A";
   const formattedDate = formatDate(notification.created_at);
+  const isRead = notification?.is_read === true || notification?.read === true;
+  const cardStyle = isRead ? "bg-neutral-95 border border-neutral-90" : (notificationStyles[notification.key] || notificationStyles.default);
+  const iconStyle = isRead ? "bg-neutral-60" : (iconStyles[notification.key] || iconStyles.default);
+
   return (
     <div
-      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${
-        notificationStyles[notification.key] || ""
-      }`}
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${cardStyle}`}
       onClick={onClick}
     >
       <div className="flex h-full w-full flex-row items-stretch gap-[1rem]">
         <span
-          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${
-            iconStyles[notification.key] || ""
-          }`}
+          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
         >
           {notification.key === "account_update" ? (
             <CircleAlert className="h-[2rem] w-[2rem] text-white" />
@@ -354,12 +361,12 @@ const NotificationCard = ({ notification, onClick }) => {
         <div className="flex flex-col gap-[1rem]">
           <div className="flex flex-col gap-[0.25rem]">
             <div className="flex items-center justify-between">
-              <p className="text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
+              <p className={`text-wrap text-Semi-bold-Body-Small md:text-nowrap md:text-Semi-bold-Body-Large ${isRead ? "text-neutral-50" : "text-primary-10"}`}>
                 {notification.title}
               </p>
-              <ChevronRight className="md:hidden md:h-[1.5rem] md:w-[1.5rem]" />
+              <ChevronRight className={`md:hidden md:h-[1.5rem] md:w-[1.5rem] ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
             </div>
-            <p className="w-[80%] text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+            <p className={`w-[80%] text-Regular-Body-Small md:text-Regular-Body-Large ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
               {notification.description}
             </p>
           </div>
@@ -371,7 +378,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="company"
               />
-              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+              <p className={`text-Regular-Body-Small md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {companyName}
               </p>
             </div>
@@ -381,7 +388,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
+              <p className={`text-Regular-Body-Small capitalize md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {location}
               </p>
             </div>
@@ -391,14 +398,14 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="date"
               />
-              <p className="text-Regular-Body-Medium text-neutral-40">
+              <p className={`text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
                 {formattedDate}
               </p>
             </div>
           </div>
         </div>
       </div>
-      <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] text-neutral-40 md:block" />
+      <ChevronRight className={`hidden h-[1.5rem] w-[1.5rem] md:block ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
     </div>
   );
 };
