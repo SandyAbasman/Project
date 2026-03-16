@@ -74,7 +74,7 @@ function mapApiItemToRow(item) {
 }
 
 /** Renders one table row and refines status to "Offer Accepted / Awaiting Payment" when payment summary has outstanding_amount > 0 */
-function BulkRequestHistoryRow({ row, index, onView }) {
+function BulkRequestHistoryRow({ row, index, onView, alignActionRightOnMobile }) {
   const needSummary = row.status === "Offer Accepted";
   const { data: paymentSummary } = useGetBulkLabourPaymentSummaryQuery(row.id, {
     skip: !row.id || !needSummary,
@@ -97,16 +97,22 @@ function BulkRequestHistoryRow({ row, index, onView }) {
       <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
         {row.dateCompleted}
       </td>
-      <td className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-4 sm:py-4 sm:text-Regular-Body-Large">
-        <span className={STATUS_STYLES[displayStatus] ?? "text-neutral-40"}>
+      <td className="px-0 py-2 text-center font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-4 sm:py-4 sm:text-Regular-Body-Large">
+        <span className={STATUS_STYLES[displayStatus] ?? "text-neutral-40 text-center"}>
           {displayStatus}
         </span>
       </td>
-      <td className="px-0 py-2 sm:px-4 sm:py-4">
+      <td
+        className={
+          alignActionRightOnMobile
+            ? "px-0 py-2 text-right sm:px-4 sm:py-4 sm:text-left"
+            : "px-0 py-2 sm:px-4 sm:py-4"
+        }
+      >
         <Button
           type="button"
           onClick={() => onView(row)}
-          className="flex w-[4.75rem] items-center justify-center gap-2.5 rounded-lg border border-neutral-95 bg-primary-40 px-2 py-1.5 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 sm:w-[8.875rem] sm:p-2.5 sm:text-Medium-Body-Large"
+          className="inline-flex w-[4.75rem] items-center justify-center gap-2.5 rounded-lg border border-neutral-95 bg-primary-40 px-2 py-1.5 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 sm:w-[8.875rem] sm:p-2.5 sm:text-Medium-Body-Large"
         >
           View
         </Button>
@@ -418,10 +424,10 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
                   <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
                     Date Created
                   </th>
-                  <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                  <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
                     Status
                   </th>
-                  <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                  <th className="px-0 py-2 text-right font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
                     Action
                   </th>
                 </tr>
@@ -440,6 +446,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
                       row={row}
                       index={index}
                       onView={handleView}
+                      alignActionRightOnMobile={statusFilter === "paid"}
                     />
                   ))
                 )}

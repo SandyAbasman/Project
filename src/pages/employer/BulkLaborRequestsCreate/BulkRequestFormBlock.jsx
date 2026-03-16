@@ -27,7 +27,7 @@ const BulkRequestFormBlock = ({
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-lg bg-secondary-40 p-3 md:p-4">
-        <h2 className="min-w-0 flex-1 text-Semi-bold-Headline-Small text-white">
+        <h2 className="min-w-0 flex-1 text-Medium-Body-Medium text-white md:text-Semi-bold-Headline-Small">
           Bulk Talent Request {requestIndex + 1}
         </h2>
         <button

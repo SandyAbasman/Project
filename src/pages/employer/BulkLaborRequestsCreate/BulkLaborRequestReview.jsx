@@ -18,7 +18,7 @@ const BulkLaborRequestReview = ({
 
   return (
     <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-6 overflow-y-auto">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-6 overflow-y-auto px-2 md:px-0">
         <div className="flex flex-col gap-1">
           <h1 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
             Review Your Bulk Labor Request

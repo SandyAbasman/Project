@@ -199,14 +199,14 @@ export function AdminBulkRequestDetail() {
   };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit px-4 md:gap-6 md:px-4 md:py-6 2xl:px-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit  md:gap-6 md:px-4 md:py-6 2xl:px-6">
       <InvoiceSentSuccessModal
         isOpen={showInvoiceSuccessModal}
         onClose={() => setShowInvoiceSuccessModal(false)}
       />
       <AdminUpperLayout />
 
-      <div className="w-full rounded-2xl border border-neutral-90 bg-white p-4 md:p-8 lg:p-[32px]">
+      <div className="w-full rounded-2xl border border-neutral-90 bg-white px-2 py-4 sm:p-4 md:p-8 lg:p-[32px]">
         {/* Header – Figma 5356:52476: desktop = title left, Back right; mobile = stacked */}
         <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
           <div className="flex flex-col gap-1">

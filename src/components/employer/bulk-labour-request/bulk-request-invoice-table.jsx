@@ -105,16 +105,20 @@ export default function BulkRequestInvoiceTable() {
                                     <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Sent On</span>
                                 </div>
                                 <div className="min-w-[164px] px-2.5 py-2.5">
-                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Description</span>
+                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
+                                        Description
+                                    </span>
                                 </div>
                                 <div className="min-w-[118px] px-2.5 py-2.5">
                                     <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
                                 </div>
-                                <div className="min-w-[104px] px-2.5 py-2.5">
-                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Status</span>
+                                <div className="min-w-[104px] px-2.5 py-2.5 flex justify-center">
+                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 text-center">Status</span>
                                 </div>
-                                <div className="min-w-[297px] px-2.5 py-2.5">
-                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+                                <div className="min-w-[297px] px-2.5 py-2.5 flex justify-center">
+                                    <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 text-center">
+                                        Action
+                                    </span>
                                 </div>
                             </div>
                             {/* Rows */}
@@ -131,31 +135,42 @@ export default function BulkRequestInvoiceTable() {
                                         <div className="min-w-[106px] px-2.5 py-2.5">
                                             <span className="text-Medium-Body-Large tracking-[0.5px] text-neutral-50">{payment.reference}</span>
                                         </div>
-                                        <div className="min-w-[123px] px-2.5 py-2.5 text-center">
+                                        <div className="min-w-[123px] px-2.5 py-2.5">
                                             <span className="text-sm text-Medium-Body-Large text-neutral-40">{payment.date}</span>
                                         </div>
-                                        <div className="min-w-[164px] px-2.5 py-2.5 text-center">
-                                            <span className="text-sm text-Medium-Body-Large text-neutral-40">{payment.job}</span>
+                                        <div className="min-w-[164px] max-w-[260px] px-2.5 py-2.5">
+                                            <span
+                                              className="text-xs text-Medium-Body-Large text-neutral-40"
+                                              title={payment.job}
+                                            >
+                                              {payment.job?.split(",")[0] || ""}
+                                              {payment.job?.includes(",") && (
+                                                <>
+                                                  ,<br />
+                                                  {payment.job.split(",").slice(1).join(",").trim()}
+                                                </>
+                                              )}
+                                            </span>
                                         </div>
                                         <div className="min-w-[118px] px-2.5 py-2.5">
                                             <span className="text-sm text-Medium-Body-Large text-neutral-40">
                                                 {payment.amount > 0 ? formatAmount(payment.amount) : "—"}
                                             </span>
                                         </div>
-                                        <div className="min-w-[104px] px-2.5 py-2.5">
+                                        <div className="min-w-[104px] px-2.5 py-2.5 flex justify-center">
                                             <span
-                                                className={`text-Regular-Body-Large tracking-[0.5px] ${
+                                                className={`text-Regular-Body-Large tracking-[0.5px] text-center ${
                                                     payment.status === "Paid" ? "text-success-40" : "text-accent-60"
                                                 }`}
                                             >
                                                 {payment.status}
                                             </span>
                                         </div>
-                                        <div className="flex min-w-[297px] items-center gap-2 px-2.5 py-2.5">
+                                        <div className="flex min-w-[260px] items-center justify-center gap-1.5 px-2.5 py-2">
                                             <button
                                                 type="button"
                                                 onClick={() => handleViewReceipt(payment)}
-                                                className="rounded-lg border border-neutral-95 bg-white px-4 py-2.5 text-Medium-Body-Large tracking-[0.5px] text-neutral-20 hover:bg-neutral-98"
+                                            className="rounded-lg border border-neutral-95 bg-white px-3 py-2 text-Regular-Body-Small tracking-[0.5px] text-neutral-20 hover:bg-neutral-98 whitespace-nowrap"
                                             >
                                                 View Invoice
                                             </button>
@@ -163,7 +178,7 @@ export default function BulkRequestInvoiceTable() {
                                                 <button
                                                     type="button"
                                                     onClick={() => handlePayNow(payment)}
-                                                    className="rounded-lg border border-neutral-95 bg-primary-40 px-4 py-2.5 text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                                              className="rounded-lg border border-neutral-95 bg-primary-40 px-3 py-2 text-Regular-Body-Small tracking-[0.5px] text-white hover:bg-primary-50 whitespace-nowrap"
                                                 >
                                                     Pay Now
                                                 </button>
@@ -172,7 +187,7 @@ export default function BulkRequestInvoiceTable() {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDownloadReceipt(payment)}
-                                                    className="rounded-lg border border-neutral-95 bg-white px-4 py-2.5 text-Medium-Body-Large tracking-[0.5px] text-neutral-20 hover:bg-neutral-98"
+                                                className="rounded-lg border border-neutral-95 bg-white px-3 py-2 text-Regular-Body-Small tracking-[0.5px] text-neutral-20 hover:bg-neutral-98 whitespace-nowrap"
                                                 >
                                                     Download Receipt
                                                 </button>

@@ -43,7 +43,7 @@ export function PaymentReminderDetailsModal({
       isOpen={isOpen}
       onClose={onClose}
       size="5xl"
-      panelClassName="bg-white"
+      panelClassName="w-full bg-white"
       contentClassName="bg-white p-0"
     >
       <div className="flex flex-col">

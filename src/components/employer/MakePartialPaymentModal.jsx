@@ -70,7 +70,7 @@ export function MakePartialPaymentModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} size="5xl">
+    <Modal isOpen={isOpen} onClose={handleClose} size="5xl" panelClassName="w-full bg-white">
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
         {/* Orange header */}
         <div className="flex items-center justify-between gap-4 bg-accent-50 px-4 py-4 sm:px-8">

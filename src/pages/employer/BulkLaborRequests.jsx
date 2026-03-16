@@ -34,10 +34,10 @@ const BulkLaborRequests = () => {
   const completed = dashboardData?.completed ?? { value: 0, percentage_change: 0 };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit px-4 md:px-[1rem]">
+    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
       <Upperlayout />
       {/* Summary cards – Figma 5441-15146 mobile: gap-y-[22px], cards h-138px p-16; desktop unchanged */}
-      <div className="grid w-full grid-cols-1 gap-x-4 gap-y-[22px] px-0.5 md:grid-cols-2 md:gap-4 md:px-[1rem] lg:grid-cols-4 2xl:px-[1.5rem]">
+      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <DashboardCard
             bg="bg-[#DDE7C7]"
             title="Total Requests"
@@ -141,9 +141,9 @@ const BulkLaborRequests = () => {
                 <BulkRequestHistoryTable />
               </TabPanel>
 
-              {/* Tab 2: Completed Requests – only completed */}
+              {/* Tab 2: Completed Requests – show only Paid requests */}
               <TabPanel>
-                <BulkRequestHistoryTable statusFilter="completed" />
+                <BulkRequestHistoryTable statusFilter="paid" />
               </TabPanel>
             </div>
           </Tabs>

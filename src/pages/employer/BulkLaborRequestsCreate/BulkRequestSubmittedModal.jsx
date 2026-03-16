@@ -28,8 +28,8 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="3xl">
-      <div className="flex w-full max-w-[753px] min-h-0 flex-col items-center justify-center gap-4 rounded-2xl bg-white px-4 md:gap-6 md:py-4 sm:px-6 md:px-8">
+    <Modal isOpen={isOpen} onClose={onClose} size="3xl" panelClassName="w-full bg-white">
+      <div className="flex w-full max-w-none min-h-0 flex-col items-center justify-center gap-4 rounded-2xl bg-white px-2 md:gap-6 md:py-4 sm:px-6 md:px-8 md:max-w-[753px]">
         {/* Header: close X only, top-right per Figma 5278-22707 */}
         <div className="flex justify-end items-center self-stretch pb-4 border-b-[0.5px] border-neutral-80">
           <button

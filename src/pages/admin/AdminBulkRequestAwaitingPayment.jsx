@@ -252,7 +252,7 @@ export function AdminBulkRequestAwaitingPayment() {
   };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit px-4 md:gap-6 md:px-4 md:p-6 2xl:px-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit  md:gap-6 md:px-4 md:p-6 2xl:px-6">
       <AdminUpperLayout />
 
       <div className="w-full space-y-6">
@@ -540,6 +540,7 @@ export function AdminBulkRequestAwaitingPayment() {
           setReminderMessage("");
         }}
         size="5xl"
+      
         panelClassName="overflow-hidden rounded-2xl bg-white "
         contentClassName="p-0 sm:p-0"
       >

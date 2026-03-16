@@ -18,7 +18,7 @@ export function InvoiceSentSuccessModal({ isOpen, onClose }) {
       isOpen={isOpen}
       onClose={handleClose}
       size="3xl"
-      panelClassName="!bg-[#274706]"
+      panelClassName="w-full !bg-[#274706]"
       contentClassName="!bg-[#274706]"
     >
       {/* Figma 5481-14867 mobile: p-24, gap-48, title 22px, body 16px; desktop unchanged */}

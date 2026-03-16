@@ -205,7 +205,7 @@ export function BulkRequestDetailModal({
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose} size="5xl" contentClassName="px-0 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white">
+      <Modal isOpen={isOpen} onClose={onClose} size="5xl" panelClassName="w-full bg-white" contentClassName="px-0 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white">
         <div className="flex w-full flex-col gap-6 rounded-2xl py-[0.5rem] bg-white">
         {/* Header – Figma 5442-15293 mobile: "Bulk Labor Requests" 28px, subtitle, X 20px; desktop unchanged */}
         <div className="flex flex-col gap-[11px] px-4 pt-0 md:hidden md:gap-2 md:px-0 md:pt-0">
@@ -278,7 +278,7 @@ export function BulkRequestDetailModal({
           </div>
         </div>
 
-      <div className="mx-auto flex w-full max-w-[25.5625rem] flex-col items-stretch justify-start gap-6 rounded-2xl bg-secondary-98 px-4 py-4 sm:max-w-none sm:p-6 md:p-6">
+      <div className="mx-auto flex w-full flex-col items-stretch justify-start gap-6 rounded-2xl bg-secondary-98 px-4 py-4 sm:max-w-none sm:p-6 md:p-6">
   {/* Request ID bar – Figma 5442-15293 mobile: h-56px, px-4; desktop: rounded-2xl */}
   <div className="flex h-14 w-full items-center justify-between gap-4 bg-secondary-40 px-4 py-4 md:rounded-2xl md:py-0">
     <span className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-white shrink-0">
