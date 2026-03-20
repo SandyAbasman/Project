@@ -37,7 +37,7 @@ const JobDetails = ({ setIsOverlay }) => {
     try {
       await triggerSaveJob(jobId).unwrap();
       toast.success(
-        isSaved ? "Removed from bookmark" : "Bookmarked",
+        isSaved ? "Job removed from bookmark" : "Job bookmarked",
       );
     } catch (err) {
       console.error("Failed to bookmark job:", err);

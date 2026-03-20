@@ -25,7 +25,7 @@ const JobCard = ({ job }) => {
     try {
       await triggerSaveJob(id).unwrap();
       toast.success(
-        wasSaved ? "Removed from bookmark" : "Bookmarked",
+        wasSaved ? "Job removed from bookmark" : "Job bookmarked",
       );
     } catch (err) {
       console.error("Failed to bookmark job:", err);

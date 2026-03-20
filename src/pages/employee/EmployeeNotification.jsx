@@ -296,7 +296,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
     try {
       await triggerSaveJob(jobId).unwrap();
       toast.success(
-        wasSaved ? "Removed from bookmark" : "Bookmarked",
+        wasSaved ? "Job removed from bookmark" : "Job bookmarked",
       );
     } catch (err) {
       console.error("Failed to bookmark job:", err);
