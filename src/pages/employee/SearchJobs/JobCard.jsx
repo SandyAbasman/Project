@@ -6,6 +6,7 @@ import {
   useGetAppliedJobsQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../../redux/employeeSlice";
+import { toast } from "react-toastify";
 import { timeAgo } from "./formatters";
 import suitCase2icon from "../../../assets/Suitcase2icon.svg";
 import dotIcon from "../../../assets/dotIcon.svg";
@@ -20,10 +21,19 @@ const JobCard = ({ job }) => {
   const isSaved = data?.saved || job?.saved || false;
 
   const handleSaveJob = async (id) => {
+    const wasSaved = data?.saved || job?.saved || false;
     try {
       await triggerSaveJob(id).unwrap();
+      toast.success(
+        wasSaved ? "Removed from bookmark" : "Bookmarked",
+      );
     } catch (err) {
-      console.error("Failed to save job:", err);
+      console.error("Failed to bookmark job:", err);
+      toast.error(
+        wasSaved
+          ? "Failed to remove from bookmark"
+          : "Failed to bookmark job",
+      );
     }
   };
 
@@ -116,13 +126,13 @@ const JobCard = ({ job }) => {
           <Button
             onClick={() => handleSaveJob(job?.id)}
             disabled={isSaving}
-            className="flex w-full items-center justify-center md:w-auto"
+            className="flex w-full items-center justify-center border border-primary-40 !bg-white !text-primary-40 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto disabled:cursor-not-allowed disabled:opacity-60 outline-none ring-0 disabled:hover:!border-primary-40 disabled:hover:!bg-white disabled:hover:!text-primary-40"
           >
             <Bookmark
-              className={`h-[1.25rem] w-[1.25rem] ${isSaved ? "text-yellow-400" : "text-white"}`}
+              className={`h-[1.25rem] w-[1.25rem] ${isSaved ? "fill-current" : ""}`}
             />
             <span className="ml-[0.5rem]">
-              {isSaved ? "Unsave Job" : "Save for later"}
+              {isSaved ? "Remove from bookmark" : "Bookmark"}
             </span>
           </Button>
         </div>

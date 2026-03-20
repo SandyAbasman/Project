@@ -289,6 +289,25 @@ const NotificationOverlay = ({ notification, onClose }) => {
     return jobId === notification?.job?.id;
   });
 
+  const handleBookmarkJob = async () => {
+    const jobId = notification?.job?.id;
+    if (!jobId || isLoading) return;
+    const wasSaved = data?.saved ?? notification?.job?.saved ?? false;
+    try {
+      await triggerSaveJob(jobId).unwrap();
+      toast.success(
+        wasSaved ? "Removed from bookmark" : "Bookmarked",
+      );
+    } catch (err) {
+      console.error("Failed to bookmark job:", err);
+      toast.error(
+        wasSaved
+          ? "Failed to remove from bookmark"
+          : "Failed to bookmark job",
+      );
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-2 py-4 md:px-0 md:py-8"
@@ -395,12 +414,12 @@ const NotificationOverlay = ({ notification, onClose }) => {
             <Button
               disabled={isLoading}
               className="flex"
-              onClick={() => {
-                triggerSaveJob(notification.job.id);
-              }}
+              onClick={handleBookmarkJob}
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {data?.saved ? "Unsave Job" : "Save for later"}
+              {data?.saved ?? notification?.job?.saved
+                ? "Remove from bookmark"
+                : "Bookmark"}
             </Button>
             {hasApplied ? (
               <button

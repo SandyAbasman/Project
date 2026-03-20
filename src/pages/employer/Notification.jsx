@@ -356,7 +356,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
               }}
             >
               <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {data?.saved ? "Unsave Job" : "Save for later"}
+              {data?.saved ? "Remove from bookmark" : "Bookmark"}
             </Button>
             {hasApplied ? (
               <button

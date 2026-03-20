@@ -36,10 +36,16 @@ const JobDetails = ({ setIsOverlay }) => {
     if (!jobId || isSaving) return;
     try {
       await triggerSaveJob(jobId).unwrap();
-      toast.success(`Job ${isSaved ? "unsaved " : "saved "} successfully`);
+      toast.success(
+        isSaved ? "Removed from bookmark" : "Bookmarked",
+      );
     } catch (err) {
-      console.error("Failed to save/unsave job:", err);
-      toast.error(`Failed to ${isSaved ? "unsave " : "save "} job`);
+      console.error("Failed to bookmark job:", err);
+      toast.error(
+        isSaved
+          ? "Failed to remove from bookmark"
+          : "Failed to bookmark job",
+      );
     }
   };
 
@@ -177,7 +183,13 @@ const JobDetails = ({ setIsOverlay }) => {
               <Bookmark
                 className={`h-5 w-5 ${isSaved ? "fill-current" : ""}`}
               />
-              {isSaving ? "Saving..." : isSaved ? "Saved" : "Save for later"}
+              {isSaving
+                ? isSaved
+                  ? "Removing..."
+                  : "Bookmarking..."
+                : isSaved
+                  ? "Remove from bookmark"
+                  : "Bookmark"}
             </Button>
           </div>
         </div>
