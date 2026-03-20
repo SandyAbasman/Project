@@ -130,7 +130,7 @@ export default function Jobs() {
   ];
 
   return (
-    <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem] md:px-[2rem]">
+    <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
       <Upperlayout />
 
       <div className="flex w-full items-start justify-between gap-4">

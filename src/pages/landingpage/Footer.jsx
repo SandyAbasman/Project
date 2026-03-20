@@ -7,9 +7,9 @@ import twitterIcon from "../../assets/TwitterLogo.svg";
 
 const TopFooter = () => (
   <div className="flex h-auto w-full flex-col content-start items-start justify-between gap-[3rem] self-stretch lg:flex-row lg:gap-[0]">
-    <div className="flex w-full flex-col items-start gap-[1rem] lg:w-[30%]">
+    <div className="flex w-full min-w-0 flex-col items-start gap-[1rem] lg:w-[30%]">
       <h1 className="text-Semi-bold-Headline-Small">Uwa</h1>
-      <p className="text-Regular-Body-Medium text-[#B3B4B5] lg:text-Regular-Body-Large">
+      <p className="w-full min-w-0 text-pretty text-Regular-Body-Medium text-[#B3B4B5] lg:max-w-[min(100%,18rem)] lg:text-Regular-Body-Large xl:max-w-[min(100%,20rem)] 2xl:max-w-[min(100%,22rem)]">
         Building the future of construction hiring
       </p>
     </div>
@@ -66,8 +66,8 @@ const TopFooter = () => (
   </div>
 );
 const BottomFooter = () => (
-  <div className="flex h-auto w-full flex-col justify-center border-t-2 border-primary-60">
-    <div className="flex flex-row items-center justify-center gap-[0.88rem] border-t-[0.0625rem] border-primary-60 pt-[2rem]">
+  <div className="flex h-auto w-full flex-col justify-center border-t border-primary-60/50">
+    <div className="flex flex-row items-center justify-center gap-[0.88rem] pt-[2rem]">
       <img src={CopyrightIcon} alt="copyright" />
       <p className="text-Regular-Body-Large text-primary-80">
         2024 Uwa. All Rights Reserved
@@ -78,7 +78,10 @@ const BottomFooter = () => (
 
 const Footer = () => {
   return (
-    <Layout className="z-10 flex flex-col gap-[3rem] bg-primary-40 p-[2rem] text-primary-100 lg:items-center lg:justify-center lg:self-stretch lg:py-[3rem]">
+    <Layout
+      shellClassName="z-10 bg-primary-40 text-primary-100 lg:mt-0"
+      className="flex flex-col gap-[3rem] p-[2rem] lg:items-center lg:justify-center lg:self-stretch lg:pt-16 lg:pb-16"
+    >
       <TopFooter />
       <BottomFooter />
     </Layout>

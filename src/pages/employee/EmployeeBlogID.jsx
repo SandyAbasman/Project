@@ -79,7 +79,7 @@ const EmployeeBlogID = () => {
   }
 
   return (
-    <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit px-[0.1rem] md:px-0">
+    <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <Upperlayout />
       <Link to={"/employee/blog"}>
         <p className="flex items-center gap-[0.5rem] text-Semi-bold-Title-Large text-primary-40">

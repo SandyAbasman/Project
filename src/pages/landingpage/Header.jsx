@@ -28,21 +28,24 @@ export default function Header() {
   };
 
   return (
-    <Layout className="fixed top-0 z-10 hidden bg-white/20 px-[1rem] py-[0.5rem] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg md:hidden lg:block lg:px-[4rem]">
-      <header className="flex h-auto w-full flex-row items-center justify-between py-[1rem]">
-        <div className="h-auto w-1/3">
-          <img src={Logo} alt="logo" />
+    <Layout
+      shellClassName="fixed top-0 left-0 right-0 z-[100] hidden bg-white/20 py-[0.5rem] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg md:hidden lg:block"
+      constrainContent={false}
+    >
+      <header className="relative flex h-auto w-full flex-row items-center justify-between py-[1rem]">
+        <div className="h-auto min-w-0 w-1/3 max-w-[10rem] sm:max-w-none">
+          <img src={Logo} alt="logo" className="h-8 w-auto sm:h-9 md:h-10" />
         </div>
 
-        <div className="h-auto w-1/3">
-          <ul className="flex h-auto w-full flex-row items-center justify-between text-[1rem] font-medium text-primary-40">
+        <div className="h-auto w-1/3 flex justify-center min-[2560px]:absolute min-[2560px]:inset-y-0 min-[2560px]:left-0 min-[2560px]:right-0 min-[2560px]:w-full min-[2560px]:items-center min-[2560px]:justify-center">
+          <ul className="flex h-auto w-full flex-row items-center justify-between text-[1rem] font-medium text-primary-40 min-[2560px]:mx-auto min-[2560px]:w-full min-[2560px]:max-w-[1040px]">
             {["home", "about", "testimonial", "contact"].map((section) => (
               <li key={section}>
                 <a
                   className={
                     activeSection === section
                       ? "active"
-                      : "hover:text-primary-40/70"
+                      : "inline-flex items-center justify-center rounded-[6.25rem] px-4 py-[0.65rem] transition-colors duration-150 hover:bg-primary-40 hover:text-white"
                   }
                   onClick={(e) => handleClick(section, e)}
                   href={`#${section}`}
@@ -59,7 +62,7 @@ export default function Header() {
             {!isAuthenticated ? (
               <>
                 <NavLink to="/signup">
-                  <Button className="hover:bg-opacity-0 hover:text-white/50">
+                  <Button className="transition-[filter,transform] duration-200 ease-out hover:brightness-110 active:scale-[0.98] active:brightness-[0.96]">
                     Sign Up
                   </Button>
                 </NavLink>

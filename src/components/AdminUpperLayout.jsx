@@ -6,8 +6,8 @@ const AdminUpperLayout = () => {
   const { data: notificationData } = useGetAdminNotificationsQuery();
 
   return (
-    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white py-[1rem] md:flex md:px-[2rem]">
-      <div className="flex h-auto w-full flex-row items-center justify-end gap-[1.5rem]">
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch rounded-sm bg-white px-[2rem] py-[1rem] md:flex">
+      <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <div>
           <Link
             to={"/admin/blogpreview"}

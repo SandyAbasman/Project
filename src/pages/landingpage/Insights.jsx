@@ -27,8 +27,11 @@ const Insights = () => {
   if (blogPosts.length < 3) return null;
 
   return (
-    <Layout className="flex flex-col gap-[1rem] lg:gap-[6.44rem] lg:py-[3rem]">
-      <div className="h-auto w-full pb-[3rem]">
+    <Layout
+      shellClassName="lg:mt-16"
+      className="flex flex-col gap-6 py-6 sm:gap-8 md:gap-10 lg:gap-16 lg:py-16"
+    >
+      <div className="h-auto w-full pb-4 sm:pb-6 md:pb-8 lg:pb-0">
         <Title
           title1="Insights and"
           title2="Updates"
@@ -36,22 +39,22 @@ const Insights = () => {
         />
       </div>
 
-      <div className="flex h-auto w-full flex-col items-center justify-start gap-[2.29375rem] lg:flex-row lg:items-start lg:justify-between lg:gap-[2rem]">
+      <div className="grid w-full grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
         {blogPosts.slice(0, 3).map((post) => (
           <InsightsCard key={post.id} post={post} />
         ))}
       </div>
 
-      <div className="flex h-auto w-full flex-row items-start justify-end lg:hidden lg:justify-center">
-        <Link to={"/login"}>
-          <Button className="h-auto shrink-0 border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 lg:w-[22.25rem] lg:items-center lg:justify-center lg:border-none lg:bg-primary-40 lg:text-white">
+      <div className="flex w-full justify-center lg:hidden">
+        <Link to={"/login"} className="w-full max-w-md sm:w-auto">
+          <Button className="h-auto w-full border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 sm:w-auto">
             See More
           </Button>
         </Link>
       </div>
-      <div className="hidden h-auto w-full flex-col items-center justify-start gap-[1.5rem] lg:flex">
+      <div className="hidden w-full flex-col items-center gap-4 lg:flex">
         <Link to={"/login"}>
-          <Button className="h-auto w-[22.25rem] px-[1.5rem] py-[0.75rem]">
+          <Button className="h-auto w-full max-w-xs px-[1.5rem] py-[0.75rem] sm:w-[22.25rem] sm:max-w-none">
             Explore All Blog Posts
           </Button>
         </Link>
@@ -69,10 +72,10 @@ const InsightsCard = ({ post }) => {
   };
 
   return (
-    <div className="flex w-full cursor-pointer flex-col items-start justify-start rounded-[1.5rem] bg-white transition-all duration-700 [box-shadow:0px_4px_8px_0px_rgba(179,_179,_179,_0.40)] hover:shadow-2xl hover:shadow-primary-0/20 md:h-[35rem] lg:w-[26rem]">
-      <div className="h-auto w-full">
+    <div className="flex h-full min-h-0 w-full cursor-pointer flex-col items-start justify-start rounded-[1.5rem] bg-white transition-all duration-700 [box-shadow:0px_4px_8px_0px_rgba(179,_179,_179,_0.40)] hover:shadow-2xl hover:shadow-primary-0/20">
+      <div className="h-auto w-full shrink-0">
         <img
-          className="h-[17.75rem] w-full object-cover"
+          className="h-[12.5rem] w-full object-cover sm:h-[14rem] md:h-[15rem] lg:h-[17.75rem]"
           src={post.image || insightCardPhoto}
           alt="insight visual"
           onError={(e) => {
@@ -81,19 +84,19 @@ const InsightsCard = ({ post }) => {
         />
       </div>
 
-      <div className="p-[1rem] lg:p-[1.5rem]">
-        <div className="flex flex-col gap-[1rem] self-stretch">
-          <p className="text-Regular-Body-Medium text-neutral-40 lg:text-Regular-Body-Large">
+      <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-5 lg:p-[1.5rem]">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 self-stretch sm:gap-4">
+          <p className="text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium lg:text-Regular-Body-Large">
             {formatDate(post.created_at)}
           </p>
-          <h2 className="text-Medium-Title-Medium text-primary-10 lg:text-Medium-Title-Large">
+          <h2 className="line-clamp-2 text-Medium-Title-Small text-primary-10 sm:text-Medium-Title-Medium lg:text-Medium-Title-Large">
             {post.title}
           </h2>
-          <p className="text-Regular-Body-Medium text-neutral-40 lg:text-Regular-Body-Large">
+          <p className="line-clamp-4 text-Regular-Body-Small text-neutral-40 sm:line-clamp-5 sm:text-Regular-Body-Medium lg:line-clamp-none lg:text-Regular-Body-Large">
             {post.content.substring(0, 150)}...
           </p>
         </div>
-        <div className="flex cursor-pointer flex-row items-center justify-end gap-[0.62rem] px-[1.5rem] py-[0.75rem] hover:opacity-50">
+        <div className="mt-3 flex cursor-pointer flex-row items-center justify-end gap-[0.62rem] pt-2 hover:opacity-50 sm:mt-4 sm:px-0 sm:py-0">
           <Link to={"/login"}>
             <p className="text-Medium-Body-Large text-primary-40">Read More</p>
           </Link>

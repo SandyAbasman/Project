@@ -71,7 +71,7 @@ export default function JobCandidates() {
   return (
     <>
       {filteredData?.length > 0 ? (
-        <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem] md:px-[2rem]">
+        <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
           <Upperlayout />
 
           <div className="flex w-full flex-col justify-between gap-4 md:flex-row-reverse md:items-start">

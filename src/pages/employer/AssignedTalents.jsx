@@ -49,7 +49,7 @@ const AssignedTalents = () => {
   const [selectedTalent, setSelectedTalent] = useState(null);
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:px-[1rem]">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit">
       <Upperlayout />
 
       <div className="flex w-full flex-col gap-4 px-2 md:flex-row md:flex-wrap md:items-center md:justify-between md:px-4 2xl:px-[1.5rem]">

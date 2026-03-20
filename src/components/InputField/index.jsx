@@ -40,7 +40,8 @@ export const TextInput = ({
           <button
             onClick={() => toggleShowpassword()}
             type="button"
-            className="absolute right-4 top-1/2 z-10 w-4 -translate-y-1/2"
+            className="absolute inset-y-0 right-4 z-10 flex w-4 items-center justify-center [&_svg]:block [&_svg]:shrink-0"
+            aria-label="Toggle password visibility"
           >
             {icon}
           </button>
@@ -59,13 +60,13 @@ export const TextInput = ({
             <ChevronDown size={20} />
           </span>
         ) : null}
-
-        {meta.touched && meta.error ? (
-          <div className="pt-1 text-xs font-normal leading-[150%] text-accent-60">
-            {meta.error}
-          </div>
-        ) : null}
       </div>
+
+      {meta.touched && meta.error ? (
+        <div className="pt-1 text-xs font-normal leading-[150%] text-accent-60">
+          {meta.error}
+        </div>
+      ) : null}
     </div>
   );
 };

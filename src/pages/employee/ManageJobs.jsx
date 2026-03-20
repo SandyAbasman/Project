@@ -103,7 +103,7 @@ const ManageJobs = () => {
   );
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem] md:px-[1rem]">
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem]">
       <EmployeeUpperLayout />
 
       <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">

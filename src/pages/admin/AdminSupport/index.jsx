@@ -89,7 +89,7 @@ const AdminSupport = () => {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-4">
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <AdminUpperLayout />
 
       <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">

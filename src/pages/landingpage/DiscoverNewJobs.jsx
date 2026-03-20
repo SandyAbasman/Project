@@ -3,28 +3,11 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import ArrowRight from "../../assets/ArrowRight.svg";
-import { useEffect } from "react";
-import { useGetLandingPageJobsMutation } from "../../redux/authSlice";
 import { Link } from "react-router";
 
-function DiscoverNewJobs() {
-  const [getJobsData, { data: userJobs }] = useGetLandingPageJobsMutation();
-
-  useEffect(() => {
-    const getUserJobs = async () => {
-      try {
-        await getJobsData(0).unwrap();
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    getUserJobs();
-  }, [getJobsData]);
-
-  // console.log(userJobs);
-
+/* eslint-disable react/prop-types */
+function DiscoverNewJobs({ jobs: userJobs }) {
   const settings = {
-    // dots: true,
     infinite: true,
     slidesToShow: 3,
     slidesToScroll: 1,
@@ -33,18 +16,33 @@ function DiscoverNewJobs() {
     autoplaySpeed: 2000,
     cssEase: "linear",
     pauseOnHover: true,
+    responsive: [
+      {
+        breakpoint: 1280,
+        settings: { slidesToShow: 2, slidesToScroll: 1 },
+      },
+      {
+        breakpoint: 768,
+        settings: { slidesToShow: 1, slidesToScroll: 1 },
+      },
+    ],
   };
-
-  console.log(userJobs);
   return (
     userJobs?.length >= 2 && (
-      <Layout className="hidden h-auto w-full items-center justify-center gap-[3rem] border-[0.5px] border-primary-40 bg-primary-40 pb-[1.5rem] pt-[0.1rem] lg:mb-[9rem] lg:block lg:gap-[0rem] lg:px-[0]">
+      <Layout
+        shellClassName="relative z-10 hidden h-auto w-full border-[0.5px] border-primary-40 bg-primary-40 lg:block"
+        constrainContent={false}
+        className="!px-0 items-center justify-center gap-[3rem] pb-[1.5rem] pt-[0.1rem] lg:gap-[0rem]"
+      >
         <div className="flex h-auto w-full flex-row justify-center py-[1rem]">
           <h1 className="text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
             Discover New Jobs
           </h1>
         </div>
-        <Slider className="w-full" {...settings}>
+        <Slider
+          className="w-full min-[2560px]:max-w-[1040px] min-[2560px]:mx-auto"
+          {...settings}
+        >
           {userJobs.map((job) => {
             return <Jobcard key={job.id} job={job} />;
           })}
@@ -102,15 +100,15 @@ const Jobcard = ({ job }) => {
 
   const shortTitle = job.title.split(" ").slice(0, 3).join(" ");
   return (
-    <div className="item-center my-[0.5rem] flex h-[12rem] w-[90%] cursor-pointer flex-row justify-between gap-[1rem] rounded-[1rem] border-[0.5px] bg-white px-[1.8rem] py-[3rem]">
-      <div className="flex h-auto w-[80%] flex-col items-start justify-start gap-[1rem]">
-        <h2 className="text-nowrap text-Semi-bold-Title-Medium text-primary-10">
+    <div className="item-center my-[0.5rem] flex h-[12rem] min-h-[12rem] w-[min(100%,90%)] max-w-full cursor-pointer flex-row justify-between gap-3 overflow-hidden rounded-[1rem] border-[0.5px] bg-white px-4 py-6 sm:px-[1.8rem] sm:py-8 md:py-[3rem]">
+      <div className="flex h-full min-w-0 flex-1 flex-col items-start justify-between gap-2 sm:gap-[1rem]">
+        <h2 className="break-words text-left text-Semi-bold-Title-Small text-primary-10">
           {shortTitle.toUpperCase()}
         </h2>
-        <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
+        <p className="break-words text-Regular-Body-Medium text-neutral-40">
           {job?.user?.company_name}
         </p>
-        <p className="text-nowrap text-Regular-Body-Medium capitalize text-neutral-40">
+        <p className="break-words text-Regular-Body-Medium capitalize text-neutral-40">
           {job.location} |{" "}
           {job.type === "part_time"
             ? "Part time"
@@ -118,14 +116,14 @@ const Jobcard = ({ job }) => {
               ? "Full time"
               : "Contract"}
         </p>
-        <p className="text-nowrap text-Regular-Body-Medium text-neutral-40">
+        <p className="text-Regular-Body-Medium text-neutral-40">
           {timeAgo(job?.created_at)}
         </p>
       </div>
 
-      <div className="items-right flex h-auto w-[40%] flex-col justify-center">
+      <div className="flex h-full shrink-0 flex-col justify-center pl-2 sm:w-[40%] sm:pl-0">
         <Link to={"/login"}>
-          <p className="cursor-pointer text-nowrap text-right text-Semi-bold-Title-Medium text-primary-40">
+          <p className="cursor-pointer text-right text-Semi-bold-Title-Medium text-primary-40 sm:text-nowrap">
             Apply Now
           </p>
         </Link>

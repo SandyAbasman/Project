@@ -88,7 +88,7 @@ const SearchJobs = () => {
   });
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit px-2 py-6 md:gap-8 md:py-2">
+    <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit py-6 md:gap-8 md:py-2">
       <EmployeeUpperLayout />
       <div className="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center md:gap-4">
         <h1 className="text-xl font-bold text-primary-10 md:text-2xl lg:text-3xl">

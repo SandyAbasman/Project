@@ -56,7 +56,7 @@ const EmployeeProject = () => {
   };
 
   return (
-    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
 
       <div className="flex w-full items-center justify-between">

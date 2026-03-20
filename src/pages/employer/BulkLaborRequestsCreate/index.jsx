@@ -403,7 +403,7 @@ const BulkLaborRequestsCreate = () => {
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-start gap-4 overflow-x-hidden bg-inherit px-0.5 py-4 sm:gap-[1.69rem] sm:px-4 md:px-[1rem] md:py-6 2xl:px-[1.5rem]">
+    <div className="flex min-h-screen w-full flex-col items-start gap-4 overflow-x-hidden bg-inherit py-4 sm:gap-[1.69rem] md:py-6">
       <Upperlayout />
       <div className="flex w-full min-w-0 flex-1 flex-col gap-4 min-h-0 sm:gap-[1.69rem]">
         <header className="flex w-full shrink-0 flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">

@@ -199,7 +199,7 @@ export function AdminBulkRequestDetail() {
   };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit  md:gap-6 md:px-4 md:py-6 2xl:px-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit  md:gap-6 md:py-6">
       <InvoiceSentSuccessModal
         isOpen={showInvoiceSuccessModal}
         onClose={() => setShowInvoiceSuccessModal(false)}

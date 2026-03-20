@@ -73,7 +73,7 @@ const AdminDashboard = () => {
     );
   }
   return (
-    <div className="mb-[20rem] flex h-screen w-full flex-col gap-4">
+    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <AdminUpperLayout />
       {/* Dashboard Cards Section */}
       {dashboardData && <DashboardStatsCards dashboardData={dashboardData} />}

@@ -34,7 +34,7 @@ const BulkLaborRequests = () => {
   const completed = dashboardData?.completed ?? { value: 0, percentage_change: 0 };
 
   return (
-    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
+    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
       {/* Summary cards – Figma 5441-15146 mobile: gap-y-[22px], cards h-138px p-16; desktop unchanged */}
       <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">

@@ -2,7 +2,7 @@ import { Outlet } from "react-router";
 
 function RootLayout() {
   return (
-    <div className="h-screen w-full overflow-x-hidden">
+    <div className="min-h-screen w-full overflow-x-hidden">
       <Outlet />
     </div>
   );

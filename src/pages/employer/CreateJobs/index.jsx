@@ -119,7 +119,7 @@ const CreateJobs = () => {
   };
 
   return (
-    <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit md:px-[2rem]">
+    <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit">
       <Upperlayout />
       <PageTitle
         subTitle={

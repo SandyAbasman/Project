@@ -252,7 +252,7 @@ export function AdminBulkRequestAwaitingPayment() {
   };
 
   return (
-    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit  md:gap-6 md:px-4 md:p-6 2xl:px-6">
+    <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit  md:gap-6 md:p-6">
       <AdminUpperLayout />
 
       <div className="w-full space-y-6">

@@ -20,7 +20,7 @@ const WhatOurUsersSayCard = ({
   nameColor,
 }) => (
   <div
-    className={` ${className} || flex w-full flex-col items-start gap-[1rem] rounded-[1.5rem] bg-primary-40 px-[2rem] py-[1.5rem] lg:h-auto lg:w-1/3 lg:px-[2rem] lg:py-[2rem]`}
+    className={` ${className} || flex w-full min-w-0 flex-col items-start gap-[1rem] rounded-[1.5rem] bg-primary-40 px-4 py-5 sm:px-6 sm:py-6 lg:h-auto lg:w-1/3 lg:px-[2rem] lg:py-[2rem]`}
   >
     <img src={icon} alt="icon" />
 
@@ -31,8 +31,12 @@ const WhatOurUsersSayCard = ({
     </p>
 
     <div className="flex h-auto w-full flex-row items-center justify-start gap-[1rem]">
-      <div>
-        <img src={avatar} alt="avater" />
+      <div className="shrink-0">
+        <img
+          src={avatar}
+          alt={name ? `Photo of ${name}` : ""}
+          className="h-10 w-10 rounded-full object-cover sm:h-12 sm:w-12"
+        />
       </div>
 
       <div>
@@ -49,9 +53,9 @@ const WhatOurUsersSayCard = ({
 
 const WhatOurUsersSay = () => {
   return (
-    <Layout
+    <div
       id="testimonial"
-      className="relative my-[3rem] flex flex-col gap-[3rem] pb-[2rem] pt-[4rem] lg:my-0 lg:gap-[4.5rem] lg:pb-[7.37rem] lg:pt-[6.44rem]"
+      className="relative my-[3rem] w-full min-w-0 lg:mb-0 lg:mt-16"
     >
       <img
         className="absolute bottom-0 left-0 z-0"
@@ -63,6 +67,7 @@ const WhatOurUsersSay = () => {
         src={topRightCircleIcon}
         alt="top-right-circle icon"
       />
+      <Layout className="relative z-10 flex flex-col gap-[3rem] pb-[2rem] pt-[4rem] lg:gap-16 lg:py-16">
       <div className="flex h-auto w-full flex-row items-center justify-center">
         <Title title1="What Our" title2="Users" title3="Say" />
       </div>
@@ -102,7 +107,8 @@ const WhatOurUsersSay = () => {
           occupationColor="text-primary-80"
         />
       </div>
-    </Layout>
+      </Layout>
+    </div>
   );
 };
 

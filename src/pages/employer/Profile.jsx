@@ -10,7 +10,7 @@ const Profile = () => {
   const { data: profileData } = useGetProfileQuery();
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[2rem]">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
       {/* edit profile */}
       <Upperlayout />
       <div className="flex h-auto w-full items-center justify-between md:px-[1rem]">

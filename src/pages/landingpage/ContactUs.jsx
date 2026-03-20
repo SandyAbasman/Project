@@ -1,6 +1,4 @@
 import Layout from "./Layout";
-import SemiCircle from "../../assets/SemiCircle.svg";
-import smallSemiCircle from "../../assets/smallSemiCircle.svg";
 import footerImage from "../../assets/footerImage.svg";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
@@ -41,25 +39,17 @@ const LeftContactUs = () => {
   };
 
   return (
-    <div className="item-center z-10 flex h-auto w-full flex-col justify-start gap-[3rem] px-[1rem] py-[0.5rem] lg:w-[42.125rem]">
-      <Title className="h-auto w-full" title1="Contact" title2="Us">
-        <span className="text-neutral-30">
-          Have questions, feedback, or need assistance? Our team is here to
-          help! Reach out to us anytime, and we’ll ensure your experience on our
-          platform is seamless and rewarding.
-        </span>
-      </Title>
-
-      <Formik
-        initialValues={{ name: "", email: "", message: "" }}
-        validationSchema={validationSchema}
-        onSubmit={handleSubmit}
-      >
-        {({ isSubmitting }) => (
-          <Form className="flex h-auto flex-col gap-[3rem] rounded-[2rem] border border-primary-40 bg-white p-[1.5rem] lg:w-[37.75rem] lg:gap-[3rem] lg:p-[3rem]">
+    <Formik
+      initialValues={{ name: "", email: "", message: "" }}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmit}
+    >
+      {({ isSubmitting }) => (
+        <Form className="flex h-[30rem] flex-col gap-6 overflow-hidden rounded-[2rem] border border-primary-40 bg-white p-5 lg:gap-7 lg:p-7">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1 [scrollbar-gutter:stable]">
             {/* Name Field */}
-            <div className="h-auto w-full">
-              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+            <div className="h-auto w-full space-y-4">
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
                   className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
                   htmlFor="name"
@@ -68,7 +58,7 @@ const LeftContactUs = () => {
                 </label>
                 <Field
                   type="text"
-                  className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                  className="flex h-10 w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-3 py-2"
                   name="name"
                 />
                 <ErrorMessage
@@ -79,7 +69,7 @@ const LeftContactUs = () => {
               </div>
 
               {/* Email Field */}
-              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
                   className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
                   htmlFor="email"
@@ -89,7 +79,7 @@ const LeftContactUs = () => {
                 <Field
                   type="email"
                   name="email"
-                  className="flex h-[2.875rem] w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                  className="flex h-10 w-full items-center justify-end gap-[0.5rem] self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-3 py-2"
                 />
                 <ErrorMessage
                   name="email"
@@ -99,7 +89,7 @@ const LeftContactUs = () => {
               </div>
 
               {/* Message Field */}
-              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.5rem]">
+              <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
                   className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
                   htmlFor="message"
@@ -107,10 +97,10 @@ const LeftContactUs = () => {
                   Message
                 </label>
                 <Field
-                  className="flex h-[8.6875rem] w-full items-center justify-between self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-[1rem] py-[0.8125rem]"
+                  className="flex min-h-[5.5rem] w-full resize-y items-start justify-start self-stretch rounded-[0.25rem] border border-neutral-80 bg-white px-3 py-2"
                   as="textarea"
                   name="message"
-                  rows="5"
+                  rows="3"
                 />
                 <ErrorMessage
                   name="message"
@@ -119,25 +109,29 @@ const LeftContactUs = () => {
                 />
               </div>
             </div>
+          </div>
 
-            {/* Submit Button */}
-            <Button
-              type="submit"
-              className="px-[1.5rem] py-[0.75rem]"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Submitting..." : "Submit"}
-            </Button>
-          </Form>
-        )}
-      </Formik>
-    </div>
+          {/* Submit Button */}
+          <Button
+            type="submit"
+            className="shrink-0 px-5 py-2 md:py-[0.625rem]"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Submitting..." : "Submit"}
+          </Button>
+        </Form>
+      )}
+    </Formik>
   );
 };
 
 const RightContactUS = () => (
-  <div className="-z-10 hidden h-auto w-1/2 lg:block">
-    <img src={footerImage} className="h-[51rem] w-[36.5625rem]" alt="image" />
+  <div className="relative hidden min-h-[16rem] h-64 w-full overflow-hidden rounded-2xl sm:h-80 lg:flex lg:h-[30rem] lg:flex-1 lg:rounded-[2rem]">
+    <img
+      src={footerImage}
+      className="h-full w-full object-cover object-center"
+      alt="Construction professional at work"
+    />
   </div>
 );
 
@@ -145,22 +139,28 @@ const ContactUs = () => {
   return (
     <Layout
       id="contact"
-      className="relative mt-[3rem] w-full bg-[#F3F3F3] pb-[3rem] pt-[0.1rem] lg:-z-0 lg:my-[0rem] lg:py-[10.56rem] lg:pt-[8.37rem]"
+      shellClassName="mt-[3rem] bg-[#F3F3F3] lg:mt-0"
+      className="w-full pb-[3rem] pt-[0.1rem] lg:pt-16 lg:pb-[10rem]"
     >
-      <div className="absolute right-0 top-0 z-0 hidden h-full flex-row items-stretch justify-end lg:left-0 lg:-z-10 lg:flex lg:w-full">
-        <img
-          className="lg:h-[76.625rem] lg:w-[29.3125rem]"
-          src={SemiCircle}
-          alt="semiCirle"
-        />
-      </div>
-      <div className="absolute right-0 top-0 z-0 flex h-full flex-row items-stretch justify-end lg:hidden">
-        <img className="" src={smallSemiCircle} alt="semiCirle" />
-      </div>
+      <div className="flex w-full flex-col items-center gap-8 lg:gap-10">
+        <Title
+          className="mx-auto w-full max-w-[42rem] items-center text-center"
+          title1="Contact"
+          title2="Us"
+        >
+          <span className="text-neutral-30">
+            Have questions, feedback, or need assistance? Our team is here to
+            help! Reach out to us anytime, and we’ll ensure your experience on
+            our platform is seamless and rewarding.
+          </span>
+        </Title>
 
-      <div className="z-10 flex h-auto w-full shrink-0 flex-col items-start justify-start lg:flex-row lg:items-start lg:justify-start lg:gap-[2rem]">
-        <LeftContactUs />
-        <RightContactUS />
+        <div className="flex w-full flex-col gap-[2rem] lg:flex-row lg:items-start lg:gap-[2rem]">
+          <div className="flex w-full flex-1 flex-col">
+            <LeftContactUs />
+          </div>
+          <RightContactUS />
+        </div>
       </div>
     </Layout>
   );

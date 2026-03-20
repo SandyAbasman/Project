@@ -15,6 +15,8 @@ import GoogleLogin from "../../components/GoogleLogin"; // Import Google login c
 import Toast from "../../components/Toast"; // Import toast notification component
 import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
+import RoleTypeahead from "../employer/BulkLaborRequestsCreate/RoleTypeahead";
+import { JOB_ROLE_SUGGESTIONS } from "../employer/BulkLaborRequestsCreate/constants";
 
 
 
@@ -271,13 +273,13 @@ export default function Signup() {
                       </TextInput>
                     )}
 
-                    {/* Job selection */}
-                    <TextInput label="Select Job" name="job" as="select">
-                      <option>Please select</option>
-                      <option value="site-engineer">Site Engineer</option>
-                      <option value="architect">Architect</option>
-                      <option value="civil-engineer">Civil Engineer</option>
-                    </TextInput>
+                    {/* Job selection (typeahead like employer bulk labour form) */}
+                    <RoleTypeahead
+                      label="Select Job"
+                      name="job"
+                      suggestions={JOB_ROLE_SUGGESTIONS}
+                      placeholder="What is this job called? Start typing..."
+                    />
                   </div>
                 )}
 

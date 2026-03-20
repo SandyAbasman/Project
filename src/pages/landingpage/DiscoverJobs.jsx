@@ -25,7 +25,10 @@ const DiscoverJobs = () => {
 
   return (
     userJobs && (
-      <Layout className="my-[3rem] flex flex-col items-center justify-start gap-[2.25rem] lg:my-[0rem] lg:gap-[3rem] lg:py-[3rem]">
+      <Layout
+        shellClassName="lg:mt-16"
+        className="my-[3rem] flex flex-col items-center justify-start gap-[2.25rem] lg:my-0 lg:gap-[3rem] lg:py-16"
+      >
         <Title
           title1="Discover Top"
           title2="Opportunities"

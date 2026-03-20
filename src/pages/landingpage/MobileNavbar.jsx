@@ -30,10 +30,20 @@ export default function MobileNavbar() {
   };
 
   return (
-    <nav className="fixed top-0 z-20 w-full bg-white/20 px-[1rem] py-4 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg lg:hidden">
-      <div className="flex items-center justify-between">
-        <img src={Logo} className="h-[2.125rem] w-[6rem]" alt="logo" />
-        <button onClick={showNav} className="text-primary-40">
+    <nav className="fixed top-0 z-[100] w-full min-w-0 bg-white/20 px-4 py-3 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg sm:py-4 lg:hidden">
+      <div className="flex items-center justify-between gap-2">
+        <img
+          src={Logo}
+          className="h-8 w-auto max-w-[5.5rem] object-contain sm:h-[2.125rem] sm:max-w-[6rem]"
+          alt="logo"
+        />
+        <button
+          type="button"
+          onClick={showNav}
+          className="min-h-[44px] min-w-[44px] shrink-0 text-primary-40"
+          aria-expanded={toggle}
+          aria-label={toggle ? "Close menu" : "Open menu"}
+        >
           {toggle ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -45,7 +55,7 @@ export default function MobileNavbar() {
             <li key={index}>
               <a
                 href={link.href}
-                className="cursor-pointer text-lg text-primary-40 hover:opacity-90"
+                className="cursor-pointer rounded-[6.25rem] px-4 py-2 text-lg text-primary-40 transition-colors duration-150 hover:bg-primary-40 hover:text-white"
                 onClick={showNav}
               >
                 {link.title}
@@ -58,7 +68,10 @@ export default function MobileNavbar() {
           {!isAuthenticated ? (
             <>
               <NavLink to="signup" onClick={showNav}>
-                <button className="rounded-[6.25rem] bg-primary-40 px-6 py-2 text-white">
+                <button
+                  type="button"
+                  className="rounded-[6.25rem] bg-primary-40 px-6 py-2 text-white transition-[filter,transform] duration-200 ease-out hover:brightness-110 active:scale-[0.98] active:brightness-[0.96]"
+                >
                   Sign Up
                 </button>
               </NavLink>

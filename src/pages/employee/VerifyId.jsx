@@ -35,7 +35,7 @@ export const VerifyId = ({ setIsVerified }) => {
 
   return (
     // <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-    <div className="flex h-auto w-full flex-col items-center justify-center gap-[1.69rem] bg-inherit md:px-[1rem]">
+    <div className="flex h-auto w-full flex-col items-center justify-center gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
 
       <div className="flex w-full justify-start">

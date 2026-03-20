@@ -20,7 +20,7 @@ const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
   const [selectedIndex, setSelectedIndex] = useState(0);
   return (
-    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:px-[1rem]">
+    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
       <Tabs selectedIndex={selectedIndex} onSelect={index => setSelectedIndex(index)} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">

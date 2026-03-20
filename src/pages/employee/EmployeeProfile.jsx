@@ -16,7 +16,7 @@ const EmployeeProfile = () => {
   //   console.log(profileData);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit md:px-[1rem]">
+    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
 
       {/* Edit profile toggle */}

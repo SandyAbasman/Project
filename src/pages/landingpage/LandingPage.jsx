@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import About from "./About";
 import ContactUs from "./ContactUs";
 import DiscoverJobs from "./DiscoverJobs";
@@ -9,15 +10,26 @@ import HowItWorks from "./HowItWorks";
 import Insights from "./Insights";
 import WhatOurUsersSay from "./WhatOurUsersSay";
 import MobileNavbar from "./MobileNavbar";
+import { useGetLandingPageJobsMutation } from "../../redux/authSlice";
 
 function LandingPage() {
+  const [fetchLandingJobs, { data: landingJobs }] =
+    useGetLandingPageJobsMutation();
+
+  useEffect(() => {
+    fetchLandingJobs(0).catch(() => {});
+  }, [fetchLandingJobs]);
+
+  const discoverCarouselVisible =
+    Array.isArray(landingJobs) && landingJobs.length >= 2;
+
   return (
-    <div className="flex h-auto w-full flex-col pt-[1rem] lg:gap-0 lg:py-0">
+    <div className="flex min-h-0 w-full min-w-0 flex-col overflow-x-hidden pt-20 lg:gap-0 lg:pt-24">
       <Header />
       <MobileNavbar/>
       <Hero />
-      <DiscoverNewJobs />
-      <About />
+      <DiscoverNewJobs jobs={landingJobs} />
+      <About overlapAfterDiscoverCarousel={discoverCarouselVisible} />
       <HowItWorks />
       <DiscoverJobs />
       <WhatOurUsersSay />

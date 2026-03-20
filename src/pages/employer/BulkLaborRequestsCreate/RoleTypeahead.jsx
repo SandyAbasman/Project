@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import { useField } from "formik";
+import { useField, useFormikContext } from "formik";
 
 const MAX_SUGGESTIONS = 8;
 
 export default function RoleTypeahead({ name, label, suggestions = [], placeholder }) {
   const [field, meta] = useField(name);
+  const { submitCount } = useFormikContext();
   const [inputValue, setInputValue] = useState(field.value ?? "");
   const [isOpen, setIsOpen] = useState(false);
   const [highlightIndex, setHighlightIndex] = useState(-1);
@@ -64,7 +65,7 @@ export default function RoleTypeahead({ name, label, suggestions = [], placehold
     }
   };
 
-  const hasError = meta.touched && meta.error;
+  const hasError = Boolean(meta.error && (meta.touched || submitCount > 0));
 
   return (
     <div className="flex w-full flex-col gap-[0.4rem]" ref={containerRef}>

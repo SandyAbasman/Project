@@ -11,12 +11,24 @@ import {
 } from "../../redux/employeeSlice";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
+import { Plus } from "lucide-react";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 
 import { VerificationBanner } from "../../components/verification-banner";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 
-// import { Check, TriangleAlert } from "lucide-react";
+/** Public asset: `public/images/upcoming _interviews.png` (space in filename). */
+const UPCOMING_INTERVIEWS_EMPTY_IMAGE = "/images/upcoming%20_interviews.png";
+
+/** Normalize upcoming-interviews API payload to an array of interview objects. */
+function normalizeUpcomingInterviews(data) {
+  if (data == null) return [];
+  if (Array.isArray(data)) return data.filter(Boolean);
+  if (Array.isArray(data?.results)) return data.results.filter(Boolean);
+  if (Array.isArray(data?.data)) return data.data.filter(Boolean);
+  if (typeof data === "object" && data.job) return [data];
+  return [];
+}
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const [isOverlay, setIsOverlay] = useState(false);
@@ -59,10 +71,10 @@ export default function EmployeeDashboard() {
         jobData: job,
       })) || [];
 
-  const transformedInterviews = interview;
+  const upcomingInterviewsList = normalizeUpcomingInterviews(interview);
 
   return (
-    <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit md:px-[1rem]">
+    <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
       <div className="flex items-center gap-16">
         {profileData?.id_verification_status === "pending" ||
@@ -171,12 +183,14 @@ export default function EmployeeDashboard() {
                   Upcoming Interviews
                 </h2>
 
-                {transformedInterviews && (
+                {upcomingInterviewsList.length > 0 ? (
                   <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    {transformedInterviews.map((interview, index) => (
-                      <InterviewCard key={index} interview={interview} />
+                    {upcomingInterviewsList.map((item, index) => (
+                      <InterviewCard key={index} interview={item} />
                     ))}
                   </div>
+                ) : (
+                  <UpcomingInterviewsEmptyState />
                 )}
               </div>
             </div>
@@ -248,6 +262,41 @@ export const JobCard = ({ job, appliedJobs }) => {
     </div>
   );
 };
+
+/**
+ * Empty state for Upcoming Interviews.
+ * Figma: https://www.figma.com/design/crPWGkeRtJThpVKvaioToL/webapp-for-UWA?node-id=6085-33597&m=dev
+ */
+function UpcomingInterviewsEmptyState() {
+  return (
+    <div className="mb-8 flex w-full flex-col items-center justify-center gap-8 px-2 py-4 md:gap-5 md:py-1">
+      <img
+        src={UPCOMING_INTERVIEWS_EMPTY_IMAGE}
+        alt=""
+        className="h-auto w-full max-w-[220px] object-contain md:max-w-[220px]"
+        width={280}
+        height={200}
+        decoding="async"
+      />
+      <div className="flex max-w-[28rem] flex-col items-center gap-1 text-center md:gap-1.5">
+        <h3 className="text-Semi-bold-Title-Medium text-secondary-10 md:text-Semi-bold-Title-Large">
+          No Upcoming Interviews Yet
+        </h3>
+        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+          You do not have any upcoming interviews yet. When you do, it will
+          appear here.
+        </p>
+      </div>
+      <Link
+        to="/employee/searchjobs"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large text-white transition-colors hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2"
+      >
+        <Plus className="size-5 shrink-0" strokeWidth={2.5} aria-hidden />
+        Find Jobs
+      </Link>
+    </div>
+  );
+}
 
 const InterviewCard = ({ interview }) => {
   return (

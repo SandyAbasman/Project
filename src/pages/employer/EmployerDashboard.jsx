@@ -64,7 +64,7 @@ export default function EmployerDashboard() {
       <Loading />
     </div>
   ) : (
-    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit md:px-[2rem]">
+    <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
       {profileData?.id_verification_status === "pending" ||

@@ -2,17 +2,16 @@ import Button from "../../components/Button";
 // import heroimage from "../../assets/heroimage.png";
 import Layout from "../landingpage/Layout";
 import suitcaseIcon from "../../assets/SuitcaseIcon.svg";
-import paperPlaneRightIcon from "../../assets/PaperPlaneRightIcon.svg";
 import { useNavigate } from "react-router";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Send } from "lucide-react";
 
 const LeftHero = () => {
   const navigate = useNavigate();
   return (
-    <div className="flex h-auto w-full shrink-0 flex-col items-center justify-start gap-[4rem] text-center lg:w-1/2 lg:items-start lg:justify-between lg:gap-0 lg:text-left">
+    <div className="flex min-h-[calc(100dvh-5rem)] w-full shrink-0 flex-col items-center justify-center gap-[4rem] text-center lg:min-h-0 lg:w-1/2 lg:items-start lg:justify-between lg:gap-0 lg:pt-24 lg:text-left">
       <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[4rem] lg:items-start lg:gap-[3.75rem]">
-        <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch">
-          <h1 className="text-[3rem] font-bold leading-[3.5rem] -tracking-[0.0125rem] text-primary-40 lg:text-[4.5rem] lg:leading-[5rem]">
+        <div className="flex h-auto w-full flex-col items-center gap-[1.5rem] self-stretch lg:items-start">
+          <h1 className="text-center text-[1.875rem] font-bold leading-[2.25rem] -tracking-[0.0125rem] text-primary-40 sm:text-[2.25rem] sm:leading-[2.75rem] md:text-[2.75rem] md:leading-[3.25rem] lg:text-left lg:text-[4.5rem] lg:leading-[5rem]">
             Build Your
             <span className="font-[Sofia] font-normal text-[#0F172A]">
               Future
@@ -29,7 +28,7 @@ const LeftHero = () => {
         <div className="flex h-auto w-full flex-col items-center justify-start gap-[0.5rem] lg:w-[80%] lg:flex-row lg:justify-start lg:gap-3">
           <Button
             onClick={() => navigate("/login")}
-            className="flex-rowfont-semibold flex w-full text-Semi-bold-Title-Medium text-OnPrimaryColor lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90"
+            className="flex min-h-[2.75rem] w-full flex-row font-semibold text-Semi-bold-Title-Medium text-OnPrimaryColor sm:min-h-[3rem] lg:text-Semi-bold-Title-Large lg:hover:bg-opacity-90"
           >
             Find Jobs
             <img
@@ -41,15 +40,18 @@ const LeftHero = () => {
           </Button>
           <Button
             onClick={() => navigate("/login")}
-            className="flex w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 lg:hover:text-white"
+            className="group flex min-h-[2.75rem] w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 hover:bg-primary-40 hover:text-white sm:min-h-[3rem] lg:hover:bg-primary-40 lg:hover:text-white"
           >
             Post A Job
-            <img src={paperPlaneRightIcon} alt="SuitcaseIcon" />
+            <Send
+              className="h-[1.25rem] w-[1.25rem] shrink-0 text-primary-40 transition-colors group-hover:text-white"
+              aria-hidden
+            />
           </Button>
         </div>
       </div>
 
-      <div className="flex h-auto w-full flex-row items-start justify-between lg:hidden">
+      <div className="flex h-auto w-full flex-row items-start justify-center gap-4 sm:gap-6 lg:hidden">
         <div className="flex h-[6.25rem] w-[6.75rem] shrink-0 flex-col items-center justify-center gap-[0.38rem]">
           <h2 className="text-center text-Bold-Headline-Medium text-[#404259]">
             10k+
@@ -81,7 +83,10 @@ const LeftHero = () => {
 
 const RightHero = () => {
   return (
-    <div className="hidden h-[36.73963rem] w-[34.9375rem] flex-col justify-start bg-[url('/heroimage.png')] bg-cover lg:flex lg:items-end"></div>
+    <div
+      className="hidden shrink-0 flex-col justify-end bg-[url('/heroimage.png')] bg-cover bg-center lg:-mt-3 lg:flex w-[717px] h-[920px] max-w-full max-h-full"
+      aria-hidden
+    ></div>
   );
 };
 
@@ -89,9 +94,10 @@ const Hero = () => {
   return (
     <Layout
       id="home"
-      className="my-[4rem] lg:my-[0rem] lg:pb-0 lg:pr-0 lg:pt-0"
+      shellClassName="mt-0 mb-[4rem] lg:my-0"
+      className="lg:pb-0 lg:pr-0 lg:pt-0 xl:pr-0 2xl:pr-0"
     >
-      <div className="flex h-auto w-full flex-col items-center justify-center lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex h-auto w-full flex-col items-center justify-center lg:flex-row lg:items-stretch lg:justify-between">
         <LeftHero />
         <RightHero />
       </div>

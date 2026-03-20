@@ -10,16 +10,16 @@ const TopAbout = () => (
     <div className="h-auto w-full lg:w-1/2">
       <img
         src={aboutimage}
-        className="h-[20.9375rem] w-full lg:h-[39.8125rem]"
+        className="mx-auto h-auto max-h-[min(55vh,21rem)] w-full max-w-full object-contain sm:max-h-none sm:h-[20.9375rem] lg:h-[39.8125rem]"
         alt=""
       />
     </div>
 
     <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] pb-0 text-center lg:w-1/2 lg:gap-[1.5rem] lg:text-left">
-      <h2 className="text-center text-Bold-Display-Medium text-primary-10 lg:text-Bold-Headline-Large">
+      <h2 className="text-center text-Bold-Headline-Medium text-primary-10 sm:text-Bold-Display-Small md:text-Bold-Display-Medium lg:text-Bold-Headline-Large">
         About <span className="text-accent-70">Us</span>
       </h2>
-      <p className="text-center text-Regular-Body-Large text-neutral-40 lg:text-left">
+      <p className="max-w-[65ch] text-center text-Regular-Body-Medium text-neutral-40 sm:text-Regular-Body-Large lg:text-left">
         At Uwa, we aim to simplify hiring and job seeking in the construction
         industry by offering an innovative platform that brings skilled and
         unskilled workers together with employers. Our mission is to streamline
@@ -31,7 +31,7 @@ const TopAbout = () => (
 
 const AboutCard = ({ icon, title, className, subTitle }) => (
   <div
-    className={`${className} || flex h-[13.375rem] w-full cursor-pointer flex-col items-start justify-center gap-[1rem] rounded-[1rem] p-[1.5rem] transition-all duration-700 lg:h-[13.375rem] lg:w-1/3 lg:hover:shadow-2xl lg:hover:shadow-primary-0/20`}
+    className={`${className} || flex min-h-[13.375rem] w-full cursor-pointer flex-col items-start justify-center gap-[1rem] rounded-[1rem] p-4 transition-all duration-700 sm:p-[1.5rem] lg:h-[13.375rem] lg:w-1/3 lg:hover:shadow-2xl lg:hover:shadow-primary-0/20`}
   >
     <img src={icon} alt="icon" />
     <h3 className="text-[1.375rem] font-semibold leading-[1.75rem] text-black">
@@ -66,11 +66,12 @@ const DownAbout = () => (
   </div>
 );
 
-const About = () => {
+const About = ({ overlapAfterDiscoverCarousel = false }) => {
   return (
     <Layout
       id="about"
-      className="flex flex-col items-center gap-[4.75rem] bg-[#F3F3F3] py-[2rem] lg:my-[0rem] lg:py-[6.31rem]"
+      shellClassName={`relative z-0 bg-[#F3F3F3] ${overlapAfterDiscoverCarousel ? "lg:-mt-[9rem]" : ""}`}
+      className={`flex flex-col items-center gap-[4.75rem] py-[2rem] ${overlapAfterDiscoverCarousel ? "lg:pt-[13rem] lg:pb-16" : "lg:py-16"}`}
     >
       <TopAbout />
       <DownAbout />

@@ -6,16 +6,19 @@ import { Link } from "react-router";
 const EmployeeUpperLayout = () => {
   const { data: notificationData } = useGetEmployeeNotificationsQuery();
   return (
-    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch bg-white p-[1rem] md:flex">
+    <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch rounded-sm py-[1rem] md:flex">
       {/* search bar */}
       {/* <div className="md:w-2/3">
         <Search />
       </div> */}
 
-      <div className="mt-5 flex h-auto flex-row items-center justify-center gap-[1.5rem] md:mt-0 md:w-1/3">
+      <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <Link to={"/employee/searchjobs"}>
-          <Button className="flex gap-[0.62rem] border border-primary-40 bg-white !py-3 !text-Medium-Body-Large text-primary-40 md:!py-[0.375rem]">
-            <img src="/images/search.svg" />
+          <Button className="group flex gap-[0.62rem] border border-primary-40 !bg-transparent !py-3 !text-Medium-Body-Large text-primary-40 hover:!bg-primary-40 hover:text-white md:!py-[0.375rem]">
+            <img
+              src="/images/search.svg"
+              className="transition duration-200 group-hover:brightness-0 group-hover:invert"
+            />
             Find Jobs
           </Button>
         </Link>
@@ -23,7 +26,7 @@ const EmployeeUpperLayout = () => {
         <div>
           <Link
             to={"/employee/blog"}
-            className="cursor-pointer text-Medium-Body-Large text-primary-10 hover:underline"
+            className="inline-flex cursor-pointer items-center rounded-[6.25rem] px-3 py-2 text-Medium-Body-Large text-primary-10 transition-colors hover:bg-primary-40 hover:text-white md:px-4 md:py-[0.375rem]"
           >
             Blog
           </Link>
