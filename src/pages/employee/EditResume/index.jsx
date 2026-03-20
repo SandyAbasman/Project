@@ -20,6 +20,38 @@ import { toast } from "react-toastify";
 import { validationSchema } from "./validation";
 import { defaultExperienceItem, defaultEducationItem } from "./constants";
 
+/** API may return comma-separated string; ChipInput needs string[]. */
+const skillsToArray = (skills) => {
+  if (Array.isArray(skills)) return skills.map((s) => String(s).trim()).filter(Boolean);
+  if (typeof skills === "string" && skills.trim())
+    return skills.split(",").map((s) => s.trim()).filter(Boolean);
+  return [];
+};
+
+const formatSkillsForApi = (skills) => {
+  if (Array.isArray(skills)) return skills.filter(Boolean).join(", ");
+  if (typeof skills === "string") return skills.trim();
+  return "";
+};
+
+/** Profile API expects both `skill_items` (array) and `skills` (comma string). */
+const MAX_PROFILE_SKILLS = 5;
+const aggregateSkillItemsFromExperience = (jobExperience) => {
+  const seen = new Set();
+  const list = [];
+  for (const exp of jobExperience || []) {
+    for (const s of skillsToArray(exp?.skills)) {
+      const key = s.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        list.push(s);
+        if (list.length >= MAX_PROFILE_SKILLS) return list;
+      }
+    }
+  }
+  return list;
+};
+
 const EditResume = ({ profileData, setSelectedTab }) => {
   const {
     data: experienceData,
@@ -71,6 +103,7 @@ const EditResume = ({ profileData, setSelectedTab }) => {
             ? experienceData.map((exp) => ({
                 ...exp,
                 currently_working: exp.currently_working ?? false,
+                skills: skillsToArray(exp.skills),
               }))
             : [{ ...defaultExperienceItem }],
           education: educationData?.length
@@ -87,10 +120,10 @@ const EditResume = ({ profileData, setSelectedTab }) => {
         }}
         validationSchema={validationSchema}
         onSubmit={async (values, { setSubmitting }) => {
-          const formattedSkills = Array.isArray(values.skills)
-            ? values.skills.join(", ")
-            : values.skills;
           try {
+            const skillItems = aggregateSkillItemsFromExperience(
+              values.job_experience,
+            );
             await updateProfile({
               name: values.name,
               last_name: values.last_name,
@@ -98,6 +131,8 @@ const EditResume = ({ profileData, setSelectedTab }) => {
               phone: values.phone,
               current_role: values.current_role || null,
               bio: values.bio || null,
+              skill_items: skillItems,
+              skills: skillItems.join(", "),
             }).unwrap();
             const originalExpIds = experienceData?.map((exp) => exp.id) || [];
             const currentExpIds = values.job_experience
@@ -110,7 +145,12 @@ const EditResume = ({ profileData, setSelectedTab }) => {
               await deleteExperience(id).unwrap();
             }
             for (const exp of values.job_experience) {
-              const payload = { ...exp, skills: formattedSkills };
+              const skillArr = skillsToArray(exp.skills);
+              const payload = {
+                ...exp,
+                skills: formatSkillsForApi(exp.skills),
+                skill_items: skillArr,
+              };
               if (exp.id) {
                 await updateExperience({ id: exp.id, ...payload }).unwrap();
               } else {
@@ -300,7 +340,7 @@ const EditResume = ({ profileData, setSelectedTab }) => {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => push({ ...defaultExperienceItem, skills: [] })}
+                    onClick={() => push({ ...defaultExperienceItem })}
                     className="flex items-center gap-2"
                   >
                     <Plus className="h-4 w-4" />

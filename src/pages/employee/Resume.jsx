@@ -1,7 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 
-import { Edit, FileText, Upload, UploadIcon } from "lucide-react";
+import { Download, Edit, FileText, Upload } from "lucide-react";
 import Button from "../../components/Button";
 import EditResume from "./EditResume";
 
@@ -20,28 +20,34 @@ const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
   const [selectedIndex, setSelectedIndex] = useState(0);
   return (
-    <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
+    <div className="mb-8 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
       <Tabs selectedIndex={selectedIndex} onSelect={index => setSelectedIndex(index)} className="w-full">
         <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
           {[
             {
-              icon: <FileText className="hidden h-5 w-5 md:block" />,
+              icon: (
+                <FileText className="hidden h-5 w-5 shrink-0 transition-colors duration-200 md:block" />
+              ),
               text: "Preview",
             },
             {
-              icon: <Edit className="hidden h-5 w-5 md:block" />,
+              icon: (
+                <Edit className="hidden h-5 w-5 shrink-0 transition-colors duration-200 md:block" />
+              ),
               text: "Edit Resume",
             },
             {
-              icon: <Upload className="hidden h-5 w-5 md:block" />,
+              icon: (
+                <Upload className="hidden h-5 w-5 shrink-0 transition-colors duration-200 md:block" />
+              ),
               text: "Upload CV",
             },
           ].map((tab, index) => (
             <Tab
               key={index}
-              selectedClassName="rounded-full bg-[#466804] text-white"
-              className="flex items-center justify-center gap-1 rounded-full border border-primary-40 px-[0.80rem] py-2 text-Medium-Body-Large text-primary-40 hover:cursor-pointer md:gap-2 md:px-[1rem]"
+              selectedClassName="!rounded-full !border-primary-40 !bg-primary-40 !text-white transition-colors duration-200 hover:!bg-primary-30 hover:!text-white"
+              className="group flex items-center justify-center gap-1 rounded-full border border-primary-40 bg-transparent px-[0.80rem] py-2 text-Medium-Body-Large text-primary-40 transition-colors duration-200 hover:cursor-pointer hover:!border-primary-40 hover:!bg-primary-40 hover:text-white md:gap-2 md:px-[1rem]"
             >
               {tab.icon}
               {tab.text}
@@ -70,10 +76,6 @@ const ResumeDetails = () => {
   const { data: experienceData } = useGetJobExperienceQuery();
   const { data: educationData } = useGetEducationQuery();
 
-  
-
-  const getFileNameFromURL = (url) => url?.split("_").pop();
-
   if (!profileData || !experienceData || !educationData) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -81,159 +83,210 @@ const ResumeDetails = () => {
       </div>
     );
   }
+  const formatExpRange = (exp) => {
+    const start = new Date(exp.start_date).toLocaleString("default", {
+      month: "short",
+      year: "numeric",
+    });
+    const end = exp.currently_working_here
+      ? "Present"
+      : new Date(exp.end_date).toLocaleString("default", {
+          month: "short",
+          year: "numeric",
+        });
+    return `${start} – ${end}`;
+  };
+
   return (
-    <div className="mt-4 flex flex-col gap-4 rounded-xl bg-white p-2 md:flex-row">
-      {/* Main Content */}
-      <div className="flex w-full flex-col gap-6 p-4 md:w-2/3">
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-              {profileData.name + " " + profileData.last_name}
-            </h2>
-            <p className="text-Regular-Title-Medium text-neutral-40">
-              {profileData.current_role || "N/A"}
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h2 className="text-Semi-bold-Title-Large text-primary-40">Bio</h2>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              {profileData.bio || "N/A"}
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="text-Semi-bold-Title-Large text-primary-40">
-            Job Experience
-          </h2>
-          {experienceData?.map((exp) => (
-            <div key={exp.id} className="space-y-4">
-              <div className="space-y-1">
-                <h3 className="text-Medium-Title-Medium text-neutral-20">
-                  {exp.job_title}
-                </h3>
-                <p className="text-Medium-Title-Medium text-neutral-40">
-                  {exp.company} |{" "}
-                  {new Date(exp.start_date).toLocaleString("default", {
-                    month: "short",
-                    year: "numeric",
-                  })}{" "}
-                  –{" "}
-                  {exp.currently_working_here
-                    ? "Present"
-                    : new Date(exp.end_date).toLocaleString("default", {
-                        month: "short",
-                        year: "numeric",
-                      })}
-                </p>
-              </div>
-              <ul className="space-y-2 text-Regular-Body-Large text-neutral-40">
-                {exp?.job_description?.split("\n").map((line, i) => (
-                  <li key={i}>• {line}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="text-Semi-bold-Title-Large text-primary-40">
-            Education & Certification
-          </h2>
-          {educationData?.map((edu) => (
-            <div key={edu.id} className="space-y-1">
-              <h3 className="text-Medium-Title-Medium text-neutral-20">
-                {edu.degree} in {edu.field_of_study}
-              </h3>
-              <p className="text-Medium-Title-Medium text-neutral-40">
-                {edu.university},{" "}
-                {edu.currently_in_school
-                  ? "Present"
-                  : new Date(edu.end_date).getFullYear()}
+    <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:p-8">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-5">
+        {/* Left: white column with mint section cards (Figma 938:25047) */}
+        <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-4 pb-6 pt-0 sm:px-6">
+          <section className="flex flex-col gap-2 rounded-b-lg rounded-t-2xl bg-secondary-95 p-6">
+            <ResumeSectionHeader>Personal Details</ResumeSectionHeader>
+            <div className="flex flex-col items-start">
+              <p className="text-Semi-bold-Title-Medium text-primary-10">
+                {`${profileData.name} ${profileData.last_name}`.trim()}
+              </p>
+              <p className="text-Regular-Title-Small text-neutral-40 tracking-wide">
+                {profileData.current_role || "N/A"}
               </p>
             </div>
-          ))}
-        </div>
-      </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-Semi-bold-Title-Large text-primary-10">Bio</h3>
+              <p className="whitespace-pre-wrap text-Regular-Body-Large leading-6 tracking-wide text-neutral-40">
+                {profileData.bio || "N/A"}
+              </p>
+            </div>
+          </section>
 
-      {/* Sidebar */}
-      <div className="flex w-full flex-col gap-6 p-4 md:w-1/3">
-        <div className="space-y-6">
-          <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-            Contact
-          </h2>
-          <div className="space-y-4">
-            <ContactItem
-              label="Email address"
-              value={profileData.email || "N/A"}
-            />
-            <ContactItem
-              label="Phone Number"
-              value={profileData.phone || "N/A"}
-            />
-            <ContactItem
-              label="Portfolio Website"
-              value={profileData.website}
-            />
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-            Skills
-          </h2>
-          <div className="flex flex-row flex-wrap items-start gap-2">
-            {profileData?.skills?.length > 0 ? (
-              profileData.skills.map((skill) => (
-                <div
-                  key={skill.id}
-                  className="flex h-9 w-fit items-center justify-start rounded-full bg-secondary-60 px-4 text-start text-Regular-Body-Medium text-white"
-                >
-                  {skill.name}
+          <section className="flex flex-col gap-4 rounded-lg bg-secondary-95 p-6">
+            <ResumeSectionHeader>Job Experience</ResumeSectionHeader>
+            <div className="flex flex-col gap-6">
+              {experienceData?.map((exp) => (
+                <div key={exp.id} className="flex flex-col gap-4">
+                  <div>
+                    <p className="text-Medium-Title-Medium text-neutral-20">
+                      {exp.job_title}
+                    </p>
+                    <p className="text-Regular-Body-Large tracking-wide text-neutral-40">
+                      {exp.company} | {formatExpRange(exp)}
+                    </p>
+                  </div>
+                  {exp?.job_description?.trim() ? (
+                    <ul className="list-disc space-y-2 pl-6 text-Regular-Body-Large leading-6 tracking-wide text-neutral-40">
+                      {exp.job_description
+                        .split("\n")
+                        .map((line) => line.trim())
+                        .filter(Boolean)
+                        .map((line, i) => (
+                          <li key={i}>{line}</li>
+                        ))}
+                    </ul>
+                  ) : null}
                 </div>
-              ))
-            ) : (
-              <p className="text-sm text-neutral-60">No skills added yet.</p>
-            )}
-          </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="flex flex-col gap-4 rounded-lg bg-secondary-95 p-6">
+            <ResumeSectionHeader>
+              Education and Certifications
+            </ResumeSectionHeader>
+            <div className="flex flex-col gap-4">
+              {educationData?.map((edu) => (
+                <div key={edu.id}>
+                  <p className="text-base font-semibold leading-8 text-primary-10">
+                    {edu.degree} in {edu.field_of_study}
+                  </p>
+                  <p className="text-Regular-Body-Large text-neutral-40">
+                    {edu.university},{" "}
+                    {edu.currently_in_school
+                      ? "Present"
+                      : new Date(edu.end_date).getFullYear()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
 
-        <div className="space-y-4">
-          <h2 className="text-Semi-bold-Headline-Small text-primary-10">
-            Document
-          </h2>
-          <div>
-            <h2 className="text-Semi-bold-Body-Medium text-neutral-20">
-              Uploaded CV:
-            </h2>
-            <p className="text-Regular-Body-Medium text-neutral-60">
-              {" "}
-              {getFileNameFromURL(profileData.cv)}
-            </p>
+        {/* Right: mint column with nested white cards (Figma 938:25070) */}
+        <aside className="flex w-full max-w-full shrink-0 flex-col justify-between gap-6 self-stretch rounded-2xl bg-secondary-95 p-4 sm:p-6 lg:min-h-0 lg:w-[min(100%,20.75rem)]">
+          {/* Figma 938:25071 — Contact */}
+          <div className="flex flex-col items-start justify-center gap-4 rounded-lg bg-white p-6">
+            <ResumeSectionHeader>Contact</ResumeSectionHeader>
+            <div className="flex w-full flex-col gap-4">
+              <ContactItem
+                label="Email address"
+                value={profileData.email || "N/A"}
+              />
+              <ContactItem
+                label="Phone Number"
+                value={profileData.phone || "N/A"}
+              />
+              <ContactItem
+                label="Portfolio Website"
+                value={profileData.website}
+                truncate
+                link
+              />
+            </div>
           </div>
 
-          <a
-            href={profileData.cv}
-            target="_blank"
-            download
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-primary-40 bg-white px-4 py-2 text-primary-40 hover:bg-primary-40/10"
-          >
-            Download Resume
-            <UploadIcon className="h-5 w-5" />
-          </a>
-        </div>
+          {/* Figma 938:25086 — Skills */}
+          <div className="flex flex-col gap-4 rounded-lg bg-white p-6">
+            <ResumeSectionHeader>Skills</ResumeSectionHeader>
+            <div className="flex min-h-[155px] flex-col items-start justify-center gap-4">
+              {profileData?.skills?.length > 0 ? (
+                profileData.skills.map((skill) => (
+                  <div
+                    key={skill.id}
+                    className="flex h-9 w-fit items-center justify-center rounded-full bg-secondary-60 px-3 py-2 text-Regular-Body-Medium text-white"
+                  >
+                    <span className="whitespace-nowrap">{skill.name}</span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  No skills added yet.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Figma 938:25101 — Documents */}
+          <div className="flex flex-col items-stretch gap-4 rounded-lg bg-white p-6 opacity-80">
+            <ResumeSectionHeader>Documents</ResumeSectionHeader>
+            <a
+              href={profileData.cv || undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className={`flex w-full items-center justify-start gap-2.5 rounded-full border border-solid border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors hover:bg-primary-95 ${
+                !profileData.cv ? "pointer-events-none opacity-50" : ""
+              }`}
+            >
+              Download Resume
+              <Download className="size-5 shrink-0" aria-hidden />
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   );
 };
 
-const ContactItem = ({ label, value }) => (
-  <div className="space-y-1">
-    <p className="text-Regular-Body-Large text-neutral-40">{label}</p>
-    <p className="text-Medium-Body-Large text-primary-10">{value}</p>
+const ResumeSectionHeader = ({ children }) => (
+  <div className="flex w-full min-w-0 max-w-full flex-col self-stretch">
+    <h2 className="pb-2 text-Semi-bold-Headline-Small text-primary-10">{children}</h2>
+    <div
+      className="h-[0.5px] w-full max-w-full shrink-0 bg-black"
+      aria-hidden
+    />
   </div>
 );
+
+const normalizeWebHref = (value) => {
+  const t = String(value ?? "").trim();
+  if (!t) return null;
+  try {
+    if (/^https?:\/\//i.test(t)) return new URL(t).href;
+    return new URL(`https://${t.replace(/^\/+/, "")}`).href;
+  } catch {
+    return null;
+  }
+};
+
+const ContactItem = ({ label, value, truncate: doTruncate, link }) => {
+  const raw =
+    value != null && String(value).trim() !== "" ? String(value) : "N/A";
+  const href = link && raw !== "N/A" ? normalizeWebHref(raw) : null;
+  const valueClass = `block w-full text-Medium-Body-Large font-medium tracking-wide text-primary-10 ${
+    doTruncate ? "truncate" : ""
+  }`;
+
+  return (
+    <div className="flex min-w-0 flex-col items-start gap-0">
+      <p className="whitespace-nowrap text-Regular-Body-Large tracking-wide text-neutral-40">
+        {label}
+      </p>
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${valueClass} underline-offset-2 hover:underline`}
+          title={raw}
+        >
+          {raw}
+        </a>
+      ) : (
+        <p className={valueClass}>{raw}</p>
+      )}
+    </div>
+  );
+};
 
 const UploadCV = ({setSelectedTab}) => {
   const [selectedFile, setSelectedFile] = useState(null);

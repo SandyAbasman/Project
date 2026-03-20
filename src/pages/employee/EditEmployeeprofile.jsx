@@ -13,20 +13,28 @@ import {
 
 export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
   const [inputValue, setInputValue] = useState("");
+  const list = Array.isArray(values)
+    ? values
+    : typeof values === "string" && values.trim()
+      ? values.split(",").map((s) => s.trim()).filter(Boolean)
+      : [];
 
   // Handle adding a new chip; only add if trimmed value exists and maxItems not exceeded.
   const handleAdd = (e) => {
     e.preventDefault();
-    if (inputValue.trim() && values.length < maxItems) {
-      setFieldValue(name, [...values, inputValue.trim()]);
+    const underMax = maxItems == null || list.length < maxItems;
+    if (inputValue.trim() && underMax) {
+      setFieldValue(name, [...list, inputValue.trim()]);
       setInputValue("");
     }
   };
 
   // Handle removing a chip by filtering the array.
   const handleRemove = (index) => {
-    const updatedItems = values.filter((_, i) => i !== index);
-    setFieldValue(name, updatedItems);
+    setFieldValue(
+      name,
+      list.filter((_, i) => i !== index),
+    );
   };
 
   return (
@@ -57,8 +65,8 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
         </button>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        {values.length > 0 ? (
-          values.map((item, index) => (
+        {list.length > 0 ? (
+          list.map((item, index) => (
             <span
               key={index}
               className="flex items-center gap-1 rounded-full bg-secondary-40 px-4 py-2 text-sm text-white"
@@ -223,6 +231,9 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             // Use the chip input values for skills and certifications.
             certification_items: values.certification_items,
             skill_items: values.skill_items,
+            skills: Array.isArray(values.skill_items)
+              ? values.skill_items.filter(Boolean).join(", ")
+              : "",
             years_of_experience: values.years_of_experience,
           };
 

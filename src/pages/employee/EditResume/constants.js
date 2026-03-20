@@ -6,7 +6,7 @@ export const defaultExperienceItem = {
   start_date: "",
   end_date: "",
   job_description: "",
-  skills: "",
+  skills: [],
   currently_working: false,
 };
 
