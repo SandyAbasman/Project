@@ -101,7 +101,7 @@ const ResumeDetails = () => {
     <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:p-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-5">
         {/* Left: white column with mint section cards (Figma 938:25047) */}
-        <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-4 pb-6 pt-0 sm:px-6">
+        <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-4  pt-0 sm:px-6">
           <section className="flex flex-col gap-2 rounded-b-lg rounded-t-2xl bg-secondary-95 p-6">
             <ResumeSectionHeader>Personal Details</ResumeSectionHeader>
             <div className="flex flex-col items-start">
@@ -223,12 +223,15 @@ const ResumeDetails = () => {
               target="_blank"
               rel="noopener noreferrer"
               download
-              className={`flex w-full items-center justify-start gap-2.5 rounded-full border border-solid border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors hover:bg-primary-95 ${
+              className={`group flex w-full items-center justify-start gap-[0.62rem] rounded-full border border-primary-40 bg-transparent px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white ${
                 !profileData.cv ? "pointer-events-none opacity-50" : ""
               }`}
             >
               Download Resume
-              <Download className="size-5 shrink-0" aria-hidden />
+              <Download
+                className="size-5 shrink-0 transition-colors duration-200 group-hover:text-white"
+                aria-hidden
+              />
             </a>
           </div>
         </aside>
