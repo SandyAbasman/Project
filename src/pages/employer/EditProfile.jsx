@@ -281,18 +281,18 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 type="text"
               />
 
-              <div className="flex w-full min-w-0 flex-row flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex w-full min-w-0 flex-col gap-3 pt-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setEditprofile(false)}
-                  className="flex w-full max-w-[13.25rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border !border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white sm:w-[13.25rem]"
+                  className="box-border flex w-full min-h-[3rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border !border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:w-[13.25rem] md:max-w-none"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="flex w-full max-w-[17.875rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] !bg-primary-40 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-OnPrimaryColor transition-colors duration-200 hover:!bg-primary-30 sm:w-[17.875rem]"
+                  className="box-border flex w-full min-h-[3rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-transparent !bg-primary-40 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-OnPrimaryColor transition-colors duration-200 hover:!border-transparent hover:!bg-primary-30 md:w-[17.875rem] md:max-w-none"
                 >
                   Save changes
                 </Button>

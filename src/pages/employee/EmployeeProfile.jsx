@@ -16,21 +16,21 @@ const EmployeeProfile = () => {
   //   console.log(profileData);
 
   return (
-    <div className="flex w-full min-w-0 flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
+    <div className="flex w-full min-w-0 flex-col items-start gap-8 bg-inherit pb-8 max-md:pt-6 md:gap-[1.69rem] md:pt-0 md:pb-10">
       <EmployeeUpperLayout />
 
       {/* Edit profile toggle */}
-      <div className="flex h-auto w-full items-center justify-between">
-        <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
+      <div className="flex h-auto w-full min-w-0 flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-4">
+        <h2 className="min-w-0 shrink-0 text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
           My Profile
         </h2>
 
-        <div className="flex items-center justify-end gap-[0.5rem]">
+        <div className="flex min-w-0 flex-shrink-0 flex-wrap items-center gap-3 sm:gap-[0.5rem] md:justify-end">
           <VerificationButton status={profileData?.id_verification_status} />
-          <Link to={"#"}>
+          <Link to={"#"} className="inline-flex shrink-0">
             <button
               onClick={() => setEditprofile(!editProfile)}
-              className={`${editProfile ? "border border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]`}
+              className={`${editProfile ? "border border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-[0.2rem] whitespace-nowrap rounded-[6.25rem] border px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]`}
               disabled={editProfile}
             >
               {/* <span>{editProfile ? <Check /> : <Edit />}</span> */}
