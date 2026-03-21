@@ -21,7 +21,8 @@ import {
 import { formatDate } from "../../utils/date-formatter";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import Loading from "../../components/Loading";
-import { EmptyState } from "../employer/EmptyState";
+import PageTitle from "../../components/PageTitle";
+import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
 
 const SUPPORT_PAGE_SIZE = 10;
 
@@ -75,10 +76,10 @@ const EmployeeSupport = () => {
       <EmployeeUpperLayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
-        <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
-            Contact Support
-          </h2>
+        <PageTitle
+          tittle="Contact Support"
+          titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Headline-Large"
+        >
           <Button
             onClick={() => setIsOverlay(true)}
             className="flex w-auto text-Medium-Body-Small md:px-8"
@@ -86,19 +87,15 @@ const EmployeeSupport = () => {
             New Support Ticket
             <Plus />
           </Button>
-        </div>
+        </PageTitle>
 
         {supportsList.length === 0 && (
           <div className="h-auto w-full">
-            <EmptyState
-              img="/images/emptyJob.svg"
-              description="You have no support ticket"
-              // subDescription={
-              //   <p>
-              //     Looks like you have not created any support yet. <br /> When
-              //     you do it will appear hear.
-              //   </p>
-              // }
+            <UpcomingStyleEmptyState
+              boxed
+              showDefaultCta={false}
+              title="No Support Ticket"
+              description="You have not filed a support ticket yet. When you do, it will appear here."
             />
           </div>
         )}
@@ -204,8 +201,8 @@ const SupportCard = ({ ticket }) => {
             <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
                 <p className="flex items-center gap-1 text-sm capitalize text-neutral-60 md:text-Regular-Body-Medium">
-                  <MessageSquare size={16} />
-                  <span>
+                  <MessageSquare size={16} className="shrink-0" />
+                  <span className="underline-offset-2 decoration-neutral-60 hover:underline">
                     {messageCount} {messageCount === 1 ? "message" : "messages"}
                   </span>
                 </p>

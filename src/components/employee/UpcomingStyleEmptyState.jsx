@@ -12,12 +12,15 @@ export const WITHDRAWAL_EMPTY_IMAGE = "/images/empty-bank-account.svg";
  * Figma (upcoming): node 6085-33597.
  * Figma (boxed / payment tabs): node 6098-34670.
  * Figma (withdrawal bank empty): node 4959-29258; caption + CTA: 4959-29262.
+ * Figma (support empty): node 6100-37200.
  */
 export default function UpcomingStyleEmptyState({
   title,
   description,
   ctaTo = "/employee/searchjobs",
   ctaLabel = "Find Jobs",
+  /** When false and `ctaSlot` is not passed, no button/link is shown. */
+  showDefaultCta = true,
   /**
    * `true` — hairline border panel (payment tabs).
    * `"elevated"` — white card, 24px radius, soft shadow (withdrawal empty).
@@ -45,7 +48,9 @@ export default function UpcomingStyleEmptyState({
       <p className="whitespace-pre-wrap text-Regular-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
         {title}
       </p>
-      {ctaSlot ?? (
+      {ctaSlot != null ? (
+        ctaSlot
+      ) : showDefaultCta ? (
         <Link
           to={ctaTo}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white transition-colors hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2"
@@ -55,7 +60,7 @@ export default function UpcomingStyleEmptyState({
           ) : null}
           {ctaLabel}
         </Link>
-      )}
+      ) : null}
     </div>
   ) : (
     <>
@@ -85,7 +90,9 @@ export default function UpcomingStyleEmptyState({
           {description}
         </p>
       </div>
-      {ctaSlot ?? (
+      {ctaSlot != null ? (
+        ctaSlot
+      ) : showDefaultCta ? (
         <Link
           to={ctaTo}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white transition-colors hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2"
@@ -95,7 +102,7 @@ export default function UpcomingStyleEmptyState({
           ) : null}
           {ctaLabel}
         </Link>
-      )}
+      ) : null}
     </>
   );
 

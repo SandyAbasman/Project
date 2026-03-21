@@ -6,6 +6,7 @@ import { useGetProfileQuery } from "../../redux/profileSlice";
 import EditEmployerprofile from "./EditEmployeeprofile";
 import Loading from "../../components/Loading";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
+import PageTitle from "../../components/PageTitle";
 
 import { VerificationButton } from "../../components/VerificationButton";
 
@@ -19,12 +20,10 @@ const EmployeeProfile = () => {
     <div className="flex w-full min-w-0 flex-col items-start gap-8 bg-inherit pb-8 max-md:pt-6 md:gap-[1.69rem] md:pt-0 md:pb-10">
       <EmployeeUpperLayout />
 
-      {/* Edit profile toggle */}
-      <div className="flex h-auto w-full min-w-0 flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-4">
-        <h2 className="min-w-0 shrink-0 text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
-          My Profile
-        </h2>
-
+      <PageTitle
+        tittle="My Profile"
+        titleClassName="!text-Semi-bold-Headline-Medium md:!text-Semi-bold-Headline-Large min-w-0 shrink-0"
+      >
         <div className="flex min-w-0 flex-shrink-0 flex-wrap items-center gap-3 sm:gap-[0.5rem] md:justify-end">
           <VerificationButton status={profileData?.id_verification_status} />
           <Link to={"#"} className="inline-flex shrink-0">
@@ -38,7 +37,7 @@ const EmployeeProfile = () => {
             </button>
           </Link>
         </div>
-      </div>
+      </PageTitle>
 
       {editProfile ? (
         <EditEmployerprofile
