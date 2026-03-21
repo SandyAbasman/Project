@@ -72,6 +72,14 @@ const ProjectManagement = () => {
     }
   };
 
+  const handleTabSelect = (index) => {
+    setSelectedStatus(STATUS_VALUES[index] ?? "ongoing");
+    if (mode != null) {
+      setMode(null);
+      setSelectedProjectId(null);
+    }
+  };
+
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6 md:py-[0.5rem]">
       <AdminUpperLayout />
@@ -92,16 +100,14 @@ const ProjectManagement = () => {
       <Tabs
         defaultIndex={0}
         className="w-full"
-        onSelect={(index) =>
-          setSelectedStatus(STATUS_VALUES[index])
-        }
+        onSelect={handleTabSelect}
       >
         <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {TAB_LABELS.map((tab) => (
             <Tab
               key={tab}
               selectedClassName="rounded-full bg-[#466804] text-white"
-              className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
+              className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 transition-colors duration-200 hover:cursor-pointer hover:bg-primary-40 hover:text-white"
             >
               {tab}
             </Tab>

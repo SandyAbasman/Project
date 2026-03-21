@@ -29,11 +29,11 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
       values.media.forEach((file) => formData.append("media", file));
       formData.append("status", values.status);
       formData.append("description", values.description);
-      const res = await updateProject({
+      await updateProject({
         formData,
         project_id: projectId,
       }).unwrap();
-      toast.success(`${res.status}`);
+      toast.success("Project updated successfully");
       onUpdateSuccess();
       onClose();
     } catch (error) {

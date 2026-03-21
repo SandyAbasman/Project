@@ -7,10 +7,10 @@ const UpdateProject = ({ setIsUpdate }) => {
   return (
     <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] p-[1.5rem]">
       <div className="flex flex-col gap-[0.5rem] self-stretch">
-        <h2 className="text-Medium-Headline-Medium text-black">
+        <h2 className="text-Medium-Title-Large text-primary-10">
           Project History
         </h2>
-        <p className="text-Medium-Headline-Small text-[#817B7B]">
+        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
           Log of all your project updates
         </p>
       </div>

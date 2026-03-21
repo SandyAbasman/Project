@@ -19,16 +19,16 @@ const ViewProject = ({ projectId, onClose }) => {
   return (
     <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] md:p-[1.5rem]">
       <div className="flex flex-col gap-[0.5rem] self-stretch">
-        <h2 className="text-Medium-Headline-Medium text-black">
+        <h2 className="text-Medium-Title-Large text-primary-10">
           Project History
         </h2>
-        <p className="text-Medium-Headline-Small text-[#817B7B]">
+        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
           Log of all your project updates
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-[2rem] self-stretch rounded-[1.5rem] bg-white md:px-[1rem]">
-        <div className="flex flex-col items-center gap-[1.5rem] self-stretch p-[1.5rem]">
+      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 md:px-[1rem] md:pb-10">
+        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem]">
           <div
             role="button"
             tabIndex={0}
@@ -41,7 +41,7 @@ const ViewProject = ({ projectId, onClose }) => {
             <X className="text-neutral-40" />
           </div>
           <div className="flex items-center justify-between self-stretch">
-            <h2 className="text-Regular-Headline-Medium text-black">
+            <h2 className="min-w-0 flex-1 pr-2 text-wrap text-Regular-Headline-Small text-black">
               {project.job?.title}
             </h2>
 
@@ -66,12 +66,13 @@ const ViewProject = ({ projectId, onClose }) => {
           </div>
         </div>
 
+        <div className="flex w-full flex-col gap-4">
         {project.updates?.map((update, index) => {
           const count = update.media?.length ?? 0;
           return (
             <div
               key={update.id}
-              className="flex w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem]"
+              className="flex min-w-0 max-w-full w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem]"
             >
               {isMobile ? (
                 <div className="scrollbar-hide flex w-full gap-4 overflow-x-auto pb-4">
@@ -85,28 +86,30 @@ const ViewProject = ({ projectId, onClose }) => {
                   ))}
                 </div>
               ) : (
-                <div className="flex w-full items-start gap-[0.5rem]">
-                  <div className="flex flex-col items-center justify-start gap-[0.2rem]">
-                    <div className="h-[1rem] w-[1rem] rounded-[6.25rem] bg-[#008000]" />
+                <div className="flex w-full min-w-0 items-start gap-[0.5rem]">
+                  <div className="flex w-4 shrink-0 flex-col items-center">
+                    <div className="flex min-h-[2.25rem] w-full items-center justify-center">
+                      <div className="size-4 shrink-0 rounded-[6.25rem] bg-[#008000]" />
+                    </div>
                     {index !== project.updates.length - 1 && (
-                      <div className="h-[28.6875rem] w-[0.0625rem] bg-[#CBCED2]" />
+                      <div className="mt-1 min-h-[28.6875rem] w-px shrink-0 bg-[#CBCED2]" />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-[1.125rem]">
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-Regular-Body-Medium text-[#79818B]">
+                  <div className="flex min-w-0 flex-1 flex-col gap-[1.125rem]">
+                    <div className="flex min-h-[2.25rem] items-center justify-between gap-2">
+                      <h2 className="m-0 min-w-0 flex-1 break-words text-Regular-Body-Medium leading-none text-[#79818B]">
                         {new Date(update.created_at).toLocaleDateString()}
                       </h2>
 
                       <div
-                        className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+                        className={`shrink-0 rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
                       >
                         {project?.status === "ongoing"
                           ? "In-Progress"
                           : "Completed"}
                       </div>
                     </div>
-                    <p className="text-Regular-Body-Large text-neutral-40">
+                    <p className="min-w-0 max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] text-Regular-Body-Large text-neutral-40">
                       {update.description}
                     </p>
 
@@ -160,6 +163,7 @@ const ViewProject = ({ projectId, onClose }) => {
             </div>
           );
         })}
+        </div>
       </div>
     </div>
   );

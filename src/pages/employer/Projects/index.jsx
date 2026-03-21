@@ -3,7 +3,6 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { Clock3 } from "lucide-react";
 import Button from "../../../components/Button";
-import Loading from "../../../components/Loading";
 import Upperlayout from "../../../components/Upperlayout";
 import ClockInAuditLog from "../../../components/clock-in-audit-log";
 import { useGetProjectMutation } from "../../../redux/profileSlice";
@@ -45,13 +44,15 @@ const Project = () => {
   );
   const showPagination = projectsList.length > 0;
 
-  if (isLoading) {
-    return (
-      <div className="flex h-full w-full items-center justify-center">
-        <Loading />
-      </div>
-    );
-  }
+  const selectedTabIndex = Math.max(0, STATUS_VALUES.indexOf(selectedStatus));
+
+  const handleTabSelect = (index) => {
+    setSelectedStatus(STATUS_VALUES[index] ?? "ongoing");
+    if (mode != null) {
+      setMode(null);
+      setSelectedProjectId(null);
+    }
+  };
 
   return (
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
@@ -75,11 +76,9 @@ const Project = () => {
       </div>
 
       <Tabs
-        defaultIndex={0}
+        selectedIndex={selectedTabIndex}
         className="w-full"
-        onSelect={(index) =>
-          setSelectedStatus(STATUS_VALUES[index] ?? "ongoing")
-        }
+        onSelect={handleTabSelect}
       >
         <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {TAB_LABELS.map((tab) => (

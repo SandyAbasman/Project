@@ -8,10 +8,10 @@ const ViewProject = ({ setIsView }) => {
   return (
     <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] p-[1.5rem]">
       <div className="flex flex-col gap-[0.5rem] self-stretch">
-        <h2 className="text-Medium-Headline-Medium text-black">
+        <h2 className="text-Medium-Title-Large text-primary-10">
           Project History
         </h2>
-        <p className="text-Medium-Headline-Small text-[#817B7B]">
+        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
           Log of all your project updates
         </p>
       </div>
@@ -25,7 +25,7 @@ const ViewProject = ({ setIsView }) => {
             <X className="text-neutral-40" />
           </div>
           <div className="flex items-center justify-between self-stretch">
-            <h2 className="text-Regular-Headline-Medium text-black">
+            <h2 className="min-w-0 flex-1 pr-2 text-wrap text-Regular-Headline-Small text-black">
               Modern Residential House
             </h2>
             <div

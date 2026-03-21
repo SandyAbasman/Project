@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import EmployeeUpperLayout from "../../../components/EmployeeUpperLayout";
-import Loading from "../../../components/Loading";
+import PageTitle from "../../../components/PageTitle";
 import Button from "../../../components/Button";
 import { useGetProjectMutation } from "../../../redux/profileSlice";
 import { TAB_LABELS, TAB_CLASSES, STATUS_VALUES } from "./constants";
@@ -42,13 +42,15 @@ const EmployeeProject = () => {
   );
   const showPagination = projectsList.length > 0;
 
-  if (isLoading) {
-    return (
-      <div className="flex h-full w-full items-center justify-center">
-        <Loading />
-      </div>
-    );
-  }
+  const selectedTabIndex = Math.max(0, STATUS_VALUES.indexOf(selectedStatus));
+
+  const handleTabSelect = (index) => {
+    setSelectedStatus(STATUS_VALUES[index] ?? "ongoing");
+    if (mode != null) {
+      setMode(null);
+      setSelectedProjectId(null);
+    }
+  };
 
   const onUpdateProject = (id) => {
     setSelectedProjectId(id);
@@ -59,15 +61,10 @@ const EmployeeProject = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
 
-      <div className="flex w-full items-center justify-between">
-        <div className="flex w-full flex-col gap-[0.5rem] md:w-full">
-          <h2 className="text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
-            My Projects
-          </h2>
-          <p className="text-nowrap text-Regular-Body-Small text-neutral-40 md:text-nowrap md:text-Regular-Body-Large">
-            Here is a log of all your project updates
-          </p>
-        </div>
+      <PageTitle
+        tittle="My Projects"
+        subTitle="Here is a log of all your project updates"
+      >
         {projects?.[0]?.status && (
           <div
             className={`text-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${projects?.[0]?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
@@ -75,14 +72,12 @@ const EmployeeProject = () => {
             {projects?.[0]?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
         )}
-      </div>
+      </PageTitle>
 
       <Tabs
-        defaultIndex={0}
+        selectedIndex={selectedTabIndex}
         className="w-full"
-        onSelect={(index) =>
-          setSelectedStatus(STATUS_VALUES[index] ?? "ongoing")
-        }
+        onSelect={handleTabSelect}
       >
         <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {TAB_LABELS.map((tab) => (

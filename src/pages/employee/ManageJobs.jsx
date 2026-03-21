@@ -152,7 +152,7 @@ const ManageJobs = () => {
             <Tab
               key={tab}
               selectedClassName="rounded-full bg-[#466804] text-white"
-              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 outline-none ring-0 hover:cursor-pointer md:text-Medium-Body-Large"
+              className="mx-1 flex min-w-[120px] items-center justify-center rounded-full border border-primary-40 px-[1.5rem] py-[0.375rem] text-Medium-Body-Small text-primary-40 outline-none ring-0 transition-colors duration-200 hover:cursor-pointer hover:bg-primary-40 hover:text-white md:text-Medium-Body-Large"
             >
               {tab}
             </Tab>

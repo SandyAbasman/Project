@@ -24,18 +24,20 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
           <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
             {project.job?.title}
           </h3>
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => onView(project.id)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") onView(project.id);
-            }}
-          >
-            <p className="cursor-pointer text-Medium-Body-Medium text-primary-40 hover:underline">
-              View Details
-            </p>
-          </div>
+          {project.status !== "completed" && (
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => onView(project.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") onView(project.id);
+              }}
+            >
+              <p className="cursor-pointer text-Medium-Body-Medium text-primary-40 hover:underline">
+                View Details
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
@@ -62,6 +64,19 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
               <Plus className="h-6 w-6" />
               Update Projects
             </button>
+          ) : project.status === "completed" ? (
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => onView(project.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") onView(project.id);
+              }}
+            >
+              <p className="cursor-pointer text-Medium-Body-Medium text-primary-40 hover:underline">
+                View Details
+              </p>
+            </div>
           ) : null}
         </div>
       </div>
