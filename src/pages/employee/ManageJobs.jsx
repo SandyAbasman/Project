@@ -57,10 +57,19 @@ const MANAGE_JOBS_EMPTY_COPY = {
 };
 const SAVED_JOBS_PAGE_SIZE = 10;
 
+const normalizeAcceptanceStatus = (status) =>
+  String(status ?? "").toLowerCase().trim();
+
+/** Offer already accepted or rejected — no “Take action” */
+const isHireOfferResolved = (acceptanceStatus) => {
+  const s = normalizeAcceptanceStatus(acceptanceStatus);
+  return s === "accepted" || s === "rejected";
+};
+
 const ManageJobs = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [selectedTab, setSelectedTab] = useState(0);
-  const [takeAction, setTakeAction] = useState(false);
+  const [hiredModalApplication, setHiredModalApplication] = useState(null);
   const [applicationsPage, setApplicationsPage] = useState(0);
   const [savedJobsPage, setSavedJobsPage] = useState(0);
 
@@ -173,7 +182,7 @@ const ManageJobs = () => {
                         key={application.id}
                         application={application}
                         onClick={() => setSelectedApplication(application)}
-                        setTakeAction={setTakeAction}
+                        onOpenHiredOffer={setHiredModalApplication}
                       />
                     ))
                   : (
@@ -267,6 +276,7 @@ const ManageJobs = () => {
                           key={application.id}
                           application={application}
                           onClick={() => setSelectedApplication(application)}
+                          onOpenHiredOffer={setHiredModalApplication}
                         />
                       ))
                   : (
@@ -315,7 +325,7 @@ const ManageJobs = () => {
                           key={application.id}
                           application={application}
                           onClick={() => setSelectedApplication(application)}
-                          setTakeAction={setTakeAction}
+                          onOpenHiredOffer={setHiredModalApplication}
                         />
                       ))
                   : (
@@ -459,20 +469,20 @@ const ManageJobs = () => {
         />
       )}
 
-      {takeAction && (
+      {hiredModalApplication && (
         <HiredModal
-          application={userJobs.find(
-            (application) => application.acceptance_status === "pending",
-          )}
-          closeModal={() => setTakeAction(false)}
-          setShowModal={setTakeAction}
+          application={hiredModalApplication}
+          closeModal={() => setHiredModalApplication(null)}
+          setShowModal={(open) => {
+            if (!open) setHiredModalApplication(null);
+          }}
         />
       )}
     </div>
   );
 };
 
-const ApplicationCard = ({ application, onClick, setTakeAction }) => {
+const ApplicationCard = ({ application, onClick, onOpenHiredOffer }) => {
   return (
     <div className="flex w-full flex-col gap-4 rounded-[1rem] bg-white p-[1rem] shadow-md md:p-6">
       <div className="flex flex-row items-start justify-between">
@@ -512,13 +522,15 @@ const ApplicationCard = ({ application, onClick, setTakeAction }) => {
       </div>
 
       {application.status === "hired" ? (
-        <button
-          disabled={application.acceptance_status === "accepted"}
-          onClick={() => setTakeAction(true)}
-          className={`${application.acceptance_status === "accepted" ? "text-neutral-40" : "text-primary-40 underline"} self-start text-Semi-bold-Title-Small md:text-Semi-bold-Title-Medium`}
-        >
-          {application.acceptance_status === "accepted" ? " " : "Take action"}
-        </button>
+        isHireOfferResolved(application.acceptance_status) ? null : (
+          <button
+            type="button"
+            onClick={() => onOpenHiredOffer?.(application)}
+            className="self-start cursor-pointer text-Semi-bold-Title-Small text-primary-40 underline md:text-Semi-bold-Title-Medium"
+          >
+            Take action
+          </button>
+        )
       ) : (
         <button
           onClick={onClick}

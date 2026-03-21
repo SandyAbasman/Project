@@ -17,6 +17,7 @@ import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
 import { EmptyState } from "../employer/EmptyState";
 import PaymentHistory from "../../components/employee/payment-history";
+import PageTitle from "../../components/PageTitle";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -195,20 +196,16 @@ const Payment = () => {
                     ?.map((payment) => (
                       <div
                         key={payment.id}
-                        className="rounded-xl bg-white p-6 shadow"
+                        className="rounded-xl bg-white p-6 text-left shadow"
                       >
-                        <div className="flex items-start justify-between">
-                          <div className="text-Regular-Body-Large">
-                            <p className="mb-4 text-Medium-Title-Large capitalize text-neutral-20">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 flex-1 text-left text-Regular-Body-Large">
+                            <p className="mb-4 font-inter text-Medium-Title-Medium capitalize text-primary-10">
                               {payment?.user?.company_name}
                             </p>
                             <p className="mb-1 text-neutral-40">
-                              <span className="text-neutral-10">
-                                Job Title:
-                              </span>{" "}
-                              <span className="text-Medium-Title-Large text-neutral-20">
-                                {payment?.title}
-                              </span>
+                              <span className="text-neutral-10">Job Title:</span>{" "}
+                              <span className="text-neutral-20">{payment?.title}</span>
                             </p>
                             <p className="mb-1">
                               <span className="text-neutral-10">Status:</span>{" "}
@@ -250,23 +247,29 @@ const Payment = () => {
                             )}
                           </div>
                           <div
-                            className={`rounded-full px-3 py-2 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"} flex items-center justify-center`}
+                            className={`flex shrink-0 items-center justify-center gap-1 rounded-[100px] px-2 py-1 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"}`}
                           >
                             {payment?.status === "active" ? (
-                              <div className="flex items-center justify-center gap-2">
-                                <Info className="h-5 w-5 text-[#343330]" />
-                                <p>Ongoing</p>
-                              </div>
+                              <>
+                                <CircleAlert
+                                  className="size-5 shrink-0 text-accent-20"
+                                  aria-hidden
+                                />
+                                <span className="whitespace-nowrap font-inter text-Regular-Body-Small tracking-[0.4px] text-accent-20">
+                                  Ongoing
+                                </span>
+                              </>
                             ) : (
-                              <div className="flex items-center justify-center gap-2">
+                              <div className="flex items-center justify-center gap-2 px-1 py-1">
                                 <Check className="h-5 w-5 text-[#343330]" />
                                 <p>Job Completed</p>
                               </div>
                             )}
                           </div>
                         </div>
-                        <div className="mt-4 flex">
+                        <div className="mt-4 flex self-stretch">
                           <button
+                            type="button"
                             disabled={
                               payment?.status === "active" ||
                               payment.payment_request
@@ -275,7 +278,7 @@ const Payment = () => {
                               payment?.status !== "active" &&
                               handleReviewPayment(payment)
                             }
-                            className={`w-full rounded-full px-4 py-3 text-Medium-Body-Small text-primary-100 ${payment?.status === "active" || payment.payment_request ? "bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40" : "bg-neutral-80"}`}
+                            className={`flex w-full items-center justify-center gap-[0.625rem] self-stretch rounded-[6.25rem] px-[1.5rem] py-[0.375rem] font-inter text-Medium-Body-Small ${payment?.status === "active" || payment.payment_request ? "cursor-not-allowed bg-neutral-80 text-white" : payment?.status === "completed" ? "bg-primary-40 text-white" : "bg-neutral-80 text-white"}`}
                           >
                             {!payment.payment_request ? (
                               <span>
@@ -312,14 +315,14 @@ const Payment = () => {
               <h1>Payment Request</h1>
             </TabPanel>
             <TabPanel>
-              <div className="!mb-[2rem] space-y-1">
-                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-                  Payment History
-                </h1>
-                <p className="text-Regular-Body-Large text-neutral-40">
-                  Log of every payment you&apos;ve earned from jobs.
-                </p>
-              </div>
+              <PageTitle
+                className="md:!px-0 !mb-[2rem]"
+                titleBlockClassName="md:!w-full md:!max-w-full"
+                titleClassName="!text-Semi-bold-Headline-Medium !text-primary-10"
+                subTitleClassName="!text-Regular-Body-Large md:!whitespace-normal"
+                tittle="Payment History"
+                subTitle="Log of every payment you've earned from jobs."
+              />
               <PaymentHistory />
             </TabPanel>
             <TabPanel>
@@ -365,9 +368,7 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
           <div className="mb-6">
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Job Title:</span>{" "}
-              <span className="text-Medium-Title-Large text-primary-100">
-                {payment?.title}
-              </span>
+              <span className="text-primary-100">{payment?.title}</span>
             </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Status:</span>{" "}

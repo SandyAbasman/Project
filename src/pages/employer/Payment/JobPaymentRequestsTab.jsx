@@ -15,7 +15,7 @@ const JobPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination })
   }
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 text-left">
       <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
         {SECTION_TITLES.JOB_PAYMENT}
       </h1>
@@ -26,11 +26,11 @@ const JobPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination })
         {list.map((payment) => (
           <div
             key={payment.id}
-            className="flex flex-col gap-6 rounded-lg bg-white p-6 shadow-sm"
+            className="flex flex-col gap-6 rounded-lg bg-white p-6 text-left shadow-sm"
           >
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-Medium-Title-Large text-primary-10">
+                <h3 className="min-w-0 flex-1 text-Medium-Title-Large text-primary-10">
                   {payment?.title || "Job"}
                 </h3>
                 <div

@@ -7,6 +7,7 @@ import Button from "../../../components/Button";
 import { TextInput } from "../../../components/InputField";
 import { useChangeEmployerPasswordMutation } from "../../../redux/employerSlice";
 import { changePasswordSchema } from "./validation";
+import { SETTINGS_PANEL_CARD } from "./constants";
 
 const PassWordForm = () => {
   const [changePassword] = useChangeEmployerPasswordMutation();
@@ -38,8 +39,10 @@ const PassWordForm = () => {
   };
 
   return (
-    <div className="h-auto w-full rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
-      <h2 className="text-Medium-Title-Large text-primary-10">Password</h2>
+    <div className={`${SETTINGS_PANEL_CARD} h-auto`}>
+      <h2 className="text-Medium-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
+        Password
+      </h2>
       <Formik
         initialValues={{ password: "", old_password: "", confirmPassword: "" }}
         validationSchema={changePasswordSchema}

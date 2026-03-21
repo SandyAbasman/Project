@@ -18,7 +18,7 @@ const EmployeeSettings = () => {
       <EmployeeUpperLayout />
 
       <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
-        <TabList className="flex h-auto w-full flex-row gap-[0.5rem] md:flex-row md:justify-between md:gap-[2rem]">
+        <TabList className="mb-0 flex w-full flex-row flex-wrap items-center gap-2 md:gap-3">
           {TAB_NAMES.map((name) => (
             <Tab
               key={name}

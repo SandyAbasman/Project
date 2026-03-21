@@ -43,14 +43,16 @@ const DeleteProfileOverLay = ({ setIsProfileOverlay }) => {
         </div>
         <div className="mt-[1rem] flex flex-col gap-[1rem] md:flex-row md:justify-end">
           <button
+            type="button"
             onClick={() => setIsProfileOverlay(false)}
-            className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-[10.1875rem]"
+            className="flex w-full items-center justify-center rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.75rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-[15.1875rem]"
           >
             Cancel
           </button>
           <button
+            type="button"
             onClick={handleDelete}
-            className="w-full text-nowrap rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
+            className="flex w-full items-center justify-center gap-[0.625rem] text-nowrap rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-[15.1875rem]"
           >
             Deactivate Account
           </button>

@@ -2,7 +2,7 @@ import BulkRequestInvoiceTable from "../../../components/employer/bulk-labour-re
 import { SECTION_TITLES } from "./constants";
 
 const BulkLabourTab = () => (
-  <div className="mb-6">
+  <div className="mb-6 text-left">
     <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
       {SECTION_TITLES.BULK_LABOUR}
     </h1>

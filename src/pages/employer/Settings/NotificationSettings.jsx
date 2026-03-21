@@ -7,6 +7,14 @@ import {
   ToggleLeftIcon,
   ToggleRightIcon,
 } from "lucide-react";
+import {
+  SETTINGS_ROW_ICON_CIRCLE,
+  SETTINGS_ROW_ICON_GLYPH,
+  SETTINGS_SWITCH_OFF_CLASS,
+  SETTINGS_SWITCH_ON_CLASS,
+  SETTINGS_TOGGLE_DESCRIPTION,
+} from "../../employee/EmployeeSettings/constants";
+import PageTitle from "../../../components/PageTitle";
 
 const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
@@ -36,20 +44,19 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
 
   return (
     <div className="flex w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[2rem]">
-      <div className="flex flex-col gap-[0.5rem]">
-        <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
-          Notification Preferences
-        </h2>
-        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-          Choose how you'd like to receive updates
-        </p>
-      </div>
+      <PageTitle
+        className="md:!px-0"
+        tittle="Notification Preferences"
+        subTitle="Choose how you'd like to receive updates"
+        titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
+        subTitleClassName={`${SETTINGS_TOGGLE_DESCRIPTION} md:!whitespace-normal md:!text-Regular-Body-Medium`}
+      />
 
       <div className="flex flex-col gap-[1.5rem]">
         <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
           <div className="flex w-full items-center gap-[1rem]">
-            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
-              <Mail className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            <div className={SETTINGS_ROW_ICON_CIRCLE}>
+              <Mail className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
 
             <div className="flex w-full flex-col gap-[0.5rem]">
@@ -59,9 +66,9 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
                 </h3>
                 <div onClick={() => handleToggle("get_application_updates")}>
                   {settings.get_application_updates ? (
-                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
                   ) : (
-                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
                   )}
                 </div>
               </div>
@@ -75,8 +82,8 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
 
         <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
           <div className="flex w-full items-start gap-[1rem]">
-            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
-              <Bell className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            <div className={SETTINGS_ROW_ICON_CIRCLE}>
+              <Bell className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
             <div className="flex w-full flex-col gap-[0.5rem]">
               <div className="flex w-full items-center justify-between">
@@ -85,14 +92,14 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
                 </h3>
                 <div onClick={() => handleToggle("get_job_alerts")}>
                   {settings.get_job_alerts ? (
-                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
                   ) : (
-                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
                   )}
                 </div>
               </div>
 
-              <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+              <p className={SETTINGS_TOGGLE_DESCRIPTION}>
                 Receive notifications for new jobs
               </p>
             </div>
@@ -101,8 +108,8 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
 
         <div className="flex items-center justify-between p-[1rem] md:p-[1.5rem]">
           <div className="flex w-full items-start gap-[1rem]">
-            <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
-              <MessageSquare className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+            <div className={SETTINGS_ROW_ICON_CIRCLE}>
+              <MessageSquare className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
 
             <div className="flex w-full flex-col gap-[0.5rem]">
@@ -112,14 +119,14 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
                 </h3>
                 <div onClick={() => handleToggle("get_interview_reminders")}>
                   {settings.get_interview_reminders ? (
-                    <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
                   ) : (
-                    <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
                   )}
                 </div>
               </div>
 
-              <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+              <p className={SETTINGS_TOGGLE_DESCRIPTION}>
                 Get SMS reminders for interviews
               </p>
             </div>

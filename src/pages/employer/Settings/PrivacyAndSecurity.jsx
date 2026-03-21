@@ -1,11 +1,19 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
 import { Eye, Mail, ToggleLeftIcon, ToggleRightIcon } from "lucide-react";
-import { useUpdateProfileMutation } from "../../../redux/profileSlice";
 import PassWordForm from "./PassWordForm";
+import {
+  SETTINGS_ROW_ICON_CIRCLE,
+  SETTINGS_ROW_ICON_GLYPH,
+  SETTINGS_SWITCH_OFF_CLASS,
+  SETTINGS_SWITCH_OFF_STATIC_CLASS,
+  SETTINGS_SWITCH_ON_CLASS,
+  SETTINGS_TOGGLE_DESCRIPTION,
+} from "../../employee/EmployeeSettings/constants";
 import DeleteAccount from "./DeleteAccount";
 import DeleteProfileOverLay from "./DeleteProfileOverLay";
 import DeleteAccountOverLay from "./DeleteAccountOverLay";
+import PageTitle from "../../../components/PageTitle";
 
 const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({ visible_profile: false });
@@ -35,30 +43,29 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
       <div className="flex h-auto w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
-        <div className="flex flex-col items-start gap-[0.5rem]">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
-            Privacy & Security
-          </h2>
-          <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-            Add an extra layer of security to your account
-          </p>
-        </div>
+        <PageTitle
+          className="md:!px-0"
+          tittle="Privacy & Security"
+          subTitle="Add an extra layer of security to your account"
+          titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
+          subTitleClassName="!text-Regular-Body-Medium !text-neutral-40 md:!whitespace-normal md:!text-Regular-Body-Large"
+        />
 
         <div className="flex flex-col items-start gap-[1.5rem] self-stretch">
           <div className="flex items-start justify-between self-stretch border-b border-[#CECECE] p-[1rem] md:items-center md:p-[1.5rem]">
             <div className="flex w-full items-start gap-[1rem]">
-              <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
-                <Mail className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+              <div className={SETTINGS_ROW_ICON_CIRCLE}>
+                <Mail className={SETTINGS_ROW_ICON_GLYPH} />
               </div>
               <div className="flex w-full flex-col gap-[0.5rem]">
                 <div className="flex w-full items-center justify-between">
                   <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
                     Two-Factor Authentication
                   </h3>
-                  <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                  <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_STATIC_CLASS} />
                 </div>
 
-                <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+                <p className={SETTINGS_TOGGLE_DESCRIPTION}>
                   Add an extra layer of security to your account
                 </p>
               </div>
@@ -67,8 +74,8 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
 
           <div className="flex items-start justify-between self-stretch p-[1rem] md:items-center md:p-[1.5rem]">
             <div className="flex w-full items-start gap-[1rem]">
-              <div className="hidden items-center justify-center rounded-full bg-primary-40 p-2 md:flex md:h-[3rem] md:w-[3rem]">
-                <Eye className="text-white md:h-[1.5rem] md:w-[1.5rem]" />
+              <div className={SETTINGS_ROW_ICON_CIRCLE}>
+                <Eye className={SETTINGS_ROW_ICON_GLYPH} />
               </div>
 
               <div className="flex w-full flex-col gap-[0.5rem]">
@@ -78,14 +85,14 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
                   </h3>
                   <div onClick={() => handleToggle("visible_profile")}>
                     {settings.visible_profile ? (
-                      <ToggleRightIcon className="h-[3.2rem] w-[3.2rem] cursor-pointer fill-primary-40 text-white" />
+                      <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
                     ) : (
-                      <ToggleLeftIcon className="h-[2.8rem] w-[2.8rem] cursor-pointer text-neutral-60" />
+                      <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
                     )}
                   </div>
                 </div>
 
-                <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+                <p className={SETTINGS_TOGGLE_DESCRIPTION}>
                   Make your profile visible to employees
                 </p>
               </div>

@@ -1,16 +1,19 @@
 import Accordion from "./Accordion";
+import PageTitle from "../../../components/PageTitle";
+import { SETTINGS_FAQ_PAGE_TITLE_CLASS } from "../../employee/EmployeeSettings/constants";
 
 const Faq = () => {
   return (
-    <div className="flex w-full flex-col gap-[2rem] rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
-      <div className="flex flex-col gap-[0.5rem]">
-        <h2 className="text-Medium-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
-          Frequently Asked Questions
-        </h2>
-      </div>
-      <div className="flex flex-col gap-[1rem]">
+    <div className="flex w-full flex-col gap-[2rem] bg-transparent">
+      <PageTitle
+        className="md:!px-0"
+        titleBlockClassName="md:!w-full md:!max-w-full"
+        titleClassName={SETTINGS_FAQ_PAGE_TITLE_CLASS}
+        tittle="Frequently Asked Questions"
+      />
+      <div className="flex w-full flex-col gap-[1rem] md:gap-[1.25rem]">
         <Accordion
-          title="How do I post a new job? ?"
+          title="How do I post a new job?"
           answer={`Click the "Post a Job" button in the header to create a new job listing. Fill out the required information and submit the form.`}
         />
         <Accordion

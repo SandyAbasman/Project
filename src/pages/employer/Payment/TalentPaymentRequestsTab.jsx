@@ -25,7 +25,7 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
     });
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 text-left">
       <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
         {SECTION_TITLES.TALENT_PAYMENT}
       </h1>
@@ -36,19 +36,10 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
         {sortedPayments.map((payment) => (
           <div
             key={payment.id}
-            className="rounded-xl bg-white p-6 shadow-lg"
+            className="rounded-xl bg-white p-6 text-left shadow-lg"
           >
-            <div className="flex flex-col items-start md:flex-row-reverse md:justify-between">
-              <div
-                className={`rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} hidden items-center justify-center md:flex`}
-              >
-                {payment.status === "active" ? (
-                  <Info className="h-5 w-5 text-[#343330]" />
-                ) : (
-                  <Check className="h-5 w-5 text-[#343330]" />
-                )}
-              </div>
-              <div className="text-Regular-Body-Large">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1 text-left text-Regular-Body-Large">
                 <p className="mb-1 text-Medium-Body-Large">
                   <span className="text-neutral-20">Employee:</span>{" "}
                   {payment?.user?.company_name}
@@ -90,6 +81,15 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
                       </span>
                     </p>
                   </>
+                )}
+              </div>
+              <div
+                className={`shrink-0 rounded-full p-3 ${payment.status === "active" ? "bg-accent-95" : "bg-success-90"} hidden items-center justify-center md:flex`}
+              >
+                {payment.status === "active" ? (
+                  <Info className="h-5 w-5 text-[#343330]" />
+                ) : (
+                  <Check className="h-5 w-5 text-[#343330]" />
                 )}
               </div>
             </div>

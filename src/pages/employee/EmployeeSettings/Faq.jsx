@@ -1,21 +1,34 @@
 import Accordion from "./Accordion";
+import PageTitle from "../../../components/PageTitle";
+import {
+  SETTINGS_FAQ_ITEMS_STACK,
+  SETTINGS_FAQ_PAGE_TITLE_CLASS,
+} from "./constants";
 
 const Faq = () => {
   return (
-    <div className="flex w-full flex-col gap-[2rem] rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
-      <div className="flex flex-col gap-[0.5rem]">
-        <h2 className="text-Medium-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
-          Frequently Asked Questions
-        </h2>
-      </div>
-      <div className="flex flex-col gap-[1rem]">
+    <div className="flex w-full flex-col gap-[1.5rem] bg-transparent">
+      <PageTitle
+        className="md:!px-0"
+        titleBlockClassName="md:!w-full md:!max-w-full"
+        titleClassName={SETTINGS_FAQ_PAGE_TITLE_CLASS}
+        tittle="Frequently Asked Questions"
+      />
+      <div className={SETTINGS_FAQ_ITEMS_STACK}>
         <Accordion
-          title="How can find Jobs ?"
-          answer={`Navigate to the "Find Jobs" on the sidebar to find latest Jobs.`}
+          embedInPanel
+          title="How can I find jobs?"
+          answer={`Open "Find Jobs" in the sidebar to browse roles and apply.`}
         />
         <Accordion
-          title="Forgot password?"
-          answer={`If you forget your password, click "Forgot Password" on the login page. Enter your registered email address, and we'll send you a link to reset your password.`}
+          embedInPanel
+          title="How do I track my applications?"
+          answer={`Use "Manage Your Applications" in the sidebar to see statuses and updates on jobs you've applied for.`}
+        />
+        <Accordion
+          embedInPanel
+          title="What if I forget my password?"
+          answer={`On the login page, choose "Forgot Password", enter your email, and use the link we send to reset it.`}
         />
       </div>
     </div>

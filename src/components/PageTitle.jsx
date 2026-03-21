@@ -7,10 +7,16 @@ const PageTitle = ({
   titleClassName,
   subTitleClassName,
   number,
+  className,
+  titleBlockClassName,
 }) => {
   return (
-    <div className="flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-center md:justify-between md:gap-0 md:px-4">
-      <div className="item-start flex w-full min-w-0 flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:max-w-[60%] md:gap-[0.6875rem]">
+    <div
+      className={`flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-center md:justify-between md:gap-0 md:px-4 ${className ?? ""}`}
+    >
+      <div
+        className={`item-start flex w-full min-w-0 flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:max-w-[60%] md:gap-[0.6875rem] ${titleBlockClassName ?? ""}`}
+      >
       
       
         <h2
