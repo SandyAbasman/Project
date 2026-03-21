@@ -6,6 +6,7 @@ import {
   Briefcase,
   Calendar,
   Check,
+  ChevronLeft,
   ChevronRight,
   CircleAlert,
   MapPin,
@@ -177,60 +178,86 @@ const Notification = () => {
   );
 };
 
-const notificationStyles = {
-  job_application: "bg-[#ECF1DF] border border-[#466804]",
-  job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
-  account_update: "bg-[#FFEAE4] border border-[#C10012]",
-  new_job: "bg-[#FFEAE4] border border-[#C10012]",
-  application_status: "bg-[#ECF1DF] border border-[#466804]",
-  hired: "bg-[#ECF1DF] border border-[#466804]",
-  job_status: "bg-[#FFEBDB] border border-[#A83A00]",
-  application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
-};
+/** Figma: green for all types; only application_deadline uses red accent */
+const greenNotificationBorder =
+  "border-solid border-[0.5px] border-primary-40";
+const deadlineNotificationBorder =
+  "border-solid border-[0.5px] border-error-40";
 
-const iconStyles = {
-  job_application: "bg-[#466804]",
-  job_approved: "bg-[#A83A00]",
-  account_update: "bg-[#C10012]",
-  new_job: "bg-[#C10012]",
-  job_status: "bg-[#A83A00]",
-  application_status: "bg-[#466804]",
-  hired: "bg-[#466804]",
-};
+/** Read state: Figma 938:24804 — white surface, neutral-80 hairline, primary-20 icon well */
+const readCardStyle =
+  "bg-white border-solid border-[0.5px] border-neutral-80";
 
-const readCardStyle = "bg-neutral-95 border border-neutral-90";
-const readIconStyle = "bg-neutral-60";
+const greenIconWell = "bg-primary-40";
+const deadlineIconWell = "bg-error-40";
+
+/** Inner well only; read icon column uses nested frame per Figma 938:24805 + 6086:33680 */
+const readIconStyle = "bg-primary-20";
 
 const NotificationCard = ({ notification, onClick }) => {
   const isRead = notification?.is_read === true || notification?.read === true;
-  const cardStyle = isRead ? readCardStyle : (notificationStyles[notification.key] || "");
-  const iconStyle = isRead ? readIconStyle : (iconStyles[notification.key] || "");
+  const isDeadline = notification.key === "application_deadline";
+  const cardStyle = isRead
+    ? readCardStyle
+    : isDeadline
+      ? deadlineNotificationBorder
+      : greenNotificationBorder;
+  const iconStyle = isRead
+    ? readIconStyle
+    : isDeadline
+      ? deadlineIconWell
+      : greenIconWell;
+
+  const isAccount = notification.key === "account_update";
+  const iconStrokeRead = 1.5;
 
   return (
     <div
-      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] p-[1rem] transition-all hover:scale-[99%] md:flex-row md:items-start md:justify-start md:gap-[1rem] ${cardStyle}`}
+      className={`flex w-full cursor-pointer flex-col items-start justify-between rounded-[0.5rem] transition-all hover:scale-[99%] md:flex-row md:gap-4 py-[1.5rem] ${isRead ? "px-6 md:items-center md:justify-between" : "px-[1rem] md:items-start md:justify-start"} ${cardStyle}`}
       onClick={onClick}
     >
-      <div className="flex h-full w-full flex-row gap-[1rem] md:items-stretch">
-        <span
-          className={`flex w-[2rem] items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
-        >
-          {notification.key === "account_update" ? (
-            <CircleAlert className="h-[2rem] w-[2rem] text-white" />
-          ) : (
-            <Bell className="h-[2rem] w-[2rem] text-white" />
-          )}
-        </span>
+      <div className="flex min-w-0 flex-1 flex-row gap-4 md:items-stretch">
+        {isRead ? (
+          <span className="flex w-10 shrink-0 items-start justify-center self-start overflow-clip rounded-full p-2">
+            <span
+              className={`flex shrink-0 items-center justify-center rounded-full p-2 ${readIconStyle}`}
+            >
+              {isAccount ? (
+                <CircleAlert
+                  className="size-5 text-white"
+                  strokeWidth={iconStrokeRead}
+                  aria-hidden
+                />
+              ) : (
+                <Bell
+                  className="size-5 text-white"
+                  strokeWidth={iconStrokeRead}
+                  aria-hidden
+                />
+              )}
+            </span>
+          </span>
+        ) : (
+          <span
+            className={`flex w-[2rem] shrink-0 items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
+          >
+            {isAccount ? (
+              <CircleAlert className="h-[2rem] w-[2rem] text-white" />
+            ) : (
+              <Bell className="h-[2rem] w-[2rem] text-white" />
+            )}
+          </span>
+        )}
 
-        <div className="flex w-full flex-col gap-[1rem]">
-          <div className="flex w-full flex-col gap-[0.25rem]">
-            <div className="flex w-full items-center justify-between">
-              <p className={`text-wrap text-Semi-bold-Body-Small md:text-nowrap md:text-Semi-bold-Body-Large ${isRead ? "text-neutral-50" : "text-primary-10"}`}>
+        <div className="flex min-w-0 flex-1 flex-col gap-[0.5rem]">
+          <div className="flex min-w-0 w-full flex-col gap-[1.1rem]">
+            <div className="flex w-full min-w-0 items-center justify-between gap-2">
+              <p className="min-w-0 text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
-              <ChevronRight className={`md:hidden md:h-[1.5rem] md:w-[1.5rem] ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
+              <ChevronRight className="shrink-0 md:hidden md:h-[1.5rem] md:w-[1.5rem] text-neutral-40" />
             </div>
-            <p className={`w-[80%] text-Regular-Body-Small md:text-Regular-Body-Large ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
+            <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
               {notification.description}
             </p>
           </div>
@@ -243,7 +270,7 @@ const NotificationCard = ({ notification, onClick }) => {
                   className="h-[1rem] w-[1rem]"
                   alt="company"
                 />
-                <p className={`text-Regular-Body-Small md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
+                <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
                   {notification?.job?.user?.company_name}
                 </p>
               </div>
@@ -255,7 +282,7 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="location"
               />
-              <p className={`text-Regular-Body-Small capitalize md:text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
+              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
                 {notification.job?.location || "Location not specified"}
               </p>
             </div>
@@ -265,14 +292,14 @@ const NotificationCard = ({ notification, onClick }) => {
                 className="h-[1rem] w-[1rem]"
                 alt="date"
               />
-              <p className={`text-Regular-Body-Medium ${isRead ? "text-neutral-60" : "text-neutral-40"}`}>
+              <p className="text-Regular-Body-Medium text-neutral-40">
                 {formatDate(notification.created_at)}
               </p>
             </div>
           </div>
         </div>
       </div>
-      <ChevronRight className={`hidden h-[1.5rem] w-[1.5rem] md:block ${isRead ? "text-neutral-60" : "text-neutral-40"}`} />
+      <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] shrink-0 self-center text-neutral-40 md:block" />
     </div>
   );
 };
@@ -289,10 +316,12 @@ const NotificationOverlay = ({ notification, onClose }) => {
     return jobId === notification?.job?.id;
   });
 
+  const isBookmarked = data?.saved ?? notification?.job?.saved ?? false;
+
   const handleBookmarkJob = async () => {
     const jobId = notification?.job?.id;
     if (!jobId || isLoading) return;
-    const wasSaved = data?.saved ?? notification?.job?.saved ?? false;
+    const wasSaved = isBookmarked;
     try {
       await triggerSaveJob(jobId).unwrap();
       toast.success(
@@ -316,17 +345,17 @@ const NotificationOverlay = ({ notification, onClose }) => {
       aria-modal="true"
     >
       <div
-        className="my-[1rem] flex w-full max-w-6xl flex-col gap-[3rem] rounded-[1rem] bg-primary-20 p-3 py-[2rem] md:px-[3rem] md:py-[2rem]"
+        className="my-[1rem] flex w-full max-w-[54.5rem] flex-col gap-12 rounded-[1rem] bg-primary-20 p-6 md:p-12"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="border-b border-b-primary-70 pb-[1rem]">
-          <div className="flex items-start justify-between md:items-center">
-            <h2 className="w-[80%] text-wrap text-Medium-Title-Medium text-white md:w-auto md:text-nowrap md:text-Medium-Headline-Small">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="min-w-0 flex-1 text-wrap break-words text-Medium-Title-Medium text-white md:text-Medium-Headline-Small">
               {notification?.title || "Notification"}
             </h2>
             <X
               onClick={onClose}
-              className="h-[2rem] w-[2rem] cursor-pointer text-white md:h-[1.5rem] md:w-[1.5rem]"
+              className="h-[2rem] w-[2rem] shrink-0 cursor-pointer text-white md:h-[1.5rem] md:w-[1.5rem]"
             />
           </div>
 
@@ -356,31 +385,47 @@ const NotificationOverlay = ({ notification, onClose }) => {
         </div>
 
         <div
-          className={`px-4 ${
+          className={
             displayCheckList
               ? "scrollbar-hide max-h-[50vh] overflow-y-auto"
               : "h-auto"
-          }`}
+          }
         >
           {displayCheckList ? (
-            <>
-              <JobSection
-                title="Description"
-                content={notification?.job?.description}
-              />
-              <CheckListSection
-                title="Responsibilities"
-                items={notification?.job?.responsibilities}
-              />
-              <CheckListSection
-                title="Qualifications"
-                items={notification?.job?.qualifications}
-              />
-              <CheckListSection
-                title="Compensation"
-                items={notification?.job?.compensation}
-              />
-            </>
+            <div className="w-full rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
+              <div className="mb-6 flex w-full justify-end">
+                <button
+                  type="button"
+                  onClick={() => setDisplayCheckList(false)}
+                  className="flex items-center gap-2 text-Medium-Body-Large text-primary-10 transition-colors hover:text-primary-40"
+                >
+                  <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
+                  Back
+                </button>
+              </div>
+              <div className="flex flex-col gap-6">
+                <JobSection
+                  variant="light"
+                  title="Description"
+                  content={notification?.job?.description}
+                />
+                <CheckListSection
+                  variant="light"
+                  title="Responsibilities"
+                  items={notification?.job?.responsibilities}
+                />
+                <CheckListSection
+                  variant="light"
+                  title="Qualifications"
+                  items={notification?.job?.qualifications}
+                />
+                <CheckListSection
+                  variant="light"
+                  title="Compensation"
+                  items={notification?.job?.compensation}
+                />
+              </div>
+            </div>
           ) : (
             <div className="w-full rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
               <div className="flex w-full items-center justify-between">
@@ -388,10 +433,14 @@ const NotificationOverlay = ({ notification, onClose }) => {
                   Application Details
                 </h3>
 
-                <ChevronRight
-                  className="rounded-none bg-transparent hover:bg-transparent"
+                <button
+                  type="button"
                   onClick={() => setDisplayCheckList(true)}
-                />
+                  className="flex items-center gap-2 text-Medium-Body-Large text-primary-10 transition-colors hover:text-primary-40"
+                >
+                  Next
+                  <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
+                </button>
               </div>
 
               <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
@@ -411,32 +460,36 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
         {notification?.key === "new_job" && (
           <div className="flex flex-col-reverse gap-3 md:flex-row md:justify-between">
-            <Button
+            {/* Figma 938:26395 default, 6087:33812 hover — outline on primary-20 modal */}
+            <button
+              type="button"
               disabled={isLoading}
-              className="flex"
               onClick={handleBookmarkJob}
+              className="flex items-center justify-center gap-2.5 rounded-full border border-primary-70 bg-transparent px-6 py-3 text-Medium-Body-Large font-medium text-white transition-colors hover:border-primary-80 hover:bg-primary-30 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Bookmark className="h-[1.25rem] w-[1.25rem] text-white" />
-              {data?.saved ?? notification?.job?.saved
-                ? "Remove from bookmark"
-                : "Bookmark"}
-            </Button>
+              <Bookmark
+                className={`h-5 w-5 shrink-0 text-white ${isBookmarked ? "fill-current" : ""}`}
+              />
+              {isBookmarked ? "Remove from bookmark" : "Bookmark"}
+            </button>
             {hasApplied ? (
               <button
-                className={`flex w-full cursor-not-allowed items-center justify-center gap-[0.2rem] text-center text-primary-70 md:w-auto`}
+                type="button"
                 disabled
+                className="flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-full border border-primary-70 px-6 py-3 text-center text-Medium-Body-Large text-primary-70 md:w-auto"
               >
                 Applied
-                <Check className="h-[1.25rem] w-[1.25rem]" />
+                <Check className="h-5 w-5 shrink-0" aria-hidden />
               </button>
             ) : (
               <button
-                className={`flex items-center justify-center gap-[0.2rem] text-nowrap rounded-[6.25rem] border border-primary-40 bg-white px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-primary-40 hover:border-primary-40 hover:bg-primary-20 md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem] lg:hover:text-OnPrimaryColor`}
+                type="button"
+                className="flex items-center justify-center gap-2.5 text-nowrap rounded-full border border-primary-40 bg-primary-40 px-6 py-3 text-Medium-Body-Large font-medium text-white transition-colors hover:border-primary-30 hover:bg-primary-30"
                 onClick={() => {
                   navigate(`/employee/jobs/${notification.job.id}`);
                 }}
               >
-                <Send className="h-[1.25rem] w-[1.25rem]" />
+                <Send className="h-5 w-5 shrink-0 text-white" />
                 Apply for this Job
               </button>
             )}
@@ -447,7 +500,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
   );
 };
 
-const CheckListSection = ({ title, items }) => {
+const CheckListSection = ({ title, items, variant = "dark" }) => {
   let listItems = [];
 
   if (!items) return null;
@@ -458,12 +511,21 @@ const CheckListSection = ({ title, items }) => {
     listItems = items;
   }
 
+  const isLight = variant === "light";
+
   return (
-    <section className="my-4">
-      <h3 className="mb-2 text-Semi-bold-Title-Large text-white">{title}</h3>
+    <section className={isLight ? "" : "my-4"}>
+      <h3
+        className={`mb-2 text-Semi-bold-Title-Large ${isLight ? "text-primary-10" : "text-white"}`}
+      >
+        {title}
+      </h3>
       <ul className="ml-6 list-disc space-y-1">
         {listItems.map((item, index) => (
-          <li key={index} className="text-base text-neutral-80">
+          <li
+            key={index}
+            className={`text-base ${isLight ? "text-neutral-40" : "text-neutral-80"}`}
+          >
             {item}
           </li>
         ))}
@@ -472,14 +534,26 @@ const CheckListSection = ({ title, items }) => {
   );
 };
 
-const JobSection = ({ title, content }) => (
-  <section className="my-4">
-    <h3 className="mb-2 text-Semi-bold-Title-Large text-white">{title}</h3>
-    <p className="whitespace-pre-line text-wrap text-sm text-neutral-80 sm:text-base">
-      {content}
-    </p>
-  </section>
-);
+const JobSection = ({ title, content, variant = "dark" }) => {
+  const isLight = variant === "light";
+
+  return (
+    <section className={isLight ? "" : "my-4"}>
+      <h3
+        className={`mb-2 text-Semi-bold-Title-Large ${isLight ? "text-primary-10" : "text-white"}`}
+      >
+        {title}
+      </h3>
+      {content ? (
+        <p
+          className={`whitespace-pre-line text-wrap ${isLight ? "text-Regular-Body-Large text-neutral-40" : "text-sm text-neutral-80 sm:text-base"}`}
+        >
+          {content}
+        </p>
+      ) : null}
+    </section>
+  );
+};
 
 export default Notification;
 

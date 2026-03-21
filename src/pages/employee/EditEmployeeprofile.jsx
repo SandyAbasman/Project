@@ -11,7 +11,14 @@ import {
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
 
-export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
+export const ChipInput = ({
+  label,
+  name,
+  values,
+  setFieldValue,
+  maxItems,
+  variant = "default",
+}) => {
   const [inputValue, setInputValue] = useState("");
   const list = Array.isArray(values)
     ? values
@@ -37,6 +44,64 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
     );
   };
 
+  if (variant === "resume") {
+    return (
+      <div className="flex w-full flex-col gap-[0.4rem]">
+        <label className="font-inter text-[14px] font-normal leading-[150%] text-neutral-60">
+          {label}
+          {maxItems != null ? (
+            <span className="text-Regular-Body-Small text-neutral-50">
+              {" "}
+              (max {maxItems})
+            </span>
+          ) : null}
+        </label>
+        <div className="border-b border-neutral-90 pb-4">
+          <div className="flex flex-wrap items-end gap-2 gap-y-3">
+            {list.map((item, index) => (
+              <span
+                key={index}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-40 px-3 py-1.5 text-Regular-Body-Small text-white"
+              >
+                {item}
+                <button
+                  type="button"
+                  aria-label={`Remove ${item}`}
+                  className="rounded-full p-0.5 transition-colors hover:bg-white/20"
+                  onClick={() => handleRemove(index)}
+                >
+                  <X size={14} className="shrink-0" strokeWidth={2} />
+                </button>
+              </span>
+            ))}
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleAdd(e);
+                }
+              }}
+              placeholder="Add skill"
+              className="min-h-[2.25rem] min-w-[6rem] flex-1 border-0 bg-transparent py-1.5 font-inter text-[0.875rem] font-medium leading-normal text-[#5F5F5F] outline-none placeholder:text-[0.875rem] placeholder:font-medium placeholder:leading-normal placeholder:text-[#5F5F5F]"
+            />
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={maxItems != null && list.length >= maxItems}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary-40 px-3 py-1.5 text-Medium-Body-Small text-primary-40 transition-colors hover:bg-primary-40 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Add Skills
+              <Plus size={16} className="shrink-0" strokeWidth={2} />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full">
       <label className="text-md flex gap-1 font-semibold text-black/50">
@@ -54,14 +119,14 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={`Add ${label.toLowerCase()}`}
-          className="flex-grow rounded border border-gray-300 px-3 py-2"
+          className="flex-grow rounded border border-gray-300 px-3 py-2 font-inter text-[0.875rem] font-medium leading-normal text-[#5F5F5F] placeholder:text-[0.875rem] placeholder:font-medium placeholder:leading-normal placeholder:text-[#5F5F5F]"
         />
         <button
           type="button"
           onClick={handleAdd}
-          className="flex w-fit items-center gap-1 rounded-full border border-secondary-40 px-4 py-2 text-secondary-40 transition hover:bg-secondary-40 hover:text-white"
+          className="flex w-fit items-center gap-1 rounded-full border border-primary-40 px-4 py-2 text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white"
         >
-          Add {label} <Plus size={16} />
+          Add {label} <Plus size={16} className="shrink-0" />
         </button>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -69,12 +134,12 @@ export const ChipInput = ({ label, name, values, setFieldValue, maxItems }) => {
           list.map((item, index) => (
             <span
               key={index}
-              className="flex items-center gap-1 rounded-full bg-secondary-40 px-4 py-2 text-sm text-white"
+              className="flex items-center gap-1 rounded-full bg-primary-40 px-4 py-2 text-sm text-white transition-colors duration-200 hover:bg-primary-30"
             >
               {item}
               <X
                 size={16}
-                className="cursor-pointer"
+                className="cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/20"
                 onClick={() => handleRemove(index)}
               />
             </span>
