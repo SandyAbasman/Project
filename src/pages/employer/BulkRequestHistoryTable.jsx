@@ -97,7 +97,7 @@ function BulkRequestHistoryRow({ row, index, onView, alignActionRightOnMobile })
       <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
         {row.dateCompleted}
       </td>
-      <td className="px-0 py-2 text-center font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-4 sm:py-4 sm:text-left sm:text-Regular-Body-Large">
+      <td className="px-0 py-2 text-center font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-8 sm:py-4 sm:text-left sm:text-Regular-Body-Large md:px-10">
         <span className={STATUS_STYLES[displayStatus] ?? "text-neutral-40"}>
           {displayStatus}
         </span>
@@ -412,7 +412,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
           </div>
         ) : (
           <>
-            <table className="w-full min-w-0 border-collapse sm:min-w-[600px]">
+            <table className="w-full min-w-0 border-collapse sm:min-w-[640px]">
               <thead>
                 <tr className="bg-primary-98 ">
                   <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
@@ -424,7 +424,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
                   <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
                     Date Created
                   </th>
-                  <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium">
+                  <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-8 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium md:px-10">
                     Status
                   </th>
                   <th className="px-0 py-2 text-right font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">

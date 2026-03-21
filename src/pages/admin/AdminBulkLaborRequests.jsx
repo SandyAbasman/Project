@@ -113,7 +113,7 @@ function AdminBulkLabourRequestRow({ row, onView }) {
       <td className="hidden whitespace-pre-line break-words px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
         {row.rolesRequested}
       </td>
-      <td className="px-0 py-2 text-center font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-4 sm:py-4 sm:text-left sm:text-Regular-Body-Large">
+      <td className="px-0 py-2 text-center font-inter text-Regular-Body-Medium tracking-[0.5px] sm:px-8 sm:py-4 sm:text-left sm:text-Regular-Body-Large md:px-10">
         <span className={ADMIN_STATUS_STYLES[displayStyleKey] ?? "text-neutral-40"}>
           {displayStatus}
         </span>
@@ -376,7 +376,7 @@ const AdminBulkLaborRequests = () => {
                   </div>
                 ) : (
                   <>
-                <table className="w-full min-w-0 border-collapse sm:min-w-[600px]">
+                <table className="w-full min-w-0 border-collapse sm:min-w-[640px]">
                   <thead>
                     <tr className="bg-primary-98 ">
                       <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
@@ -391,7 +391,7 @@ const AdminBulkLaborRequests = () => {
                       <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
                         Roles Requested
                       </th>
-                      <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium">
+                      <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-8 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium md:px-10">
                         Status
                       </th>
                       <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
