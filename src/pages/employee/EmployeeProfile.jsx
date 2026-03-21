@@ -16,7 +16,7 @@ const EmployeeProfile = () => {
   //   console.log(profileData);
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex w-full min-w-0 flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       <EmployeeUpperLayout />
 
       {/* Edit profile toggle */}
@@ -102,7 +102,7 @@ export const ProfileData = ({ profileData }) => {
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
           <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+              <h3 className="text-Medium-Title-Medium text-primary-10">
                 First Name
               </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
@@ -110,7 +110,7 @@ export const ProfileData = ({ profileData }) => {
               </p>
             </div>
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+              <h3 className="text-nowrap text-Medium-Title-Medium text-primary-10">
                 Last Name
               </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
@@ -120,13 +120,13 @@ export const ProfileData = ({ profileData }) => {
           </div>
           <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">Email</h3>
+              <h3 className="text-Medium-Title-Medium text-primary-10">Email</h3>
               <p className="text-Regular-Body-Small text-neutral-60">
                 {profileData?.email}
               </p>
             </div>
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-Medium-Title-Medium text-[#334F00]">
+              <h3 className="text-Medium-Title-Medium text-primary-10">
                 Phone number
               </h3>
               <p className="text-Regular-Body-Small text-neutral-60">
@@ -136,7 +136,7 @@ export const ProfileData = ({ profileData }) => {
           </div>
           <div className="flex w-full flex-col gap-[1.5rem] self-stretch md:flex-row md:items-center">
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+              <h3 className="text-nowrap text-Medium-Title-Medium text-primary-10">
                 Current role
               </h3>
               <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
@@ -145,7 +145,7 @@ export const ProfileData = ({ profileData }) => {
             </div>
 
             <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-              <h3 className="text-nowrap text-Medium-Title-Medium text-[#334F00]">
+              <h3 className="text-nowrap text-Medium-Title-Medium text-primary-10">
                 Years of experience
               </h3>
               <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
@@ -154,7 +154,7 @@ export const ProfileData = ({ profileData }) => {
             </div>
           </div>
           <div className="flex h-auto w-1/3 flex-col gap-[0.25rem]">
-            <h3 className="text-Medium-Title-Medium text-[#334F00]">
+            <h3 className="text-Medium-Title-Medium text-primary-10">
               Available to start immediately
             </h3>
             <p className="text-Regular-Body-Small text-neutral-60">
@@ -169,13 +169,13 @@ export const ProfileData = ({ profileData }) => {
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
           {/* Skills */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
-            <h3 className="text-Medium-Title-Medium text-[#334F00]">Skills</h3>
+            <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
             <div className="flex flex-wrap gap-[0.5rem]">
               {profileData?.skills?.length > 0 ? (
                 profileData.skills.map((skill) => (
                   <Button
                     key={skill.id}
-                    className="flex bg-[#3B6768] text-Regular-Body-Small text-white"
+                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-[#3B6768] text-white md:!py-0 lg:!py-0"
                   >
                     {skill.name}
                   </Button>
@@ -188,7 +188,7 @@ export const ProfileData = ({ profileData }) => {
 
           {/* Certifications */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
-            <h3 className="text-Medium-Title-Medium text-[#334F00]">
+            <h3 className="text-Medium-Title-Medium text-primary-10">
               Certifications
             </h3>
             <div className="flex flex-wrap gap-[0.5rem]">
@@ -196,7 +196,7 @@ export const ProfileData = ({ profileData }) => {
                 profileData.certifications.map((certification) => (
                   <Button
                     key={certification.id}
-                    className="flex bg-[#3B6768] text-Regular-Body-Small text-white"
+                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-[#3B6768] text-white md:!py-0 lg:!py-0"
                   >
                     {certification.name}
                   </Button>

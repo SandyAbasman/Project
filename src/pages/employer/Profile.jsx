@@ -10,7 +10,7 @@ const Profile = () => {
   const { data: profileData } = useGetProfileQuery();
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       {/* edit profile */}
       <Upperlayout />
       <div className="flex h-auto w-full items-center justify-between md:px-[1rem]">
@@ -89,7 +89,7 @@ const ProfileData = ({ profileData }) => {
             { label: "Location", value: profileData?.location },
           ].map((item, index) => (
             <div key={index} className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-[#334F00] md:text-base">
+              <h3 className="text-sm font-medium text-primary-10 md:text-base">
                 {item.label}
               </h3>
               <p className="truncate text-sm text-neutral-60 md:text-base">
@@ -113,7 +113,7 @@ const ProfileData = ({ profileData }) => {
             { label: "Facebook", value: profileData?.facebook },
           ].map((item, index) => (
             <div key={index} className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-[#334F00] md:text-base">
+              <h3 className="text-sm font-medium text-primary-10 md:text-base">
                 {item.label}
               </h3>
               <p className="truncate text-sm text-neutral-60 md:text-base">

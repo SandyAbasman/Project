@@ -11,6 +11,12 @@ import {
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
 
+const EDIT_PROFILE_PLACEHOLDER_IMAGE = "/images/editProfile_avater.svg";
+
+/** Same pill height for skills & certifications (edit + resume). */
+const CHIP_BADGE_CLASS =
+  "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full bg-primary-40 px-3.5 text-sm font-medium leading-tight text-white transition-colors duration-200 hover:bg-primary-30";
+
 export const ChipInput = ({
   label,
   name,
@@ -59,15 +65,14 @@ export const ChipInput = ({
         <div className="border-b border-neutral-90 pb-4">
           <div className="flex flex-wrap items-end gap-2 gap-y-3">
             {list.map((item, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary-40 px-3 py-1.5 text-Regular-Body-Small text-white"
-              >
-                {item}
+              <span key={index} className={CHIP_BADGE_CLASS}>
+                <span className="min-w-0 max-w-[14rem] truncate" title={item}>
+                  {item}
+                </span>
                 <button
                   type="button"
                   aria-label={`Remove ${item}`}
-                  className="rounded-full p-0.5 transition-colors hover:bg-white/20"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/20"
                   onClick={() => handleRemove(index)}
                 >
                   <X size={14} className="shrink-0" strokeWidth={2} />
@@ -132,16 +137,18 @@ export const ChipInput = ({
       <div className="mt-2 flex flex-wrap gap-2">
         {list.length > 0 ? (
           list.map((item, index) => (
-            <span
-              key={index}
-              className="flex items-center gap-1 rounded-full bg-primary-40 px-4 py-2 text-sm text-white transition-colors duration-200 hover:bg-primary-30"
-            >
-              {item}
-              <X
-                size={16}
-                className="cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/20"
+            <span key={index} className={CHIP_BADGE_CLASS}>
+              <span className="min-w-0 max-w-[14rem] truncate" title={item}>
+                {item}
+              </span>
+              <button
+                type="button"
+                aria-label={`Remove ${item}`}
+                className="flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/20"
                 onClick={() => handleRemove(index)}
-              />
+              >
+                <X size={14} className="shrink-0" strokeWidth={2} />
+              </button>
             </span>
           ))
         ) : (
@@ -177,15 +184,15 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   });
 
   return (
-    <div className="mx-auto w-full rounded-2xl bg-white p-6 shadow-lg">
-      {/* Profile photo section */}
-      <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:gap-6">
+    <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
+      {/* Profile photo section — same shell as profile preview header card */}
+      <div className="flex w-full flex-col items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
         <div className="relative flex-shrink-0 md:self-start">
           <img
             src={
               selectedFile
                 ? URL.createObjectURL(selectedFile)
-                : profileData.photo
+                : profileData?.photo || EDIT_PROFILE_PLACEHOLDER_IMAGE
             }
             className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
             alt="Profile"
@@ -322,9 +329,12 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
         }}
       >
         {({ values, setFieldValue, errors, touched }) => (
-          <Form className="space-y-6">
-            {/* Render inputs for the basic profile fields */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <Form className="flex w-full flex-col gap-6">
+            <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
+              <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10">
+                Personal Information
+              </h2>
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
               <TextInput
                 label="First Name"
                 name="name"
@@ -364,6 +374,23 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               error={touched.years_of_experience && errors.years_of_experience}
             />
 
+            {/* Field for converting the boolean to a select with "Yes" or "No" */}
+            <div className="flex w-full min-w-0 flex-col items-start gap-[1rem] sm:flex-row sm:items-center">
+              <label className="shrink-0 text-nowrap text-sm font-medium text-gray-700">
+                Available to start immediately
+              </label>
+              <Field
+                as="select"
+                name="can_start_immediately"
+                className="select-arrow w-fit min-w-[5rem] rounded-lg border py-1.5 pl-2 text-sm leading-tight"
+              >
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </Field>
+            </div>
+            </div>
+
+            <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
             {/* Chip input for skills */}
             <ChipInput
               label="Skills"
@@ -382,33 +409,23 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               maxItems={3}
             />
 
-            {/* Field for converting the boolean to a select with "Yes" or "No" */}
-            <div className="flex w-fit flex-col items-start">
-              <div className="flex w-fit justify-center gap-[1rem]">
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                  Available to <br /> Start Immediately
-                </label>
-                <Field
-                  as="select"
-                  name="can_start_immediately"
-                  className="select-arrow w-fit rounded-lg border px-1 py-3"
-                >
-                  <option value="Yes">Yes</option>
-                  <option value="No">No</option>
-                </Field>
-              </div>
-            </div>
-
             {/* Action buttons */}
-            <div className="mt-8 flex justify-end gap-4">
+            <div className="mt-8 flex w-full min-w-0 flex-row flex-wrap items-center justify-between gap-3">
               <Button
                 type="button"
+                variant="outline"
                 onClick={() => setEditprofile(false)}
-                className="border border-primary-40 bg-white text-primary-40"
+                className="flex w-full max-w-[13.25rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border !border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Small text-primary-40 transition-colors duration-200 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white sm:w-[13.25rem]"
               >
                 Cancel
               </Button>
-              <Button type="submit">Save Changes</Button>
+              <Button
+                type="submit"
+                className="flex w-full max-w-[17.875rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] !bg-primary-40 px-6 py-3 text-Medium-Body-Small text-OnPrimaryColor transition-colors duration-200 hover:!bg-primary-30 sm:w-[17.875rem]"
+              >
+                Save Changes
+              </Button>
+            </div>
             </div>
           </Form>
         )}

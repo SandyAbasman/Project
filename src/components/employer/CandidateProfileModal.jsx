@@ -231,27 +231,27 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
           {/* Personal Info */}
           <section className="grid grid-cols-1 gap-4 rounded-xl bg-white p-4 sm:grid-cols-2">
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 First Name
               </h3>
               <p className="text-sm text-neutral-60">{user.name}</p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 Last Name
               </h3>
               <p className="text-sm text-neutral-60">{user.last_name}</p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">Email</h3>
+              <h3 className="text-base font-medium text-primary-10">Email</h3>
               <p className="text-sm text-neutral-60">{user.email}</p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">Phone</h3>
+              <h3 className="text-base font-medium text-primary-10">Phone</h3>
               <p className="text-sm text-neutral-60">{user.phone || "N/A"}</p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 Current Role
               </h3>
               <p className="text-sm text-neutral-60">
@@ -259,7 +259,7 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
               </p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 Experience
               </h3>
               <p className="text-sm text-neutral-60">
@@ -267,7 +267,7 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
               </p>
             </div>
             <div className="sm:col-span-2">
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 Available to Start
               </h3>
               <p className="text-sm text-neutral-60">
@@ -279,13 +279,13 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
           {/* Skills & Certifications */}
           <section className="flex flex-col gap-4 rounded-xl bg-white p-4">
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">Skills</h3>
+              <h3 className="text-base font-medium text-primary-10">Skills</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {user.skills?.length > 0 ? (
                   user.skills.map((s) => (
                     <Button
                       key={s.id}
-                      className="rounded-full bg-[#3B6768] px-3 py-1 text-sm text-white"
+                      className="rounded-full bg-[#3B6768] px-3.5 py-1.5 text-sm font-medium leading-tight text-white"
                     >
                       {s.name}
                     </Button>
@@ -297,7 +297,7 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
             </div>
 
             <div>
-              <h3 className="text-base font-medium text-[#334F00]">
+              <h3 className="text-base font-medium text-primary-10">
                 Certifications
               </h3>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -305,7 +305,7 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
                   user.certifications.map((c) => (
                     <Button
                       key={c.id}
-                      className="rounded-full bg-[#3B6768] px-3 py-1 text-sm text-white"
+                      className="rounded-full bg-[#3B6768] px-3.5 py-1.5 text-sm font-medium leading-tight text-white"
                     >
                       {c.name}
                     </Button>

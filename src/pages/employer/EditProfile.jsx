@@ -10,6 +10,8 @@ import { useState } from "react";
 import { Upload } from "lucide-react";
 import { toast } from "react-toastify";
 
+const EDIT_PROFILE_PLACEHOLDER_IMAGE = "/images/editProfile_avater.svg";
+
 const EditProfile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
@@ -72,21 +74,23 @@ const EditProfile = ({ setEditprofile, profileData }) => {
     }
   };
 
+  const fieldClass = "py-[13px]";
+
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1.5rem] border border-primary-60 bg-white p-[1rem] md:p-[2rem]">
-      <div className="mb-8 flex flex-col items-center gap-4 md:flex-row md:gap-6">
-        <div className="relative flex-shrink-0 md:self-start">
+    <div className="flex w-full flex-col gap-12 rounded-[24px] border border-primary-60 bg-white p-6">
+      <div className="flex w-full flex-col gap-4 md:flex-row md:items-center">
+        <div className="relative h-[100px] w-[100px] shrink-0">
           <img
             src={
               selectedFile
                 ? URL.createObjectURL(selectedFile)
-                : profileData.photo
+                : profileData?.photo || EDIT_PROFILE_PLACEHOLDER_IMAGE
             }
-            className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
+            className="h-[100px] w-[100px] rounded-full object-cover"
             alt="Profile"
           />
-          <label className="absolute -bottom-2 right-0 cursor-pointer rounded-full bg-white p-1.5 shadow-md sm:p-2">
-            <Upload className="h-5 w-5 text-primary-40 sm:h-6 sm:w-6" />
+          <label className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-neutral-90 bg-white p-1.5 shadow-sm">
+            <Upload className="h-5 w-5 text-primary-40" strokeWidth={2} />
             <input
               type="file"
               className="hidden"
@@ -103,22 +107,24 @@ const EditProfile = ({ setEditprofile, profileData }) => {
             />
           </label>
         </div>
-        <div className="text-center md:text-left">
-          <h2 className="mb-1 text-lg font-semibold sm:mb-2 sm:text-xl">
-            Profile Photo
-          </h2>
-          <p className="mb-3 text-sm text-gray-500 sm:mb-4 sm:text-base">
-            Add a professional profile photo to stand out.
-          </p>
+        <div className="flex min-w-0 flex-col gap-4 text-center md:text-left">
+          <div className="flex flex-col gap-1">
+            <h2 className="font-inter text-[22px] font-semibold leading-7 text-primary-10">
+              Profile Photo
+            </h2>
+            <p className="font-inter text-base font-normal leading-6 tracking-[0.5px] text-neutral-40">
+              Add a professional profile photo to stand out.
+            </p>
+          </div>
           {selectedFile && (
-            <p className="max-w-[200px] truncate text-xs text-primary-40 sm:text-sm md:max-w-none">
+            <p className="max-w-full truncate text-xs text-primary-40 sm:text-sm">
               Selected: {selectedFile.name}
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex h-auto w-full flex-col items-start gap-[1.5rem]">
+      <div className="w-full min-w-0">
         <Formik
           initialValues={{
             companyName: profileData.company_name,
@@ -139,32 +145,63 @@ const EditProfile = ({ setEditprofile, profileData }) => {
           onSubmit={handleSubmit}
         >
           {() => (
-            <Form className="flex h-auto w-full flex-col gap-[1rem]">
-              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
-                <TextInput label="First Name" name="name" />
-                <TextInput label="Last Name" name="last_name" />
-              </div>
-              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
+            <Form className="flex w-full flex-col gap-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
+                  className={fieldClass}
+                  label="First Name"
+                  name="name"
+                />
+                <TextInput
+                  className={fieldClass}
+                  label="Last Name"
+                  name="last_name"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
+                <TextInput
+                  className={fieldClass}
                   label="Company Name"
                   name="companyName"
                   type="text"
                 />
-                <TextInput label="Industry" name="industry" type="text" />
+                <TextInput
+                  className={fieldClass}
+                  label="Industry"
+                  name="industry"
+                  type="text"
+                />
               </div>
-              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
-                <TextInput label="Email" name="email" type="email" />
-                <TextInput label="Phone Number" name="phoneNumber" type="tel" />
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
+                <TextInput
+                  className={fieldClass}
+                  label="Email"
+                  name="email"
+                  type="email"
+                />
+                <TextInput
+                  className={fieldClass}
+                  label="Phone Number"
+                  name="phoneNumber"
+                  type="tel"
+                />
               </div>
 
               <TextArea
+                className="min-h-[116px]"
                 label="Company Description"
                 name="description"
                 type="text-area"
               />
-              <div className="flex h-full w-full flex-col items-center justify-between gap-[1rem] self-stretch md:flex-row">
-                <TextInput label="Website" name="website" type="text" />
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
+                  className={fieldClass}
+                  label="Website"
+                  name="website"
+                  type="text"
+                />
+                <TextInput
+                  className={fieldClass}
                   label="company Size"
                   name="size"
                   as="select"
@@ -181,6 +218,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 </TextInput>
               </div>
               <TextInput
+                className={fieldClass}
                 label="Location"
                 as="select"
                 name="location"
@@ -224,21 +262,37 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 <option value="zamfara">Zamfara</option>
               </TextInput>
 
-              <TextInput label="Linkedin" name="linkedin" type="text" />
-              <TextInput label="Twitter" name="twitter" type="text" />
-              <TextInput label="Facebook" name="facebook" type="text" />
+              <TextInput
+                className={fieldClass}
+                label="Linkedin"
+                name="linkedin"
+                type="text"
+              />
+              <TextInput
+                className={fieldClass}
+                label="Twitter"
+                name="twitter"
+                type="text"
+              />
+              <TextInput
+                className={fieldClass}
+                label="Facebook"
+                name="facebook"
+                type="text"
+              />
 
-              <div className="flex h-auto w-full flex-col items-center justify-between gap-[0.5rem] py-[0.5rem] md:flex-row">
+              <div className="flex w-full min-w-0 flex-row flex-wrap items-center justify-between gap-3 pt-2">
                 <Button
                   type="button"
+                  variant="outline"
                   onClick={() => setEditprofile(false)}
-                  className="flex w-full gap-[0.62rem] border border-primary-40 bg-white text-primary-40 md:w-fit"
+                  className="flex w-full max-w-[13.25rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border !border-primary-40 bg-primary-100 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white sm:w-[13.25rem]"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="flex w-full gap-[0.62rem] md:w-fit"
+                  className="flex w-full max-w-[17.875rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] !bg-primary-40 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-OnPrimaryColor transition-colors duration-200 hover:!bg-primary-30 sm:w-[17.875rem]"
                 >
                   Save changes
                 </Button>
