@@ -7,6 +7,7 @@ import {
   useGetBlogTagsQuery,
 } from "../../redux/profileSlice";
 import Loading from "../../components/Loading";
+import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import { useBlogSubscribeMutation } from "../../redux/authSlice";
 import { toast } from "react-toastify";
@@ -101,17 +102,11 @@ const Blog = () => {
   return (
     <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-[2rem]">
       <Upperlayout />
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
-            Stay Ahead with Expert Insights
-          </h2>
-          <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-            Explore our curated articles on hiring, managing construction
-            projects, and industry updates tailored for you.
-          </p>
-        </div>
-      </div>
+      <PageTitle
+        tittle="Stay Ahead with Expert Insights"
+        subTitle="Explore our curated articles on hiring, managing construction projects, and industry updates tailored for you."
+        titleClassName="!text-Semi-bold-Title-Large md:!text-Semi-bold-Headline-Small"
+      />
 
       <Filter
         searchQuery={searchQuery}

@@ -19,6 +19,12 @@ import { EmptyState } from "../employer/EmptyState";
 import PaymentHistory from "../../components/employee/payment-history";
 import PageTitle from "../../components/PageTitle";
 
+const PAYMENT_TAB_CLASS =
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
+
+const PAYMENT_TAB_SELECTED_CLASS =
+  "!border-primary-40 !bg-primary-40 !text-white transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
+
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -151,28 +157,28 @@ const Payment = () => {
 
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex items-center gap-10 overflow-x-auto">
+            <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none xl:py-3"
-                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Job in progress
               </Tab>
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Payment Request
               </Tab>
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Payment History
               </Tab>
               <Tab
-                className="w-[300rem] cursor-pointer rounded-full border border-primary-40 bg-primary-100 px-10 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none xl:py-3"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Withdrawal Account
               </Tab>

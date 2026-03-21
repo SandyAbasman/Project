@@ -61,5 +61,5 @@ export const TAB_CLASSES = {
   selected:
     `${TAB_LAYOUT} cursor-pointer !border-primary-40 !bg-primary-40 !text-white transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2`,
   base:
-    `${TAB_LAYOUT} cursor-pointer border border-solid border-primary-40 bg-primary-100 text-primary-40 transition-colors duration-200 hover:bg-primary-95 hover:text-primary-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2`,
+    `${TAB_LAYOUT} cursor-pointer border border-solid border-primary-40 bg-primary-100 text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2`,
 };

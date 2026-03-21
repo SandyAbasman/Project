@@ -95,7 +95,7 @@ const Support = () => {
 
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
+          <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
             Contact Support
           </h2>
           <Button

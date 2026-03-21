@@ -18,7 +18,7 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
           <button
             type="button"
             onClick={() => setIsOverlay(true)}
-            className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-auto"
+            className="inline-flex items-center justify-center gap-1 rounded-[6.25rem] bg-error-50 px-2 py-1 text-Medium-Body-Small text-white md:gap-[0.625rem] md:px-[1.5rem] md:py-[0.75rem] md:text-Medium-Body-Medium"
           >
             Delete Account
           </button>
@@ -41,7 +41,7 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
           <button
             type="button"
             onClick={() => setIsProfileOverlay(true)}
-            className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.75rem] text-white md:w-[15.1875rem]"
+            className="inline-flex w-auto max-w-full items-center justify-center gap-1 rounded-[6.25rem] bg-error-50 px-2 py-1 text-Medium-Body-Small text-white md:w-[15.1875rem] md:max-w-none md:gap-[0.625rem] md:px-[1.5rem] md:py-[0.75rem] md:text-Medium-Body-Medium"
           >
             Deactivate Account
           </button>

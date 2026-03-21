@@ -22,10 +22,10 @@ import PageTitle from "../../components/PageTitle";
 const EMPLOYEE_JOBS_PAGE_SIZE = 10;
 
 const PAYMENT_TAB_CLASS =
-  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
 
 const PAYMENT_TAB_SELECTED_CLASS =
-  "!border-primary-40 !bg-primary-40 !text-white hover:!bg-primary-40 hover:!text-white";
+  "!border-primary-40 !bg-primary-40 !text-white transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
 
 const Payment = () => {
   const [jobsPage, setJobsPage] = useState(0);
@@ -158,7 +158,7 @@ const Payment = () => {
 
         <div>
           <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
-            <TabList className="mb-8 flex flex-wrap items-center gap-1.5 sm:gap-2 md:flex-nowrap md:overflow-x-auto md:gap-3">
+            <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
               <Tab
                 className={PAYMENT_TAB_CLASS}
                 selectedClassName={PAYMENT_TAB_SELECTED_CLASS}

@@ -78,7 +78,7 @@ const EmployeeSupport = () => {
       <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
         <PageTitle
           tittle="Contact Support"
-          titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Headline-Large"
+          titleClassName="!text-Semi-bold-Headline-Medium md:!text-Semi-bold-Headline-Large"
         >
           <Button
             onClick={() => setIsOverlay(true)}
