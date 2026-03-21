@@ -8,14 +8,14 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
       {posts.slice(0, visiblePosts).map((post) => (
         <div
           key={post.id}
-          className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md md:flex-row"
+          className="flex h-full min-h-0 w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md md:flex-row md:items-stretch"
         >
           <img
             src={post.image || "/images/industryTrends.svg"}
-            className="w-full rounded-[0.5rem] md:h-[13.5rem] md:w-[14.6875rem]"
+            className="w-full shrink-0 rounded-[0.5rem] md:h-[13.5rem] md:w-[14.6875rem]"
             alt={post.title}
           />
-          <div className="mt-4 flex w-full flex-col items-start gap-[1rem]">
+          <div className="mt-4 flex min-h-0 w-full flex-1 flex-col items-start gap-[1rem] md:mt-0">
             <div className="flex w-full items-center justify-between">
               <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
                 {post.tags[0]?.text || "Industry Trends"}
@@ -30,7 +30,10 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
             <p className="line-clamp-3 text-Regular-Body-Large text-neutral-40">
               {post.content}
             </p>
-            <Link to={`/admin/singleblog/${post.id}`}>
+            <Link
+              to={`/admin/singleblog/${post.id}`}
+              className="mt-auto inline-flex"
+            >
               <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
                 Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
               </p>

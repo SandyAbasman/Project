@@ -15,16 +15,16 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row">
+    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row md:items-stretch">
       {mainPost && (
-        <div className="flex w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
+        <div className="flex h-full min-h-0 w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
           <img
             src={mainPost?.image || "/images/blogImage.svg"}
-            className="w-full rounded-t-[0.5rem] object-cover"
+            className="w-full shrink-0 rounded-t-[0.5rem] object-cover"
             alt="Main blog"
           />
-          <div className="flex w-full flex-col items-start gap-[1rem] bg-white p-[1.5rem]">
-            <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-[1.875rem]">
+          <div className="flex min-h-0 w-full flex-1 flex-col items-start gap-[1.5rem] bg-white px-[1.5rem] py-[1rem]">
+            <div className="flex w-full shrink-0 flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-[1.875rem]">
               <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
                 {mainPost?.tags[0]?.text || "Hiring Tips"}
               </p>
@@ -32,7 +32,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
                 {formatDate(mainPost?.created_at)}
               </p>
             </div>
-            <div className="flex flex-col items-start gap-[0.5rem] self-stretch">
+            <div className="flex min-h-0 w-full flex-1 flex-col items-start gap-[2rem] self-stretch">
               <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
                 {mainPost?.title}
               </h2>
@@ -43,7 +43,10 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
               >
                 {mainPost?.content}
               </p>
-              <Link to={`/admin/singleblog/${mainPost.id}`}>
+              <Link
+                to={`/admin/singleblog/${mainPost.id}`}
+                className="mt-auto inline-flex"
+              >
                 <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
                   Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
                 </p>
@@ -53,7 +56,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
         </div>
       )}
 
-      <div className="flex w-full flex-col items-start gap-[2rem] md:w-[40%]">
+      <div className="flex min-h-0 w-full flex-col items-start gap-[2rem] md:w-[40%]">
         <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
           <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
             Hot Reads for Employers

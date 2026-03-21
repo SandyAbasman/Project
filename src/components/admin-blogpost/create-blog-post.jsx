@@ -22,7 +22,7 @@ export default function CreateBlogPost({
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
     content: Yup.string().required("Content is required"),
-    tags: Yup.string(),
+    tags: Yup.string().trim(),
     status: Yup.string().required("Status is required"),
     scheduled_time: Yup.string(),
   });
@@ -87,19 +87,23 @@ export default function CreateBlogPost({
     if (fileInputRef.current) fileInputRef.current.value = null;
   };
 
+  /** Normalize user input: comma-separated tags, trim, drop empties */
+  const parseCommaSeparatedTags = (raw) => {
+    if (!raw || typeof raw !== "string") return [];
+    return raw
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+  };
+
   const onSubmit = async (values) => {
-    const tagArr =
-      values.tags && values.tags.trim().length > 0
-        ? values.tags
-            .split(",")
-            .map((t) => t.trim())
-            .filter(Boolean)
-        : [];
+    const tagArr = parseCommaSeparatedTags(values.tags);
+    const tagsPayload = tagArr.join(",");
 
     const formDataPayload = new FormData();
     formDataPayload.append("title", values.title);
     formDataPayload.append("content", values.content);
-    formDataPayload.append("tags", tagArr);
+    formDataPayload.append("tags", tagsPayload);
     formDataPayload.append("status", values.status);
     formDataPayload.append(
       "scheduled_time",
@@ -169,20 +173,25 @@ export default function CreateBlogPost({
               />
             </div>
 
-            {/* Tags Field */}
+            {/* Tags: comma-separated */}
             <div>
               <label
                 htmlFor="tags"
                 className="block text-sm font-medium text-neutral-40"
               >
-                keywords
+                Tags
               </label>
               <Field
                 name="tags"
                 type="text"
-                placeholder="keyword"
+                placeholder="e.g. Hiring, Remote work, Career tips"
                 className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+                autoComplete="off"
               />
+              <p className="mt-1 text-xs text-neutral-50">
+                Separate multiple tags with commas. Spaces around commas are
+                optional.
+              </p>
             </div>
 
             {/* Content Field */}
