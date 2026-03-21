@@ -52,21 +52,20 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
         value={inputValue}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
-        placeholder="Type and press enter to add skills"
-        className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[1.5px] border-b bg-primary-100 px-[1rem] py-[0.7rem] text-neutral-60 placeholder:text-[0.87rem] placeholder:text-sm placeholder:font-normal placeholder:leading-normal placeholder:text-neutral-80 focus-visible:border-primary-10/70 focus-visible:outline-none"
+        className="flex w-full items-center gap-[1rem] self-stretch rounded-[0.25rem] border-[1.5px] border-b bg-primary-100 px-[1rem] py-[0.7rem] text-neutral-60 focus-visible:border-primary-10/70 focus-visible:outline-none"
       />
       {value.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {value.map((skill) => (
             <div
               key={skill}
-              className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-secondary-40 px-[1.5rem] py-[0.35rem] text-Medium-Body-Medium text-white"
+              className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.35rem] text-Medium-Body-Medium text-white"
             >
               {skill}
               <button
                 type="button"
                 onClick={() => handleRemoveSkill(skill)}
-                className="hover:text-primary-40"
+                className="text-white hover:opacity-80"
               >
                 <X className="h-[1.25rem] w-[1.25rem]" />
               </button>

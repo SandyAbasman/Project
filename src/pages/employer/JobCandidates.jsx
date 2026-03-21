@@ -14,6 +14,35 @@ import { useGetJobApplicationQuery } from "../../redux/employerSlice";
 import CandidateProfileModal from "../../components/employer/CandidateProfileModal";
 import Loading from "../../components/Loading";
 import Button from "../../components/Button";
+import PageTitle from "../../components/PageTitle";
+
+/** UI label: backend still uses `hired`; we show "Completed" on cards. */
+function applicationStatusLabel(status) {
+  const key = String(status ?? "").toLowerCase();
+  if (key === "hired") return "Completed";
+  const s = String(status ?? "");
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+}
+
+function JobCandidatesHeader({ jobName }) {
+  return (
+    <PageTitle
+      tittle={`Candidates for ${jobName} Job`}
+      subTitle="Manage candidates and track their application status"
+      titleClassName="!text-Semi-bold-Headline-Small md:!text-Semi-bold-Headline-Medium"
+    >
+      <Link
+        className="inline-flex shrink-0 items-center gap-2 self-start text-primary-40 md:self-center"
+        to="/employer/jobs"
+      >
+        <ArrowLeft className="h-5 w-5 shrink-0" />
+        <span className="text-Medium-Body-Medium md:text-Medium-Body-Large">
+          Back to Jobs
+        </span>
+      </Link>
+    </PageTitle>
+  );
+}
 
 export default function JobCandidates() {
   const { id } = useParams();
@@ -74,25 +103,7 @@ export default function JobCandidates() {
         <div className="mb-4 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
           <Upperlayout />
 
-          <div className="flex w-full flex-col justify-between gap-4 md:flex-row-reverse md:items-start">
-            <Link
-              className="flex items-center gap-2 text-primary-40"
-              to="/employer/jobs"
-            >
-              <ArrowLeft className="h-5 w-5" />
-              <p className="text-Medium-Body-Medium md:text-Medium-Body-Large">
-                Back to Jobs
-              </p>
-            </Link>
-            <div>
-              <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
-                Candidates for {name} Job
-              </h2>
-              <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-                Manage candidates and track their application status
-              </p>
-            </div>
-          </div>
+          <JobCandidatesHeader jobName={name} />
           {/* 
           <Filter
             selectedStatus={selectedStatus}
@@ -125,22 +136,7 @@ export default function JobCandidates() {
         <div className="h-auto w-full md:p-[2rem]">
           <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
             <Upperlayout />
-            <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-              <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-                <h2 className="text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Large">
-                  Candidates for {name} Job
-                </h2>
-              </div>
-              <Link
-                className="flex items-center gap-2 text-primary-40"
-                to="/employer/jobs"
-              >
-                <ArrowLeft className="h-5 w-5" />
-                <p className="text-Medium-Body-Medium md:text-Medium-Body-Large">
-                  Back to Jobs
-                </p>
-              </Link>
-            </div>
+            <JobCandidatesHeader jobName={name} />
 
             <div className="hidden">
               <Filter
@@ -160,8 +156,8 @@ export default function JobCandidates() {
 
                 <div className="flex flex-col items-center gap-[1rem] self-stretch">
                   <p className="w-full text-center text-Regular-Body-Large text-neutral-40 md:w-1/2">
-                    Looks like you have no candidates yet for this job. Your
-                    candidates will appear here when you do.
+                    We have not yet selected a candidate for this job. When we
+                    do, the candidate will appear here.
                   </p>
                 </div>
               </div>
@@ -269,7 +265,10 @@ const CandidatesList = ({ data, onSelect }) => {
           onClick={() => onSelect(application)}
         >
           <CandidateCard
-            statusColor={statusStyles[application.status]}
+            statusColor={
+              statusStyles[String(application.status ?? "").toLowerCase()] ??
+              statusStyles.pending
+            }
             application={application}
           />
         </div>
@@ -304,8 +303,7 @@ const CandidateCard = ({ statusColor, application }) => {
             <span
               className={`text-Medium-Body-Small font-medium md:text-Medium-Body-Large ${statusColor}`}
             >
-              {application.status.charAt(0).toUpperCase() +
-                application.status.slice(1)}
+              {applicationStatusLabel(application.status)}
             </span>
           </div>
 

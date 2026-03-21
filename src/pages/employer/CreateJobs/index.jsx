@@ -122,10 +122,13 @@ const CreateJobs = () => {
     <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit">
       <Upperlayout />
       <PageTitle
+        tittle={person.id ? "Edit Job" : "Create New Job"}
         subTitle={
-          person.id ? " Continue  Editing Job " : "Create a new job posting"
+          person.id
+            ? "Continue editing this job posting."
+            : "Create a new job posting"
         }
-        tittle={person.id ? " Edit Job " : "Create New Job"}
+        titleClassName="!text-Semi-bold-Headline-Small md:!text-Semi-bold-Headline-Medium"
       />
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik
@@ -205,7 +208,7 @@ const CreateJobs = () => {
                   error={touched.start_date && errors.start_date}
                 />
               </div>
-              <div className="flex flex-col gap-4 py-4 md:flex-row md:justify-between">
+              <div className="flex w-full flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between md:gap-6">
                 <Button
                   type="button"
                   onClick={() =>
@@ -213,15 +216,19 @@ const CreateJobs = () => {
                       ? handleSubmitEditDraft(values, { resetForm })
                       : handleSubmitDraft(values, { resetForm })
                   }
-                  className="flex items-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
+                  className="group flex w-full items-center justify-center gap-[0.62rem] border border-primary-40 !bg-transparent !py-3 !text-Medium-Body-Large text-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto md:!py-[0.375rem] md:min-h-[2.75rem]"
                   disabled={isLoading}
                 >
                   {isLoading ? "Saving..." : "Save As Draft"}
-                  <File className="h-5 w-5" />
+                  <File className="size-[1.25rem] shrink-0 transition duration-200 group-hover:brightness-0 group-hover:invert" />
                 </Button>
-                <Button className="flex" type="submit" disabled={isLoading}>
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="flex w-full items-center justify-center gap-2 md:w-auto md:min-h-[2.75rem]"
+                >
                   {isLoading ? "Submitting..." : "Submit For Approval"}
-                  <SendHorizonal className="h-5 w-5" />
+                  <SendHorizonal className="h-5 w-5 shrink-0" />
                 </Button>
               </div>
             </Form>
