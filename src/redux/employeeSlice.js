@@ -241,7 +241,7 @@ export const employeeSlice = createApi({
       query: (payload) => ({
         url: `/jobs/act-job-offer/${payload.application_id}/`,
         method: "PUT",
-        data: payload,
+        data: { status: payload.status },
       }),
     }),
     clockIn: builder.mutation({

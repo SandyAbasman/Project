@@ -100,13 +100,21 @@ const AdminNotification = () => {
 
   if (!allNotifications.length) {
     return (
-      <EmptyState
-        title="Notifications"
-        subTitle="You have no notifications"
-        img="/images/emptyNotification.svg"
-        description="You have no notifications yet!"
-        subDescription="Looks like you have not received any notification yet. Your notifications will appear here when you do."
-      />
+      <div className="mb-[4rem] flex min-h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
+        <AdminUpperLayout />
+        <div className="flex h-full w-full flex-col items-start gap-[1.5rem] px-[0.5rem]">
+          <PageTitle
+            tittle="Notifications"
+            subTitle="You have no notifications"
+          />
+          <EmptyState
+            hideTitle
+            img="/images/emptyNotification.svg"
+            description="You have no notifications yet!"
+            subDescription="Looks like you have not received any notification yet. Your notifications will appear here when you do."
+          />
+        </div>
+      </div>
     );
   }
 
@@ -160,7 +168,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page === 0}
                         onClick={() => setPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -171,7 +179,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page >= allPaginated.totalPages - 1}
                         onClick={() => setPage((p) => Math.min(allPaginated.totalPages - 1, p + 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>
@@ -202,7 +210,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page === 0}
                         onClick={() => setPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -213,7 +221,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page >= jobsPaginated.totalPages - 1}
                         onClick={() => setPage((p) => Math.min(jobsPaginated.totalPages - 1, p + 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>
@@ -243,7 +251,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page === 0}
                         onClick={() => setPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -254,7 +262,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page >= applicationsPaginated.totalPages - 1}
                         onClick={() => setPage((p) => Math.min(applicationsPaginated.totalPages - 1, p + 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>
@@ -285,7 +293,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page === 0}
                         onClick={() => setPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -296,7 +304,7 @@ const AdminNotification = () => {
                         type="button"
                         disabled={page >= accountPaginated.totalPages - 1}
                         onClick={() => setPage((p) => Math.min(accountPaginated.totalPages - 1, p + 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>

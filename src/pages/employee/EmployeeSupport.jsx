@@ -111,25 +111,25 @@ const EmployeeSupport = () => {
         </div>
         {showPagination && (
           <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
-            <button
+            <Button
               type="button"
+              variant="outline"
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Previous
-            </button>
+            </Button>
             <span className="text-Regular-Body-Small text-neutral-40">
               Page {page + 1} of {totalPages}
             </span>
-            <button
+            <Button
               type="button"
+              variant="outline"
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Next
-            </button>
+            </Button>
           </div>
         )}
       </div>

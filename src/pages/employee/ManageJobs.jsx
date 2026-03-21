@@ -13,10 +13,48 @@ import {
 import JobCard from "../../components/employee/saved-jobs-card";
 import Loading from "../../components/Loading";
 import { toast } from "react-toastify";
-import Toast from "../../components/Toast";
+import {
+  getApiErrorMessage,
+  getApiSuccessMessage,
+} from "../../utils/actOnJobOfferErrorToast";
 import { HiredModal } from "../../components/hired-modal";
+import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
+import PageTitle from "../../components/PageTitle";
 
 const APPLICATIONS_PAGE_SIZE = 10;
+
+const MANAGE_JOBS_EMPTY_COPY = {
+  all: {
+    title: "No Applications Yet",
+    description:
+      "You don't have any job applications yet. Browse jobs and apply — they'll show up here.",
+  },
+  pending: {
+    title: "No Pending Applications",
+    description:
+      "You don't have any applications awaiting a response. New submissions will appear here.",
+  },
+  shortlisted: {
+    title: "No Shortlisted Applications",
+    description:
+      "You're not shortlisted for any roles yet. Keep applying to see updates here.",
+  },
+  hired: {
+    title: "No Hired Roles Yet",
+    description:
+      "When an employer hires you, those roles will be listed in this tab.",
+  },
+  rejected: {
+    title: "No Rejected Applications",
+    description:
+      "You don't have any rejected applications in this view.",
+  },
+  saved: {
+    title: "No Saved Jobs Yet",
+    description:
+      "Jobs you save from search will show up here so you can review them anytime.",
+  },
+};
 const SAVED_JOBS_PAGE_SIZE = 10;
 
 const ManageJobs = () => {
@@ -88,35 +126,14 @@ const ManageJobs = () => {
     else setApplicationsPage(0);
   };
 
-  const renderNoApplicationsMessage = (title) => (
-    <div className="h-full w-full py-10 text-center text-lg text-neutral-50">
-      <p className="mb-4">
-        You have no {title} {title === "saved" ? "jobs" : "job applications"}
-      </p>
-      <a
-        href="/employee/searchjobs"
-        className="rounded-full bg-primary-40 px-6 py-2 text-lg text-white transition-colors hover:bg-primary-30"
-      >
-        Browse Jobs
-      </a>
-    </div>
-  );
-
   return (
     <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit p-[0.5rem]">
       <EmployeeUpperLayout />
 
-      <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-        <h2
-          className={`text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large`}
-        >
-          Manage Your Applications
-        </h2>
-        <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          Track your progress, follow up on job opportunities, and stay
-          organized - all in one place.
-        </p>
-      </div>
+      <PageTitle
+        tittle="Manage Your Applications"
+        subTitle="Track your progress, follow up on job opportunities, and stay organized - all in one place."
+      />
 
       <Tabs
         selectedIndex={selectedTab}
@@ -159,7 +176,12 @@ const ManageJobs = () => {
                         setTakeAction={setTakeAction}
                       />
                     ))
-                  : renderNoApplicationsMessage("")}
+                  : (
+                      <UpcomingStyleEmptyState
+                        title={MANAGE_JOBS_EMPTY_COPY.all.title}
+                        description={MANAGE_JOBS_EMPTY_COPY.all.description}
+                      />
+                    )}
               </div>
               {selectedTab < 5 && (applicationsHasNext || applicationsHasPrev) && (
                 <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
@@ -167,7 +189,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasPrev}
                     onClick={() => setApplicationsPage((p) => Math.max(0, p - 1))}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Previous
                   </Button>
@@ -179,7 +201,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasNext}
                     onClick={() => setApplicationsPage((p) => p + 1)}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Next
                   </Button>
@@ -200,7 +222,12 @@ const ManageJobs = () => {
                           onClick={() => setSelectedApplication(application)}
                         />
                       ))
-                  : renderNoApplicationsMessage("pending")}
+                  : (
+                      <UpcomingStyleEmptyState
+                        title={MANAGE_JOBS_EMPTY_COPY.pending.title}
+                        description={MANAGE_JOBS_EMPTY_COPY.pending.description}
+                      />
+                    )}
               </div>
               {selectedTab < 5 && (applicationsHasNext || applicationsHasPrev) && (
                 <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
@@ -208,7 +235,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasPrev}
                     onClick={() => setApplicationsPage((p) => Math.max(0, p - 1))}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Previous
                   </Button>
@@ -220,7 +247,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasNext}
                     onClick={() => setApplicationsPage((p) => p + 1)}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Next
                   </Button>
@@ -242,7 +269,14 @@ const ManageJobs = () => {
                           onClick={() => setSelectedApplication(application)}
                         />
                       ))
-                  : renderNoApplicationsMessage("shortlisted")}
+                  : (
+                      <UpcomingStyleEmptyState
+                        title={MANAGE_JOBS_EMPTY_COPY.shortlisted.title}
+                        description={
+                          MANAGE_JOBS_EMPTY_COPY.shortlisted.description
+                        }
+                      />
+                    )}
               </div>
               {selectedTab < 5 && (applicationsHasNext || applicationsHasPrev) && (
                 <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
@@ -250,7 +284,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasPrev}
                     onClick={() => setApplicationsPage((p) => Math.max(0, p - 1))}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Previous
                   </Button>
@@ -262,7 +296,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasNext}
                     onClick={() => setApplicationsPage((p) => p + 1)}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Next
                   </Button>
@@ -284,7 +318,12 @@ const ManageJobs = () => {
                           setTakeAction={setTakeAction}
                         />
                       ))
-                  : renderNoApplicationsMessage("hired")}
+                  : (
+                      <UpcomingStyleEmptyState
+                        title={MANAGE_JOBS_EMPTY_COPY.hired.title}
+                        description={MANAGE_JOBS_EMPTY_COPY.hired.description}
+                      />
+                    )}
               </div>
               {selectedTab < 5 && (applicationsHasNext || applicationsHasPrev) && (
                 <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
@@ -292,7 +331,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasPrev}
                     onClick={() => setApplicationsPage((p) => Math.max(0, p - 1))}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Previous
                   </Button>
@@ -304,7 +343,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasNext}
                     onClick={() => setApplicationsPage((p) => p + 1)}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Next
                   </Button>
@@ -325,7 +364,14 @@ const ManageJobs = () => {
                           onClick={() => setSelectedApplication(application)}
                         />
                       ))
-                  : renderNoApplicationsMessage("rejected")}
+                  : (
+                      <UpcomingStyleEmptyState
+                        title={MANAGE_JOBS_EMPTY_COPY.rejected.title}
+                        description={
+                          MANAGE_JOBS_EMPTY_COPY.rejected.description
+                        }
+                      />
+                    )}
               </div>
               {selectedTab < 5 && (applicationsHasNext || applicationsHasPrev) && (
                 <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
@@ -333,7 +379,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasPrev}
                     onClick={() => setApplicationsPage((p) => Math.max(0, p - 1))}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Previous
                   </Button>
@@ -345,7 +391,7 @@ const ManageJobs = () => {
                     type="button"
                     disabled={!applicationsHasNext}
                     onClick={() => setApplicationsPage((p) => p + 1)}
-                    className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                    variant="outline"
                   >
                     Next
                   </Button>
@@ -373,7 +419,7 @@ const ManageJobs = () => {
                         type="button"
                         disabled={!savedJobsHasPrev}
                         onClick={() => setSavedJobsPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -385,7 +431,7 @@ const ManageJobs = () => {
                         type="button"
                         disabled={!savedJobsHasNext}
                         onClick={() => setSavedJobsPage((p) => p + 1)}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>
@@ -395,7 +441,10 @@ const ManageJobs = () => {
               ) : loadingSavedJobs ? (
                 <Loading />
               ) : (
-                renderNoApplicationsMessage("saved")
+                <UpcomingStyleEmptyState
+                  title={MANAGE_JOBS_EMPTY_COPY.saved.title}
+                  description={MANAGE_JOBS_EMPTY_COPY.saved.description}
+                />
               )}
             </TabPanel>
           </>
@@ -494,18 +543,17 @@ const ApplicationDetailsOverlay = ({
       const response = await withdrawApplication({
         application_id: application.id,
       }).unwrap();
-      <Toast status={"sucess"} message={response.message} />;
+      const msg = getApiSuccessMessage(response);
+      toast.success(
+        msg || "Application withdrawn successfully.",
+      );
       await onClose();
       await refetchManageJobs();
     } catch (error) {
       console.error("Failed to withdraw application:", error);
+      const errMsg = getApiErrorMessage(error);
       toast.error(
-        error.data?.message ||
-          "Failed to withdraw application. Please try again.",
-        {
-          autoClose: 3000,
-          hideProgressBar: true,
-        },
+        errMsg || "Failed to withdraw application. Please try again.",
       );
     }
   };

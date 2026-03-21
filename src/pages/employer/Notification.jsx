@@ -67,19 +67,25 @@ const Notification = () => {
 
   if (validNotifications.length === 0) {
     return (
-      <div className="h-auto w-full">
-        <EmptyState
-          title="Notifications"
-          subTitle="You have no unread notifications"
-          img="/images/emptyNotification.svg"
-          description="You have no notifications yet!"
-          subDescription={
-            <p>
-              Looks like you have not received any notification yet. <br /> Your
-              notifications will appear here when you do.
-            </p>
-          }
-        />
+      <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+        <Upperlayout />
+        <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
+          <PageTitle
+            tittle="Notifications"
+            subTitle="You have no unread notifications"
+          />
+          <EmptyState
+            hideTitle
+            img="/images/emptyNotification.svg"
+            description="You have no notifications yet!"
+            subDescription={
+              <p>
+                Looks like you have not received any notification yet. <br /> Your
+                notifications will appear here when you do.
+              </p>
+            }
+          />
+        </div>
       </div>
     );
   }
@@ -109,7 +115,7 @@ const Notification = () => {
               type="button"
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              variant="outline"
             >
               Previous
             </Button>
@@ -120,7 +126,7 @@ const Notification = () => {
               type="button"
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              variant="outline"
             >
               Next
             </Button>

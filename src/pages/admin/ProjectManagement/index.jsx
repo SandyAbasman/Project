@@ -133,7 +133,7 @@ const ProjectManagement = () => {
                         type="button"
                         disabled={projectsPage === 0}
                         onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Previous
                       </Button>
@@ -144,7 +144,7 @@ const ProjectManagement = () => {
                         type="button"
                         disabled={projectsPage >= totalPages - 1}
                         onClick={() => setProjectsPage((p) => Math.min(totalPages - 1, p + 1))}
-                        className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                        variant="outline"
                       >
                         Next
                       </Button>

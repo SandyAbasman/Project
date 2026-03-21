@@ -7,18 +7,20 @@ const PageTitle = ({ tittle, subTitle, children, titleClassName, number }) => {
       
       
         <h2
-          className={` ${titleClassName} text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large`}
+          className={` ${titleClassName} text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Medium`}
         >
           {tittle}
         </h2>
 
 
-        <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-          {subTitle}
-          <span className="text-Semi-bold-Body-Medium text-primary-40">
-            {number}
-          </span>
-        </p>
+        {((subTitle != null && subTitle !== "") || number != null) && (
+          <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
+            {subTitle}
+            <span className="text-Semi-bold-Body-Medium text-primary-40">
+              {number}
+            </span>
+          </p>
+        )}
       </div>
       {children}
     </div>

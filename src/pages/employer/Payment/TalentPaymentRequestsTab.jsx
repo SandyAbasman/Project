@@ -1,5 +1,6 @@
 import { Info, Check } from "lucide-react";
 import { formatToNaira } from "../../../utils/date-formatter";
+import Button from "../../../components/Button";
 import { EmptyState } from "../EmptyState";
 import { SECTION_TITLES } from "./constants";
 
@@ -128,25 +129,25 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
       </div>
       {pagination && (
         <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={!pagination.hasPrev}
             onClick={pagination.onPrev}
-            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Previous
-          </button>
+          </Button>
           <span className="text-Regular-Body-Small text-neutral-40">
             Page {pagination.page + 1} of {pagination.totalPages}
           </span>
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={!pagination.hasNext}
             onClick={pagination.onNext}
-            className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Next
-          </button>
+          </Button>
         </div>
       )}
     </div>

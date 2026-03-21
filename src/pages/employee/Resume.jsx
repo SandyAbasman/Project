@@ -101,7 +101,7 @@ const ResumeDetails = () => {
     <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:px-2 md:py-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-5">
         {/* Left: white column with mint section cards (Figma 938:25047) */}
-        <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-4  pt-0 sm:px-6">
+        <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-2 pt-0">
           <section className="flex flex-col gap-2 rounded-b-lg rounded-t-2xl bg-secondary-95 p-6">
             <ResumeSectionHeader>Personal Details</ResumeSectionHeader>
             <div className="flex flex-col items-start">

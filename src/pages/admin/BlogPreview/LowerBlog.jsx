@@ -12,7 +12,7 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
         >
           <img
             src={post.image || "/images/industryTrends.svg"}
-            className="w-full shrink-0 rounded-[0.5rem] md:h-[13.5rem] md:w-[14.6875rem]"
+            className="w-full shrink-0 rounded-[0.5rem] md:h-[12rem] md:w-[13rem]"
             alt={post.title}
           />
           <div className="mt-4 flex min-h-0 w-full flex-1 flex-col items-start gap-[1rem] md:mt-0">
@@ -27,16 +27,18 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
             <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
               {post.title}
             </h2>
-            <p className="line-clamp-3 text-Regular-Body-Large text-neutral-40">
+            <p className="w-full min-w-0 text-left line-clamp-3 text-Regular-Body-Large text-neutral-40">
               {post.content}
             </p>
             <Link
               to={`/admin/singleblog/${post.id}`}
-              className="mt-auto inline-flex"
+              className="mt-auto flex w-full min-w-0 items-center gap-2 text-left text-Medium-Body-Large text-primary-40"
             >
-              <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
-                Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
-              </p>
+              Read More
+              <ArrowRight
+                className="h-[1.5rem] w-[1.5rem] shrink-0"
+                aria-hidden
+              />
             </Link>
           </div>
         </div>

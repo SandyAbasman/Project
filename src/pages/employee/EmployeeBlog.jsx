@@ -234,12 +234,12 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row md:items-stretch">
+    <div className="grid w-full grid-cols-1 gap-[1rem] self-stretch bg-inherit md:grid-cols-5 md:items-stretch md:gap-4 md:min-h-0">
       {mainPost && (
-        <div className="flex h-full min-h-0 w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
+        <div className="flex min-h-0 w-full min-w-0 flex-col self-stretch rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:col-span-3 md:h-full">
           <img
             src={mainPost?.image || "/images/blogImage.svg"}
-            className="w-full shrink-0 rounded-t-[0.5rem] object-cover"
+            className="h-[20rem] w-full shrink-0 rounded-t-[0.5rem] object-cover sm:h-[22rem] md:h-[26rem]"
             alt="Main blog"
           />
           <div className="flex min-h-0 w-full flex-1 flex-col items-start gap-[1.5rem] bg-white px-[1.5rem] py-[1rem]">
@@ -256,7 +256,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
                 {mainPost?.title}
               </h2>
               <p
-                className={`line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
+                className={`w-full min-w-0 text-left line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
                   searchQuery ? "line-clamp-4" : ""
                 }`}
               >
@@ -264,19 +264,21 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
               </p>
               <Link
                 to={`/employee/singleblog/${mainPost.id}`}
-                className="mt-auto inline-flex"
+                className="mt-auto flex w-full min-w-0 items-center gap-2 text-left text-Medium-Body-Large text-primary-40"
               >
-                <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
-                  Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
-                </p>
+                Read More
+                <ArrowRight
+                  className="h-[1.5rem] w-[1.5rem] shrink-0"
+                  aria-hidden
+                />
               </Link>
             </div>
           </div>
         </div>
       )}
 
-      <div className="flex min-h-0 w-full flex-col items-start gap-[2rem] md:w-[40%]">
-        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+      <div className="flex min-h-0 w-full min-w-0 flex-col items-stretch gap-[2rem] md:col-span-2 md:h-full md:justify-between">
+        <div className="hidden w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
           <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
             Hot Reads for Employers
           </h2>
@@ -310,7 +312,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
           </div>
         </div>
 
-        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
+        <div className="flex w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
           <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
             <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
           </h3>
@@ -342,7 +344,7 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
         >
           <img
             src={post.image || "/images/industryTrends.svg"}
-            className="w-full shrink-0 rounded-[0.5rem] md:h-[13.5rem] md:w-[14.6875rem]"
+            className="w-full shrink-0 rounded-[0.5rem] md:h-[12rem] md:w-[13rem]"
             alt={post.title}
           />
           <div className="mt-4 flex min-h-0 w-full flex-1 flex-col items-start gap-[1rem] md:mt-0">
@@ -357,16 +359,18 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
             <h2 className="text-xl text-primary-10 md:text-Semi-bold-Title-Large">
               {post.title}
             </h2>
-            <p className="line-clamp-3 text-Regular-Body-Large text-neutral-40">
+            <p className="w-full min-w-0 text-left line-clamp-3 text-Regular-Body-Large text-neutral-40">
               {post.content}
             </p>
             <Link
               to={`/employee/singleblog/${post.id}`}
-              className="mt-auto inline-flex"
+              className="mt-auto flex w-full min-w-0 items-center gap-2 text-left text-Medium-Body-Large text-primary-40"
             >
-              <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
-                Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
-              </p>
+              Read More
+              <ArrowRight
+                className="h-[1.5rem] w-[1.5rem] shrink-0"
+                aria-hidden
+              />
             </Link>
           </div>
         </div>

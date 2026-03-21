@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import EmployeeUpperLayout from "../../../components/EmployeeUpperLayout";
+import PageTitle from "../../../components/PageTitle";
 import Loading from "../../../components/Loading";
 import Button from "../../../components/Button";
 import { useGetSearchJobsMutation } from "../../../redux/employeeSlice";
@@ -90,11 +91,8 @@ const SearchJobs = () => {
   return (
     <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit py-6 md:gap-8 md:py-2">
       <EmployeeUpperLayout />
-      <div className="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center md:gap-4">
-        <h1 className="text-xl font-bold text-primary-10 md:text-2xl lg:text-3xl">
-          Find Jobs That Match Your Skills
-        </h1>
-        <p className="text-xs text-neutral-40 md:text-sm">
+      <PageTitle tittle="Find Jobs That Match Your Skills">
+        <p className="shrink-0 text-xs text-neutral-40 md:text-sm">
           {new Date().toLocaleDateString("en-US", {
             weekday: "long",
             year: "numeric",
@@ -102,7 +100,7 @@ const SearchJobs = () => {
             day: "numeric",
           })}
         </p>
-      </div>
+      </PageTitle>
 
       <FilterComponent
         searchQuery={searchQuery}
@@ -160,7 +158,7 @@ const SearchJobs = () => {
                 type="button"
                 disabled={!hasPrevPage}
                 onClick={() => goToPage(Math.max(0, page - 1))}
-                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                variant="outline"
               >
                 Previous
               </Button>
@@ -172,7 +170,7 @@ const SearchJobs = () => {
                 type="button"
                 disabled={!hasNextPage}
                 onClick={() => goToPage(page + 1)}
-                className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+                variant="outline"
               >
                 Next
               </Button>

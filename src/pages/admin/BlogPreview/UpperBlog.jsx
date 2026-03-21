@@ -15,12 +15,12 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:flex-row md:items-stretch">
+    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:min-h-0 md:flex-row md:items-stretch">
       {mainPost && (
-        <div className="flex h-full min-h-0 w-full flex-col items-start rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:w-[60%]">
+        <div className="flex min-h-0 w-full flex-col self-stretch rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:h-full md:w-[60%]">
           <img
             src={mainPost?.image || "/images/blogImage.svg"}
-            className="w-full shrink-0 rounded-t-[0.5rem] object-cover"
+            className="h-[20rem] w-full shrink-0 rounded-t-[0.5rem] object-cover sm:h-[22rem] md:h-[26rem]"
             alt="Main blog"
           />
           <div className="flex min-h-0 w-full flex-1 flex-col items-start gap-[1.5rem] bg-white px-[1.5rem] py-[1rem]">
@@ -37,7 +37,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
                 {mainPost?.title}
               </h2>
               <p
-                className={`line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
+                className={`w-full min-w-0 text-left line-clamp-4 text-Regular-Body-Large text-neutral-40 ${
                   searchQuery ? "line-clamp-4" : ""
                 }`}
               >
@@ -45,11 +45,13 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
               </p>
               <Link
                 to={`/admin/singleblog/${mainPost.id}`}
-                className="mt-auto inline-flex"
+                className="mt-auto flex w-full min-w-0 items-center gap-2 text-left text-Medium-Body-Large text-primary-40"
               >
-                <p className="flex gap-[0.5rem] text-Medium-Body-Large text-primary-40">
-                  Read More <ArrowRight className="h-[1.5rem] w-[1.5rem]" />
-                </p>
+                Read More
+                <ArrowRight
+                  className="h-[1.5rem] w-[1.5rem] shrink-0"
+                  aria-hidden
+                />
               </Link>
             </div>
           </div>
@@ -91,7 +93,7 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
           </div>
         </div>
 
-        <div className="flex w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
+        <div className="flex w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-white p-[1.5rem] shadow-md">
           <h3 className="flex items-center gap-[0.5rem] text-xl text-primary-10 md:text-Semi-bold-Title-Large">
             <Mail className="h-[1.5rem] w-[1.5rem]" /> Stay Updated!
           </h3>

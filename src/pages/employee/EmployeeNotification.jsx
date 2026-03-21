@@ -28,7 +28,11 @@ import {
   useViewNotificationsMutation,
 } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
-import { formatDate } from "../../utils/date-formatter";
+import { formatDate, formatJobStartDate } from "../../utils/date-formatter";
+import {
+  getApiSuccessMessage,
+  showActOnJobOfferErrorToast,
+} from "../../utils/actOnJobOfferErrorToast";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
@@ -85,19 +89,25 @@ const Notification = () => {
 
   if (validNotifications.length === 0) {
     return (
-      <div className="h-auto w-full">
-        <EmptyState
-          title="Notifications"
-          subTitle="You have no unread notifications"
-          img="/images/emptyNotification.svg"
-          description="You have no notifications yet!"
-          subDescription={
-            <p>
-              Looks like you have not received any notification yet. <br /> Your
-              notifications will appear here when you do.
-            </p>
-          }
-        />
+      <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+        <EmployeeUpperLayout />
+        <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
+          <PageTitle
+            tittle="Notifications"
+            subTitle="You have no unread notifications"
+          />
+          <EmptyState
+            hideTitle
+            img="/images/emptyNotification.svg"
+            description="You have no notifications yet!"
+            subDescription={
+              <p>
+                Looks like you have not received any notification yet. <br /> Your
+                notifications will appear here when you do.
+              </p>
+            }
+          />
+        </div>
       </div>
     );
   }
@@ -131,7 +141,7 @@ const Notification = () => {
               type="button"
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              variant="outline"
             >
               Previous
             </Button>
@@ -142,7 +152,7 @@ const Notification = () => {
               type="button"
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-              className="rounded-lg border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40 disabled:opacity-50"
+              variant="outline"
             >
               Next
             </Button>
@@ -562,19 +572,17 @@ export const HiredModal = ({ closeModal, notification }) => {
 
   const handleAction = async (status) => {
     try {
-      await actOnJob({
+      const res = await actOnJob({
         application_id: notification?.application?.id,
         status: status,
       }).unwrap();
-      // toast.error(`${res}`);
-      toast.success(`Job ${status} successfully`);
+      const backendMsg = getApiSuccessMessage(res);
+      toast.success(backendMsg || `Job ${status} successfully`);
 
       closeModal(true);
     } catch (error) {
       console.error("Failed to update job status:", error);
-      toast.error(
-        `${error} Check your profile or dashboard to verify your ID `,
-      );
+      showActOnJobOfferErrorToast(error);
     }
   };
 
@@ -623,7 +631,7 @@ export const HiredModal = ({ closeModal, notification }) => {
             <p className="flex items-center gap-2">
               Start Date:
               <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {formatDate(notification?.job?.start_date)}
+                {formatJobStartDate(notification?.job)}
               </span>
             </p>
             <p className="flex items-center gap-2">

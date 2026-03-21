@@ -1,0 +1,151 @@
+/* UWA toast styling — success: Figma 6089:34162 / 6089:34163, error: 6089:34393 / 6089:34395 */
+
+.UwaToastifyHost {
+  --Error-Error-80: #ffa893;
+  --Error-Error-98: #fff7f4;
+}
+
+/* 70% viewport width, centered (top-center) */
+.UwaToastifyHost.Toastify__toast-container {
+  width: 70%;
+  max-width: 70%;
+  box-sizing: border-box;
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.UwaToastifyHost.Toastify__toast-container.Toastify__toast-container--top-center {
+  left: 50%;
+  transform: translateX(calc(-50% + 80px));
+  align-items: stretch;
+}
+
+@media (max-width: 480px) {
+  .UwaToastifyHost.Toastify__toast-container {
+    width: 70%;
+    max-width: 70%;
+    left: 50%;
+    transform: translateX(calc(-50% + 80px));
+    margin: 0;
+  }
+
+  .UwaToastifyHost .Toastify__toast.uwa-toast--success,
+  .UwaToastifyHost .Toastify__toast.uwa-toast--error {
+    width: 100%;
+  }
+
+  .UwaToastifyHost .Toastify__toast.uwa-toast--success {
+    border-radius: 8px;
+  }
+
+  .UwaToastifyHost .Toastify__toast.uwa-toast--error {
+    border-radius: 0.5rem;
+  }
+}
+
+/* Toasts fill the 70% container */
+.UwaToastifyHost .Toastify__toast {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Success */
+.UwaToastifyHost .Toastify__toast.Toastify__toast--success.uwa-toast--success {
+  background: #f5fcf7;
+  color: #007128;
+  border: 0.5px solid #007128;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Error — Error-98 surface, Error-80 border */
+.UwaToastifyHost .Toastify__toast.Toastify__toast--error.uwa-toast--error {
+  border-radius: 0.5rem;
+  border: 0.5px solid var(--Error-Error-80, #ffa893);
+  background: var(--Error-Error-98, #fff7f4);
+  color: #ff5341;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+  min-height: 0;
+  width: 100%;
+}
+
+.UwaToastifyHost .Toastify__toast .Toastify__toast-icon {
+  order: 0;
+}
+
+.UwaToastifyHost .Toastify__toast .Toastify__toast-body {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.UwaToastifyHost .Toastify__toast.uwa-toast--success .Toastify__toast-body,
+.UwaToastifyHost .Toastify__toast.uwa-toast--error .Toastify__toast-body {
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.03125rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+/* Close (X) on the far right — override library absolute positioning */
+.UwaToastifyHost .Toastify__toast .Toastify__close-button {
+  order: 2;
+  position: static;
+  top: auto;
+  right: auto;
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.25rem;
+  opacity: 0.85;
+  color: inherit;
+}
+
+.UwaToastifyHost .Toastify__toast .Toastify__close-button:hover {
+  opacity: 1;
+}
+
+.UwaToastifyHost .Toastify__toast.uwa-toast--success .Toastify__close-button {
+  color: #007128;
+}
+
+.UwaToastifyHost .Toastify__toast.uwa-toast--error .Toastify__close-button {
+  color: #ff5341;
+}
+
+.UwaToastifyHost .Toastify__toast.uwa-toast--success .Toastify__toast-icon,
+.UwaToastifyHost .Toastify__toast.uwa-toast--error .Toastify__toast-icon {
+  margin-inline-end: 8px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.uwa-toast__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 10px;
+  flex-shrink: 0;
+}
+
+.uwa-toast__icon-wrap--success {
+  background-color: #007128;
+}
+
+.uwa-toast__icon-wrap--error {
+  background-color: #ff5341;
+}
+
+.uwa-toast__icon-svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #ffffff;
+}
