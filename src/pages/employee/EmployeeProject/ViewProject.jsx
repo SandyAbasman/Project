@@ -21,7 +21,7 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
   if (!project) return <div className="text-center">Project not found</div>;
 
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] md:p-[1.5rem]">
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:gap-6 max-md:px-3 max-md:pb-4 md:p-[1.5rem]">
       <div className="flex flex-col gap-[0.5rem] self-stretch">
         <h2 className="text-Medium-Title-Large text-primary-10">
           Project History
@@ -31,8 +31,8 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
         </p>
       </div>
 
-      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 md:px-[1rem] md:pb-10">
-        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem]">
+      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 max-md:min-w-0 max-md:gap-6 max-md:px-3 md:px-[1rem] md:pb-10">
+        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem] max-md:gap-4 max-md:p-4">
           <div
             role="button"
             tabIndex={0}
@@ -44,22 +44,24 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
           >
             <X className="text-neutral-40" />
           </div>
-          <div className="flex w-full items-center justify-between self-stretch">
-            <h2 className="min-w-0 flex-1 pr-2 text-wrap text-Regular-Headline-Small text-black">
+          <div className="flex w-full items-center justify-between self-stretch max-md:min-w-0 max-md:flex-col max-md:items-stretch max-md:gap-4">
+            <h2 className="min-w-0 text-wrap text-Regular-Headline-Small text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
               {project.job?.title}
             </h2>
-            <div className="flex items-center justify-end gap-[1rem]">
+            <div className="grid w-full max-w-full grid-cols-2 gap-2 max-md:min-w-0 md:flex md:w-auto md:shrink-0 md:grid-cols-none md:items-center md:justify-end md:gap-[1rem]">
               <Button
+                type="button"
                 onClick={() => setIsClockinModalActive(true)}
-                className="flex items-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white"
+                className="flex items-center justify-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small"
               >
-                <Clock3 className="h-4 w-4" /> Clock-In
+                <Clock3 className="h-4 w-4 shrink-0" /> Clock-In
               </Button>
               <Button
+                type="button"
                 onClick={() => onUpdateProject(projectId)}
-                className="flex items-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white"
+                className="flex items-center justify-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small"
               >
-                <Plus className="h-6 w-6" />
+                <Plus className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
                 Update Projects
               </Button>
             </div>

@@ -17,7 +17,7 @@ const ViewProject = ({ projectId, onClose }) => {
   if (!project) return <div className="text-center">Project not found</div>;
 
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] md:p-[1.5rem]">
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:gap-6 max-md:px-3 max-md:pb-4 md:p-[1.5rem]">
       <div className="flex flex-col gap-[0.5rem] self-stretch">
         <h2 className="text-Medium-Title-Large text-primary-10">
           Project History
@@ -27,8 +27,8 @@ const ViewProject = ({ projectId, onClose }) => {
         </p>
       </div>
 
-      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 md:px-[1rem] md:pb-10">
-        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem]">
+      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 max-md:min-w-0 max-md:gap-6 max-md:px-3 md:px-[1rem] md:pb-10">
+        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem] max-md:gap-4 max-md:p-4">
           <div
             role="button"
             tabIndex={0}
@@ -40,13 +40,13 @@ const ViewProject = ({ projectId, onClose }) => {
           >
             <X className="text-neutral-40" />
           </div>
-          <div className="flex items-center justify-between self-stretch">
-            <h2 className="min-w-0 flex-1 pr-2 text-wrap text-Regular-Headline-Small text-black">
+          <div className="flex w-full items-center justify-between self-stretch max-md:min-w-0 max-md:flex-col max-md:items-stretch max-md:gap-3">
+            <h2 className="min-w-0 text-wrap text-Regular-Headline-Small text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
               {project.job?.title}
             </h2>
 
             <div
-              className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+              className={`w-fit shrink-0 self-start rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start md:self-auto ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
             >
               {project?.status === "ongoing" ? "In-Progress" : "Completed"}
             </div>

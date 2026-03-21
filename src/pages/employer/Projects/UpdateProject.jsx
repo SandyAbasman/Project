@@ -39,7 +39,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-lg bg-white p-4 md:p-6">
+    <div className="flex flex-col gap-6 rounded-lg bg-white p-4 md:p-6 max-md:min-w-0">
       <div className="flex flex-col items-center gap-[1.5rem] self-stretch">
         <div
           role="button"
@@ -52,12 +52,12 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
         >
           <X className="text-neutral-40" />
         </div>
-        <div className="flex items-center justify-between self-stretch">
-          <h2 className="text-Semi-bold-Headline-Medium text-black">
+        <div className="flex w-full min-w-0 items-center justify-between self-stretch max-md:flex-col max-md:items-stretch max-md:gap-3">
+          <h2 className="text-Semi-bold-Headline-Medium text-black max-md:min-w-0 max-md:w-full max-md:text-pretty max-md:[overflow-wrap:anywhere]">
             {project.job?.title}
           </h2>
           <div
-            className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`w-fit shrink-0 rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
@@ -113,7 +113,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
           };
 
           return (
-            <Form className="w-full space-y-4 rounded-[1rem] border border-neutral-80 p-4 md:p-[1.5rem]">
+            <Form className="w-full min-w-0 space-y-4 rounded-[1rem] border border-neutral-80 p-4 md:p-[1.5rem] max-md:min-w-0">
               <div>
                 <label className="text-[0.875rem] font-normal leading-[150%] text-neutral-60">
                   Status *

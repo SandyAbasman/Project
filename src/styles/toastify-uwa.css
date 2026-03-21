@@ -5,7 +5,7 @@
   --Error-Error-98: #fff7f4;
 }
 
-/* 70% viewport width, centered (top-center) */
+/* Desktop: ~70% width; sidebar offset keeps toasts clear of a fixed rail */
 .UwaToastifyHost.Toastify__toast-container {
   width: 70%;
   max-width: 70%;
@@ -20,15 +20,22 @@
   align-items: stretch;
 }
 
-@media (max-width: 480px) {
+/* Mobile: full usable width, truly centered, no horizontal shift */
+@media (max-width: 768px) {
   .UwaToastifyHost.Toastify__toast-container {
-    width: 70%;
-    max-width: 70%;
+    width: calc(100% - 1.25rem);
+    max-width: calc(100% - 1.25rem);
     left: 50%;
-    transform: translateX(calc(-50% + 80px));
+    transform: translateX(-50%);
     margin: 0;
   }
 
+  .UwaToastifyHost.Toastify__toast-container.Toastify__toast-container--top-center {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 480px) {
   .UwaToastifyHost .Toastify__toast.uwa-toast--success,
   .UwaToastifyHost .Toastify__toast.uwa-toast--error {
     width: 100%;
@@ -43,10 +50,11 @@
   }
 }
 
-/* Toasts fill the 70% container */
+/* Toasts fill container */
 .UwaToastifyHost .Toastify__toast {
   width: 100%;
   max-width: 100%;
+  align-items: center;
 }
 
 /* Success */
@@ -92,6 +100,16 @@
   letter-spacing: 0.03125rem;
   font-weight: 400;
   white-space: normal;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  word-break: normal;
+}
+
+/* react-toastify wraps string children; ensure inner node wraps on narrow screens */
+.UwaToastifyHost .Toastify__toast-body,
+.UwaToastifyHost .Toastify__toast-body * {
+  white-space: normal !important;
+  overflow-wrap: inherit;
 }
 
 /* Close (X) on the far right — override library absolute positioning */
@@ -148,4 +166,21 @@
   width: 1.5rem;
   height: 1.5rem;
   color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .UwaToastifyHost .Toastify__toast.uwa-toast--success .Toastify__toast-icon,
+  .UwaToastifyHost .Toastify__toast.uwa-toast--error .Toastify__toast-icon {
+    margin-inline-end: 6px;
+    align-self: center;
+  }
+
+  .uwa-toast__icon-wrap {
+    padding: 6px;
+  }
+
+  .uwa-toast__icon-svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }

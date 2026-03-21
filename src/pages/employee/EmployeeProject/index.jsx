@@ -64,10 +64,11 @@ const EmployeeProject = () => {
       <PageTitle
         tittle="My Projects"
         subTitle="Here is a log of all your project updates"
+        subTitleClassName="max-md:!whitespace-nowrap max-md:tracking-tight"
       >
         {projects?.[0]?.status && (
           <div
-            className={`text-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${projects?.[0]?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`hidden text-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small md:block ${projects?.[0]?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {projects?.[0]?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
