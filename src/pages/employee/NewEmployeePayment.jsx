@@ -1,7 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react";
-import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
+import { WithdrawalAccountTabContent } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
@@ -26,9 +26,6 @@ const Payment = () => {
     useGetEmployeePaymentDashboardQuery();
   const { data: employeeJobs, isLoading: employeeLoading } =
     useGetEmployeeJobsQuery();
-
-  console.log(employeeJobs);
-  console.log(paymentDashboardData);
 
   const [requestPayment] = useRequestPaymentMutation();
   // const [proof, setProof] = useState("");
@@ -68,8 +65,23 @@ const Payment = () => {
     setShowModal(true);
   };
 
-  console.log(paymentDashboardData);
-  console.log(responseData);
+  const jobsList = Array.isArray(employeeJobs) ? employeeJobs : [];
+  const sortedJobs = [...jobsList].sort((a, b) => {
+    const aCompleted = a.status === "completed";
+    const bCompleted = b.status === "completed";
+    if (aCompleted && !bCompleted) return -1;
+    if (!aCompleted && bCompleted) return 1;
+    return 0;
+  });
+  const jobsTotalPages = Math.max(
+    1,
+    Math.ceil(sortedJobs.length / EMPLOYEE_JOBS_PAGE_SIZE),
+  );
+  const paginatedJobs = sortedJobs.slice(
+    jobsPage * EMPLOYEE_JOBS_PAGE_SIZE,
+    (jobsPage + 1) * EMPLOYEE_JOBS_PAGE_SIZE,
+  );
+  const showJobsPagination = sortedJobs.length > 0 && jobsTotalPages > 1;
 
   return (
     <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
@@ -99,11 +111,11 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#8DD7A3]"
           title="Available Balance"
-          titleColor="text-[#00230C]"
           number={formatToNaira(paymentDashboardData.available_balance)}
           percent={`${paymentDashboardData.available_balance_change > 0 ? "+" : "-"}${paymentDashboardData.available_balance_change}%`}
           icon="/images/dashboardStar.svg"
           numberColor="text-[#003B12]"
+          iconColor="bg-primary-40"
           percentColor={
             paymentDashboardData.available_balance_change > 0
               ? "text-[#007128]"
@@ -187,14 +199,16 @@ const Payment = () => {
                       >
                         <div className="flex items-start justify-between">
                           <div className="text-Regular-Body-Large">
-                            <p className="mb-4 text-Semi-bold-Title-Large capitalize text-neutral-20">
+                            <p className="mb-4 text-Medium-Title-Large capitalize text-neutral-20">
                               {payment?.user?.company_name}
                             </p>
                             <p className="mb-1 text-neutral-40">
                               <span className="text-neutral-10">
                                 Job Title:
                               </span>{" "}
-                              {payment?.title}
+                              <span className="text-Medium-Title-Large text-neutral-20">
+                                {payment?.title}
+                              </span>
                             </p>
                             <p className="mb-1">
                               <span className="text-neutral-10">Status:</span>{" "}
@@ -309,16 +323,7 @@ const Payment = () => {
               <PaymentHistory />
             </TabPanel>
             <TabPanel>
-              <div className="!mb-[2rem] space-y-1">
-                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-                  Withdrawal Account
-                </h1>
-                <p className="text-Regular-Body-Large text-neutral-40">
-                  This is where your funds that have been paid by your employer
-                  will be sent to when you complete a project.
-                </p>
-              </div>
-              <WithdrawalSettings />
+              <WithdrawalAccountTabContent />
             </TabPanel>
           </Tabs>
         </div>
@@ -360,7 +365,9 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
           <div className="mb-6">
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Job Title:</span>{" "}
-              {payment?.title}
+              <span className="text-Medium-Title-Large text-primary-100">
+                {payment?.title}
+              </span>
             </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Status:</span>{" "}

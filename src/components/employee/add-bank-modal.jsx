@@ -7,6 +7,10 @@ import {
   useResolveAccountNameMutation,
 } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
+import {
+  getApiErrorMessage,
+  getApiSuccessMessage,
+} from "../../utils/actOnJobOfferErrorToast";
 import Loading from "../Loading";
 import SuccessModal from "../../pages/employer/SuccessModal";
 
@@ -17,6 +21,9 @@ export function BankAccountModal({ onClose }) {
   const [resolveAccountName] = useResolveAccountNameMutation();
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successModalDescription, setSuccessModalDescription] = useState(
+    "Your bank account has been added successfully!",
+  );
   const [bankName, setBankName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [accountName, setAccountName] = useState("");
@@ -53,17 +60,24 @@ export function BankAccountModal({ onClose }) {
     }
 
     try {
-      await createAccount({
+      const response = await createAccount({
         bank_name: bankName,
         account_number: accountNumber,
         // security_answer: securityAnswer,
       }).unwrap();
-      toast.success("Bank account added successfully!");
-      setShowSuccessModal(true)
-      // onClose();
+      const successMsg = getApiSuccessMessage(response);
+      toast.success(successMsg || "Bank account added successfully!");
+      setSuccessModalDescription(
+        successMsg || "Your bank account has been added successfully!",
+      );
+      setShowSuccessModal(true);
     } catch (error) {
-      toast.error("Failed to add bank account. Please try again.");
       console.error("Error adding bank account:", error);
+      const payload = error?.data ?? error;
+      const errMsg = getApiErrorMessage(payload);
+      toast.error(
+        errMsg || "Failed to add bank account. Please try again.",
+      );
     }
   };
 
@@ -177,7 +191,7 @@ export function BankAccountModal({ onClose }) {
             setShowSuccessModal(false);
             onClose();
         }}
-          description="Your bank account has been added successfully!"
+          description={successModalDescription}
         />
       )}
     </>

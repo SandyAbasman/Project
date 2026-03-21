@@ -8,6 +8,7 @@ export const DashboardCard = ({
   percentColor,
   iconColor,
   titleColor,
+  iconImageClassName,
 }) => {
   return (
     <div
@@ -19,7 +20,9 @@ export const DashboardCard = ({
         >
           {title}
         </p>
-        <p className={`${numberColor} text-Semi-bold-Title-Medium md:text-Semi-bold-Title-Large`}>
+        <p
+          className={`${numberColor} text-Semi-bold-Title-Medium md:text-Semi-bold-Title-Large`}
+        >
           {number}
         </p>
         <p className="text-Medium-Body-Medium text-[#474545]">
@@ -28,16 +31,16 @@ export const DashboardCard = ({
       </div>
 
       <div
-        className={`flex size-14 shrink-0 items-center justify-center rounded-full md:size-16 ${iconColor}`}
+        className={`flex size-9 shrink-0 items-center justify-center rounded-full ${iconColor ?? ""}`}
       >
         {typeof icon === "string" ? (
           <img
             src={icon}
             alt={`${title} icon`}
-            className="h-7 w-7 object-contain md:h-9 md:w-9"
+            className={iconImageClassName ?? "size-4.5 object-contain"}
           />
         ) : (
-          <span className="flex items-center justify-center [&>svg]:size-7 [&>svg]:text-white md:[&>svg]:size-9">
+          <span className="flex items-center justify-center [&>svg]:size-4.5 [&>svg]:text-white">
             {icon}
           </span>
         )}

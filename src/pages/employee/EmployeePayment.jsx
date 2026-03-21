@@ -1,7 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Info, Check } from "lucide-react";
-import { WithdrawalSettings } from "../../components/employee/withdrawal-settings";
+import { WithdrawalAccountTabContent } from "../../components/employee/withdrawal-settings";
 import { useState } from "react";
 import Button from "../../components/Button";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
@@ -15,10 +15,16 @@ import { formatToNaira } from "../../utils/date-formatter";
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
-import { EmptyState } from "../employer/EmptyState";
 import PaymentHistory from "../../components/employee/payment-history";
+import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
 
 const EMPLOYEE_JOBS_PAGE_SIZE = 10;
+
+const PAYMENT_TAB_CLASS =
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
+
+const PAYMENT_TAB_SELECTED_CLASS =
+  "!border-primary-40 !bg-primary-40 !text-white hover:!bg-primary-40 hover:!text-white";
 
 const Payment = () => {
   const [jobsPage, setJobsPage] = useState(0);
@@ -112,11 +118,11 @@ const Payment = () => {
         <DashboardCard
           bg="bg-[#8DD7A3]"
           title="Available Balance"
-          titleColor="text-[#00230C]"
           number={formatToNaira(paymentDashboardData.available_balance)}
           percent={`${paymentDashboardData.available_balance_change > 0 ? "+" : "-"}${paymentDashboardData.available_balance_change}%`}
           icon="/images/dashboardStar.svg"
           numberColor="text-[#003B12]"
+          iconColor="bg-primary-40"
           percentColor={
             paymentDashboardData.available_balance_change > 0
               ? "text-[#007128]"
@@ -151,28 +157,28 @@ const Payment = () => {
 
         <div>
           <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
-            <TabList className="mb-8 flex items-center overflow-x-auto gap-10">
+            <TabList className="mb-8 flex flex-wrap items-center gap-1.5 sm:gap-2 md:flex-nowrap md:overflow-x-auto md:gap-3">
               <Tab
-                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
-                selectedClassName="!bg-primary-40 !text-white !border-primary-40"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Job in progress
               </Tab>
               <Tab
-                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Payment Request
               </Tab>
               <Tab
-                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Payment History
               </Tab>
               <Tab
-                className="whitespace-nowrap px-10 cursor-pointer rounded-full border border-primary-40 bg-primary-100 w-[300rem] xl:py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
-                selectedClassName="!bg-primary-40 !text-white"
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 Withdrawal Account
               </Tab>
@@ -195,7 +201,9 @@ const Payment = () => {
                               <span className="text-neutral-10">
                                 Job Title:
                               </span>{" "}
-                              {payment?.title}
+                              <span className="text-Medium-Title-Large text-neutral-20">
+                                {payment?.title}
+                              </span>
                             </p>
                             <p className="mb-1">
                               <span className="text-neutral-10">Status:</span>{" "}
@@ -306,22 +314,19 @@ const Payment = () => {
                   )}
                 </>
               ) : (
-                <div className="h-auto w-full">
-                  <EmptyState
-                    img="/images/emptyJob.svg"
-                    description="No payment available"
-                  // subDescription={
-                  //   <p>
-                  //     Looks like you have not created any support yet. <br /> When
-                  //     you do it will appear hear.
-                  //   </p>
-                  // }
-                  />
-                </div>
+                <UpcomingStyleEmptyState
+                  boxed
+                  title="No Jobs in Progress"
+                  description="You have no job in progress yet. When you do, it will appear here."
+                />
               )}
             </TabPanel>
             <TabPanel>
-              <h1>Payment Request</h1>
+              <UpcomingStyleEmptyState
+                boxed
+                title="No Payment Requests Yet"
+                description="You have no payment history yet. When you do, it will appear here."
+              />
             </TabPanel>
             <TabPanel>
               <div className="space-y-1 !mb-[2rem]">
@@ -331,11 +336,7 @@ const Payment = () => {
               <PaymentHistory />
             </TabPanel>
             <TabPanel>
-              <div className="space-y-1 !mb-[2rem]">
-                <h1 className="text-Semi-bold-Headline-Medium text-primary-10">Withdrawal Account</h1>
-                <p className="text-Regular-Body-Large text-neutral-40">This is where your funds that have been paid by your employer will be sent to when you complete a project.</p>
-              </div>
-              <WithdrawalSettings />
+              <WithdrawalAccountTabContent />
             </TabPanel>
 
           </Tabs>
@@ -378,7 +379,9 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
           <div className="mb-6">
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Job Title:</span>{" "}
-              {payment?.title}
+              <span className="text-Medium-Title-Large text-primary-100">
+                {payment?.title}
+              </span>
             </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Status:</span>{" "}

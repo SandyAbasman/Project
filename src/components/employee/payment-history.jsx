@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react"
 import { useState, useMemo } from "react"
+import UpcomingStyleEmptyState from "./UpcomingStyleEmptyState"
  
 
 
@@ -67,6 +68,16 @@ export default function PaymentHistory() {
 
     const getStatusColor = (status) => {
         return status === "Paid" ? "text-success-40" : "text-accent-60"
+    }
+
+    if (mockData.length === 0) {
+        return (
+            <UpcomingStyleEmptyState
+                boxed
+                title="No Payment History Yet"
+                description="You have no payment history yet. When you do, it will appear here."
+            />
+        )
     }
 
     return (

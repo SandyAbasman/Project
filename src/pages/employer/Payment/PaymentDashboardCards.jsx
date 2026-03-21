@@ -34,11 +34,11 @@ const PaymentDashboardCards = ({ dashboardData }) => (
     <DashboardCard
       bg="bg-[#8DD7A3]"
       title="Ongoing Projects"
-      titleColor="text-[#00230C]"
       number={dashboardData.ongoing_projects}
       percent={`${dashboardData.ongoing_projects_change >= 0 ? "+" : ""}${dashboardData.ongoing_projects_change}%`}
       icon="/images/dashboardStar.svg"
       numberColor="text-[#003B12]"
+      iconColor="bg-primary-40"
       percentColor={
         dashboardData?.ongoing_projects_change >= 0
           ? "text-[#007128]"

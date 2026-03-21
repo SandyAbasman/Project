@@ -1,15 +1,43 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { Plus } from "lucide-react";
+import UpcomingStyleEmptyState, {
+  WITHDRAWAL_EMPTY_IMAGE,
+} from "./UpcomingStyleEmptyState";
 import { useState } from "react";
 import { BankAccountModal } from "./add-bank-modal";
 import BankAccounts from "./bank-accounts";
 import { useGetAccountsQuery } from "../../redux/employeeSlice";
 import Loading from "../Loading";
 
+/** Payment page: intro copy only when user has linked a bank account. */
+export function WithdrawalAccountTabContent() {
+  const { data: accountsData, isLoading } = useGetAccountsQuery();
+  const accounts = Array.isArray(accountsData) ? accountsData : [];
+  const hasAccounts = accounts.length > 0;
+
+  return (
+    <>
+      {hasAccounts && !isLoading && (
+        <div className="mb-8 space-y-1">
+          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
+            Withdrawal Account
+          </h1>
+          <p className="text-Regular-Body-Large text-neutral-40">
+            This is where your funds that have been paid by your employer will be
+            sent to when you complete a project.
+          </p>
+        </div>
+      )}
+      <WithdrawalSettings />
+    </>
+  );
+}
+
 export function WithdrawalSettings() {
   const [showAddBank, setShowAddBank] = useState(false);
   const { data: accountsData, isLoading } = useGetAccountsQuery();
+
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -17,6 +45,45 @@ export function WithdrawalSettings() {
       </div>
     );
   }
+
+  const accounts = Array.isArray(accountsData) ? accountsData : [];
+  const hasAccounts = accounts.length > 0;
+
+  const addBankModal =
+    showAddBank && (
+      <BankAccountModal onClose={() => setShowAddBank(false)} />
+    );
+
+  const noAccountsEmptyState = (
+    <UpcomingStyleEmptyState
+      boxed="elevated"
+      captionOnly
+      imageSrc={WITHDRAWAL_EMPTY_IMAGE}
+      title="No bank account added yet"
+      ctaSlot={
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white transition-colors hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2"
+          onClick={(e) => {
+            e.preventDefault();
+            setShowAddBank(true);
+          }}
+        >
+          Add a Bank Account
+        </button>
+      }
+    />
+  );
+
+  if (!hasAccounts) {
+    return (
+      <>
+        {noAccountsEmptyState}
+        {addBankModal}
+      </>
+    );
+  }
+
   return (
     <div className="mx-auto h-auto w-full rounded-lg bg-white md:px-4">
       <Tabs defaultIndex={0}>
@@ -33,7 +100,7 @@ export function WithdrawalSettings() {
               className="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary-40 bg-primary-100 px-4 py-3 !text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none md:px-4 md:py-2"
               selectedClassName="!bg-primary-40 !text-white"
             >
-              <Plus className="h-5 w-5" />
+              <Plus className="h-5 w-5" aria-hidden />
               Add Withdrawal Method
             </Tab>
           </TabList>
@@ -54,32 +121,24 @@ export function WithdrawalSettings() {
                   instantly.
                 </p>
 
-                <div className="py-8">
-                  {accountsData?.length === 0 && (
-                    <p className="mb-8 text-Regular-Title-Large text-neutral-40">
-                      No bank account added yet
-                    </p>
-                  )}
-
+                <div className="py-4">
                   <button
+                    type="button"
                     className="text-Medium-Title-Large text-primary-40"
                     onClick={(e) => {
                       e.preventDefault();
                       setShowAddBank(true);
                     }}
                   >
-                    Add your {accountsData?.length === 0 && "first"} withdrawal
-                    bank account
+                    Add another withdrawal bank account
                   </button>
                 </div>
-                {showAddBank && (
-                  <BankAccountModal onClose={() => setShowAddBank(false)} />
-                )}
               </div>
             </div>
           </TabPanel>
         </div>
       </Tabs>
+      {addBankModal}
     </div>
   );
 }

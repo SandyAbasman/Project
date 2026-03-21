@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Wallet, Trash2, Loader2, AlertTriangleIcon } from "lucide-react";
+import UpcomingStyleEmptyState, {
+  WITHDRAWAL_EMPTY_IMAGE,
+} from "./UpcomingStyleEmptyState";
 import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
 } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
-import Button from "../Button";
 import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
 import { WithdrawalModal } from "./withdrawal-modal";
@@ -52,19 +54,30 @@ export default function BankAccounts() {
 
   const accounts = Array.isArray(accountsData) ? accountsData : [];
 
-  return (
-    <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
-      <div className="p-6">
-        <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
-          Your Withdrawal Bank Accounts
-        </h2>
+  const main =
+    accounts.length === 0 ? (
+      <UpcomingStyleEmptyState
+        boxed="elevated"
+        captionOnly
+        imageSrc={WITHDRAWAL_EMPTY_IMAGE}
+        title="No bank account added yet"
+        ctaSlot={
+          <button
+            type="button"
+            onClick={() => setShowAddBank(true)}
+            className="inline-flex items-center justify-center rounded-full bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white transition-colors hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2"
+          >
+            Add a Bank Account
+          </button>
+        }
+      />
+    ) : (
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow">
+        <div className="p-6">
+          <h2 className="mb-4 border-b border-b-neutral-90 pb-3 text-start text-Medium-Title-Small text-primary-10 md:text-Medium-Title-Large">
+            Your Withdrawal Bank Accounts
+          </h2>
 
-        {accounts.length === 0 ? (
-          <div className="space-y-6 py-8 text-center text-gray-500">
-            <p>You are yet to add any account details.</p>
-            <Button onClick={() => setShowAddBank(true)}>Add Account</Button>
-          </div>
-        ) : (
           <div className="flex flex-col gap-4">
             {accounts.map((account) => (
               <div
@@ -108,9 +121,13 @@ export default function BankAccounts() {
               </div>
             ))}
           </div>
-        )}
+        </div>
       </div>
+    );
 
+  return (
+    <>
+      {main}
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
       )}
@@ -170,6 +187,6 @@ export default function BankAccounts() {
           </div>
         </>
       )}
-    </div>
+    </>
   );
 }
