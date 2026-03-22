@@ -13,10 +13,10 @@ const PageTitle = ({
 }) => {
   return (
     <div
-      className={`flex h-auto w-full flex-row items-start justify-between gap-x-3 gap-y-2 px-3 md:gap-0 md:px-4 ${className ?? ""}`}
+      className={`flex h-auto  w-full flex-row items-start justify-between gap-x-3 gap-y-2 md:items-center md:gap-0 ${className ?? ""}`}
     >
       <div
-        className={`flex min-w-0 flex-1 flex-col items-start gap-[2px] md:max-w-[60%] md:flex-none md:w-fit ${titleBlockClassName ?? ""}`}
+        className={`flex min-w-0 flex-1 flex-col items-start gap-[2px] self-start md:max-w-[60%] md:flex-none md:w-fit ${titleBlockClassName ?? ""}`}
       >
       
       
@@ -39,7 +39,7 @@ const PageTitle = ({
         )}
       </div>
       {Children.count(children) > 0 ? (
-        <div className="flex shrink-0 items-start">{children}</div>
+        <div className="flex shrink-0 items-start self-start">{children}</div>
       ) : null}
     </div>
   );
