@@ -61,7 +61,7 @@ const EmployeeProject = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
 
-      <div className="flex w-full flex-col gap-4 md:gap-6">
+      <div className="flex w-full flex-col gap-8 md:gap-6">
         <PageTitle tittle="My Projects">
           {projects?.[0]?.status && (
             <div
@@ -121,16 +121,17 @@ const EmployeeProject = () => {
                     }}
                   />
                   {showPagination && (
-                    <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                    <div className="mt-6 flex w-full flex-nowrap items-center justify-between gap-2 border-t border-neutral-90 pt-4 max-md:px-3 max-md:pt-3 md:justify-end md:px-0">
                       <Button
                         type="button"
                         disabled={projectsPage === 0}
                         onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
                         variant="outline"
+                        className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
                       >
                         Previous
                       </Button>
-                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                      <span className="shrink-0 whitespace-nowrap px-1 text-center font-inter text-xs text-neutral-40 md:px-2 md:text-Regular-Body-Small">
                         Page {projectsPage + 1} of {totalPages}
                       </span>
                       <Button
@@ -138,6 +139,7 @@ const EmployeeProject = () => {
                         disabled={projectsPage >= totalPages - 1}
                         onClick={() => setProjectsPage((p) => Math.min(totalPages - 1, p + 1))}
                         variant="outline"
+                        className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
                       >
                         Next
                       </Button>

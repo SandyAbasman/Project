@@ -92,8 +92,14 @@ const BulkLaborRequests = () => {
             to="/employer/bulk-labor-requests/create"
             className="hidden shrink-0 md:block md:self-center"
           >
-            <Button className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-              <Plus size={20} />
+            <Button
+              type="button"
+              className="flex shrink-0 items-center !gap-1.5 !px-3 !py-1.5 !text-xs border border-primary-40 bg-white text-primary-40 md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+            >
+              <Plus
+                className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+                aria-hidden
+              />
               Create a Bulk Labor Request
             </Button>
           </Link>
@@ -104,8 +110,14 @@ const BulkLaborRequests = () => {
           to="/employer/bulk-labor-requests/create"
           className="flex w-full md:hidden"
         >
-          <Button className="flex w-full items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
-            <Plus size={20} />
+          <Button
+            type="button"
+            className="flex w-full items-center justify-center !gap-1.5 !px-3 !py-1.5 !text-xs border border-primary-40 bg-white text-primary-40 md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+          >
+            <Plus
+              className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+              aria-hidden
+            />
             Create a Bulk Labor Request
           </Button>
         </Link>

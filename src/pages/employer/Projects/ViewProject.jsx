@@ -42,13 +42,13 @@ const ViewProject = ({ projectId, onClose }) => {
               Close
             </span>
           </div>
-          <div className="flex w-full items-center justify-between self-stretch max-md:min-w-0 max-md:flex-col max-md:items-stretch max-md:gap-3">
-            <h2 className="min-w-0 text-wrap font-inter text-[1.5rem] font-semibold capitalize leading-[normal] text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
+          <div className="flex w-full min-w-0 items-start justify-between gap-2 self-stretch">
+            <h2 className="min-w-0 flex-1 pr-2 font-inter text-[1.5rem] font-semibold capitalize leading-[normal] text-black max-md:truncate max-md:text-base max-md:font-semibold md:overflow-visible md:whitespace-normal md:text-wrap">
               {project.job?.title}
             </h2>
 
             <div
-              className={`w-fit shrink-0 whitespace-nowrap self-start rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start md:self-auto ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+              className={`w-fit shrink-0 self-start whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:px-3 max-md:py-1 max-md:text-xs md:self-auto ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
             >
               {project?.status === "ongoing" ? "In-Progress" : "Completed"}
             </div>

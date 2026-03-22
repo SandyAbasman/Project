@@ -20,13 +20,13 @@ const ProjectCard = ({ project, onView }) => {
       </div>
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
-        <div className="flex w-full items-start justify-between">
-          <h3 className="min-w-0 text-wrap font-inter text-Semi-bold-Body-Large capitalize text-black">
+        <div className="flex w-full min-w-0 items-start justify-between gap-2">
+          <h3 className="min-w-0 flex-1 pr-2 font-inter capitalize text-black text-Semi-bold-Body-Large max-md:truncate max-md:text-Semi-bold-Body-Medium md:overflow-visible md:whitespace-normal md:text-wrap">
             {project.job?.title}
           </h3>
 
           <div
-            className={`shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:px-3 max-md:py-1 max-md:text-xs ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>

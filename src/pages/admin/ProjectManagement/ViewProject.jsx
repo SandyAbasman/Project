@@ -31,12 +31,12 @@ const ViewProject = ({ projectId, onClose }) => {
               Close
             </span>
           </div>
-          <div className="flex w-full items-center justify-between self-stretch max-md:min-w-0 max-md:flex-col max-md:items-stretch max-md:gap-3">
-            <h2 className="min-w-0 text-wrap font-inter text-[1.5rem] font-semibold capitalize leading-[normal] text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
+          <div className="flex w-full min-w-0 items-start justify-between gap-2 self-stretch">
+            <h2 className="min-w-0 flex-1 pr-2 font-inter text-[1.5rem] font-semibold capitalize leading-[normal] text-black max-md:truncate max-md:text-base max-md:font-semibold md:overflow-visible md:whitespace-normal md:text-wrap">
               {project.job.title}
             </h2>
             <div
-              className={`w-fit shrink-0 self-start rounded-full px-3 py-1 text-xs text-white max-md:self-start md:self-auto ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
+              className={`w-fit shrink-0 self-start whitespace-nowrap rounded-full px-3 py-1 text-xs text-white max-md:px-2.5 max-md:py-0.5 max-md:text-[0.65rem] md:self-auto ${project.status === "completed" ? "bg-green-500" : "bg-yellow-500"}`}
             >
               {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
             </div>

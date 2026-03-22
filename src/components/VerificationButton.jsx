@@ -19,7 +19,7 @@ export const VerificationButton = ({ status }) => {
 
               // navigate("/employee/verifyId")
             }
-            className={`whitespace-nowrap rounded-[6.25rem] px-4 py-2 text-center text-Medium-Body-Small text-white sm:px-8 sm:py-[0.7rem] sm:text-base ${status === "success" ? "cursor-not-allowed bg-neutral-80 text-white" : "bg-primary-40"}`}
+            className={`whitespace-nowrap rounded-[6.25rem] !px-3 !py-1.5 text-center !text-xs text-white md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base ${status === "success" ? "cursor-not-allowed bg-neutral-80 text-white" : "bg-primary-40"}`}
           >
             Verify Now
           </button>

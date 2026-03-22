@@ -20,20 +20,21 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
       </div>
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
-        <div className="flex w-full items-start justify-between">
-          <h3 className="min-w-0 text-wrap font-inter text-Semi-bold-Body-Large capitalize text-black">
+        <div className="flex w-full min-w-0 items-start justify-between gap-2">
+          <h3 className="min-w-0 flex-1 pr-2 font-inter capitalize text-black text-Semi-bold-Body-Large max-md:truncate max-md:text-Semi-bold-Body-Medium md:overflow-visible md:whitespace-normal md:text-wrap">
             {project.job?.title}
           </h3>
           {project.status !== "completed" && (
             <div
               role="button"
               tabIndex={0}
+              className="shrink-0"
               onClick={() => onView(project.id)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") onView(project.id);
               }}
             >
-              <p className="cursor-pointer text-Medium-Body-Medium text-primary-40 hover:underline">
+              <p className="cursor-pointer whitespace-nowrap text-Medium-Body-Medium text-primary-40 max-md:text-Medium-Body-Small hover:underline">
                 View Details
               </p>
             </div>

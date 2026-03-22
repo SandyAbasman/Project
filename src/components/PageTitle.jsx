@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { Children } from "react";
 
 const PageTitle = ({
   tittle,
@@ -12,10 +13,10 @@ const PageTitle = ({
 }) => {
   return (
     <div
-      className={`flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-start md:justify-between md:gap-0 md:px-4 ${className ?? ""}`}
+      className={`flex h-auto w-full flex-row items-start justify-between gap-x-3 gap-y-2 px-3 md:gap-0 md:px-4 ${className ?? ""}`}
     >
       <div
-        className={`flex w-full min-w-0 flex-shrink-0 flex-col items-start gap-[2px] md:w-fit md:max-w-[60%] ${titleBlockClassName ?? ""}`}
+        className={`flex min-w-0 flex-1 flex-col items-start gap-[2px] md:max-w-[60%] md:flex-none md:w-fit ${titleBlockClassName ?? ""}`}
       >
       
       
@@ -37,7 +38,9 @@ const PageTitle = ({
           </p>
         )}
       </div>
-      {children}
+      {Children.count(children) > 0 ? (
+        <div className="flex shrink-0 items-start">{children}</div>
+      ) : null}
     </div>
   );
 };

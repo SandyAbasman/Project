@@ -54,12 +54,12 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
             Close
           </span>
         </div>
-        <div className="flex w-full min-w-0 items-center justify-between self-stretch max-md:flex-col max-md:items-stretch max-md:gap-3">
-          <h2 className="text-Semi-bold-Headline-Medium capitalize text-black max-md:min-w-0 max-md:w-full max-md:text-pretty max-md:[overflow-wrap:anywhere]">
+        <div className="flex w-full min-w-0 items-start justify-between gap-2 self-stretch">
+          <h2 className="min-w-0 flex-1 pr-2 capitalize text-black text-Semi-bold-Headline-Medium max-md:truncate max-md:text-Semi-bold-Body-Medium md:overflow-visible md:whitespace-normal">
             {project.job?.title}
           </h2>
           <div
-            className={`w-fit shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`w-fit shrink-0 self-start whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:px-3 max-md:py-1 max-md:text-xs ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>

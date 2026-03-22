@@ -115,28 +115,28 @@ export default function ClockInAuditLog() {
   );
 
   return filteredData.length !== 0 ? (
-    <div className="mt-8 min-h-screen rounded-xl bg-secondary-95 p-8">
+    <div className="mt-8 min-h-screen rounded-xl bg-secondary-95 p-4 md:p-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8">
-          <div className="mb-3 flex items-center gap-3">
-            <Clock3 className="h-5 w-5 text-PrimaryColor" />
-            <h1 className="text-Semi-bold-Headline-Medium text-neutral-20">
+        <div className="mb-6 md:mb-8">
+          <div className="mb-2 flex items-center gap-2 md:mb-3 md:gap-3">
+            <Clock3 className="h-4 w-4 shrink-0 text-PrimaryColor md:h-5 md:w-5" />
+            <h1 className="text-Semi-bold-Title-Medium text-neutral-20 md:text-Semi-bold-Headline-Medium">
               Clock-In Audit Log
             </h1>
           </div>
-          <p className="text-Regular-Body-Large text-neutral-40">
+          <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
             All employee arrival times are captured and logged, regardless of
             approval status, for comprehensive audit trails.
           </p>
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-            <h2 className="text-lg font-semibold text-gray-900">
+          <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3 md:px-6 md:py-4">
+            <h2 className="text-base font-semibold text-gray-900 md:text-lg">
               Clock-In History
             </h2>
             <div className="flex items-center gap-2">
-              <span className="text-Medium-Body-Large text-neutral-50">
+              <span className="text-Medium-Body-Medium text-neutral-50 md:text-Medium-Body-Large">
                 {filteredData.length} records
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function ClockInAuditLog() {
             </table>
           </div>
 
-          <div className="border-t border-gray-200 px-6 py-4">
+          <div className="border-t border-gray-200 px-4 py-3 md:px-6 md:py-4">
             <PaginationControls />
           </div>
         </div>

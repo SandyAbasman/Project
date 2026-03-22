@@ -75,14 +75,15 @@ const EmployeeSupport = () => {
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
       <EmployeeUpperLayout />
 
-      <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
+      <div className="flex w-full flex-col items-start justify-start gap-8 md:gap-10">
         <PageTitle tittle="Contact Support">
           <Button
+            type="button"
             onClick={() => setIsOverlay(true)}
-            className="flex w-auto text-Medium-Body-Small md:px-8"
+            className="shrink-0 !gap-1.5 !px-3 !py-1.5 !text-xs md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
           >
             New Support Ticket
-            <Plus />
+            <Plus className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" aria-hidden />
           </Button>
         </PageTitle>
 

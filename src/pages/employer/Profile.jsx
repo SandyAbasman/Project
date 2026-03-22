@@ -1,4 +1,5 @@
 import Button from "../../components/Button";
+import PageTitle from "../../components/PageTitle";
 import { Check, Edit } from "lucide-react";
 import EditProfile from "./EditProfile";
 import { useState } from "react";
@@ -13,20 +14,32 @@ const Profile = () => {
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       {/* edit profile */}
       <Upperlayout />
-      <div className="flex h-auto w-full items-center justify-between md:px-[1rem]">
-        <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
-          My Profile
-        </h2>
-
+      <PageTitle tittle="My Profile" titleBlockClassName="min-w-0 shrink-0">
         <Button
+          type="button"
+          variant="outline"
           onClick={() => setEditprofile(!editProfile)}
-          className="flex bg-transparent text-primary-40"
           disabled={editProfile}
+          className={
+            editProfile
+              ? "flex shrink-0 gap-1.5 self-start !rounded-[6.25rem] !border-neutral-80 !bg-neutral-80 !px-3 !py-1.5 !text-xs !text-white transition-colors duration-200 hover:!cursor-not-allowed hover:!border-neutral-80 hover:!bg-neutral-80 hover:!text-white disabled:!opacity-100 md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+              : "flex shrink-0 gap-1.5 self-start !rounded-[6.25rem] !border-primary-40 !bg-primary-100 !px-3 !py-1.5 !text-xs !text-primary-40 transition-colors duration-200 hover:!cursor-pointer hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+          }
         >
-          <span>{editProfile ? <Check /> : <Edit />}</span>
+          {editProfile ? (
+            <Check
+              className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+              aria-hidden
+            />
+          ) : (
+            <Edit
+              className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+              aria-hidden
+            />
+          )}
           {editProfile ? "Edit Mode" : "Edit Profile "}
         </Button>
-      </div>
+      </PageTitle>
 
       {editProfile ? (
         <EditProfile
@@ -59,7 +72,7 @@ const ProfileData = ({ profileData }) => {
         </div>
 
         <div className="flex flex-col gap-1 md:gap-2">
-          <h2 className="text-lg font-semibold text-primary-10 md:text-2xl">
+          <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
             {profileData?.company_name}
           </h2>
           <p className="text-sm text-neutral-60 md:text-base">
@@ -70,7 +83,7 @@ const ProfileData = ({ profileData }) => {
 
       {/* Personal Information Section */}
       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
-        <h2 className="text-xl font-semibold text-primary-10 md:text-2xl">
+        <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
           Personal Information
         </h2>
 
@@ -102,7 +115,7 @@ const ProfileData = ({ profileData }) => {
 
       {/* Social Media Section */}
       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
-        <h2 className="text-xl font-semibold text-primary-10 md:text-2xl">
+        <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
           Social Media Information
         </h2>
 

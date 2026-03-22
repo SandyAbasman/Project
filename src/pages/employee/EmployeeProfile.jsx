@@ -21,12 +21,12 @@ const EmployeeProfile = () => {
       <EmployeeUpperLayout />
 
       <PageTitle tittle="My Profile" titleBlockClassName="min-w-0 shrink-0">
-        <div className="flex min-w-0 flex-shrink-0 flex-wrap items-center gap-3 sm:gap-[0.5rem] md:justify-end">
+        <div className="flex min-w-0 flex-shrink-0 flex-wrap items-start gap-3 sm:gap-[0.5rem] md:justify-end">
           <VerificationButton status={profileData?.id_verification_status} />
           <Link to={"#"} className="inline-flex shrink-0">
             <button
               onClick={() => setEditprofile(!editProfile)}
-              className={`${editProfile ? "border border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-[0.2rem] whitespace-nowrap rounded-[6.25rem] border px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-OnPrimaryColor md:gap-[0.625rem] md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]`}
+              className={`${editProfile ? "border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[6.25rem] border !px-3 !py-1.5 !text-xs font-medium md:gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base`}
               disabled={editProfile}
             >
               {/* <span>{editProfile ? <Check /> : <Edit />}</span> */}

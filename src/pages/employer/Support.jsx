@@ -21,8 +21,9 @@ import {
 import { formatDate } from "../../utils/date-formatter";
 
 import Loading from "../../components/Loading";
+import PageTitle from "../../components/PageTitle";
 import Upperlayout from "../../components/Upperlayout";
-import { EmptyState } from "./EmptyState";
+import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
 
 const SUPPORT_PAGE_SIZE = 10;
 
@@ -90,34 +91,28 @@ const Support = () => {
   // }
 
   return (
-    <div className="mb-8 flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-[2rem]">
+    <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
       <Upperlayout />
 
-      <div className="flex w-full flex-col items-start justify-start gap-[1.4rem]">
-        <div className="flex w-full flex-row items-center justify-between gap-4">
-          <h2 className="text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large">
-            Contact Support
-          </h2>
+      <div className="flex w-full flex-col items-start justify-start gap-8 md:gap-10">
+        <PageTitle tittle="Contact Support">
           <Button
+            type="button"
             onClick={() => setIsOverlay(true)}
-            className="flex w-auto text-Medium-Body-Small md:px-8"
+            className="shrink-0 !gap-1.5 !px-3 !py-1.5 !text-xs md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
           >
             New Support Ticket
-            <Plus />
+            <Plus className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" aria-hidden />
           </Button>
-        </div>
+        </PageTitle>
 
         {supportsList.length === 0 && (
           <div className="h-auto w-full">
-            <EmptyState
-              img="/images/emptyJob.svg"
-              description="You have no support ticket"
-              // subDescription={
-              //   <p>
-              //     Looks like you have not created any support yet. <br /> When
-              //     you do it will appear hear.
-              //   </p>
-              // }
+            <UpcomingStyleEmptyState
+              boxed
+              showDefaultCta={false}
+              title="No Support Ticket"
+              description="You have not filed a support ticket yet. When you do, it will appear here."
             />
           </div>
         )}
@@ -223,8 +218,8 @@ const SupportCard = ({ ticket }) => {
             <div className="flex flex-row items-center justify-start gap-[0.1px] md:w-full md:items-center md:gap-0">
               <div className="hidden flex-row items-center md:flex">
                 <p className="flex items-center gap-1 text-sm capitalize text-neutral-60 md:text-Regular-Body-Medium">
-                  <MessageSquare size={16} />
-                  <span>
+                  <MessageSquare size={16} className="shrink-0" />
+                  <span className="underline-offset-2 decoration-neutral-60 hover:underline">
                     {messageCount} {messageCount === 1 ? "message" : "messages"}
                   </span>
                 </p>
