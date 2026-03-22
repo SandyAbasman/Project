@@ -7,14 +7,16 @@ import {
   ChevronDown,
   Mail,
   Phone,
-  X,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
 import CandidateProfileModal from "../../components/employer/CandidateProfileModal";
 import Loading from "../../components/Loading";
-import Button from "../../components/Button";
 import PageTitle from "../../components/PageTitle";
+
+/** Matches employer Projects → “Audit clock-In” (PageTitle action). */
+const BACK_TO_JOBS_PILL_CLASS =
+  "inline-flex items-center justify-center gap-1.5 self-start border border-solid font-medium !rounded-[6.25rem] !border-primary-40 !bg-primary-100 !px-3 !py-1.5 !text-xs !text-primary-40 transition-colors duration-200 hover:!cursor-pointer hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:self-center md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base";
 
 /** UI label: backend still uses `hired`; we show "Completed" on cards. */
 function applicationStatusLabel(status) {
@@ -30,14 +32,12 @@ function JobCandidatesHeader({ jobName }) {
       tittle={`Candidates for ${jobName} Job`}
       subTitle="Manage candidates and track their application status"
     >
-      <Link
-        className="inline-flex shrink-0 items-center gap-2 self-start text-primary-40 md:self-center"
-        to="/employer/jobs"
-      >
-        <ArrowLeft className="h-5 w-5 shrink-0" />
-        <span className="text-Medium-Body-Medium md:text-Medium-Body-Large">
-          Back to Jobs
-        </span>
+      <Link className={BACK_TO_JOBS_PILL_CLASS} to="/employer/jobs">
+        <ArrowLeft
+          className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+          aria-hidden
+        />
+        Back to Jobs
       </Link>
     </PageTitle>
   );

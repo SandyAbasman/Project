@@ -7,13 +7,6 @@ import { SECTION_TITLES } from "./constants";
 
 const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination }) => {
   const list = Array.isArray(paymentRequests) ? paymentRequests : [];
-  if (!list.length) {
-    return (
-      <div className="h-auto w-full">
-        <EmptyState img="/images/emptyJob.svg" description="No payment available" />
-      </div>
-    );
-  }
 
   const sortedPayments = list
     .slice()
@@ -32,7 +25,12 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
         tittle={SECTION_TITLES.TALENT_PAYMENT}
         subTitle={SECTION_TITLES.TALENT_PAYMENT_DESC}
       />
-      <div className="grid gap-[2rem] md:grid-cols-2">
+      {!list.length ? (
+        <div className="h-auto w-full">
+          <EmptyState img="/images/emptyJob.svg" description="No payment available" />
+        </div>
+      ) : (
+        <div className="grid gap-[2rem] md:grid-cols-2">
         {sortedPayments.map((payment) => (
           <div
             key={payment.id}
@@ -126,8 +124,9 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
             </div>
           </div>
         ))}
-      </div>
-      {pagination && (
+        </div>
+      )}
+      {list.length > 0 && pagination && (
         <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
           <Button
             type="button"
