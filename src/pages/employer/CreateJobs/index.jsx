@@ -196,7 +196,7 @@ const CreateJobs = () => {
                       ? handleSubmitEditDraft(values, { resetForm })
                       : handleSubmitDraft(values, { resetForm })
                   }
-                  className="group flex w-full items-center justify-center gap-[0.62rem] border border-primary-40 !bg-transparent !py-3 !text-Medium-Body-Large text-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto md:!py-[0.375rem] md:min-h-[2.75rem]"
+                  className="group flex w-full items-center justify-center gap-[0.62rem] !border !border-solid !border-primary-40 !bg-transparent !py-3 !text-Medium-Body-Large text-primary-40 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto md:!py-[0.375rem] md:min-h-[2.75rem]"
                   disabled={isLoading}
                 >
                   {isLoading ? "Saving..." : "Save As Draft"}

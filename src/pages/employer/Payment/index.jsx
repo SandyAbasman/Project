@@ -1,10 +1,9 @@
 import PaymentModal from "../payment-modal";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Upperlayout from "../../../components/Upperlayout";
 import {
   useGetEmployerDashboardQuery,
   useGetJobsPaymentRequestsQuery,
-  useGetUserJobsMutation,
 } from "../../../redux/employerSlice";
 import Loading from "../../../components/Loading";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
@@ -29,13 +28,8 @@ const Payment = () => {
   const [showModal, setShowModal] = useState(false);
   const [jobsPage, setJobsPage] = useState(0);
   const { data: dashboardData, isLoading } = useGetEmployerDashboardQuery();
-  const [getUserJobs, { data: paymentRequestsRaw, isLoading: isPaymentLoading }] =
-    useGetUserJobsMutation();
-  const { data: paymentHistoryData } = useGetJobsPaymentRequestsQuery();
-
-  useEffect(() => {
-    getUserJobs({ page: jobsPage, paid: false });
-  }, [jobsPage, getUserJobs]);
+  const { data: paymentRequestsRaw, isLoading: isPaymentLoading } =
+    useGetJobsPaymentRequestsQuery({ page: jobsPage });
 
   const paymentRequestsList = Array.isArray(paymentRequestsRaw)
     ? paymentRequestsRaw
@@ -94,7 +88,6 @@ const Payment = () => {
             <TabPanel>
               <JobPaymentRequestsTab
                 paymentRequests={paymentRequestsList}
-                onReviewPayment={handleReviewPayment}
                 pagination={
                   showPaymentRequestsPagination
                     ? {
@@ -128,7 +121,7 @@ const Payment = () => {
               />
             </TabPanel>
             <TabPanel>
-              <TransactionHistoryTab paymentHistoryData={paymentHistoryData} />
+              <TransactionHistoryTab />
             </TabPanel>
             <TabPanel>
               <BulkLabourTab />

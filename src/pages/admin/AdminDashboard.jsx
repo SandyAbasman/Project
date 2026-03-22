@@ -10,17 +10,29 @@ import { toast } from "react-toastify";
 import Loading from "../../components/Loading";
 import { Link } from "react-router";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import Button from "../../components/Button";
+
+const RECENT_APPLICATIONS_PAGE_SIZE = 10;
+
+function normalizeJobsListResponse(raw) {
+  if (raw == null) return { list: [], total: undefined };
+  if (Array.isArray(raw)) return { list: raw, total: undefined };
+  if (Array.isArray(raw.results))
+    return { list: raw.results, total: raw.count ?? raw.total };
+  if (Array.isArray(raw.data)) return { list: raw.data, total: raw.count ?? raw.total };
+  return { list: [], total: undefined };
+}
 
 // Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
-  const [page] = useState(0);
+  const [page, setPage] = useState(0);
   const [updateJobs] = useUpdateJobsMutation();
 
   // Fetch dashboard statistics (like active jobs, applicants, etc.)
   const { data: dashboardData, isLoading } = useGetDashboardStatsQuery();
 
   // Mutation to fetch all jobs with the current page info
-  const [getAllJobs, { data: allJobs }] = useGetJobsAllMutation({ page });
+  const [getAllJobs, { data: allJobsRaw }] = useGetJobsAllMutation();
 
   // Call the API to fetch jobs as soon as the component is mounted
   useEffect(() => {
@@ -50,20 +62,19 @@ const AdminDashboard = () => {
     }
   };
 
-  const handleReview = async (job) => {
-    try {
-      await updateJobs({
-        job_id: job.id,
-        status: "review",
-      }).unwrap();
-      await getAllJobs({ page, status: "review" }).unwrap();
-      // await getAllJobs({ page, status: "closed" }).unwrap();
-      toast.success("Job application reviewed successfully!");
-    } catch (error) {
-      console.error("Error activating job application:", error);
-      toast.error("Error reviewing job application!");
-    }
-  };
+  const { list: jobsFromApi, total: totalFromApi } = normalizeJobsListResponse(allJobsRaw);
+  const jobsList = jobsFromApi.filter((n) => n.user);
+  const hasTotalCount = typeof totalFromApi === "number" && totalFromApi > 0;
+  const totalPages = hasTotalCount
+    ? Math.max(1, Math.ceil(totalFromApi / RECENT_APPLICATIONS_PAGE_SIZE))
+    : null;
+  const hasNextPage = hasTotalCount
+    ? page + 1 < totalPages
+    : jobsFromApi.length >= RECENT_APPLICATIONS_PAGE_SIZE;
+  const hasPrevPage = page > 0;
+  const showApplicationsPagination = hasTotalCount
+    ? totalPages > 1
+    : hasNextPage || hasPrevPage;
 
   if (isLoading) {
     return (
@@ -81,9 +92,20 @@ const AdminDashboard = () => {
       <DashboardBarChart percent={dashboardData?.applicants_change} />
       {/* Recent Applications Section */}
       <RecentApplications
-        allJobs={allJobs}
+        jobsList={jobsList}
+        pagination={
+          showApplicationsPagination
+            ? {
+                page,
+                totalPages: hasTotalCount ? totalPages : undefined,
+                onPrev: () => setPage((p) => Math.max(0, p - 1)),
+                onNext: () => setPage((p) => p + 1),
+                hasPrev: hasPrevPage,
+                hasNext: hasNextPage,
+              }
+            : null
+        }
         handleReject={handleReject}
-        handleReview={handleReview}
       />
     </div>
   );
@@ -151,29 +173,48 @@ const DashboardStatsCards = ({ dashboardData }) => {
   );
 };
 
-const RecentApplications = ({ allJobs, handleReject, handleReview }) => {
+const RecentApplications = ({ jobsList, handleReject, pagination }) => {
   return (
-    <div className="flex w-full flex-col gap-4">
-      {/* Header with title and a "View All" button */}
-      <div className="flex items-center justify-between px-[1rem]">
+    <div className="flex w-full flex-col gap-4 px-[1rem]">
+      <div className="flex items-center justify-between">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications
         </h3>
       </div>
 
-      {/* If jobs data exists, map each job to an ApplicationItem */}
-      {allJobs && (
-        <div className="flex flex-col gap-4">
-          {allJobs
-            .filter((n) => n.user)
-            .map((application) => (
-              <ApplicationItem
-                key={application.id}
-                application={application}
-                handleReject={handleReject}
-                handleReview={handleReview}
-              />
-            ))}
+      {jobsList.length > 0 && (
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-2 shadow-md md:p-4">
+          {jobsList.map((application) => (
+            <ApplicationItem
+              key={application.id}
+              application={application}
+              handleReject={handleReject}
+            />
+          ))}
+        </div>
+      )}
+      {pagination && (
+        <div className="mt-4 flex w-full items-center justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!pagination.hasPrev}
+            onClick={pagination.onPrev}
+          >
+            Previous
+          </Button>
+          <span className="text-Regular-Body-Small text-neutral-40">
+            Page {pagination.page + 1}
+            {pagination.totalPages != null ? ` of ${pagination.totalPages}` : ""}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!pagination.hasNext}
+            onClick={pagination.onNext}
+          >
+            Next
+          </Button>
         </div>
       )}
     </div>

@@ -30,11 +30,11 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
           <EmptyState img="/images/emptyJob.svg" description="No payment available" />
         </div>
       ) : (
-        <div className="grid gap-[2rem] md:grid-cols-2">
+        <div className="grid items-start gap-[2rem] md:grid-cols-2">
         {sortedPayments.map((payment) => (
           <div
             key={payment.id}
-            className="rounded-xl bg-white p-6 text-left shadow-lg"
+            className="h-fit w-full min-w-0 rounded-xl bg-white p-6 text-left shadow-lg"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1 text-left text-Regular-Body-Large">
@@ -127,7 +127,7 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
         </div>
       )}
       {list.length > 0 && pagination && (
-        <div className="mt-6 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+        <div className="mt-6 flex w-full items-center justify-end gap-2">
           <Button
             type="button"
             variant="outline"

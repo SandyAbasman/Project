@@ -2,14 +2,14 @@ import PaymentsTable from "../../../components/employer/payment-history/payment-
 import PageTitle from "../../../components/PageTitle";
 import { SECTION_TITLES } from "./constants";
 
-const TransactionHistoryTab = ({ paymentHistoryData }) => (
+const TransactionHistoryTab = () => (
   <div className="mb-6 text-left">
     <PageTitle
       className="mb-6 md:!px-0"
       tittle={SECTION_TITLES.TRANSACTION_HISTORY}
       subTitle={SECTION_TITLES.TRANSACTION_HISTORY_DESC}
     />
-    <PaymentsTable paymentHistoryData={paymentHistoryData} />
+    <PaymentsTable />
   </div>
 );
 
