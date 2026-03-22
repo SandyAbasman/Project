@@ -1,24 +1,26 @@
-import { Box, Calendar, LocateFixedIcon, X } from "lucide-react";
+import { Box, Calendar, LocateFixedIcon } from "lucide-react";
 import { TextArea, TextInput } from "../../components/InputField";
 import { Form, Formik } from "formik";
 import Button from "../../components/Button";
 
 const UpdateProject = ({ setIsUpdate }) => {
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] p-[1.5rem]">
-      <div className="flex flex-col gap-[0.5rem] self-stretch">
-        <h2 className="text-Medium-Title-Large text-primary-10">
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-3 self-stretch rounded-[0.5rem] bg-[#fafafa] p-[1.5rem] md:gap-4">
+      <div className="flex flex-col gap-[0.5px] self-stretch">
+        <h2 className="font-inter text-[1.5rem] font-semibold leading-[normal] text-black">
           Project History
         </h2>
-        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+        <p className="font-inter text-base font-normal leading-[normal] text-[#817B7B]">
           Log of all your project updates
         </p>
       </div>
       <div
         onClick={() => setIsUpdate(false)}
-        className="flex h-auto w-full cursor-pointer justify-end"
+        className="mb-4 flex h-auto w-full cursor-pointer justify-end md:mb-6"
       >
-        <X className="text-neutral-40" />
+        <span className="text-Medium-Body-Medium text-neutral-40 transition-colors hover:text-error-40">
+          Close
+        </span>
       </div>
 
       <div className="flex flex-col items-center gap-[2rem] self-stretch rounded-[1.5rem] bg-white px-[1rem]">
@@ -35,7 +37,7 @@ const UpdateProject = ({ setIsUpdate }) => {
               </p>
             </div>
           </div>
-          <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+          <div className="flex w-full flex-col gap-[0.5rem] font-inter text-Regular-Body-Medium text-neutral-40">
             <p className="flex items-center gap-[0.2rem]">
               <Box className="size-[1rem]" /> BuildRight Construction Co.
             </p>

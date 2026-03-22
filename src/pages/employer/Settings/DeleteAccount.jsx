@@ -1,10 +1,11 @@
 /* eslint-disable react/prop-types */
 import { TriangleAlert } from "lucide-react";
+import { SETTINGS_PANEL_SURFACE } from "../../employee/EmployeeSettings/constants";
 
 const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
   return (
-    <div className="flex w-full flex-col gap-[1rem] md:gap-[1.5rem]">
-      <div className="flex flex-col gap-[1rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
+    <div className="flex w-full flex-col gap-[1.5rem]">
+      <div className={`flex flex-col gap-[1rem] ${SETTINGS_PANEL_SURFACE}`}>
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
@@ -25,7 +26,7 @@ const DeleteAccount = ({ setIsOverlay, setIsProfileOverlay }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-[1rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
+      <div className={`flex flex-col gap-[1rem] ${SETTINGS_PANEL_SURFACE}`}>
         <div className="flex items-end gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
           <h4 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">

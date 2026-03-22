@@ -2,6 +2,7 @@ import { Info, Check } from "lucide-react";
 import { formatToNaira } from "../../../utils/date-formatter";
 import Button from "../../../components/Button";
 import { EmptyState } from "../EmptyState";
+import PageTitle from "../../../components/PageTitle";
 import { SECTION_TITLES } from "./constants";
 
 const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination }) => {
@@ -26,13 +27,12 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
 
   return (
     <div className="mb-6 text-left">
-      <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-        {SECTION_TITLES.TALENT_PAYMENT}
-      </h1>
-      <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-        {SECTION_TITLES.TALENT_PAYMENT_DESC}
-      </p>
-      <div className="grid gap-[2rem] md:grid-cols-2 mt-4">
+      <PageTitle
+        className="mb-6 md:!px-0"
+        tittle={SECTION_TITLES.TALENT_PAYMENT}
+        subTitle={SECTION_TITLES.TALENT_PAYMENT_DESC}
+      />
+      <div className="grid gap-[2rem] md:grid-cols-2">
         {sortedPayments.map((payment) => (
           <div
             key={payment.id}

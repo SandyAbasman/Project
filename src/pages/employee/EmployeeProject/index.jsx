@@ -61,25 +61,22 @@ const EmployeeProject = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
 
-      <PageTitle
-        tittle="My Projects"
-        subTitle="Here is a log of all your project updates"
-        subTitleClassName="max-md:!whitespace-nowrap max-md:tracking-tight"
-      >
-        {projects?.[0]?.status && (
-          <div
-            className={`hidden text-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small md:block ${projects?.[0]?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
-          >
-            {projects?.[0]?.status === "ongoing" ? "In-Progress" : "Completed"}
-          </div>
-        )}
-      </PageTitle>
+      <div className="flex w-full flex-col gap-4 md:gap-6">
+        <PageTitle tittle="My Projects">
+          {projects?.[0]?.status && (
+            <div
+              className={`hidden text-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small md:block ${projects?.[0]?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            >
+              {projects?.[0]?.status === "ongoing" ? "In-Progress" : "Completed"}
+            </div>
+          )}
+        </PageTitle>
 
-      <Tabs
-        selectedIndex={selectedTabIndex}
-        className="w-full"
-        onSelect={handleTabSelect}
-      >
+        <Tabs
+          selectedIndex={selectedTabIndex}
+          className="w-full"
+          onSelect={handleTabSelect}
+        >
         <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {TAB_LABELS.map((tab) => (
             <Tab
@@ -94,7 +91,7 @@ const EmployeeProject = () => {
 
         {STATUS_VALUES.map((_, idx) => (
           <TabPanel key={idx}>
-            <div className="mt-4 w-full">
+            <div className="mt-8 w-full md:mt-12">
               {mode === "view" ? (
                 <ViewProject
                   projectId={selectedProjectId}
@@ -152,6 +149,7 @@ const EmployeeProject = () => {
           </TabPanel>
         ))}
       </Tabs>
+      </div>
     </div>
   );
 };

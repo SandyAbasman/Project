@@ -28,11 +28,6 @@ export const SETTINGS_TOGGLE_DESCRIPTION =
 /** FAQ — Figma 938:26808, 938:26811, 938:26817 */
 export const SETTINGS_FAQ_ITEMS_STACK =
   "flex w-full flex-col gap-[1rem] md:gap-[1.25rem]";
-export const SETTINGS_FAQ_PAGE_TITLE =
-  "font-inter text-Medium-Title-Large text-primary-10";
-/** Overrides PageTitle default Headline styles for FAQ / settings section titles */
-export const SETTINGS_FAQ_PAGE_TITLE_CLASS =
-  "!font-inter !text-Medium-Title-Large !text-primary-10";
 export const SETTINGS_FAQ_QUESTION =
   "min-w-0 flex-1 text-left font-inter text-Medium-Title-Large text-primary-10";
 export const SETTINGS_FAQ_ANSWER =

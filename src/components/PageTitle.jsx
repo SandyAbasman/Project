@@ -12,15 +12,15 @@ const PageTitle = ({
 }) => {
   return (
     <div
-      className={`flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-center md:justify-between md:gap-0 md:px-4 ${className ?? ""}`}
+      className={`flex h-auto w-full flex-col justify-start gap-4 md:flex-row md:items-start md:justify-between md:gap-0 md:px-4 ${className ?? ""}`}
     >
       <div
-        className={`item-start flex w-full min-w-0 flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:max-w-[60%] md:gap-[0.6875rem] ${titleBlockClassName ?? ""}`}
+        className={`flex w-full min-w-0 flex-shrink-0 flex-col items-start gap-[2px] md:w-fit md:max-w-[60%] ${titleBlockClassName ?? ""}`}
       >
       
       
         <h2
-          className={` ${titleClassName} text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Medium`}
+          className={`text-Semi-bold-Title-Large text-primary-10 ${titleClassName ?? ""}`.trim()}
         >
           {tittle}
         </h2>

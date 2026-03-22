@@ -128,7 +128,6 @@ const CreateJobs = () => {
             ? "Continue editing this job posting."
             : "Create a new job posting"
         }
-        titleClassName="!text-Semi-bold-Headline-Small md:!text-Semi-bold-Headline-Medium"
       />
       <div className="flex w-full flex-col items-start gap-6 rounded-xl border border-neutral-80 p-4 md:p-8">
         <Formik

@@ -4,6 +4,7 @@ import "react-tabs/style/react-tabs.css";
 import { Clock3 } from "lucide-react";
 import Button from "../../../components/Button";
 import Upperlayout from "../../../components/Upperlayout";
+import PageTitle from "../../../components/PageTitle";
 import ClockInAuditLog from "../../../components/clock-in-audit-log";
 import { useGetProjectMutation } from "../../../redux/profileSlice";
 import { TAB_LABELS, TAB_CLASSES, STATUS_VALUES } from "./constants";
@@ -58,28 +59,24 @@ const Project = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-start gap-4 bg-inherit md:gap-6">
       <Upperlayout />
 
-      <div className="flex w-full items-center justify-between">
-        <div className="flex w-full flex-col gap-[0.5rem] md:w-full">
-          <h2 className="text-Semi-bold-Title-Large text-primary-10 md:text-Semi-bold-Title-Large">
-            My Projects
-          </h2>
-          <p className="text-nowrap text-Regular-Body-Small text-neutral-40 md:text-nowrap md:text-Regular-Body-Large">
-            Here is a log of all your project updates
-          </p>
-        </div>
-        <Button
-          onClick={() => setIsClockInModalActive(true)}
-          className="flex items-center gap-2 text-Medium-Body-Large"
-        >
-          <Clock3 className="h-4 w-4" /> Audit clock-In
-        </Button>
-      </div>
+      <div className="flex w-full flex-col gap-4 md:gap-6">
+        <PageTitle tittle="My Projects">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setIsClockInModalActive(true)}
+            className="flex self-start !rounded-[6.25rem] !border-primary-40 !bg-primary-100 !px-2 !py-1 !text-sm !text-primary-40 transition-colors duration-200 hover:!cursor-pointer hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:self-center md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+          >
+            <Clock3 className="shrink-0" aria-hidden />
+            Audit clock-In
+          </Button>
+        </PageTitle>
 
-      <Tabs
-        selectedIndex={selectedTabIndex}
-        className="w-full"
-        onSelect={handleTabSelect}
-      >
+        <Tabs
+          selectedIndex={selectedTabIndex}
+          className="w-full md:px-4"
+          onSelect={handleTabSelect}
+        >
         <TabList className="flex w-full flex-row gap-3 md:gap-4">
           {TAB_LABELS.map((tab) => (
             <Tab
@@ -97,7 +94,7 @@ const Project = () => {
         ) : (
           STATUS_VALUES.map((_, idx) => (
             <TabPanel key={idx}>
-              <div className="mt-4 w-full">
+              <div className="mt-8 w-full md:mt-12">
                 {mode === "view" ? (
                   <ViewProject
                     projectId={selectedProjectId}
@@ -155,6 +152,7 @@ const Project = () => {
           ))
         )}
       </Tabs>
+      </div>
     </div>
   );
 };

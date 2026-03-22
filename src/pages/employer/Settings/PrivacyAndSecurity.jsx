@@ -2,17 +2,22 @@
 import { useState, useEffect } from "react";
 import { Eye, Mail, ToggleLeftIcon, ToggleRightIcon } from "lucide-react";
 import PassWordForm from "./PassWordForm";
+import DeleteAccount from "./DeleteAccount";
+import DeleteProfileOverLay from "./DeleteProfileOverLay";
+import DeleteAccountOverLay from "./DeleteAccountOverLay";
 import {
+  SETTINGS_PANEL_CARD,
+  SETTINGS_ROWS_STACK,
   SETTINGS_ROW_ICON_CIRCLE,
   SETTINGS_ROW_ICON_GLYPH,
   SETTINGS_SWITCH_OFF_CLASS,
   SETTINGS_SWITCH_OFF_STATIC_CLASS,
   SETTINGS_SWITCH_ON_CLASS,
   SETTINGS_TOGGLE_DESCRIPTION,
+  SETTINGS_TOGGLE_ROW_SHELL,
+  SETTINGS_TOGGLE_TEXT_COL,
+  SETTINGS_TOGGLE_TITLE,
 } from "../../employee/EmployeeSettings/constants";
-import DeleteAccount from "./DeleteAccount";
-import DeleteProfileOverLay from "./DeleteProfileOverLay";
-import DeleteAccountOverLay from "./DeleteAccountOverLay";
 import PageTitle from "../../../components/PageTitle";
 
 const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
@@ -41,62 +46,68 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
   };
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch rounded-[1rem] bg-[#FAFAFA] md:p-[2rem]">
-      <div className="flex h-auto w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[1.5rem]">
+    <div className="flex w-full flex-col gap-[1.5rem]">
+      <div className={SETTINGS_PANEL_CARD}>
         <PageTitle
           className="md:!px-0"
           tittle="Privacy & Security"
           subTitle="Add an extra layer of security to your account"
-          titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
-          subTitleClassName="!text-Regular-Body-Medium !text-neutral-40 md:!whitespace-normal md:!text-Regular-Body-Large"
         />
 
-        <div className="flex flex-col items-start gap-[1.5rem] self-stretch">
-          <div className="flex items-start justify-between self-stretch border-b border-[#CECECE] p-[1rem] md:items-center md:p-[1.5rem]">
-            <div className="flex w-full items-start gap-[1rem]">
+        <div className={`${SETTINGS_ROWS_STACK} w-full`}>
+          <div
+            className={`${SETTINGS_TOGGLE_ROW_SHELL} border-b border-[#CECECE]`}
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
               <div className={SETTINGS_ROW_ICON_CIRCLE}>
                 <Mail className={SETTINGS_ROW_ICON_GLYPH} />
               </div>
-              <div className="flex w-full flex-col gap-[0.5rem]">
-                <div className="flex w-full items-center justify-between">
-                  <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                    Two-Factor Authentication
-                  </h3>
-                  <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_STATIC_CLASS} />
-                </div>
-
+              <div className={SETTINGS_TOGGLE_TEXT_COL}>
+                <h3 className={SETTINGS_TOGGLE_TITLE}>
+                  Two-Factor Authentication
+                </h3>
                 <p className={SETTINGS_TOGGLE_DESCRIPTION}>
                   Add an extra layer of security to your account
                 </p>
               </div>
             </div>
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              aria-label="Two-factor authentication (coming soon)"
+              className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0 disabled:cursor-not-allowed"
+            >
+              <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_STATIC_CLASS} />
+            </button>
           </div>
 
-          <div className="flex items-start justify-between self-stretch p-[1rem] md:items-center md:p-[1.5rem]">
-            <div className="flex w-full items-start gap-[1rem]">
+          <div className={SETTINGS_TOGGLE_ROW_SHELL}>
+            <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
               <div className={SETTINGS_ROW_ICON_CIRCLE}>
                 <Eye className={SETTINGS_ROW_ICON_GLYPH} />
               </div>
 
-              <div className="flex w-full flex-col gap-[0.5rem]">
-                <div className="flex w-full items-center justify-between">
-                  <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                    Profile Visibility
-                  </h3>
-                  <div onClick={() => handleToggle("visible_profile")}>
-                    {settings.visible_profile ? (
-                      <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
-                    ) : (
-                      <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
-                    )}
-                  </div>
-                </div>
-
+              <div className={SETTINGS_TOGGLE_TEXT_COL}>
+                <h3 className={SETTINGS_TOGGLE_TITLE}>Profile Visibility</h3>
                 <p className={SETTINGS_TOGGLE_DESCRIPTION}>
-                  Make your profile visible to employees
+                  Control whether your company profile is visible to candidates
                 </p>
               </div>
             </div>
+            <button
+              type="button"
+              aria-pressed={settings.visible_profile}
+              aria-label="Profile visibility"
+              className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+              onClick={() => handleToggle("visible_profile")}
+            >
+              {settings.visible_profile ? (
+                <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
+              ) : (
+                <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
+              )}
+            </button>
           </div>
         </div>
       </div>

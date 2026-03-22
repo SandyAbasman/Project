@@ -324,8 +324,6 @@ const Payment = () => {
               <PageTitle
                 className="md:!px-0 !mb-[2rem]"
                 titleBlockClassName="md:!w-full md:!max-w-full"
-                titleClassName="!text-Semi-bold-Headline-Medium !text-primary-10"
-                subTitleClassName="!text-Regular-Body-Large md:!whitespace-normal"
                 tittle="Payment History"
                 subTitle="Log of every payment you've earned from jobs."
               />

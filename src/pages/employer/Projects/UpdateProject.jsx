@@ -48,21 +48,23 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") onClose();
           }}
-          className="flex w-full cursor-pointer justify-end"
+          className="mb-4 flex w-full cursor-pointer justify-end md:mb-6"
         >
-          <X className="text-neutral-40" />
+          <span className="text-Medium-Body-Medium text-neutral-40 transition-colors hover:text-error-40">
+            Close
+          </span>
         </div>
         <div className="flex w-full min-w-0 items-center justify-between self-stretch max-md:flex-col max-md:items-stretch max-md:gap-3">
-          <h2 className="text-Semi-bold-Headline-Medium text-black max-md:min-w-0 max-md:w-full max-md:text-pretty max-md:[overflow-wrap:anywhere]">
+          <h2 className="text-Semi-bold-Headline-Medium capitalize text-black max-md:min-w-0 max-md:w-full max-md:text-pretty max-md:[overflow-wrap:anywhere]">
             {project.job?.title}
           </h2>
           <div
-            className={`w-fit shrink-0 rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`w-fit shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small max-md:self-start ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
         </div>
-        <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+        <div className="flex w-full flex-col gap-[0.5rem] font-inter text-Regular-Body-Medium text-neutral-40">
           <p className="flex items-center gap-[0.2rem]">
             <Briefcase className="size-[1rem]" />{" "}
             {project.job?.user?.company_name}

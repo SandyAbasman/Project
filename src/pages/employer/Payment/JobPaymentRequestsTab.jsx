@@ -2,6 +2,7 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { formatToNaira } from "../../../utils/date-formatter";
 import Button from "../../../components/Button";
 import { EmptyState } from "../EmptyState";
+import PageTitle from "../../../components/PageTitle";
 import { SECTION_TITLES } from "./constants";
 
 const JobPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination }) => {
@@ -16,13 +17,12 @@ const JobPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination })
 
   return (
     <div className="mb-6 text-left">
-      <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-        {SECTION_TITLES.JOB_PAYMENT}
-      </h1>
-      <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-        {SECTION_TITLES.JOB_PAYMENT_DESC}
-      </p>
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <PageTitle
+        className="mb-6 md:!px-0"
+        tittle={SECTION_TITLES.JOB_PAYMENT}
+        subTitle={SECTION_TITLES.JOB_PAYMENT_DESC}
+      />
+      <div className="grid gap-6 md:grid-cols-2">
         {list.map((payment) => (
           <div
             key={payment.id}

@@ -335,18 +335,18 @@ const NotificationOverlay = ({ notification, onClose }) => {
           } flex flex-col gap-[1rem]`}
         >
           {displayCheckList ? (
-            <div className="w-full rounded-[0.5rem] border border-[#ABABAB] bg-white p-[1.5rem]">
-              <div className="mb-6 flex w-full justify-end">
+            <div className="w-full rounded-[0.5rem] border border-[#ABABAB] bg-white p-4 md:p-[1.25rem]">
+              <div className="mb-3 flex w-full justify-end">
                 <button
                   type="button"
                   onClick={() => setDisplayCheckList(false)}
-                  className="flex items-center gap-2 text-Medium-Body-Large text-primary-10 transition-colors hover:text-primary-40"
+                  className="flex items-center gap-1.5 text-Medium-Body-Medium text-primary-10 transition-colors hover:text-primary-40"
                 >
-                  <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
+                  <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
                   Back
                 </button>
               </div>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-3 md:gap-4">
                 <JobSection
                   variant="light"
                   title="Description"
@@ -386,7 +386,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 </button>
               </div>
 
-              <div className="mt-[1rem] flex flex-col gap-[0.5rem] text-Regular-Body-Large normal-case text-neutral-40">
+              <div className="mt-3 flex flex-col gap-1 text-Regular-Body-Medium leading-snug normal-case text-neutral-40">
                 <p>POSITION: {notification?.job?.title}</p>
                 <p>
                   TYPE:
@@ -457,15 +457,15 @@ const CheckListSection = ({ title, items, variant = "dark" }) => {
   return (
     <section className={isLight ? "checkListSection" : "checkListSection my-4"}>
       <h3
-        className={`checkListTitle mb-2 text-Semi-bold-Title-Large ${isLight ? "text-primary-10" : "text-white"}`}
+        className={`checkListTitle ${isLight ? "mb-1 text-Semi-bold-Title-Small" : "mb-2 text-Semi-bold-Title-Large"} ${isLight ? "text-primary-10" : "text-white"}`}
       >
         {title}
       </h3>
-      <ul className="ml-6 list-disc space-y-1">
+      <ul className={`ml-5 list-disc ${isLight ? "space-y-0.5" : "space-y-1"}`}>
         {listItems.map((item, index) => (
           <li
             key={index}
-            className={`checkListItem text-base ${isLight ? "text-neutral-40" : "text-neutral-80"}`}
+            className={`checkListItem ${isLight ? "text-Regular-Body-Medium leading-snug text-neutral-40" : "text-base text-neutral-80"}`}
           >
             {item}
           </li>
@@ -481,13 +481,13 @@ const JobSection = ({ title, children, content, variant = "dark" }) => {
   return (
     <section className={isLight ? "checkListSection" : "checkListSection my-4"}>
       <h3
-        className={`checkListTitle mb-2 text-Semi-bold-Title-Large ${isLight ? "text-primary-10" : "text-white"}`}
+        className={`checkListTitle ${isLight ? "mb-1 text-Semi-bold-Title-Small" : "mb-2 text-Semi-bold-Title-Large"} ${isLight ? "text-primary-10" : "text-white"}`}
       >
         {title}
       </h3>
       {content ? (
         <p
-          className={`whitespace-pre-line text-wrap ${isLight ? "text-Regular-Body-Large text-neutral-40" : "text-sm text-neutral-80 sm:text-base"}`}
+          className={`whitespace-pre-line text-wrap ${isLight ? "text-Regular-Body-Medium leading-snug text-neutral-40" : "text-sm text-neutral-80 sm:text-base"}`}
         >
           {content}
         </p>

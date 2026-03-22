@@ -7,6 +7,7 @@ import Button from "../../../components/Button";
 import { TextInput } from "../../../components/InputField";
 import { useChangeEmployerPasswordMutation } from "../../../redux/employerSlice";
 import { changePasswordSchema } from "./validation";
+import { SETTINGS_PANEL_CARD } from "../../employee/EmployeeSettings/constants";
 
 const PassWordForm = () => {
   const [changePassword] = useChangeEmployerPasswordMutation();

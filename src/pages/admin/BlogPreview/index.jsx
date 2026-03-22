@@ -91,7 +91,6 @@ const BlogPreview = () => {
       <PageTitle
         tittle="Stay Ahead with Expert Insights"
         subTitle="Explore our curated articles on hiring, managing construction projects, and industry updates tailored for you."
-        titleClassName="!text-Semi-bold-Title-Large md:!text-Semi-bold-Headline-Small"
       />
 
       <Filter

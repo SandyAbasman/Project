@@ -1,9 +1,6 @@
 import Accordion from "./Accordion";
 import PageTitle from "../../../components/PageTitle";
-import {
-  SETTINGS_FAQ_ITEMS_STACK,
-  SETTINGS_FAQ_PAGE_TITLE_CLASS,
-} from "./constants";
+import { SETTINGS_FAQ_ITEMS_STACK } from "./constants";
 
 const Faq = () => {
   return (
@@ -11,7 +8,6 @@ const Faq = () => {
       <PageTitle
         className="md:!px-0"
         titleBlockClassName="md:!w-full md:!max-w-full"
-        titleClassName={SETTINGS_FAQ_PAGE_TITLE_CLASS}
         tittle="Frequently Asked Questions"
       />
       <div className={SETTINGS_FAQ_ITEMS_STACK}>

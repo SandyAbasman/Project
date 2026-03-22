@@ -8,6 +8,7 @@ import { Table } from "antd";
 import { NavLink } from "react-router";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import Upperlayout from "../../components/Upperlayout";
+import PageTitle from "../../components/PageTitle";
 
 const JOBS_PAGE_SIZE = 10;
 
@@ -133,27 +134,17 @@ export default function Jobs() {
     <div className="flex h-screen w-full flex-col items-start gap-4 bg-inherit md:gap-[1.69rem]">
       <Upperlayout />
 
-      <div className="flex w-full items-start justify-between gap-4">
-        <div className="flex w-full flex-col gap-4">
-          <div className="flex w-full items-start justify-between">
-            <h2
-              className={`text-Semi-bold-Headline-Medium text-primary-10 md:text-Semi-bold-Headline-Large`}
-            >
-              My Jobs
-            </h2>
-            <Link to={"/employer/createjobs"}>
-              <Button className="flex px-2 py-1 text-sm md:px-[0.7rem] md:py-[0.4rem] md:text-base">
-                <Plus />
-                Create New Job
-              </Button>
-            </Link>
-          </div>
-
-          <p className="text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-            Manage your job postings and create new opportunies
-          </p>
-        </div>
-      </div>
+      <PageTitle
+        tittle="My Jobs"
+        subTitle="Manage your job postings and create new opportunities"
+      >
+        <Link to={"/employer/createjobs"}>
+          <Button className="flex self-start px-2 py-1 text-sm md:self-center md:px-[0.7rem] md:py-[0.4rem] md:text-base">
+            <Plus />
+            Create New Job
+          </Button>
+        </Link>
+      </PageTitle>
 
       {!isLoading ? (
         <div className="w-full rounded-lg bg-white px-2 py-2 md:rounded-[1rem] md:px-[1rem] md:py-[1rem]">

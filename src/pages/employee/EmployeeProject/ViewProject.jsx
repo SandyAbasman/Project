@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
-import { X, Briefcase, MapPin, Calendar, Clock3, Plus } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Clock3, Plus } from "lucide-react";
 import Button from "../../../components/Button";
 import Loading from "../../../components/Loading";
 import EmployeeClockIn from "../../../components/employee/employee-clockin";
@@ -21,12 +21,12 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
   if (!project) return <div className="text-center">Project not found</div>;
 
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-[2rem] self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:gap-6 max-md:px-3 max-md:pb-4 md:p-[1.5rem]">
-      <div className="flex flex-col gap-[0.5rem] self-stretch">
-        <h2 className="text-Medium-Title-Large text-primary-10">
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-3 self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:px-3 max-md:pb-4 md:gap-4 md:p-[1.5rem]">
+      <div className="flex flex-col gap-[0.5px] self-stretch">
+        <h2 className="font-inter text-[1.5rem] font-semibold leading-[normal] text-black">
           Project History
         </h2>
-        <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+        <p className="font-inter text-base font-normal leading-[normal] text-[#817B7B]">
           Log of all your project updates
         </p>
       </div>
@@ -40,12 +40,14 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") onClose();
             }}
-            className="flex w-full cursor-pointer justify-end"
+            className="mb-4 flex w-full cursor-pointer justify-end md:mb-6"
           >
-            <X className="text-neutral-40" />
+            <span className="text-Medium-Body-Medium text-neutral-40 transition-colors hover:text-error-40">
+              Close
+            </span>
           </div>
           <div className="flex w-full items-center justify-between self-stretch max-md:min-w-0 max-md:flex-col max-md:items-stretch max-md:gap-4">
-            <h2 className="min-w-0 text-wrap text-Regular-Headline-Small text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
+            <h2 className="min-w-0 text-wrap font-inter text-[1.5rem] font-semibold capitalize leading-[normal] text-black max-md:max-w-full max-md:text-pretty md:flex-1 md:pr-2">
               {project.job?.title}
             </h2>
             <div className="grid w-full max-w-full grid-cols-2 gap-2 max-md:min-w-0 md:flex md:w-auto md:shrink-0 md:grid-cols-none md:items-center md:justify-end md:gap-[1rem]">
@@ -66,7 +68,7 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
               </Button>
             </div>
           </div>
-          <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+          <div className="flex w-full flex-col gap-[0.5rem] font-inter text-Regular-Body-Medium text-neutral-40">
             <p className="flex items-center gap-[0.2rem]">
               <Briefcase className="size-[1rem]" />{" "}
               {project.job?.user?.company_name}
@@ -119,7 +121,7 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
                             {new Date(update.created_at).toLocaleDateString()}
                           </h2>
                           <div
-                            className={`shrink-0 rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+                            className={`shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
                           >
                             {project?.status === "ongoing"
                               ? "In-Progress"

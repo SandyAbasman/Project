@@ -12,7 +12,7 @@ const ProjectList = ({ projects, isLoading, onView, onUpdate }) => {
     );
 
   return (
-    <div className="mt-4 flex w-full flex-col justify-between gap-4">
+    <div className="flex w-full flex-col justify-between gap-4">
       {projects.length > 0 ? (
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
           {projects.map((project) => (

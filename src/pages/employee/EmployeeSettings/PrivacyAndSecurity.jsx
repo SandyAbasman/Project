@@ -52,8 +52,6 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
           className="md:!px-0"
           tittle="Privacy & Security"
           subTitle="Add an extra layer of security to your account"
-          titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
-          subTitleClassName={`${SETTINGS_TOGGLE_DESCRIPTION} md:!whitespace-normal md:!text-Regular-Body-Medium`}
         />
 
         <div className={`${SETTINGS_ROWS_STACK} w-full`}>

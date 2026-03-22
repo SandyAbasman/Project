@@ -29,7 +29,6 @@ function JobCandidatesHeader({ jobName }) {
     <PageTitle
       tittle={`Candidates for ${jobName} Job`}
       subTitle="Manage candidates and track their application status"
-      titleClassName="!text-Semi-bold-Headline-Small md:!text-Semi-bold-Headline-Medium"
     >
       <Link
         className="inline-flex shrink-0 items-center gap-2 self-start text-primary-40 md:self-center"

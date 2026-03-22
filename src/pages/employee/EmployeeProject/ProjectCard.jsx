@@ -20,8 +20,8 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
       </div>
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
-        <div className="flex w-full items-center justify-between">
-          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
+        <div className="flex w-full items-start justify-between">
+          <h3 className="min-w-0 text-wrap font-inter text-Semi-bold-Body-Large capitalize text-black">
             {project.job?.title}
           </h3>
           {project.status !== "completed" && (
@@ -40,7 +40,7 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
           )}
         </div>
 
-        <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+        <div className="flex w-full flex-col gap-[0.5rem] font-inter text-Regular-Body-Medium text-neutral-40">
           <p className="flex items-center gap-[0.2rem] normal-case">
             <Briefcase className="size-[1rem]" />{" "}
             {project.job?.user?.company_name}

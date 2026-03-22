@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Plus, Users, TriangleAlert } from "lucide-react";
 import Upperlayout from "../../components/Upperlayout";
+import PageTitle from "../../components/PageTitle";
 import Button from "../../components/Button";
 import Loading from "../../components/Loading";
 import { DashboardCard } from "./DashboardCard";
@@ -82,27 +83,21 @@ const BulkLaborRequests = () => {
       </div>
       {/* Content - full width */}
       <div className="flex w-full flex-col items-start gap-4 self-stretch px-4 md:px-4 2xl:px-[1.5rem]">
-        {/* Header - title + subtitle; on desktop Create is right-aligned */}
-        <div className="flex w-full flex-col gap-4 md:gap-2 md:flex-row md:flex-wrap md:items-start md:justify-between">
-          <div className="flex flex-1 flex-col mb-4 md:mb-0 items-start gap-1 self-stretch">
-            <h1 className="font-inter text-[32px] font-semibold leading-10 text-primary-10 md:text-Semi-bold-Headline-Medium">
-              My Requests
-            </h1>
-            <p className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:text-Regular-Body-Large">
-              Track and manage your submitted requests
-            </p>
-          </div>
-          {/* Desktop: Create right-aligned */}
+        <PageTitle
+          className="w-full md:!px-0"
+          tittle="My Requests"
+          subTitle="Track and manage your submitted requests"
+        >
           <Link
             to="/employer/bulk-labor-requests/create"
-            className="hidden flex-shrink-0 md:block md:self-start"
+            className="hidden shrink-0 md:block md:self-center"
           >
             <Button className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40">
               <Plus size={20} />
               Create a Bulk Labor Request
             </Button>
           </Link>
-        </div>
+        </PageTitle>
 
         {/* Mobile: Full-width Create button per Figma 5431-12458 */}
         <Link

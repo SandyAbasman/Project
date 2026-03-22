@@ -7,14 +7,19 @@ import {
   ToggleLeftIcon,
   ToggleRightIcon,
 } from "lucide-react";
+import PageTitle from "../../../components/PageTitle";
 import {
+  SETTINGS_PANEL_CARD,
+  SETTINGS_ROWS_STACK,
   SETTINGS_ROW_ICON_CIRCLE,
   SETTINGS_ROW_ICON_GLYPH,
   SETTINGS_SWITCH_OFF_CLASS,
   SETTINGS_SWITCH_ON_CLASS,
-  SETTINGS_TOGGLE_DESCRIPTION,
+  SETTINGS_TOGGLE_DESCRIPTION as NOTIFICATION_ROW_DESCRIPTION,
+  SETTINGS_TOGGLE_ROW_SHELL,
+  SETTINGS_TOGGLE_TEXT_COL as NOTIFICATION_ROW_TEXT_COL,
+  SETTINGS_TOGGLE_TITLE as NOTIFICATION_ROW_TITLE,
 } from "../../employee/EmployeeSettings/constants";
-import PageTitle from "../../../components/PageTitle";
 
 const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
@@ -43,94 +48,103 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-[2rem] rounded-lg bg-white p-[1rem] shadow-md md:p-[2rem]">
+    <div className={SETTINGS_PANEL_CARD}>
       <PageTitle
         className="md:!px-0"
         tittle="Notification Preferences"
         subTitle="Choose how you'd like to receive updates"
-        titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
-        subTitleClassName={`${SETTINGS_TOGGLE_DESCRIPTION} md:!whitespace-normal md:!text-Regular-Body-Medium`}
       />
 
-      <div className="flex flex-col gap-[1.5rem]">
-        <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
-          <div className="flex w-full items-center gap-[1rem]">
+      <div className={SETTINGS_ROWS_STACK}>
+        <div
+          className={`${SETTINGS_TOGGLE_ROW_SHELL} border-b border-[#CECECE]`}
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
             <div className={SETTINGS_ROW_ICON_CIRCLE}>
               <Mail className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
 
-            <div className="flex w-full flex-col gap-[0.5rem]">
-              <div className="flex w-full items-center justify-between">
-                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                  Application Updates
-                </h3>
-                <div onClick={() => handleToggle("get_application_updates")}>
-                  {settings.get_application_updates ? (
-                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
-                  ) : (
-                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
-                  )}
-                </div>
-              </div>
-
-              <p className="text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
+            <div className={NOTIFICATION_ROW_TEXT_COL}>
+              <h3 className={NOTIFICATION_ROW_TITLE}>
+                Application Updates
+              </h3>
+              <p className={NOTIFICATION_ROW_DESCRIPTION}>
                 Get notified about application updates
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            aria-pressed={settings.get_application_updates}
+            aria-label="Application updates notifications"
+            className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+            onClick={() => handleToggle("get_application_updates")}
+          >
+            {settings.get_application_updates ? (
+              <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
+            ) : (
+              <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
+            )}
+          </button>
         </div>
 
-        <div className="flex items-center justify-between border-b border-[#CECECE] p-[1rem] md:p-[1.5rem]">
-          <div className="flex w-full items-start gap-[1rem]">
+        <div
+          className={`${SETTINGS_TOGGLE_ROW_SHELL} border-b border-[#CECECE]`}
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
             <div className={SETTINGS_ROW_ICON_CIRCLE}>
               <Bell className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
-            <div className="flex w-full flex-col gap-[0.5rem]">
-              <div className="flex w-full items-center justify-between">
-                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                  Job Alerts
-                </h3>
-                <div onClick={() => handleToggle("get_job_alerts")}>
-                  {settings.get_job_alerts ? (
-                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
-                  ) : (
-                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
-                  )}
-                </div>
-              </div>
-
-              <p className={SETTINGS_TOGGLE_DESCRIPTION}>
+            <div className={NOTIFICATION_ROW_TEXT_COL}>
+              <h3 className={NOTIFICATION_ROW_TITLE}>Job Alerts</h3>
+              <p className={NOTIFICATION_ROW_DESCRIPTION}>
                 Receive notifications for new jobs
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            aria-pressed={settings.get_job_alerts}
+            aria-label="Job alerts notifications"
+            className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+            onClick={() => handleToggle("get_job_alerts")}
+          >
+            {settings.get_job_alerts ? (
+              <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
+            ) : (
+              <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
+            )}
+          </button>
         </div>
 
-        <div className="flex items-center justify-between p-[1rem] md:p-[1.5rem]">
-          <div className="flex w-full items-start gap-[1rem]">
+        <div className={SETTINGS_TOGGLE_ROW_SHELL}>
+          <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
             <div className={SETTINGS_ROW_ICON_CIRCLE}>
               <MessageSquare className={SETTINGS_ROW_ICON_GLYPH} />
             </div>
 
-            <div className="flex w-full flex-col gap-[0.5rem]">
-              <div className="flex w-full items-center justify-between">
-                <h3 className="text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large">
-                  Interview Reminders
-                </h3>
-                <div onClick={() => handleToggle("get_interview_reminders")}>
-                  {settings.get_interview_reminders ? (
-                    <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
-                  ) : (
-                    <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
-                  )}
-                </div>
-              </div>
-
-              <p className={SETTINGS_TOGGLE_DESCRIPTION}>
+            <div className={NOTIFICATION_ROW_TEXT_COL}>
+              <h3 className={NOTIFICATION_ROW_TITLE}>
+                Interview Reminders
+              </h3>
+              <p className={NOTIFICATION_ROW_DESCRIPTION}>
                 Get SMS reminders for interviews
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            aria-pressed={settings.get_interview_reminders}
+            aria-label="Interview reminder notifications"
+            className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
+            onClick={() => handleToggle("get_interview_reminders")}
+          >
+            {settings.get_interview_reminders ? (
+              <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
+            ) : (
+              <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
+            )}
+          </button>
         </div>
       </div>
     </div>

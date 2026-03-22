@@ -7,7 +7,7 @@ import Upperlayout from "../../../components/Upperlayout";
 import NotificationSettings from "./NotificationSettings";
 import PrivacyAndSecurity from "./PrivacyAndSecurity";
 import Faq from "./Faq";
-import { TAB_NAMES, TAB_CLASSES } from "./constants";
+import { TAB_NAMES, TAB_CLASSES } from "../../employee/EmployeeSettings/constants";
 
 const Settings = () => {
   const { data: profileData } = useGetProfileQuery();
@@ -18,7 +18,7 @@ const Settings = () => {
       <Upperlayout />
 
       <Tabs defaultIndex={0} className="flex h-auto w-full flex-col gap-[2rem]">
-        <TabList className="flex h-auto w-full flex-row gap-[0.5rem] md:flex-row md:justify-between md:gap-[2rem]">
+        <TabList className="mb-0 flex w-full min-w-0 flex-row flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
           {TAB_NAMES.map((name) => (
             <Tab
               key={name}

@@ -19,19 +19,19 @@ const ProjectCard = ({ project, onView, onDelete }) => {
       </div>
 
       <div className="flex w-full flex-col gap-[1rem] p-[1rem]">
-        <div className="flex w-full items-center justify-between">
-          <h3 className="text-wrap text-Semi-bold-Title-Small font-semibold capitalize text-gray-800">
+        <div className="flex w-full items-start justify-between">
+          <h3 className="min-w-0 text-wrap font-inter text-Semi-bold-Body-Large capitalize text-black">
             {project.job.title}
           </h3>
 
           <div
-            className={`rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
+            className={`shrink-0 whitespace-nowrap rounded-full px-[1.5rem] py-[0.38rem] text-Medium-Body-Small ${project?.status === "completed" ? "bg-[#E5F7E9]" : "bg-[#E5F7E9] text-success-40"}`}
           >
             {project?.status === "ongoing" ? "In-Progress" : "Completed"}
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-[0.5rem] text-Regular-Body-Medium text-neutral-40">
+        <div className="flex w-full flex-col gap-[0.5rem] font-inter text-Regular-Body-Medium text-neutral-40">
           <p className="flex items-center gap-[0.2rem] normal-case">
             <Briefcase className="size-[1rem]" />{" "}
             {project.job.user.company_name}

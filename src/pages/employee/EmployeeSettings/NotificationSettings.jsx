@@ -53,8 +53,6 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
         className="md:!px-0"
         tittle="Notification Preferences"
         subTitle="Choose how you'd like to receive updates"
-        titleClassName="!text-Semi-bold-Title-Medium md:!text-Semi-bold-Title-Large"
-        subTitleClassName={`${NOTIFICATION_ROW_DESCRIPTION} md:!whitespace-normal md:!text-Regular-Body-Medium`}
       />
 
       <div className={SETTINGS_ROWS_STACK}>
