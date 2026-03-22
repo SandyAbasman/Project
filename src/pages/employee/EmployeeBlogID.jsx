@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Upperlayout from "../../components/Upperlayout";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { ArrowLeft, Mail } from "lucide-react";
 import Button from "../../components/Button";
 import Loading from "../../components/Loading";
@@ -80,7 +80,7 @@ const EmployeeBlogID = () => {
 
   return (
     <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
-      <Upperlayout />
+      <EmployeeUpperLayout />
       <Link to={"/employee/blog"}>
         <p className="flex items-center gap-[0.5rem] text-Semi-bold-Title-Large text-primary-40">
           <ArrowLeft /> Back

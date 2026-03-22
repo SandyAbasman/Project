@@ -10,7 +10,10 @@ const ProjectCard = ({ project, onView }) => {
   });
 
   return (
-    <div className="my-4 flex transform flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[98%]">
+    <div
+      className="my-4 flex transform cursor-pointer flex-col items-start overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105 md:h-auto md:w-[98%]"
+      onClick={() => onView(project.id)}
+    >
       <div className="relative w-full">
         <img
           src={imageUrl}
@@ -50,7 +53,10 @@ const ProjectCard = ({ project, onView }) => {
 
           <button
             type="button"
-            onClick={() => onView(project.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onView(project.id);
+            }}
             className="flex items-center justify-center gap-[0.2rem] rounded-full bg-primary-40 px-[0.6rem] py-[0.2rem] text-sm text-white md:px-[1.5rem] md:py-[0.375rem]"
           >
             View Details

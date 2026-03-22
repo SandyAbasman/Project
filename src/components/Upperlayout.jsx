@@ -11,7 +11,10 @@ const Upperlayout = () => {
     <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch rounded-sm py-[1rem] md:flex">
       <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <Link to={"/employer/createjobs"}>
-          <Button className="group flex gap-[0.62rem] border border-primary-40 !bg-transparent !py-3 !text-Medium-Body-Large text-primary-40 hover:!bg-primary-40 hover:text-white md:!py-[0.375rem]">
+          <Button
+            variant="outline"
+            className="group flex gap-[0.62rem] !bg-transparent !py-3 !text-Medium-Body-Large hover:!bg-primary-40 hover:!text-white md:!py-[0.375rem]"
+          >
             <Plus className="size-[1.25rem] shrink-0 transition duration-200 group-hover:brightness-0 group-hover:invert" />
             Post a Job
           </Button>

@@ -17,9 +17,12 @@ import BulkLabourTab from "./BulkLabourTab";
 
 const PAYMENT_REQUESTS_PAGE_SIZE = 10;
 
-const tabClass =
-  "cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-center text-Medium-Body-Large font-medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none";
-const tabSelectedClass = "!bg-primary-40 !text-white !border-primary-40";
+/** Match employee payment tabs (EmployeePayment.jsx). */
+const PAYMENT_TAB_CLASS =
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-3 py-2 text-center text-Medium-Body-Medium tracking-[0.5px] text-primary-40 outline-none ring-0 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 md:px-4 md:py-2.5 md:text-Medium-Body-Large";
+
+const PAYMENT_TAB_SELECTED_CLASS =
+  "!border-primary-40 !bg-primary-40 !text-white outline-none ring-0 transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0";
 
 const Payment = () => {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -62,28 +65,28 @@ const Payment = () => {
       <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:py-[3rem] md:pb-[4rem]">
         <div>
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
+            <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">
               <Tab
-                className={tabClass}
-                selectedClassName={tabSelectedClass}
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 {TAB_LABELS.JOB_PAYMENT_REQUESTS}
               </Tab>
               <Tab
-                className={tabClass}
-                selectedClassName={tabSelectedClass}
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 {TAB_LABELS.TALENT_PAYMENT_REQUESTS}
               </Tab>
               <Tab
-                className={tabClass}
-                selectedClassName={tabSelectedClass}
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 {TAB_LABELS.TRANSACTION_HISTORY}
               </Tab>
               <Tab
-                className={tabClass}
-                selectedClassName={tabSelectedClass}
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
               >
                 {TAB_LABELS.BULK_LABOUR}
               </Tab>

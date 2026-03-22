@@ -39,12 +39,13 @@ const LeftHero = () => {
             <Briefcase className="block h-[1.25rem] w-[1.25rem] px-[0.1rem] md:hidden" />
           </Button>
           <Button
+            variant="outline"
             onClick={() => navigate("/login")}
-            className="group flex min-h-[2.75rem] w-full flex-row border border-primary-40 bg-white text-Semi-bold-Title-Medium text-primary-40 hover:bg-primary-40 hover:text-white sm:min-h-[3rem] lg:hover:bg-primary-40 lg:hover:text-white"
+            className="group !h-[3.5rem] w-full max-w-[16rem] shrink-0 !px-6 !py-3 !gap-[0.625rem] text-Semi-bold-Title-Medium !font-semibold hover:!bg-primary-40 hover:!text-white sm:w-[16rem]"
           >
             Post A Job
             <Send
-              className="h-[1.25rem] w-[1.25rem] shrink-0 text-primary-40 transition-colors group-hover:text-white"
+              className="h-[1.25rem] w-[1.25rem] shrink-0 !text-primary-40 transition-colors group-hover:!text-white"
               aria-hidden
             />
           </Button>

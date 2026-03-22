@@ -22,10 +22,10 @@ import PageTitle from "../../components/PageTitle";
 const EMPLOYEE_JOBS_PAGE_SIZE = 10;
 
 const PAYMENT_TAB_CLASS =
-  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large tracking-[0.5px] text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-3 py-2 text-center text-Medium-Body-Medium tracking-[0.5px] text-primary-40 outline-none ring-0 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 md:px-4 md:py-2.5 md:text-Medium-Body-Large";
 
 const PAYMENT_TAB_SELECTED_CLASS =
-  "!border-primary-40 !bg-primary-40 !text-white transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
+  "!border-primary-40 !bg-primary-40 !text-white outline-none ring-0 transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0";
 
 const Payment = () => {
   const [jobsPage, setJobsPage] = useState(0);
@@ -158,7 +158,7 @@ const Payment = () => {
 
         <div>
           <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
-            <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:gap-3">
+            <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">
               <Tab
                 className={PAYMENT_TAB_CLASS}
                 selectedClassName={PAYMENT_TAB_SELECTED_CLASS}

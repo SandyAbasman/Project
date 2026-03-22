@@ -48,7 +48,7 @@ export default function GoogleLogin() {
       <Button
         type="button"
         onClick={() => loginWithGoggle()}
-        className="flex w-full border border-[#21222D] bg-white px-[1.5rem] py-[0.81rem] text-Medium-Title-Medium text-primary-10"
+        className="flex w-full items-center justify-center gap-2 !border !border-solid !border-[#21222D] !bg-white !px-[1.5rem] !py-[0.81rem] text-Medium-Title-Medium !text-primary-10"
       >
         {isLoading ? (
           <div className="">Loading...</div>

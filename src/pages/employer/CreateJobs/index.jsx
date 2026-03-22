@@ -6,12 +6,9 @@ import { TextArea, TextInput } from "../../../components/InputField";
 import { Formik, Form } from "formik";
 import PageTitle from "../../../components/PageTitle";
 import Upperlayout from "../../../components/Upperlayout";
-import { toast } from "react-toastify";
-import { jobsSkill } from "../../../utils/constant";
 import {
   useCreateJobMutation,
   useEditJobMutation,
-  useLazyMakePaymentForJobQuery,
 } from "../../../redux/employerSlice";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
@@ -24,8 +21,6 @@ const CreateJobs = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [EditJob] = useEditJobMutation();
-  const [jobId, setJobId] = useState(null);
-  const [triggerPayment] = useLazyMakePaymentForJobQuery();
   const location = useLocation();
   const person = location.state || {};
 
@@ -34,20 +29,9 @@ const CreateJobs = () => {
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOverlay]);
 
-  const handlePayment = async (id) => {
-    try {
-      const response = await triggerPayment({ job_id: id }).unwrap();
-      const paystackUrl = response;
-      if (paystackUrl) {
-        window.open(paystackUrl, "_blank");
-      } else {
-        toast.error("No Paystack link found in response.");
-      }
-      setIsOverlay(false);
-    } catch (error) {
-      toast.error("Payment failed. Please try again.");
-      setIsOverlay(false);
-    }
+  const handleSuccessModalClose = () => {
+    setIsOverlay(false);
+    navigate("/employer/dashboard");
   };
 
   const handleSubmit = async (values, { resetForm }) => {
@@ -55,11 +39,10 @@ const CreateJobs = () => {
       const formattedData = {
         ...values,
         salary: values.salary,
-        status: "draft",
+        status: "review",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
-      const response = await createJob(formattedData).unwrap();
-      setJobId(response.id);
+      await createJob(formattedData).unwrap();
       setIsOverlay(true);
       resetForm();
     } catch (error) {
@@ -73,11 +56,10 @@ const CreateJobs = () => {
         job_id: person.id,
         ...values,
         salary: values.salary,
-        status: "draft",
+        status: "review",
         skills: values.skills.map((s) => s.toLowerCase()).join(","),
       };
-      const response = await EditJob(formattedData).unwrap();
-      setJobId(response.id);
+      await EditJob(formattedData).unwrap();
       setIsOverlay(true);
       resetForm();
     } catch (error) {
@@ -162,7 +144,6 @@ const CreateJobs = () => {
                 label="Required Skills*"
                 value={values.skills}
                 onChange={(newSkills) => setFieldValue("skills", newSkills)}
-                suggestions={jobsSkill}
               />
               <TextArea label="Qualifications" name="qualifications" />
               <TextArea label="Compensation" name="compensation" />
@@ -235,11 +216,7 @@ const CreateJobs = () => {
         </Formik>
       </div>
       {isOverlay && (
-        <SubmitForApprovalOverlay
-          setIsOverlay={setIsOverlay}
-          jobId={jobId}
-          handlePayment={handlePayment}
-        />
+        <SubmitForApprovalOverlay onClose={handleSuccessModalClose} />
       )}
     </div>
   );

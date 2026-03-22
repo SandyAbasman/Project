@@ -5,27 +5,41 @@ const baseStyles =
 
 const variantStyles = {
   primary: [
-    "rounded-[6.25rem] bg-primary-40 px-[1rem] py-[0.375rem] text-Medium-Body-Small text-OnPrimaryColor",
-    "hover:border hover:border-primary-40 hover:bg-primary-20 active:bg-primary-30",
+    "box-border rounded-[6.25rem] border border-transparent bg-primary-40 px-[1rem] py-[0.375rem] text-Medium-Body-Small text-OnPrimaryColor",
+    "hover:border-primary-40 hover:bg-primary-20 active:bg-primary-30",
     "md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem] lg:hover:text-OnPrimaryColor",
   ].join(" "),
-  /** Matches primary interaction: same transition; neutral surface shifts into primary-tinted hover */
+  /** Inline border (below) + Tailwind stroke so the outline stays visible across preflight / utility order. */
   outline: [
-    "rounded-[6.25rem] border border-neutral-90 bg-white px-4 py-2 text-Medium-Body-Small text-neutral-40",
-    "hover:border-primary-40 hover:bg-primary-98 hover:text-primary-10",
-    "active:bg-primary-90 disabled:cursor-not-allowed",
+    "box-border rounded-[6.25rem] border border-solid border-[#466804] bg-white px-4 py-2 text-Medium-Body-Small text-primary-40",
+    "hover:bg-primary-98 hover:text-primary-10 hover:border-[#466804]",
+    "active:bg-primary-90 active:border-[#466804] disabled:cursor-not-allowed",
   ].join(" "),
+};
+
+const OUTLINE_BORDER = {
+  boxSizing: "border-box",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: "#466804",
 };
 
 const Button = ({
   children,
   className = "",
   variant = "primary",
+  style,
   ...rest
 }) => {
   const v = variantStyles[variant] ?? variantStyles.primary;
+  const outlineStyle = variant === "outline" ? OUTLINE_BORDER : undefined;
+
   return (
-    <button {...rest} className={`${baseStyles} ${v} ${className}`.trim()}>
+    <button
+      {...rest}
+      style={outlineStyle ? { ...outlineStyle, ...style } : style}
+      className={`${baseStyles} ${v} ${className}`.trim()}
+    >
       {children}
     </button>
   );

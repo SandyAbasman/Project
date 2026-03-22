@@ -128,14 +128,14 @@ const BulkLaborRequests = () => {
             <div className="flex flex-row flex-nowrap items-center gap-[10px] overflow-x-auto md:gap-4">
               <TabList className="flex flex-1 flex-row flex-nowrap items-center gap-[10px] overflow-x-auto md:gap-4">
                 <Tab
-                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none sm:px-6 sm:py-3 md:text-Medium-Body-Large"
+                  className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none sm:px-6 sm:py-3 md:text-Medium-Body-Large"
                   selectedClassName="!bg-primary-40 !text-white !border-primary-40"
                 >
                   View My Requests
                 </Tab>
                 <Tab
                   className="cursor-pointer whitespace-nowrap rounded-[100px] border border-primary-40 bg-primary-100 px-4 py-2 text-center text-Medium-Body-Medium text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none sm:px-6 sm:py-3 md:text-Medium-Body-Large"
-                  selectedClassName="!bg-primary-40 !text-white"
+                  selectedClassName="!border-primary-40 !bg-primary-40 !text-white"
                 >
                   Completed Requests
                 </Tab>

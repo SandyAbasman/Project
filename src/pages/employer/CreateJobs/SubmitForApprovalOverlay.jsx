@@ -1,46 +1,49 @@
 /* eslint-disable react/prop-types */
+import { CheckCircle2 } from "lucide-react";
 import Button from "../../../components/Button";
 
-const SubmitForApprovalOverlay = ({ setIsOverlay, jobId, handlePayment }) => (
+const SubmitForApprovalOverlay = ({ onClose }) => (
   <div className="fixed inset-0 z-50 flex h-screen w-full items-center justify-center overflow-y-auto bg-[#93939380]/40 p-4 backdrop-blur-sm md:pl-20">
-    <div className="flex w-full flex-col items-start gap-8 rounded-3xl bg-white p-4 md:w-1/2 md:items-center md:p-12">
-      <div className="flex w-full flex-col items-center gap-8">
-        <img
-          src="/images/warning-circle.svg"
-          alt="Warning"
-          className="h-16 w-16"
-        />
-        <h2 className="text-center text-2xl font-medium text-primary-10">
-          Important Notice Before Posting Your Job
+    <div
+      className="flex w-full max-w-lg flex-col items-center gap-6 rounded-3xl bg-white p-6 shadow-lg md:max-w-xl md:p-10"
+      role="dialog"
+      aria-labelledby="job-submit-success-title"
+      aria-modal="true"
+    >
+      <div className="flex w-full flex-col items-center gap-4">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-98">
+          <CheckCircle2
+            className="h-10 w-10 text-primary-40"
+            strokeWidth={1.75}
+            aria-hidden
+          />
+        </span>
+        <h2
+          id="job-submit-success-title"
+          className="text-center text-2xl font-medium text-primary-10"
+        >
+          Job submitted successfully
         </h2>
+        <p className="text-center text-Regular-Body-Large text-neutral-40">
+          Your job post has been sent out for review. Your job post will be
+          live once it has been approved.
+        </p>
       </div>
-      <div className="flex w-full flex-col items-center gap-8">
-        <div className="flex w-full flex-col gap-6">
-          <div className="rounded-xl bg-accent-95 p-4">
-            <p className="text-lg font-medium text-accent-20">
-              Once a job is posted, you cannot edit or modify it. Ensure all
-              details are correct before submission.
-            </p>
-          </div>
-          <div className="rounded-xl bg-secondary-95 p-4">
-            <p className="text-lg font-medium text-secondary-20">
-              Payment is required before your job goes live. Your funded account
-              will be used to pay employees after they complete their tasks.
-            </p>
-          </div>
-        </div>
-        <div className="flex w-full flex-col gap-4">
-          <Button type="button" onClick={() => handlePayment(jobId)}>
-            Proceed to Payment
-          </Button>
-          <Button
-            type="button"
-            onClick={() => setIsOverlay(false)}
-            className="flex items-center justify-center gap-2 border border-primary-40 bg-white text-primary-40 hover:bg-primary-50"
-          >
-            Go Back & Edit Job Details
-          </Button>
-        </div>
+      <div className="w-full rounded-xl bg-secondary-95 p-4">
+        <p className="text-center text-base font-medium text-secondary-20">
+          Please note: payment will be required before a talent is assigned
+          to your job.
+        </p>
+      </div>
+      <div className="flex w-full flex-col">
+        <Button
+          type="button"
+          variant="primary"
+          className="w-full"
+          onClick={onClose}
+        >
+          Close
+        </Button>
       </div>
     </div>
   </div>

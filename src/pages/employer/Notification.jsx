@@ -17,8 +17,10 @@ import { useState } from "react";
 
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
+import { toast } from "react-toastify";
 import {
   useGetNotificationQuery,
+  useLazyMakePaymentForJobQuery,
   useViewNotificationsMutation,
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
@@ -34,6 +36,24 @@ const Notification = () => {
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } = useGetNotificationQuery();
   const [viewNotifications] = useViewNotificationsMutation();
+  const [triggerJobPayment] = useLazyMakePaymentForJobQuery();
+
+  const handleMakePaymentFromNotification = async (jobId) => {
+    if (!jobId) {
+      toast.error("No job is linked to this notification.");
+      return;
+    }
+    try {
+      const paystackUrl = await triggerJobPayment({ job_id: jobId }).unwrap();
+      if (paystackUrl) {
+        window.open(paystackUrl, "_blank");
+      } else {
+        toast.error("No payment link found.");
+      }
+    } catch {
+      toast.error("Payment could not be started. Please try again.");
+    }
+  };
 
   const handleNotificationClick = (notification) => {
     if (notification?.id) {
@@ -41,6 +61,14 @@ const Notification = () => {
     }
     setSelectedNotification(notification);
     setIsOverlay(true);
+  };
+
+  const handleNotificationCardClick = (notification) => {
+    if (notification?.key === "make_payment") {
+      handleMakePaymentFromNotification(notification?.job?.id);
+      return;
+    }
+    handleNotificationClick(notification);
   };
 
   if (isLoading) {
@@ -67,9 +95,9 @@ const Notification = () => {
 
   if (validNotifications.length === 0) {
     return (
-      <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+      <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
         <Upperlayout />
-        <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
+        <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white px-3 py-4 md:px-[1rem] md:py-[1.5rem]">
           <PageTitle
             tittle="Notifications"
             subTitle="You have no unread notifications"
@@ -91,9 +119,9 @@ const Notification = () => {
   }
 
   return (
-    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       <Upperlayout />
-      <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
+      <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white px-3 py-4 md:px-[1rem] md:py-[1.5rem]">
         <PageTitle
           tittle="Notifications"
           subTitle="Unread Notifications"
@@ -105,7 +133,8 @@ const Notification = () => {
             <NotificationCard
               key={notification.id}
               notification={notification}
-              onClick={() => handleNotificationClick(notification)}
+              onClick={() => handleNotificationCardClick(notification)}
+              onMakePayment={handleMakePaymentFromNotification}
             />
           ))}
         </div>
@@ -147,7 +176,7 @@ const Notification = () => {
   );
 };
 
-/** Figma: green for all types; only application_deadline uses red accent */
+/** Figma: green for all types; application_deadline and make_payment use red accent */
 const greenNotificationBorder =
   "border-solid border-[0.5px] border-primary-40";
 const deadlineNotificationBorder =
@@ -163,9 +192,12 @@ const deadlineIconWell = "bg-error-40";
 /** Inner well only; read icon column uses nested frame per Figma 938:24805 + 6086:33680 */
 const readIconStyle = "bg-primary-20";
 
-const NotificationCard = ({ notification, onClick }) => {
+const NotificationCard = ({ notification, onClick, onMakePayment }) => {
   const isRead = notification?.is_read === true || notification?.read === true;
-  const isDeadline = notification.key === "application_deadline";
+  const isMakePayment = notification.key === "make_payment";
+  const isDeadline =
+    notification.key === "application_deadline" ||
+    notification.key === "make_payment";
   const cardStyle = isRead
     ? readCardStyle
     : isDeadline
@@ -226,46 +258,70 @@ const NotificationCard = ({ notification, onClick }) => {
               </p>
               <ChevronRight className="shrink-0 md:hidden md:h-[1.5rem] md:w-[1.5rem] text-neutral-40" />
             </div>
-            <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
-              {notification.description}
-            </p>
+            {isMakePayment ? (
+              <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
+                Your job post for{" "}
+                {notification?.job?.title?.trim() || "this role"} is active.
+                Payment is required before a talent is assigned to you. Make
+                payment now.
+              </p>
+            ) : (
+              <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
+                {notification.description}
+              </p>
+            )}
           </div>
 
-          <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
-            {notification?.job?.user?.company_name && (
+          {isMakePayment && (
+            <button
+              type="button"
+              className="mt-3 self-start py-0 text-left font-inter text-Medium-Body-Large leading-snug text-accent-50 transition-colors hover:text-accent-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-50 focus-visible:ring-offset-2 rounded-sm md:mt-5"
+              onClick={(e) => {
+                e.stopPropagation();
+                onMakePayment?.(notification?.job?.id);
+              }}
+            >
+              Make Payment
+            </button>
+          )}
+
+          {!isMakePayment && (
+            <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
+              {notification?.job?.user?.company_name && (
+                <div className="flex items-center gap-[0.25rem] text-nowrap">
+                  <img
+                    src={suitCase2icon}
+                    className="h-[1rem] w-[1rem]"
+                    alt="company"
+                  />
+                  <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+                    {notification?.job?.user?.company_name}
+                  </p>
+                </div>
+              )}
+
               <div className="flex items-center gap-[0.25rem] text-nowrap">
                 <img
-                  src={suitCase2icon}
+                  src={mapPinicon}
                   className="h-[1rem] w-[1rem]"
-                  alt="company"
+                  alt="location"
                 />
-                <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
-                  {notification?.job?.user?.company_name}
+                <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
+                  {notification?.job?.location ?? "Location not specified"}
                 </p>
               </div>
-            )}
-
-            <div className="flex items-center gap-[0.25rem] text-nowrap">
-              <img
-                src={mapPinicon}
-                className="h-[1rem] w-[1rem]"
-                alt="location"
-              />
-              <p className="text-Regular-Body-Small capitalize text-neutral-40 md:text-Regular-Body-Medium">
-                {notification?.job?.location ?? "Location not specified"}
-              </p>
+              <div className="hidden items-center gap-[0.5rem] md:flex">
+                <img
+                  src="/images/calender.svg"
+                  className="h-[1rem] w-[1rem]"
+                  alt="date"
+                />
+                <p className="text-Regular-Body-Medium text-neutral-40">
+                  {formatDate(notification.created_at)}
+                </p>
+              </div>
             </div>
-            <div className="hidden items-center gap-[0.5rem] md:flex">
-              <img
-                src="/images/calender.svg"
-                className="h-[1rem] w-[1rem]"
-                alt="date"
-              />
-              <p className="text-Regular-Body-Medium text-neutral-40">
-                {formatDate(notification.created_at)}
-              </p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
       <ChevronRight className="hidden h-[1.5rem] w-[1.5rem] shrink-0 self-center text-neutral-40 md:block" />

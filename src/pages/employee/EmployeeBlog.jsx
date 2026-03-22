@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Upperlayout from "../../components/Upperlayout";
+import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import Button from "../../components/Button";
 import {
@@ -101,7 +101,7 @@ const EmployeeBlog = () => {
 
   return (
     <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-[2rem]">
-      <Upperlayout />
+      <EmployeeUpperLayout />
       <PageTitle
         tittle="Stay Ahead with Expert Insights"
         subTitle="Explore our curated articles on hiring, managing construction projects, and industry updates tailored for you."
