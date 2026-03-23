@@ -2,22 +2,32 @@ import { useState } from "react";
 import { ArrowRight, Mail } from "lucide-react";
 import { Link } from "react-router";
 import Button from "../../../components/Button";
+import { useBlogSubscribeMutation } from "../../../redux/authSlice";
+import { toast } from "react-toastify";
 
 const UpperBlog = ({ posts, formatDate, searchQuery }) => {
   const mainPost = posts[0];
   const sidebarPosts = posts.slice(1, 3);
   const [email, setEmail] = useState("");
+  const [subscribe] = useBlogSubscribeMutation();
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    console.log("Subscribed with email:", email);
-    setEmail("");
+    try {
+      await subscribe({ email: email }).unwrap();
+      setTimeout(() => {
+        toast.success("Thank You for Subscribing! ");
+        setEmail("");
+      }, 1000);
+    } catch (error) {
+      console.error("Failed to subscribe form :", error);
+    }
   };
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[1rem] self-stretch bg-inherit md:min-h-0 md:flex-row md:items-stretch">
+    <div className="grid w-full grid-cols-1 gap-[1rem] self-stretch bg-inherit md:grid-cols-5 md:items-stretch md:gap-4 md:min-h-0">
       {mainPost && (
-        <div className="flex min-h-0 w-full flex-col self-stretch rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:h-full md:w-[60%]">
+        <div className="flex min-h-0 w-full min-w-0 flex-col self-stretch rounded-[0.5rem] border-neutral-80 bg-white shadow-md md:col-span-3 md:h-full">
           <img
             src={mainPost?.image || "/images/blogImage.svg"}
             className="h-[20rem] w-full shrink-0 rounded-t-[0.5rem] object-cover sm:h-[22rem] md:h-[26rem]"
@@ -58,8 +68,8 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
         </div>
       )}
 
-      <div className="flex min-h-0 w-full flex-col items-start gap-[2rem] md:w-[40%]">
-        <div className="hidden w-full flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
+      <div className="flex min-h-0 w-full min-w-0 flex-col items-stretch gap-[2rem] md:col-span-2 md:h-full md:justify-between">
+        <div className="hidden w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[0.5rem] bg-secondary-90 p-[1.5rem] md:flex">
           <h2 className="text-xl text-neutral-10 md:text-Medium-Title-Large">
             Hot Reads for Employers
           </h2>

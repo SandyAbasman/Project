@@ -221,7 +221,7 @@ export default function Index() {
       )}
 
       <div
-        className={`fixed z-40 h-full w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed z-40 h-full min-h-0 w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:block`}
       >

@@ -1,53 +1,88 @@
 /* eslint-disable react/prop-types */
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { formatDate } from "../../../utils/date-formatter";
+import Loading from "../../../components/Loading";
 import CandidateTable from "./CandidateTable";
+import {
+  formatAdminJobTableStatusLabel,
+  adminJobTableStatusPillClasses,
+  formatSubmittedIsoDate,
+} from "./constants";
 
-const JobRow = ({ job, isOpen, onClick, candidates }) => {
-  const shortTitle = job.title?.split(" ").slice(0, 3).join(" ") ?? "N/A";
+const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
+  const experienceLabel =
+    job?.years_of_experience ??
+    job?.experience_years ??
+    job?.experience ??
+    null;
+  const idVerificationSuccess =
+    String(job.user?.id_verification_status ?? "")
+      .trim()
+      .toLowerCase() === "success";
+  const isVerified =
+    idVerificationSuccess ||
+    Boolean(job.user?.is_verified) ||
+    Boolean(job.user?.verified) ||
+    Boolean(job.user?.company_verified);
 
   return (
-    <div className="w-full border-gray-200">
-      <table className="h-auto w-full">
+    <div className="w-full border-b border-neutral-95">
+      <table className="h-auto w-full min-w-[640px] table-fixed md:min-w-[834px]">
         <tbody>
-          <tr className="h-auto w-full border-b text-Medium-Body-Small text-[#777] sm:text-Medium-Body-Medium">
-            <td className="w-2/5 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
+          <tr className="h-auto w-full text-Medium-Body-Small text-neutral-40 sm:text-Medium-Body-Medium">
+            <td className="w-2/5 p-2.5 py-2 pl-2 text-start align-middle sm:pl-4 md:w-[230px]">
               <div className="flex items-center gap-3">
                 <img
                   src={job.user?.photo || "/no_photo.jpg"}
-                  className="hidden h-[2.75rem] w-[2.75rem] rounded-[6.25rem] sm:block"
-                  alt="Company logo"
+                  className="h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover"
+                  alt=""
                 />
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-Medium-Title-Small text-primary-10 sm:text-Medium-Title-Medium">
-                    {job.user?.company_name || "N/A"}
-                  </h3>
-                  <p className="flex flex-col gap-1 text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium">
-                    <span>{job.user?.email || "N/A"}</span>
-                    <span className="">
-                      {job?.salary
-                        ? `₦${job.salary.toLocaleString() || "---"}/Month`
-                        : "N/A"}
+                <div className="flex min-w-0 flex-col gap-1">
+                  <div className="flex min-w-0 items-center gap-1">
+                    <span className="truncate font-inter text-Medium-Title-Medium not-italic text-primary-10">
+                      {job.user?.company_name || "N/A"}
                     </span>
+                    {isVerified ? (
+                      <img
+                        src="/images/checkBlue.svg"
+                        alt="Verified employer"
+                        width={16}
+                        height={16}
+                        className="size-4 shrink-0"
+                      />
+                    ) : null}
+                  </div>
+                  <p className="truncate font-inter text-Regular-Body-Medium not-italic text-neutral-40">
+                    {job.user?.email || "N/A"}
                   </p>
                 </div>
               </div>
             </td>
-            <td className="w-1/4 text-center text-Regular-Body-Small capitalize sm:w-1/6 sm:text-Regular-Body-Medium">
-              {job.status || "N/A"}
-            </td>
-            <td className="hidden text-center text-Regular-Body-Small sm:table-cell sm:w-1/6 sm:text-Regular-Body-Medium">
-              <span className="rounded-[6.25rem] text-center text-Medium-Body-Small">
-                {shortTitle}
+            <td className="w-1/4 p-2.5 py-2 text-center align-middle md:h-12 md:w-[124px]">
+              <span className={adminJobTableStatusPillClasses(job)}>
+                {formatAdminJobTableStatusLabel(job)}
               </span>
             </td>
-            <td className="hidden text-center sm:table-cell sm:w-1/6">
-              {job.applicants_count || 0}
+            <td className="hidden p-2.5 py-2 text-center align-middle sm:table-cell md:h-12 md:w-[116px]">
+              <div className="flex flex-col items-center gap-1">
+                <span className="font-inter text-Medium-Body-Large not-italic text-primary-10">
+                  {job.title || "N/A"}
+                </span>
+                {experienceLabel != null && experienceLabel !== "" ? (
+                  <span className="text-Regular-Body-Medium text-neutral-40">
+                    {typeof experienceLabel === "number"
+                      ? `${experienceLabel} years`
+                      : String(experienceLabel)}
+                  </span>
+                ) : null}
+              </div>
             </td>
-            <td className="hidden text-center sm:table-cell sm:w-1/5">
-              {job.created_at ? formatDate(job.created_at) : "N/A"}
+            <td className="hidden p-2.5 py-2 text-center align-middle text-Medium-Title-Medium text-primary-10 sm:table-cell md:w-[131px]">
+              {job.applicants_count ?? 0}
             </td>
-            <td className="w-1/4 text-center sm:w-1/6">
+            <td className="hidden p-2.5 py-2 text-center align-middle font-inter text-Regular-Title-Medium not-italic text-primary-10 sm:table-cell md:w-[123px]">
+              {formatSubmittedIsoDate(job.created_at)}
+            </td>
+            <td className="w-1/4 p-2.5 py-2 text-center align-middle md:w-[110px]">
               <span
                 role="button"
                 tabIndex={0}
@@ -55,15 +90,28 @@ const JobRow = ({ job, isOpen, onClick, candidates }) => {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") onClick();
                 }}
-                className="flex h-auto w-full cursor-pointer justify-center"
+                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-primary-10 hover:bg-primary-98"
+                aria-expanded={isOpen}
+                aria-label={isOpen ? "Collapse row" : "Expand row"}
               >
-                {isOpen ? <ChevronUp /> : <ChevronDown />}
+                {isOpen ? (
+                  <ChevronUp className="size-5" aria-hidden />
+                ) : (
+                  <ChevronDown className="size-5" aria-hidden />
+                )}
               </span>
             </td>
           </tr>
         </tbody>
       </table>
-      {isOpen && <CandidateTable candidates={candidates} />}
+      {isOpen && isLoadingCandidates ? (
+        <div className="flex justify-center py-8">
+          <Loading />
+        </div>
+      ) : null}
+      {isOpen && !isLoadingCandidates ? (
+        <CandidateTable candidates={candidates} />
+      ) : null}
     </div>
   );
 };

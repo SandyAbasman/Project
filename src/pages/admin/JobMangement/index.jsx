@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import Button from "../../../components/Button";
 import PageTitle from "../../../components/PageTitle";
 import Loading from "../../../components/Loading";
@@ -9,15 +10,37 @@ import {
   useGetAllAdminJobsMutation,
   useGetExportMutation,
 } from "../../../redux/adminSlice";
-import { DEFAULT_JOB_STATUS } from "./constants";
+import {
+  DEFAULT_JOB_STATUS,
+  JOB_MANAGEMENT_PAGE_SIZE,
+} from "./constants";
 import JobRow from "./JobRow";
 
+function normalizeJobsResponse(response) {
+  const list = Array.isArray(response)
+    ? response
+    : Array.isArray(response?.results)
+      ? response.results
+      : Array.isArray(response?.data)
+        ? response.data
+        : [];
+  const totalCount =
+    typeof response?.count === "number"
+      ? response.count
+      : typeof response?.total === "number"
+        ? response.total
+        : null;
+  return { list, totalCount };
+}
+
 const JobManagement = () => {
-  const [page] = useState(0);
+  const [page, setPage] = useState(0);
   const [jobs, setJobs] = useState([]);
+  const [jobsTotalCount, setJobsTotalCount] = useState(null);
   const [selectedJob, setSelectedJob] = useState(null);
   const [candidates, setCandidates] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [isFetchingCandidates, setIsFetchingCandidates] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [getAllAdminJobs] = useGetAllAdminJobsMutation();
   const [getJobApplicants] = useGetJobApplicantsMutation();
@@ -25,20 +48,41 @@ const JobManagement = () => {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      setIsLoading(true);
       try {
         const response = await getAllAdminJobs({
           page,
           status: DEFAULT_JOB_STATUS,
         }).unwrap();
-        setJobs(response || []);
+        const { list, totalCount } = normalizeJobsResponse(response);
+        setJobs(list);
+        setJobsTotalCount(totalCount);
       } catch (error) {
         console.error("Error fetching jobs:", error);
+        setJobs([]);
+        setJobsTotalCount(null);
+      } finally {
+        setIsInitialLoad(false);
       }
-      setIsLoading(false);
     };
     fetchJobs();
   }, [getAllAdminJobs, page]);
+
+  useEffect(() => {
+    setSelectedJob(null);
+    setCandidates([]);
+  }, [page]);
+
+  const filteredJobs = jobs.filter((job) => job.user !== null);
+  const totalPages =
+    jobsTotalCount != null
+      ? Math.max(1, Math.ceil(jobsTotalCount / JOB_MANAGEMENT_PAGE_SIZE))
+      : null;
+  const hasNext =
+    totalPages != null
+      ? page < totalPages - 1
+      : filteredJobs.length >= JOB_MANAGEMENT_PAGE_SIZE;
+  const hasPrev = page > 0;
+  const showPagination = hasNext || hasPrev;
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -73,7 +117,7 @@ const JobManagement = () => {
   };
 
   const fetchCandidates = async (jobId) => {
-    setIsLoading(true);
+    setIsFetchingCandidates(true);
     try {
       const response = await getJobApplicants({ job_id: jobId, page }).unwrap();
       setCandidates(response || []);
@@ -83,7 +127,7 @@ const JobManagement = () => {
     } catch (error) {
       console.error("Error fetching candidates:", error);
     }
-    setIsLoading(false);
+    setIsFetchingCandidates(false);
   };
 
   const handleJobClick = (job) => {
@@ -95,7 +139,7 @@ const JobManagement = () => {
     }
   };
 
-  if (isLoading) {
+  if (isInitialLoad) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
         <Loading />
@@ -114,47 +158,87 @@ const JobManagement = () => {
           {isExporting ? "Exporting..." : "Export Data"}
         </Button>
       </PageTitle>
-      <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-[1rem] bg-white py-[1rem] md:px-[1rem]">
-        <div className="flex h-auto w-full flex-row items-center justify-between self-stretch px-[1rem]">
-          <h2 className="text-Medium-Title-Medium text-neutral-20">
+      <div
+        id="manage-applications"
+        className="flex h-auto w-full scroll-mt-24 flex-col gap-2 self-stretch rounded-[2rem] border border-neutral-95 bg-white px-4 py-5 shadow-sm md:gap-3 md:px-6 md:py-6"
+      >
+        <div className="flex w-full items-center justify-between self-stretch border-b border-neutral-95 py-2">
+          <h2 className="font-inter text-[1.5rem] font-semibold not-italic leading-[2rem] text-neutral-20">
             Manage Applications
           </h2>
+          <Link
+            to="/admin/jobmanagement#manage-applications-table"
+            className="shrink-0 text-Regular-Body-Large tracking-wide text-primary-40 hover:underline"
+          >
+            View All
+          </Link>
         </div>
 
-        <div className="w-full">
-          <table className="h-auto w-full ">
-            <thead className="w-full">
-              <tr className="h-auto w-full bg-[#DDE7C7] text-Semi-bold-Title-Medium text-[#5F5F5F] overflow-x-scroll">
-                <th className="w-2/5 py-4 pl-2 text-start sm:w-1/4 sm:pl-4 md:w-1/5">
+        <div id="manage-applications-table" className="w-full overflow-x-auto">
+          {/* Table header — Figma 1442:27122 */}
+          <table className="h-auto w-full min-w-[640px] table-fixed md:min-w-[834px]">
+            <thead className="w-full bg-primary-90">
+              <tr className="font-inter text-Semi-bold-Body-Large not-italic text-neutral-30">
+                <th className="w-2/5 py-4 pl-2 pr-2.5 text-start align-middle whitespace-nowrap sm:pl-4 md:w-[230px]">
                   COMPANIES
                 </th>
-                <th className="w-1/4 text-center sm:w-1/6">STATUS</th>
-                <th className="hidden text-center sm:table-cell sm:w-1/6">
+                <th className="w-1/4 px-2.5 py-4 text-center align-middle whitespace-nowrap md:w-[124px]">
+                  STATUS
+                </th>
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[116px]">
                   POSITION
                 </th>
-                <th className="hidden text-center sm:table-cell sm:w-1/6">
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[131px]">
                   APPLICATIONS
                 </th>
-                <th className="hidden text-center sm:table-cell sm:w-1/5">
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[123px]">
                   SUBMITTED
                 </th>
-                <th className="w-1/4 text-center sm:w-1/6">ACTIONS</th>
+                <th className="w-1/4 px-2.5 py-4 text-center align-middle whitespace-nowrap md:w-[110px]">
+                  ACTIONS
+                </th>
               </tr>
             </thead>
           </table>
         </div>
 
-        {jobs
-          .filter((job) => job.user !== null)
-          .map((job) => (
-            <JobRow
-              key={job.id}
-              job={job}
-              isOpen={selectedJob?.id === job.id}
-              onClick={() => handleJobClick(job)}
-              candidates={selectedJob?.id === job.id ? candidates : []}
-            />
-          ))}
+        {filteredJobs.map((job) => (
+          <JobRow
+            key={job.id}
+            job={job}
+            isOpen={selectedJob?.id === job.id}
+            onClick={() => handleJobClick(job)}
+            candidates={selectedJob?.id === job.id ? candidates : []}
+            isLoadingCandidates={
+              selectedJob?.id === job.id && isFetchingCandidates
+            }
+          />
+        ))}
+
+        {showPagination ? (
+          <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+            <Button
+              type="button"
+              disabled={!hasPrev}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              variant="outline"
+            >
+              Previous
+            </Button>
+            <span className="font-inter text-Regular-Body-Small text-neutral-40">
+              Page {page + 1}
+              {totalPages != null ? ` of ${totalPages}` : ""}
+            </span>
+            <Button
+              type="button"
+              disabled={!hasNext}
+              onClick={() => setPage((p) => p + 1)}
+              variant="outline"
+            >
+              Next
+            </Button>
+          </div>
+        ) : null}
       </div>
     </div>
   );

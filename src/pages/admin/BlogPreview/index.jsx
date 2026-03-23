@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Upperlayout from "../../../components/Upperlayout";
+import AdminUpperLayout from "../../../components/AdminUpperLayout";
 import {
   useGetBlogMutation,
   useGetBlogTagsQuery,
@@ -21,7 +21,7 @@ const BlogPreview = () => {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState(null);
-  const [lowerBlogVisiblePosts, setLowerBlogVisiblePosts] = useState(3);
+  const [lowerBlogVisiblePosts, setLowerBlogVisiblePosts] = useState(2);
 
   useEffect(() => {
     if (tags.length > 0 && !selectedTag) {
@@ -87,7 +87,7 @@ const BlogPreview = () => {
 
   return (
     <div className="mb-[2rem] flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-[2rem]">
-      <Upperlayout />
+      <AdminUpperLayout />
       <PageTitle
         tittle="Stay Ahead with Expert Insights"
         subTitle="Explore our curated articles on hiring, managing construction projects, and industry updates tailored for you."

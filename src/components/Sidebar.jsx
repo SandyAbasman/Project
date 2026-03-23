@@ -53,8 +53,8 @@ export default function Sidebar({ Navcontent, closeSidebar }) {
         : "text-[0.625rem]";
 
   return (
-    <div className="fixed bottom-0 left-0 top-16 flex min-h-0 w-full flex-col items-start gap-[1rem] bg-primary-10 px-[1.5rem] py-[2rem] max-md:py-4 md:top-0 md:h-screen">
-      <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col items-start gap-[1rem] self-stretch overflow-y-auto overscroll-contain">
+    <div className="fixed bottom-0 left-0 top-16 z-40 flex h-[calc(100dvh-4rem)] min-h-0 w-full max-w-[18rem] flex-col overflow-hidden bg-primary-10 px-[1.5rem] py-[2rem] max-md:py-4 md:static md:top-auto md:z-auto md:h-full md:max-h-none md:w-full md:max-w-none">
+      <div className="no-scrollbar flex min-h-0 w-full min-w-0 flex-1 flex-col items-start gap-[1rem] self-stretch overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]">
         <span className="hidden md:block">
           <Profile />
         </span>
@@ -72,8 +72,8 @@ export default function Sidebar({ Navcontent, closeSidebar }) {
                   isPending
                     ? "pending"
                     : isActive
-                      ? "flex h-auto w-full flex-row items-center justify-between gap-[0.625rem] self-stretch rounded-[0.5rem] bg-primary-40 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap"
-                      : "flex h-auto w-full flex-row items-center justify-between gap-[0.625rem] self-stretch bg-primary-10 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap"
+                      ? "flex h-auto w-full flex-row items-center justify-between gap-[0.625rem] self-stretch rounded-[0.5rem] bg-primary-40 px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap transition-colors duration-150 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-10"
+                      : "flex h-auto w-full flex-row items-center justify-between gap-[0.625rem] self-stretch rounded-[0.5rem] bg-transparent px-[1rem] py-[0.75rem] text-Medium-Body-Large text-white whitespace-nowrap transition-colors duration-150 hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-10"
                 }
               >
                 {({ isActive }) => (

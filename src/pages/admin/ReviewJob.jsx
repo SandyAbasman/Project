@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react"; // Added useEffect for potential future use
 import { useParams, useNavigate } from "react-router"; // Use react-router-dom
-import { Send, X } from "lucide-react";
+import { X } from "lucide-react";
 
 // Import Assets & Components
 import suitCase2icon from "../../assets/Suitcase2icon.svg"; // Assuming path is correct
@@ -91,18 +91,29 @@ const ReviewJob = ({ setIsOverlay }) => {
     <div className="h-auto w-full sm:p-1 md:p-4 lg:p-8">
       {!isApplyForJob ? (
         <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl sm:p-3 lg:p-8">
-          {/* Header Section */}
-          <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
+          {/* Header Section — mobile: close row first (top-right), like MobileModalStackedCloseHeader */}
+          <div className="flex w-full flex-col gap-2 border-b border-neutral-200 pb-3 sm:gap-4 sm:pb-6">
+            <div className="flex w-full shrink-0 justify-end md:hidden">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="rounded-md p-1 text-neutral-60 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2"
+                aria-label="Close job details"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            </div>
             <div className="flex w-full items-start justify-between gap-4">
-              <h1 className="text-xl font-semibold text-primary-10 sm:text-2xl lg:text-3xl">
+              <h1 className="min-w-0 flex-1 text-xl font-semibold text-primary-10 sm:text-2xl lg:text-3xl">
                 {job.title || "Job Title Unavailable"}
               </h1>
               <button
+                type="button"
                 onClick={handleClose}
-                className="rounded-full p-1 text-neutral-500 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2"
+                className="hidden shrink-0 rounded-full p-1 text-neutral-500 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2 md:block"
                 aria-label="Close job details"
               >
-                <X className="h-6 w-6 sm:h-7 sm:w-7" />
+                <X className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden />
               </button>
             </div>
 
@@ -166,21 +177,23 @@ const ReviewJob = ({ setIsOverlay }) => {
             )}
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex w-full flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          {/* Action Buttons — Reject left, Accept right; equal wider flex */}
+          <div className="flex w-full flex-row items-stretch gap-3 border-t border-neutral-200 pt-3 sm:gap-4 sm:pt-4">
             <Button
-              onClick={() => handleAccept(job)}
-              className="flex w-full items-center justify-center gap-2 border border-primary-40 bg-white px-4 py-2.5 text-sm text-primary-40 hover:bg-primary-50 sm:w-auto sm:text-base"
+              type="button"
+              variant="outline"
+              onClick={() => handleReject(job)}
+              className="min-w-0 flex-1 basis-0 !whitespace-normal !px-5 !py-1.5 text-center transition-colors sm:!px-6 sm:!py-2 md:!px-8 md:!py-2 md:min-w-[12rem] hover:!border-primary-40 hover:!bg-primary-40 hover:!text-OnPrimaryColor active:!border-primary-40 active:!bg-primary-30 active:!text-OnPrimaryColor"
             >
-              <Send className="h-5 w-5" />
-              Accept Job
+              Reject Job Post
             </Button>
             <Button
-              onClick={() => handleReject(job)}
-              className="flex w-full items-center justify-center gap-2 border border-primary-40 bg-white px-4 py-2.5 text-sm text-primary-40 hover:bg-primary-50 sm:w-auto sm:text-base"
+              type="button"
+              variant="primary"
+              onClick={() => handleAccept(job)}
+              className="min-w-0 flex-1 basis-0 !whitespace-normal !px-5 !py-1.5 text-center sm:!px-6 sm:!py-2 md:!px-8 md:!py-2 lg:!py-2 md:min-w-[12rem]"
             >
-              <Send className="h-5 w-5" />
-              Reject
+              Accept Job Post
             </Button>
           </div>
         </div>
