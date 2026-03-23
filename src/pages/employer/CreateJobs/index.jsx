@@ -185,6 +185,7 @@ const CreateJobs = () => {
                   label="Start Date*"
                   name="start_date"
                   type="date"
+                  className="py-[0.7rem] max-md:min-h-[2.75rem]"
                   error={touched.start_date && errors.start_date}
                 />
               </div>
@@ -205,7 +206,7 @@ const CreateJobs = () => {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="flex w-full items-center justify-center gap-2 md:w-auto md:min-h-[2.75rem]"
+                  className="flex w-full items-center justify-center gap-2 max-md:!py-3 md:w-auto md:min-h-[2.75rem]"
                 >
                   {isLoading ? "Submitting..." : "Submit For Approval"}
                   <SendHorizonal className="h-5 w-5 shrink-0" />

@@ -46,7 +46,9 @@ const ChipInput = ({ label, value = [], onChange, suggestions = [] }) => {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <label className="text-sm font-medium text-neutral-20">{label}</label>
+      <label className="font-inter text-[14px] font-normal leading-[150%] text-neutral-60">
+        {label}
+      </label>
       <input
         type="text"
         value={inputValue}
