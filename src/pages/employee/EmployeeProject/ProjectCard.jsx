@@ -60,9 +60,9 @@ const ProjectCard = ({ project, onView, onUpdate }) => {
             <button
               type="button"
               onClick={() => onUpdate(project.id)}
-              className="group flex items-center justify-center gap-[0.2rem] rounded-full border border-solid border-[#466804] bg-transparent px-[0.6rem] py-[0.2rem] text-sm !text-primary-40 transition-colors hover:bg-primary-40 hover:!text-white md:px-[1.5rem] md:py-[0.375rem]"
+              className="flex items-center justify-center gap-[0.2rem] rounded-full bg-primary-40 px-[0.6rem] py-[0.2rem] text-sm text-white md:px-[1.5rem] md:py-[0.375rem]"
             >
-              <Plus className="h-6 w-6 !text-primary-40 transition-colors group-hover:!text-white" />
+              <Plus className="h-6 w-6" />
               Update Projects
             </button>
           ) : project.status === "completed" ? (

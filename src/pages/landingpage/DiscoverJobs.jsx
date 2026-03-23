@@ -45,7 +45,7 @@ const DiscoverJobs = () => {
           >
             <Button
               variant="outline"
-              className="h-auto w-full shrink-0 px-[1.5rem] py-[0.75rem] lg:w-[22.25rem] lg:justify-center lg:!border-transparent lg:!bg-primary-40 lg:!text-OnPrimaryColor lg:hover:!bg-primary-50 lg:hover:!text-OnPrimaryColor"
+              className="h-auto w-full shrink-0 px-[1.5rem] py-[0.75rem] max-lg:hover:!bg-primary-40 max-lg:hover:!text-white lg:w-[22.25rem] lg:justify-center lg:!border-transparent lg:!bg-primary-40 lg:!text-OnPrimaryColor lg:hover:!bg-primary-50 lg:hover:!text-OnPrimaryColor"
             >
               See More
             </Button>

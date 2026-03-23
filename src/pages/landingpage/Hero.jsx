@@ -41,7 +41,7 @@ const LeftHero = () => {
           <Button
             variant="outline"
             onClick={() => navigate("/login")}
-            className="group !h-[3.5rem] w-full max-w-[16rem] shrink-0 !px-6 !py-3 !gap-[0.625rem] text-Semi-bold-Title-Medium !font-semibold hover:!bg-primary-40 hover:!text-white sm:w-[16rem]"
+            className="group max-md:!h-auto max-md:!min-h-[2.75rem] sm:max-md:!min-h-[3rem] md:!h-[3.5rem] w-full max-w-[16rem] max-md:!max-w-none sm:max-md:!w-full md:w-[16rem] shrink-0 max-md:!px-4 max-md:!py-[0.375rem] md:!px-6 md:!py-3 !gap-[0.625rem] text-Semi-bold-Title-Medium !font-semibold hover:!bg-primary-40 hover:!text-white"
           >
             Post A Job
             <Send

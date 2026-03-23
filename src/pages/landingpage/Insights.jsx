@@ -49,7 +49,7 @@ const Insights = () => {
         <Link to={"/login"} className="w-full max-w-md sm:w-auto">
           <Button
             variant="outline"
-            className="h-auto w-full px-[1.5rem] py-[0.75rem] sm:w-auto"
+            className="h-auto w-full px-[1.5rem] py-[0.75rem] sm:w-auto hover:!bg-primary-40 hover:!text-white"
           >
             See More
           </Button>
@@ -87,8 +87,8 @@ const InsightsCard = ({ post }) => {
         />
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-5 lg:p-[1.5rem]">
-        <div className="flex min-h-0 flex-1 flex-col gap-3 self-stretch sm:gap-4">
+      <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-[1.5rem]">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 self-stretch sm:gap-4">
           <p className="text-Regular-Body-Small text-neutral-40 sm:text-Regular-Body-Medium lg:text-Regular-Body-Large">
             {formatDate(post.created_at)}
           </p>
@@ -99,7 +99,7 @@ const InsightsCard = ({ post }) => {
             {post.content.substring(0, 150)}...
           </p>
         </div>
-        <div className="mt-3 flex cursor-pointer flex-row items-center justify-end gap-[0.62rem] pt-2 hover:opacity-50 sm:mt-4 sm:px-0 sm:py-0">
+        <div className="mt-3 flex w-full min-w-0 cursor-pointer flex-row items-center justify-end gap-[0.62rem] pt-2 hover:opacity-50 sm:mt-4 sm:px-0 sm:py-0">
           <Link to={"/login"}>
             <p className="text-Medium-Body-Large text-primary-40">Read More</p>
           </Link>

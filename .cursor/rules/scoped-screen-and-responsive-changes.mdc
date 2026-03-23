@@ -1,0 +1,31 @@
+---
+description: Scope UI work to the named screen; separate desktop vs mobile edits
+alwaysApply: true
+---
+
+# Scoped changes (screen + responsive)
+
+## Screen / feature scope
+
+- Only change files the user names or that are **directly required** for that screen (the route/page component, its colocated components, and styles used only there).
+- Do **not** edit shared modules—Redux slices, API clients, hooks used app-wide, global layout, `App.jsx`, design tokens, or unrelated pages—**unless the user explicitly asks** or a one-line clarification is needed before touching them.
+- If a fix truly needs a shared file, say so first and keep the diff minimal; prefer local wrappers or props on the screen over refactoring shared code.
+- Avoid drive-by refactors, renaming, or formatting outside the requested scope.
+
+## Desktop vs mobile (this codebase)
+
+The app uses **Tailwind responsive prefixes** (`sm:`, `md:`, `lg:`, `max-md:`, etc.) and sometimes **`useMediaQuery`** with branches like `isMobile ? … : …`.
+
+When the user asks for changes **on desktop only**:
+
+- Adjust styles that apply at **`md:` and up** (or the breakpoint they mean: `sm:`, `lg:`, etc.).
+- Do **not** change mobile-first base classes that affect only small viewports, or **`max-md:`** / **`max-sm:`** rules, unless they explicitly ask.
+- Do **not** change the **mobile-only** branch of `isMobile ? …` or blocks marked **`md:hidden`** / **`lg:hidden`** (mobile UI).
+
+When the user asks for changes **on mobile only**:
+
+- Adjust default (mobile-first) classes and **`max-md:`** / **`max-sm:`** / **`md:hidden`** (etc.) as appropriate.
+- Do **not** change **`md:`+** (and larger) rules that only affect tablet/desktop, unless they explicitly ask.
+- Do **not** change the **desktop** branch of `isMobile ? …` or blocks that are **`hidden md:block`** (desktop UI).
+
+If the request is ambiguous (“fix this screen”), **ask** whether both breakpoints should change or only one.
