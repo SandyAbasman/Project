@@ -79,13 +79,18 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
                 type="button"
                 variant="outline"
                 onClick={() => onUpdateProject(projectId)}
-                className="group flex items-center justify-center gap-2 !bg-transparent !text-primary-40 text-Medium-Body-Large hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white [&:active]:!border-primary-40 [&:active]:!bg-primary-40 [&:active]:!text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small max-md:!text-primary-40"
+                className={cn(
+                  "group flex items-center justify-center gap-2 text-Medium-Body-Large max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small",
+                  "!bg-transparent !text-primary-40 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white [&:active]:!border-primary-40 [&:active]:!bg-primary-40 [&:active]:!text-white",
+                )}
               >
                 <Plus
                   className="h-4 w-4 shrink-0 !text-primary-40 transition-colors duration-200 group-hover:!text-white group-focus-visible:!text-white group-active:!text-white"
                   aria-hidden
                 />
-                Update Projects
+                <span className="!text-primary-40 group-hover:!text-white group-focus-visible:!text-white group-active:!text-white">
+                  Update Projects
+                </span>
               </Button>
             </div>
           </div>
