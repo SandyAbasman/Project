@@ -75,7 +75,7 @@ const Payment = () => {
     <div className="w-full 2xl:px-[2rem]">
       <Upperlayout />
       <PaymentDashboardCards dashboardData={dashboardData} />
-      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:py-[3rem] md:pb-[4rem]">
+      <section className="mt-4 flex w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[1.5rem] md:py-[3rem] md:pb-[4rem]">
         <div>
           <Tabs defaultIndex={0}>
             <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">

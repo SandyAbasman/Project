@@ -1,42 +1,52 @@
 
-import { useState, useEffect } from "react"
-import { Button } from "./button"
+import { useState, useEffect, useCallback } from "react"
+import { toast } from "react-toastify"
 import CoreButton from "../../../components/Button"
-import { Badge } from "./badge"
 import { Dropdown, DropdownItem } from "./dropdown"
 import { ReceiptModal } from "./receipt-modal"
-import { PaymentModal } from "./payment-modal"
-import { useGetUserJobsMutation } from '../../../redux/employerSlice'
+import { useGetUserJobsMutation, useLazyMakePaymentForJobQuery } from '../../../redux/employerSlice'
+
+function toTitleCase(value) {
+    if (value == null || value === "") return ""
+    return String(value)
+        .trim()
+        .split(/\s+/)
+        .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ""))
+        .join(" ")
+}
+
+function paymentJobId(payment) {
+    return payment?.id ?? payment?.job_id ?? payment?.jobId ?? null
+}
 
 export default function PaymentsTable() {
     // Filter and sort state
     const [sortBy, setSortBy] = useState("date")
     const [sortOrder, setSortOrder] = useState("desc")
-    const [status, setStatus] = useState("")
-    const [dateStart, setDateStart] = useState("")
-    const [dateEnd, setDateEnd] = useState("")
+    /** 'all' | 'paid' | 'pending' — matches Figma Status filter; omit `paid` when all */
+    const [paymentStatus, setPaymentStatus] = useState("all")
     const [selectedPayment, setSelectedPayment] = useState(null)
     const [showReceiptModal, setShowReceiptModal] = useState(false)
-    const [showPaymentModal, setShowPaymentModal] = useState(false)
-    const [paid, setPaid] = useState(false)
+    const [payingJobId, setPayingJobId] = useState(null)
     const [page, setPage] = useState(0)
 
     const [getUserJobs, { data: paymentHistoryRaw, isLoading }] = useGetUserJobsMutation()
+    const [triggerJobPayment] = useLazyMakePaymentForJobQuery()
 
-    // Fetch data on mount and when filters change
+    const fetchHistory = useCallback(() => {
+        const body = { page }
+        if (paymentStatus === "paid") body.paid = true
+        else if (paymentStatus === "pending") body.paid = false
+        getUserJobs(body)
+    }, [page, paymentStatus, getUserJobs])
+
     useEffect(() => {
-        getUserJobs({
-            page,
-            paid: paid,
-            status: status || undefined,
-            date_start: dateStart ? new Date(dateStart).toISOString() : undefined,
-            date_end: dateEnd ? new Date(dateEnd).toISOString() : undefined,
-        })
-    }, [status, dateStart, dateEnd, page, getUserJobs, paid])
+        fetchHistory()
+    }, [fetchHistory])
 
     useEffect(() => {
         setPage(0)
-    }, [status, dateStart, dateEnd, paid])
+    }, [paymentStatus])
 
     const paymentHistoryData = Array.isArray(paymentHistoryRaw)
         ? paymentHistoryRaw
@@ -62,7 +72,7 @@ export default function PaymentsTable() {
         return {
             id: payment.id,
             date: payment.created_at || payment.date || '',
-            job: payment.title || payment.job || '',
+            job: toTitleCase(payment.title || payment.job || ""),
             amount: payment.salary || payment.amount || 0,
             status: payment.payment_complete === true || payment.status === 'Paid' ? 'Paid' : 'Pending',
             transactionId: payment.transaction_id || payment.transactionId || '',
@@ -76,20 +86,26 @@ export default function PaymentsTable() {
         setShowReceiptModal(true)
     }
 
-    const handlePayNow = (payment) => {
-        const found = paymentHistoryData?.find((p) => p.id === payment.id)
-        setSelectedPayment(mapToModalPayment(found || payment))
-        setShowPaymentModal(true)
-    }
-
-    const handlePaymentSuccess = () => {
-        getUserJobs({
-            page,
-            paid: paid,
-            status: status || undefined,
-            date_start: dateStart ? new Date(dateStart).toISOString() : undefined,
-            date_end: dateEnd ? new Date(dateEnd).toISOString() : undefined,
-        })
+    const startJobPayment = async (payment) => {
+        const jobId = paymentJobId(payment)
+        if (!jobId) {
+            toast.error("Missing job for payment.")
+            return
+        }
+        setPayingJobId(jobId)
+        try {
+            const paystackUrl = await triggerJobPayment({ job_id: jobId }).unwrap()
+            if (paystackUrl) {
+                window.open(paystackUrl, "_blank")
+            } else {
+                toast.error("No payment link found.")
+            }
+        } catch {
+            toast.error("Payment could not be started. Please try again.")
+        } finally {
+            setPayingJobId(null)
+            fetchHistory()
+        }
     }
 
     const formatAmount = (amount) => {
@@ -127,7 +143,7 @@ export default function PaymentsTable() {
             ["Date", "Job", "Amount (N)", "Status", "Transaction ID"],
             ...sortedPayments.map((payment) => [
                 formatDate(payment.created_at),
-                payment.title,
+                toTitleCase(payment.title),
                 formatAmount(payment.salary),
                 payment.payment_complete === true ? "Paid" : "Pending",
                 payment.transaction_id,
@@ -144,8 +160,26 @@ export default function PaymentsTable() {
         window.URL.revokeObjectURL(url)
     }
 
+    /** Figma 4934:19892 — toolbar control (Date / Status / Export) */
+    const toolbarTriggerClass =
+        "flex h-[42px] w-[102px] shrink-0 items-center justify-between rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30"
+
+    const statusToolbarClass =
+        "flex h-[42px] w-[109px] shrink-0 items-center justify-between rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30"
+
+    const exportToolbarClass =
+        "flex h-[42px] w-[109px] shrink-0 items-center justify-center rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30 transition-colors duration-200 ease-out hover:border-primary-40 hover:bg-primary-40 hover:text-white"
+
+    /** Figma 4950:22276 — View: centered label, neutral-95 border, p-10, no radius */
+    const viewActionClass =
+        "box-border flex w-[91px] shrink-0 items-center justify-center border border-neutral-95 bg-white p-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-neutral-20 whitespace-nowrap transition-colors hover:border-primary-40 hover:bg-primary-40 hover:text-white"
+
+    /** Figma 4968:7241 — Pay Now: centered label, 8px radius, primary-40 fill */
+    const payNowActionClass =
+        "box-border flex w-[91px] shrink-0 items-center justify-center rounded-lg border border-neutral-95 bg-primary-40 p-2.5 text-center font-inter text-[0.875rem] font-medium leading-normal text-white whitespace-nowrap transition-colors hover:bg-primary-50"
+
     return (
-        <div className="w-full mx-auto p-4 md:p-6 bg-white rounded-md">
+        <div className="mx-auto w-full">
             {/* Mobile: All Past Payments & Fees per Figma 5008:11258 – Date, Amount (N), Action */}
             <div className="md:hidden">
                 <div className="flex items-center justify-between pb-4 pt-2">
@@ -153,55 +187,57 @@ export default function PaymentsTable() {
                     <button
                         type="button"
                         onClick={handleExport}
-                        className="flex h-[42px] items-center justify-between rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30"
+                        className="flex h-[42px] items-center justify-between rounded-lg border border-neutral-90 bg-white px-2.5 py-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-30 transition-colors duration-200 ease-out hover:border-primary-40 hover:bg-primary-40 hover:text-white"
                     >
                         Export
                     </button>
                 </div>
                 {isLoading ? (
-                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 text-center text-Regular-Body-Large text-neutral-40">Loading…</div>
+                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 px-4 text-left text-Regular-Body-Large text-neutral-40">Loading…</div>
                 ) : (
                     <div className="flex flex-col gap-2 rounded-2xl bg-white">
+                        {/* Figma 5008:11266 — mobile table header row */}
                         <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
-                            <div className="min-w-[84px] px-2.5 py-2.5">
-                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Date</span>
+                            <div className="box-border flex w-[84px] shrink-0 items-center p-2.5">
+                                <span className="text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Date</span>
                             </div>
-                            <div className="min-w-[82px] px-2.5 py-2.5">
-                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
+                            <div className="box-border flex h-12 w-[82px] shrink-0 items-center p-2.5">
+                                <span className="whitespace-nowrap text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Amount (N)</span>
                             </div>
-                            <div className="min-w-[91px] px-2.5 py-2.5">
-                                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+                            <div className="box-border flex w-[91px] shrink-0 items-center p-2.5">
+                                <span className="text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Action</span>
                             </div>
                         </div>
                         {sortedPayments.length === 0 ? (
-                            <div className="border-b border-neutral-90 py-8 text-center text-Regular-Body-Large text-neutral-40">No payments yet.</div>
+                            <div className="border-b border-neutral-90 py-8 text-left text-Regular-Body-Large text-neutral-40">No payments yet.</div>
                         ) : (
                             sortedPayments.map((payment) => (
                                 <div
                                     key={payment.id}
                                     className="flex items-center justify-between border-b border-neutral-90 py-2"
                                 >
-                                    <div className="min-w-[84px] px-2.5 py-2.5">
-                                        <span className="text-Medium-Body-Large tracking-[0.5px] text-neutral-50">{formatDate(payment.created_at)}</span>
+                                    <div className="box-border flex w-[84px] shrink-0 items-center p-2.5">
+                                        <span className="font-inter text-[1rem] font-medium leading-6 tracking-[0.03125rem] text-neutral-50">{formatDate(payment.created_at)}</span>
                                     </div>
-                                    <div className="min-w-[82px] px-2.5 py-2.5">
-                                        <span className="text-sm text-Medium-Body-Large text-neutral-40">{formatAmount(payment.salary)}</span>
+                                    <div className="box-border flex w-[82px] shrink-0 items-center p-2.5">
+                                        <span className="whitespace-nowrap text-[14px] font-medium leading-normal text-neutral-40">{formatAmount(payment.salary)}</span>
                                     </div>
-                                    <div className="flex min-w-[91px] flex-col items-start gap-2 py-2.5">
+                                    <div className="flex shrink-0 flex-col items-start justify-center gap-2">
                                         <button
                                             type="button"
                                             onClick={() => handleViewReceipt(payment)}
-                                            className="w-full rounded-lg border border-neutral-95 bg-white px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-neutral-20 hover:bg-neutral-98"
+                                            className="box-border flex w-[91px] shrink-0 items-center justify-center border border-neutral-95 bg-white p-2 text-center text-Medium-Body-Large tracking-[0.5px] text-neutral-20 transition-colors hover:border-primary-40 hover:bg-primary-40 hover:text-white"
                                         >
                                             View
                                         </button>
                                         {payment.payment_complete === false && (
                                             <button
                                                 type="button"
-                                                onClick={() => handlePayNow(payment)}
-                                                className="w-full rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                                                disabled={payingJobId === paymentJobId(payment)}
+                                                onClick={() => startJobPayment(payment)}
+                                                className="box-border flex w-[5.6875rem] shrink-0 items-center justify-center gap-2.5 rounded-[0.5rem] border border-neutral-95 bg-primary-40 p-2 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
                                             >
-                                                Pay Now
+                                                {payingJobId === paymentJobId(payment) ? "Processing..." : "Pay Now"}
                                             </button>
                                         )}
                                     </div>
@@ -212,144 +248,183 @@ export default function PaymentsTable() {
                 )}
             </div>
 
-            {/* Desktop: full table with filters */}
+            {/* Desktop: Figma 4934:19892 — card, toolbar, table */}
             <div className="hidden md:block">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-8">
-                <h1 className="text-Medium-Title-Medium text-neutral-20">All Past Payments & Fees</h1>
-                <div className="flex items-center gap-4">
-                    {/* Date sort dropdown */}
-                    <Dropdown
-                        trigger={
-                            <Button variant="outline" className="flex items-center gap-2 bg-transparent">
-                                Date
-                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </Button>
-                        }
-                    >
-                        <DropdownItem onClick={() => handleSort("date")}>Sort by Date {sortBy === "date" && (sortOrder === "asc" ? "↑" : "↓")}</DropdownItem>
-                    </Dropdown>
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
+                    {/* Figma 4934:19893 — toolbar row */}
+                    <div className="flex items-center justify-between pt-2 pb-4">
+                        <h3 className="w-[205px] shrink-0 text-Medium-Title-Medium leading-6 tracking-[0.15px] text-neutral-20">
+                            All Past Payments & Fees
+                        </h3>
+                        <div className="flex min-w-0 flex-row items-stretch">
+                            <div className="flex h-full w-[344px] max-w-full shrink-0 items-center justify-between">
+                                <Dropdown
+                                    trigger={
+                                        <button type="button" className={toolbarTriggerClass}>
+                                            <span>Date</span>
+                                            <svg className="size-5 shrink-0 text-neutral-30" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                            </svg>
+                                        </button>
+                                    }
+                                >
+                                    <DropdownItem onClick={() => handleSort("date")}>
+                                        Sort by date{" "}
+                                        {sortBy === "date" ? (sortOrder === "asc" ? "(oldest first)" : "(newest first)") : ""}
+                                    </DropdownItem>
+                                </Dropdown>
+                                <Dropdown
+                                    trigger={
+                                        <button type="button" className={statusToolbarClass}>
+                                            <span>Status</span>
+                                            <svg className="size-5 shrink-0 text-neutral-30" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                            </svg>
+                                        </button>
+                                    }
+                                >
+                                    <DropdownItem onClick={() => setPaymentStatus("all")}>All statuses</DropdownItem>
+                                    <DropdownItem onClick={() => setPaymentStatus("paid")}>Paid</DropdownItem>
+                                    <DropdownItem onClick={() => setPaymentStatus("pending")}>Pending</DropdownItem>
+                                </Dropdown>
+                                <button type="button" onClick={handleExport} className={exportToolbarClass}>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-                    {/* Status filter dropdown */}
-                    <Dropdown
-                        trigger={
-                            <Button variant="outline" className="flex items-center gap-2 bg-transparent">
-                                Status
-                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </Button>
-                        }
-                    >
-                        <DropdownItem onClick={() => setStatus("")}>All Statuses</DropdownItem>
-                        <DropdownItem onClick={() => setStatus("completed")}>Completed</DropdownItem>
-                        <DropdownItem onClick={() => setStatus("∫")}>Active</DropdownItem>
-                        <DropdownItem onClick={() => setPaid(true)}>Paid</DropdownItem>
-                        <DropdownItem onClick={() => setPaid(false)}>Pending</DropdownItem>
-                        {/* Add more statuses as needed */}
-                    </Dropdown>
-
-                    {/* Date range pickers */}
-                    <input
-                        type="date"
-                        value={dateStart}
-                        onChange={e => setDateStart(e.target.value)}
-                        className="border rounded px-3 py-2"
-                        placeholder="Start Date"
-                    />
-                    <input
-                        type="date"
-                        value={dateEnd}
-                        onChange={e => setDateEnd(e.target.value)}
-                        className="border rounded px-3 py-2"
-                        placeholder="End Date"
-                    />
-
-                    <Button onClick={handleExport} className="flex items-center gap-2">
-                        Export
-                    </Button>
-                </div>
-            </div>
-
-            {/* Table */}
-            <div className="bg-white rounded-lg border border-gray-200">
-                <div className="overflow-x-auto">
-                    {isLoading ? (
-                        <div className="p-8 text-center">Loading...</div>
-                    ) : (
-                        <table className="w-full">
-                            <thead className="bg-primary-98 border-b border-gray-200">
-                                <tr>
-                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Date</th>
-                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Job</th>
-                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Amount (N)</th>
-                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Status</th>
-                                    <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-gray-200">
-                                {sortedPayments.map((payment) => (
-                                    <tr key={payment.id} className="hover:bg-gray-50">
-                                        <td className="px-6 py-4 text-sm text-neutral-50">{formatDate(payment.created_at)}</td>
-                                        <td className="px-6 py-4 text-sm text-neutral-40">{payment.title}</td>
-                                        <td className="px-6 py-4 text-sm text-neutral-40">{formatAmount(payment.salary)}</td>
-                                        <td className="px-6 py-4">
-                                            <Badge variant={payment.payment_complete === true ? "paid" : "pending"}>{payment.payment_complete === true ? "Paid" : "Pending"}</Badge>
-                                        </td>
-                                        <td className="px-6 py-4">
-                                            <div className="flex items-center gap-4">
-                                                <Button variant="ghost" size="sm" onClick={() => handleViewReceipt(payment)}>
-                                                    View
-                                                </Button>
-                                                {payment.payment_complete === false && (
-                                                    <Button onClick={() => handlePayNow(payment)}>
-                                                        Pay Now
-                                                    </Button>
-                                                )}
-                                            </div>
-                                        </td>
+                    <div className="overflow-x-auto">
+                        {isLoading ? (
+                            <div className="py-12 text-left text-Regular-Body-Large text-neutral-40">Loading…</div>
+                        ) : (
+                            <table className="w-full min-w-[722px] table-fixed border-collapse">
+                                <colgroup>
+                                    <col className="w-[131px]" />
+                                    <col className="w-[164px]" />
+                                    <col className="w-[133px]" />
+                                    <col className="w-[104px]" />
+                                    <col className="w-[190px]" />
+                                </colgroup>
+                                <thead>
+                                    {/* Figma 4934:19897 — header row */}
+                                    <tr className="bg-primary-98">
+                                        <th className="box-border w-[131px] p-2.5 text-left align-middle text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
+                                            Date
+                                        </th>
+                                        <th className="box-border min-h-[48px] w-[164px] p-2.5 text-left align-middle text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
+                                            Job
+                                        </th>
+                                        <th className="box-border min-h-[48px] w-[133px] p-2.5 text-left align-middle text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
+                                            Amount (N)
+                                        </th>
+                                        <th className="box-border w-[104px] p-2.5 text-left align-top text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
+                                            Status
+                                        </th>
+                                        <th className="box-border w-[190px] p-2.5 text-left align-middle text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
+                                            Action
+                                        </th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    )}
+                                </thead>
+                                <tbody>
+                                    {sortedPayments.length === 0 ? (
+                                        <tr>
+                                            <td
+                                                colSpan={5}
+                                                className="border-b border-neutral-90 py-8 text-left text-Regular-Body-Large text-neutral-40"
+                                            >
+                                                No payments yet.
+                                            </td>
+                                        </tr>
+                                    ) : (
+                                        sortedPayments.map((payment) => {
+                                            const isPaid = payment.payment_complete === true
+                                            return (
+                                                <tr key={payment.id} className="border-b border-neutral-90">
+                                                    {/* Figma 4934:19908 (Paid) / 4934:19919 (Pending + dual actions) */}
+                                                    <td className="box-border w-[131px] p-2.5 text-left align-middle font-inter text-[1rem] font-medium leading-6 tracking-[0.03125rem] text-neutral-50 whitespace-nowrap">
+                                                        {formatDate(payment.created_at)}
+                                                    </td>
+                                                    <td className="box-border w-[164px] p-2.5 text-left align-middle">
+                                                        <div className="flex max-w-[143px] justify-start text-left">
+                                                            <span className="text-[14px] font-medium leading-normal text-neutral-40">
+                                                                {toTitleCase(payment.title)}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td className="box-border w-[133px] whitespace-nowrap p-2.5 text-left align-middle text-[14px] font-medium leading-normal text-neutral-40">
+                                                        {formatAmount(payment.salary)}
+                                                    </td>
+                                                    <td className="box-border w-[104px] p-2.5 text-left align-middle">
+                                                        <span
+                                                            className={`whitespace-nowrap text-Regular-Body-Large tracking-[0.5px] ${isPaid ? "text-success-40" : "text-accent-60"}`}
+                                                        >
+                                                            {isPaid ? "Paid" : "Pending"}
+                                                        </span>
+                                                    </td>
+                                                    <td className="box-border w-[190px] p-2.5 text-left align-middle">
+                                                        <div
+                                                            className={
+                                                                payment.payment_complete === false
+                                                                    ? "flex shrink-0 flex-row items-center justify-start gap-2"
+                                                                    : "flex flex-col items-start justify-start"
+                                                            }
+                                                        >
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => handleViewReceipt(payment)}
+                                                                className={viewActionClass}
+                                                            >
+                                                                View
+                                                            </button>
+                                                            {payment.payment_complete === false && (
+                                                                <button
+                                                                    type="button"
+                                                                    disabled={payingJobId === paymentJobId(payment)}
+                                                                    onClick={() => startJobPayment(payment)}
+                                                                    className={payNowActionClass}
+                                                                >
+                                                                    {payingJobId === paymentJobId(payment) ? "Processing..." : "Pay Now"}
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            )
+                                        })
+                                    )}
+                                </tbody>
+                            </table>
+                        )}
+                    </div>
                 </div>
-            </div>
-            {showPagination && (
-                <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
-                    <CoreButton
-                        type="button"
-                        variant="outline"
-                        disabled={page === 0}
-                        onClick={() => setPage((p) => Math.max(0, p - 1))}
-                    >
-                        Previous
-                    </CoreButton>
-                    <span className="text-Regular-Body-Small text-neutral-40">
-                        Page {page + 1} of {totalPages}
-                    </span>
-                    <CoreButton
-                        type="button"
-                        variant="outline"
-                        disabled={page >= totalPages - 1}
-                        onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-                    >
-                        Next
-                    </CoreButton>
-                </div>
-            )}
+                {showPagination && (
+                    <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                        <CoreButton
+                            type="button"
+                            variant="outline"
+                            disabled={page === 0}
+                            onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        >
+                            Previous
+                        </CoreButton>
+                        <span className="text-Regular-Body-Small text-neutral-40">
+                            Page {page + 1} of {totalPages}
+                        </span>
+                        <CoreButton
+                            type="button"
+                            variant="outline"
+                            disabled={page >= totalPages - 1}
+                            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                        >
+                            Next
+                        </CoreButton>
+                    </div>
+                )}
             </div>
 
             {/* Modals */}
             <ReceiptModal isOpen={showReceiptModal} onClose={() => setShowReceiptModal(false)} payment={selectedPayment} />
-            <PaymentModal
-                isOpen={showPaymentModal}
-                onClose={() => setShowPaymentModal(false)}
-                payment={selectedPayment}
-                onPaymentSuccess={handlePaymentSuccess}
-            />
         </div>
     )
 }

@@ -1,137 +1,117 @@
 "use client";
 
-import { jsPDF } from "jspdf";
 import { Modal } from "../payment-history/modal";
 import { Button } from "../payment-history/button";
-import { Badge } from "../payment-history/badge";
+import { downloadBulkInvoicePdf, downloadBulkReceiptPdf } from "./bulk-payment-pdf";
 
-export function InvoiceModal({ isOpen, onClose, payment, onPaymentClick }) {
+export function InvoiceModal({ isOpen, onClose, payment, onPayNow, isPaying = false }) {
   if (!payment) return null;
 
   const formatAmount = (amount) => amount.toLocaleString();
+  const sentOnShort = (() => {
+    const d = payment?.raw?.created_at ? new Date(payment.raw.created_at) : null;
+    if (d && !Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+    return payment?.dateCompact || payment?.date || "—";
+  })();
 
-  const triggerAdminUploads = () => {
-    const uploads = payment?.adminResponseUploads || [];
-    if (!uploads.length) return;
+  const handleDownloadInvoice = () => downloadBulkInvoicePdf(payment);
 
-    uploads.forEach((file, i) => {
-      setTimeout(() => {
-        const a = document.createElement("a");
-        a.href = file.url;
-        a.download = file.name || `admin-response-file-${i + 1}`;
-        a.rel = "noopener noreferrer";
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      }, (i + 1) * 300);
-    });
-  };
+  const handleDownloadReceipt = () => downloadBulkReceiptPdf(payment);
 
-  const handleDownloadDocument = (type) => {
-    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    let y = 18;
-
-    doc.setFontSize(18);
-    doc.setFont("helvetica", "bold");
-    doc.text(type === "receipt" ? "PAYMENT RECEIPT" : "INVOICE", 14, y);
-    y += 8;
-
-    doc.setFontSize(11);
-    doc.setFont("helvetica", "normal");
-    doc.text(`Invoice ID: ${payment.transactionId}`, 14, y);
-    y += 6;
-    doc.text(`Sent On: ${payment.date}`, 14, y);
-    y += 6;
-    doc.text(`Description: ${payment.description}`, 14, y);
-    y += 6;
-    doc.text(`Amount: ₦${formatAmount(payment.amount)}`, 14, y);
-    y += 6;
-    doc.text(`Status: ${payment.status}`, 14, y);
-
-    const filenameBase = (payment.transactionId || "export").toString().replace(/\s+/g, "-");
-    const filename =
-      type === "receipt" ? `receipt-${filenameBase}.pdf` : `invoice-${filenameBase}.pdf`;
-    doc.save(filename);
-
-    triggerAdminUploads();
-  };
-
-  const handleProcessPayment = () => {
-    setTimeout(() => {
-      onPaymentClick();
-      onClose();
-    }, 1000);
+  const handleProcessPayment = async () => {
+    const ok = await onPayNow?.(payment);
+    if (ok) onClose();
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Invoice Details" panelClassName="w-full bg-white">
-      <div className="space-y-6">
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="text-Bold-Body-Large text-neutral-40">Invoice ID</p>
-            <p className="text-Medium-Body-Large text-primary-40">
-              {payment.transactionId}
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Invoice Details"
+      size="2xl"
+      centerOnMobile
+      headerClassName="mb-8 flex items-center justify-between border-b border-[#b3b3b3] pb-6"
+      panelClassName="w-full !rounded-3xl bg-white sm:max-w-[629px]"
+      contentClassName="bg-white px-6 pb-6 pt-6"
+    >
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6">
+          <div className="flex w-full items-center justify-between text-Medium-Body-Large tracking-[0.5px]">
+            <div className="flex w-[131px] shrink-0 flex-col gap-1">
+              <p className="text-Bold-Body-Large text-neutral-40">Invoice ID</p>
+              <p className="text-Medium-Body-Large text-primary-40">
+                {payment.transactionId}
+              </p>
+            </div>
+            <div className="flex w-[117px] shrink-0 flex-col items-end gap-1 text-right text-neutral-40">
+              <p className="w-full text-Semi-bold-Body-Large">Sent On</p>
+              <p className="w-full text-Regular-Body-Large">{sentOnShort}</p>
+            </div>
+          </div>
+
+          <div className="flex w-full max-w-[210px] flex-col gap-1 sm:max-w-full">
+            <p className="text-Bold-Body-Large text-neutral-40">Description</p>
+            <p className="break-words text-Regular-Body-Large text-neutral-40">
+              {payment.description}
             </p>
           </div>
-          <div className="text-right text-neutral-40">
-            <p className="text-Semi-bold-Body-Large">Sent On</p>
-            <p className="text-Medium-Body-Large">
-              {payment.date.split(",")[0]}{" "}
-              {payment.date.split(",")[1]?.trim().split(" ")[1]}
-            </p>
+
+          <div className="flex w-full min-w-0 items-center justify-between gap-3">
+            <div className="flex min-w-0 w-[166px] max-w-[calc(100%-8rem)] flex-col items-start gap-1 text-Regular-Body-Large tracking-[0.5px]">
+              <p className="text-Bold-Body-Large text-neutral-40">Amount</p>
+              <p className="text-Semi-bold-Body-Large text-neutral-20">
+                N{formatAmount(payment.amount)}
+              </p>
+            </div>
+            <div className="flex w-[131px] shrink-0 flex-col items-end gap-1">
+              <p className="text-right text-Bold-Body-Large tracking-[0.5px] text-neutral-40">
+                Status
+              </p>
+              {payment.status === "Paid" ? (
+                <span className="flex w-[62px] shrink-0 items-center justify-center rounded-full bg-[#F5FCF7] p-1">
+                  <span className="flex h-[23px] w-[35px] shrink-0 items-center justify-center text-Medium-Body-Large leading-6 tracking-[0.5px] text-primary-40">
+                    Paid
+                  </span>
+                </span>
+              ) : (
+                <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent-95 p-1">
+                  <span className="flex h-[23px] w-[70px] shrink-0 items-center justify-center text-Medium-Body-Large leading-6 tracking-[0.5px] text-accent-20">
+                    Pending
+                  </span>
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
-        <div>
-          <p className="mb-1 text-Bold-Body-Large text-neutral-40">Description</p>
-          <p className="break-words text-Medium-Body-Large text-neutral-40">
-            {payment.description}
-          </p>
-        </div>
-
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-Bold-Body-Large text-neutral-40">Amount</p>
-            <p className="mt-1 text-Semi-bold-Body-Large text-neutral-20">
-              N{formatAmount(payment.amount)}
-            </p>
-          </div>
-          <div>
-            <p className="mb-1 text-right text-Semi-bold-Body-Large text-neutral-40">
-              Status
-            </p>
-            <Badge variant={payment.status === "Paid" ? "paid" : "pending"}>
-              {payment.status}
-            </Badge>
-          </div>
-        </div>
-
-        <div className="space-y-2 !mt-8">
-          {payment.status === "Paid" ? (
-            <Button
-              variant="outline"
-              onClick={() => handleDownloadDocument("invoice")}
-              className="w-full !rounded-full !border border-primary-40 !py-2 !px-3 text-Regular-Body-Small whitespace-nowrap"
-            >
-              Download Invoice
-            </Button>
+        <div className="flex flex-col gap-2">
+          {payment.status === "Pending" ? (
+            <>
+              <Button
+                onClick={handleProcessPayment}
+                disabled={isPaying}
+                className="w-full !rounded-full !border-transparent !bg-primary-40 !px-6 !py-3 !text-white hover:!bg-primary-50 focus:!ring-primary-40 text-Medium-Body-Large whitespace-nowrap"
+              >
+                {isPaying ? "Processing…" : "Pay Now"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleDownloadInvoice}
+                className="w-full !rounded-full !border !border-primary-40 !bg-white !px-6 !py-3 !text-primary-40 hover:!border-primary-40 hover:!bg-primary-98 hover:!text-primary-10 focus:!ring-primary-40 text-Medium-Body-Large whitespace-nowrap"
+              >
+                Download Invoice
+              </Button>
+            </>
           ) : (
             <Button
-              onClick={handleProcessPayment}
-              className="w-full !rounded-full !py-2 !px-3 text-Regular-Body-Small whitespace-nowrap"
+              onClick={handleDownloadReceipt}
+              className="w-full !rounded-full !border-transparent !bg-primary-40 !px-6 !py-3 !text-white hover:!bg-primary-50 focus:!ring-primary-40 text-Medium-Body-Large whitespace-nowrap"
             >
-              Pay now
+              Download Receipt
             </Button>
           )}
-
-          <Button
-            variant="outline"
-            onClick={() => handleDownloadDocument("receipt")}
-            className="w-full !rounded-full !border border-primary-40 !py-2 !px-3 text-Regular-Body-Small whitespace-nowrap"
-          >
-            Download Receipt
-          </Button>
         </div>
       </div>
     </Modal>

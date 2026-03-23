@@ -20,7 +20,10 @@ export function Modal({
     title,
     size = "lg",
     panelClassName = "",
-    contentClassName = ""
+    contentClassName = "",
+    headerClassName,
+    /** When true, panel is vertically centered on small screens (default: bottom sheet). */
+    centerOnMobile = false,
 }) {
     useEffect(() => {
         if (isOpen) {
@@ -52,7 +55,13 @@ export function Modal({
 
     return (
         <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="flex min-h-full items-end justify-center px-2 py-4 text-center sm:items-center sm:p-0">
+            <div
+                className={
+                    centerOnMobile
+                        ? "flex min-h-full items-center justify-center px-2 py-4 text-center sm:p-0"
+                        : "flex min-h-full items-end justify-center px-2 py-4 text-center sm:items-center sm:p-0"
+                }
+            >
                 <div
                     className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
                     onClick={onClose}
@@ -63,8 +72,13 @@ export function Modal({
                 >
                     <div className={contentClassName ? contentClassName : "px-4 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white"}>
                         {title && (
-                            <div className="mb-6 flex items-center justify-between border-b pb-4">
-                                <h3 className="text-Semi-bold-Headline-Small leading-6 text-neutral-10">
+                            <div
+                                className={
+                                    headerClassName ??
+                                    "mb-6 flex items-center justify-between border-b border-neutral-90 pb-4"
+                                }
+                            >
+                                <h3 className="text-Semi-bold-Headline-Small leading-8 text-neutral-10">
                                     {title}
                                 </h3>
                                 <button
