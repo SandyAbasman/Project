@@ -1,6 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
 import ViewProfileModel from "./ViewProfileModel";
+import {
+  adminJobCompletedStatusPillClassName,
+  adminJobSuccessStatusPillClassName,
+} from "./constants";
 
 const CandidateTable = ({ candidates }) => {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
@@ -28,6 +32,7 @@ const CandidateTable = ({ candidates }) => {
               ?.split(" ")
               .slice(0, 3)
               .join(" ") ?? "N/A";
+            const statusKey = String(candidate.status ?? "").toLowerCase();
             return (
               <tr
                 key={candidate.id}
@@ -50,8 +55,22 @@ const CandidateTable = ({ candidates }) => {
                     </div>
                   </div>
                 </td>
-                <td className="hidden text-center sm:table-cell sm:w-1/6">
-                  {candidate.status || "N/A"}
+                <td className="hidden sm:table-cell sm:w-1/6">
+                  <div className="flex justify-center">
+                    {statusKey === "hired" ? (
+                      <span className={adminJobSuccessStatusPillClassName}>
+                        Hired
+                      </span>
+                    ) : statusKey === "completed" || statusKey === "closed" ? (
+                      <span className={adminJobCompletedStatusPillClassName}>
+                        Completed
+                      </span>
+                    ) : (
+                      <span className="text-center capitalize text-Medium-Body-Small text-[#777]">
+                        {candidate.status || "N/A"}
+                      </span>
+                    )}
+                  </div>
                 </td>
                 <td className="hidden text-center sm:table-cell sm:w-1/6">
                   <span className="rounded-full px-4 py-2 text-sm font-semibold">

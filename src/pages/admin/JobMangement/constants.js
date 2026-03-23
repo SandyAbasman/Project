@@ -39,13 +39,40 @@ function shortlistedCount(job) {
   return Number.isFinite(n) ? n : 0;
 }
 
+function isJobCompletedOrClosed(job) {
+  const s = String(job?.status ?? "").trim().toLowerCase();
+  return s === "completed" || s === "closed";
+}
+
+/** Figma 1442:27277 — Neutral-95 bg, Neutral-40 text (job STATUS “Completed”) */
+export const adminJobCompletedStatusPillClassName = [
+  "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+  "items-center justify-center rounded-[6.25rem] text-center",
+  "bg-neutral-95 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-neutral-40",
+].join(" ");
+
+/** Figma 1442:27158 (Interview) & 1442:27260 (Hired) — Success-98 / Success-30 pill */
+export const adminJobSuccessStatusPillClassName = [
+  "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+  "items-center justify-center rounded-[6.25rem] text-center",
+  "bg-[#F5FCF7] font-inter text-Medium-Body-Medium not-italic leading-[normal] text-success-30",
+].join(" ");
+
 /**
  * STATUS column for admin jobs list.
+ * - job.status completed/closed → "Completed" (Figma 1442:27277)
+ * - candidate_hired === true → "Hired" (Figma 1442:27260)
  * - shortlisted_count > 0 → "Interview" (Figma 1442:27158)
  * - candidate_hired === false → "Under Review" (Figma 1442:27141)
  * - else → server status label
  */
 export function formatAdminJobTableStatusLabel(job) {
+  if (job && isJobCompletedOrClosed(job)) {
+    return "Completed";
+  }
+  if (job && job.candidate_hired === true) {
+    return "Hired";
+  }
   if (job && shortlistedCount(job) > 0) {
     return "Interview";
   }
@@ -57,12 +84,14 @@ export function formatAdminJobTableStatusLabel(job) {
 
 /** Full className for the STATUS pill span (layout + color + type per variant). */
 export function adminJobTableStatusPillClasses(job) {
+  if (job && isJobCompletedOrClosed(job)) {
+    return adminJobCompletedStatusPillClassName;
+  }
+  if (job && job.candidate_hired === true) {
+    return adminJobSuccessStatusPillClassName;
+  }
   if (job && shortlistedCount(job) > 0) {
-    return [
-      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
-      "items-center justify-center rounded-[6.25rem] text-center",
-      "bg-[#F5FCF7] font-inter text-Medium-Body-Medium not-italic leading-[normal] text-success-30",
-    ].join(" ");
+    return adminJobSuccessStatusPillClassName;
   }
   if (job && job.candidate_hired === false) {
     return [
