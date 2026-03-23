@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { Modal } from "./payment-history/modal";
 
 function formatAmount(n) {
@@ -47,22 +48,33 @@ export function PaymentReminderDetailsModal({
       contentClassName="bg-white p-0"
     >
       <div className="flex flex-col">
-        {/* Header: title, subtitle, close */}
+        {/* Header: mobile — X row then title/subtitle; desktop — title + subtitle with absolute close */}
         <div className="relative border-b border-neutral-90 px-4 pt-6 pb-4 sm:px-6">
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-4 top-6 rounded-md p-1.5 text-neutral-40 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40"
-            aria-label="Close"
-          >
-            <X className="h-6 w-6" />
-          </button>
-          <h2 className="pr-10 font-inter text-Semi-bold-Headline-Small text-neutral-20">
-            Payment Reminder Details
-          </h2>
-          <p className="mt-1 font-inter text-Regular-Body-Medium text-neutral-40">
-            Review your payment reminder and outstanding balance information
-          </p>
+          <MobileModalStackedCloseHeader
+            title="Payment Reminder Details"
+            subTitle="Review your payment reminder and outstanding balance information"
+            onClose={onClose}
+            titleClassName="font-inter text-Semi-bold-Headline-Small text-neutral-20"
+            subTitleClassName="mt-1 font-inter text-Regular-Body-Medium text-neutral-40"
+            closeButtonClassName="rounded-md p-1.5 text-neutral-40 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40 shrink-0"
+            className="!px-0 !pt-0"
+          />
+          <div className="relative hidden md:block">
+            <button
+              type="button"
+              onClick={onClose}
+              className="absolute right-0 top-0 rounded-md p-1.5 text-neutral-40 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40"
+              aria-label="Close"
+            >
+              <X className="h-6 w-6" aria-hidden />
+            </button>
+            <h2 className="pr-10 font-inter text-Semi-bold-Headline-Small text-neutral-20">
+              Payment Reminder Details
+            </h2>
+            <p className="mt-1 font-inter text-Regular-Body-Medium text-neutral-40">
+              Review your payment reminder and outstanding balance information
+            </p>
+          </div>
         </div>
 
         {/* Payment summary card – header per Figma 5406-70901: secondary-40 bar, step badge secondary-95 */}

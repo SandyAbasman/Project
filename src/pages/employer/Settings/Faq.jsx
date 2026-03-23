@@ -8,6 +8,7 @@ const Faq = () => {
       <PageTitle
         className="md:!px-0"
         titleBlockClassName="md:!w-full md:!max-w-full"
+        titleClassName="max-md:text-Semi-bold-Title-Medium md:text-Semi-bold-Title-Large"
         tittle="Frequently Asked Questions"
       />
       <div className={SETTINGS_FAQ_ITEMS_STACK}>

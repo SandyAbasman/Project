@@ -10,6 +10,7 @@ import {
   MapPin,
   X,
 } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../../components/MobileModalStackedCloseHeader";
 import PageTitle from "../../components/PageTitle";
 import { EmptyState } from "./EmptyState";
 
@@ -351,14 +352,26 @@ const NotificationOverlay = ({ notification, onClose }) => {
         {/* fix hieght for container  */}
 
         <div className="border-b border-b-primary-70 pb-[1rem]">
-          <div className="flex items-start justify-between gap-3">
+          <MobileModalStackedCloseHeader
+            variant="inverse"
+            title={notification?.title ?? "Notification"}
+            onClose={onClose}
+            titleClassName="min-w-0 max-w-full text-wrap break-words text-Medium-Title-Medium text-white md:text-Medium-Headline-Small"
+            closeIconClassName="h-8 w-8 md:h-6 md:w-6"
+            className="!px-0 !pt-0"
+          />
+          <div className="hidden items-start justify-between gap-3 md:flex">
             <h2 className="min-w-0 flex-1 text-wrap break-words text-Medium-Title-Medium text-white md:text-Medium-Headline-Small">
               {notification?.title ?? "Notification"}
             </h2>
-            <X
+            <button
+              type="button"
               onClick={onClose}
-              className="h-[2rem] w-[2rem] shrink-0 cursor-pointer text-white md:h-[1.5rem] md:w-[1.5rem]"
-            />
+              className="shrink-0 rounded-md p-0 text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50"
+              aria-label="Close"
+            >
+              <X className="h-[2rem] w-[2rem] md:h-[1.5rem] md:w-[1.5rem]" />
+            </button>
           </div>
 
           <div className="mt-[0.5rem] flex flex-wrap items-center gap-[1rem]">
@@ -399,9 +412,9 @@ const NotificationOverlay = ({ notification, onClose }) => {
                 <button
                   type="button"
                   onClick={() => setDisplayCheckList(false)}
-                  className="flex items-center gap-1.5 text-Medium-Body-Medium text-primary-10 transition-colors hover:text-primary-40"
+                  className="flex items-center gap-2 text-Medium-Body-Large text-primary-10 transition-colors hover:text-primary-40"
                 >
-                  <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
+                  <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
                   Back
                 </button>
               </div>

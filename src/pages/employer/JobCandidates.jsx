@@ -12,7 +12,7 @@ import { useState, useEffect } from "react";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
 import CandidateProfileModal from "../../components/employer/CandidateProfileModal";
 import Loading from "../../components/Loading";
-import PageTitle from "../../components/PageTitle";
+import PageTitle, { mobileActionFirstLayout } from "../../components/PageTitle";
 
 /** Matches employer Projects → “Audit clock-In” (PageTitle action). */
 const BACK_TO_JOBS_PILL_CLASS =
@@ -29,7 +29,7 @@ function applicationStatusLabel(status) {
 function JobCandidatesHeader({ jobName }) {
   return (
     <PageTitle
-      mobileActionTop
+      {...mobileActionFirstLayout}
       titleClassName="max-md:text-Semi-bold-Title-Medium max-md:leading-snug"
       subTitleClassName="max-md:!flex-nowrap max-md:!whitespace-nowrap max-md:overflow-x-auto max-md:w-full max-md:max-w-full max-md:[scrollbar-width:thin]"
       tittle={`Candidates for ${jobName} Job`}

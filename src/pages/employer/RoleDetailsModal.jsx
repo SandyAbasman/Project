@@ -1,4 +1,5 @@
 import { Calendar, Clock, MapPin, X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../../components/MobileModalStackedCloseHeader";
 import { Modal } from "../../components/employer/payment-history/modal";
 import Button from "../../components/Button";
 import { formatRoleLabel, formatDate, formatDuration, formatLocation } from "./BulkLaborRequestsCreate/formatters";
@@ -107,7 +108,15 @@ export function RoleDetailsModal({ isOpen, onClose, roles = DEFAULT_ROLE_DETAILS
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="5xl">
       <div className="flex w-full flex-col gap-6 rounded-2xl bg-white py-2">
-        <div className="flex items-center justify-between border-b border-neutral-90 pb-4">
+        <MobileModalStackedCloseHeader
+          title={
+            <h2 className="font-inter text-[2rem] font-semibold leading-tight tracking-[0.15px] text-neutral-20">
+              Role Details
+            </h2>
+          }
+          onClose={onClose}
+        />
+        <div className="hidden border-b border-neutral-90 pb-4 md:flex md:flex-row md:items-center md:justify-between">
           <h2 className="font-inter text-Semi-bold-Headline-Small tracking-[0.15px] text-neutral-20">
             Role Details
           </h2>

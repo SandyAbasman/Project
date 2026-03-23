@@ -72,35 +72,63 @@ export function Modal({
                 >
                     <div className={contentClassName ? contentClassName : "px-4 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white"}>
                         {title && (
-                            <div
-                                className={
-                                    headerClassName ??
-                                    "mb-6 flex items-center justify-between border-b border-neutral-90 pb-4"
-                                }
-                            >
-                                <h3 className="text-Semi-bold-Headline-Small leading-8 text-neutral-10">
-                                    {title}
-                                </h3>
-                                <button
-                                    onClick={onClose}
-                                    className="rounded-md bg-white text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            <>
+                                {/* Mobile: close row first, title below left */}
+                                <div className="mb-6 flex flex-col gap-6 border-b border-neutral-90 pb-4 md:hidden">
+                                    <div className="flex w-full justify-end">
+                                        <button
+                                            type="button"
+                                            onClick={onClose}
+                                            className="rounded-md bg-white text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                        >
+                                            <span className="sr-only">Close</span>
+                                            <svg
+                                                className="h-6 w-6"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                strokeWidth="1.5"
+                                                stroke="currentColor"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    d="M6 18L18 6M6 6l12 12"
+                                                />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <h3 className="text-left text-Semi-bold-Headline-Small leading-8 text-neutral-10">
+                                        {title}
+                                    </h3>
+                                </div>
+                                <div
+                                    className={`hidden md:flex ${headerClassName ?? "mb-6 items-center justify-between border-b border-neutral-90 pb-4"}`}
                                 >
-                                    <span className="sr-only">Close</span>
-                                    <svg
-                                        className="h-6 w-6"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        strokeWidth="1.5"
-                                        stroke="currentColor"
+                                    <h3 className="text-Semi-bold-Headline-Small leading-8 text-neutral-10">
+                                        {title}
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="rounded-md bg-white text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                     >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            d="M6 18L18 6M6 6l12 12"
-                                        />
-                                    </svg>
-                                </button>
-                            </div>
+                                        <span className="sr-only">Close</span>
+                                        <svg
+                                            className="h-6 w-6"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            strokeWidth="1.5"
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M6 18L18 6M6 6l12 12"
+                                            />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </>
                         )}
                         {children}
                     </div>

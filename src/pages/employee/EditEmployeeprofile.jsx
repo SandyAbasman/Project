@@ -129,12 +129,12 @@ export const ChipInput = ({
         <button
           type="button"
           onClick={handleAdd}
-          className="flex w-fit items-center gap-1 rounded-full border border-primary-40 px-4 py-2 text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white"
+          className="flex w-full items-center justify-center gap-1 rounded-full border border-primary-40 px-4 py-2 text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white md:w-fit md:justify-start"
         >
           Add {label} <Plus size={16} className="shrink-0" />
         </button>
       </div>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         {list.length > 0 ? (
           list.map((item, index) => (
             <span key={index} className={CHIP_BADGE_CLASS}>
@@ -375,14 +375,14 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             />
 
             {/* Field for converting the boolean to a select with "Yes" or "No" */}
-            <div className="flex w-full min-w-0 flex-col items-start gap-[1rem] sm:flex-row sm:items-center">
-              <label className="shrink-0 text-nowrap text-sm font-medium text-gray-700">
+            <div className="flex w-full min-w-0 flex-row items-center gap-3">
+              <label className="min-w-0 flex-1 text-sm font-medium leading-snug text-gray-700 sm:shrink-0 sm:text-nowrap">
                 Available to start immediately
               </label>
               <Field
                 as="select"
                 name="can_start_immediately"
-                className="select-arrow w-fit min-w-[5rem] rounded-lg border py-1.5 pl-2 text-sm leading-tight"
+                className="select-arrow w-fit min-w-[5rem] shrink-0 rounded-lg border py-1.5 pl-2 text-sm leading-tight"
               >
                 <option value="Yes">Yes</option>
                 <option value="No">No</option>

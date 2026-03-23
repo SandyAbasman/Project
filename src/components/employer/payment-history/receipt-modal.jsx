@@ -29,6 +29,7 @@ export function ReceiptModal({ isOpen, onClose, payment }) {
             size="3xl"
             isOpen={isOpen}
             onClose={onClose}
+            centerOnMobile
             panelClassName="bg-white !rounded-[24px] sm:!max-w-3xl"
             contentClassName="bg-white px-6 py-6"
         >

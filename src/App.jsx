@@ -7,6 +7,7 @@ import {
   useRouteError,
 } from "react-router";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import Loading from "./components/Loading";
 
 // Layout and regular pages
 import RootLayout from "./pages/RootLayout";
@@ -20,6 +21,15 @@ import Completed from "./pages/auth/Completed";
 import VerifyEmail from "./pages/auth/VerifyEmail.jsx";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
+
+/** Same border spinner as `components/Loading.jsx` — full-screen Suspense fallback */
+function DashboardRouteSuspenseFallback() {
+  return (
+    <div className="flex h-screen items-center justify-center">
+      <Loading />
+    </div>
+  );
+}
 
 // Redirect middleware
 import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
@@ -183,13 +193,6 @@ function App() {
   //   return <OfflinePage />;
   // }
 
-  // Simple loading component for Suspense fallback
-  const Loading = () => (
-    <div className="flex h-screen items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-gray-900"></div>
-    </div>
-  );
-
   // Create the router with our routes including error boundaries and a 404 route.
   const router = createBrowserRouter(
     createRoutesFromElements(
@@ -235,7 +238,7 @@ function App() {
         {/* Employee Routes */}
         <Route
           element={
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={<DashboardRouteSuspenseFallback />}>
               <DashboardLayout />
             </Suspense>
           }
@@ -264,7 +267,7 @@ function App() {
         {/* Employer Routes */}
         <Route
           element={
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={<DashboardRouteSuspenseFallback />}>
               <DashboardLayout />
             </Suspense>
           }
@@ -302,7 +305,7 @@ function App() {
         {/* Admin Routes */}
         <Route
           element={
-            <Suspense fallback={<Loading />}>
+            <Suspense fallback={<DashboardRouteSuspenseFallback />}>
               <DashboardLayout />
             </Suspense>
           }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { UploadIcon, X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { useGetUserProfileQuery } from "../../redux/employerSlice";
 import Loading from "../Loading";
 import Button from "../Button";
@@ -182,7 +183,14 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
   if (!user) {
     return (
       <div className="mx-auto flex max-h-full w-full max-w-lg flex-col rounded-2xl bg-white md:max-w-5xl">
-        <div className="flex items-start justify-between border-b border-neutral-80 p-[1.5rem]">
+        <MobileModalStackedCloseHeader
+          hideTitleBlock
+          onClose={onClose}
+          closeIconClassName="h-6 w-6"
+          closeButtonClassName="rounded-md p-2 text-neutral-600 hover:bg-neutral-95"
+          className="border-b border-neutral-80 !px-6 !pt-6"
+        />
+        <div className="hidden justify-end border-b border-neutral-80 p-[1.5rem] md:flex">
           <button type="button" onClick={onClose} className="p-2">
             <X className="h-6 w-6 text-neutral-600" />
           </button>
@@ -196,7 +204,21 @@ const CandidateProfileModal = ({ application, user: userOverride, onClose }) => 
 
   return (
     <div className="mx-auto flex max-h-full w-full max-w-lg flex-col rounded-2xl bg-white md:max-w-5xl">
-      <div className="flex items-start justify-between border-b border-neutral-80 p-[1.5rem]">
+      <div className="flex flex-col gap-6 border-b border-neutral-80 p-[1.5rem] md:hidden">
+        <MobileModalStackedCloseHeader
+          hideTitleBlock
+          onClose={onClose}
+          closeIconClassName="h-6 w-6"
+          closeButtonClassName="rounded-md p-2 text-neutral-600 hover:bg-neutral-95"
+          className="!px-0 !pt-0"
+        />
+        <div className="w-full">
+          <Button onClick={() => setViewResume(!viewResume)}>
+            {viewResume ? "View Profile" : "View Resume"}
+          </Button>
+        </div>
+      </div>
+      <div className="hidden items-start justify-between border-b border-neutral-80 p-[1.5rem] md:flex">
         <Button onClick={() => setViewResume(!viewResume)}>
           {viewResume ? "View Profile" : "View Resume"}
         </Button>

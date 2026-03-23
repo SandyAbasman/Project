@@ -20,7 +20,11 @@ const EmployeeProfile = () => {
     <div className="flex w-full min-w-0 flex-col items-start gap-8 bg-inherit pb-8 max-md:pt-6 md:gap-[1.69rem] md:pt-0 md:pb-10">
       <EmployeeUpperLayout />
 
-      <PageTitle tittle="My Profile" titleBlockClassName="min-w-0 shrink-0">
+      <PageTitle
+        tittle="My Profile"
+        titleBlockClassName="min-w-0 shrink-0"
+        className="max-md:px-4"
+      >
         <div className="flex min-w-0 flex-shrink-0 flex-wrap items-start gap-3 sm:gap-[0.5rem] md:justify-end">
           <VerificationButton status={profileData?.id_verification_status} />
           <Link to={"#"} className="inline-flex shrink-0">
@@ -171,7 +175,7 @@ export const ProfileData = ({ profileData }) => {
                 profileData.skills.map((skill) => (
                   <Button
                     key={skill.id}
-                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-[#3B6768] text-white md:!py-0 lg:!py-0"
+                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-primary-40 text-white hover:!bg-primary-30 md:!py-0 lg:!py-0"
                   >
                     {skill.name}
                   </Button>
@@ -192,7 +196,7 @@ export const ProfileData = ({ profileData }) => {
                 profileData.certifications.map((certification) => (
                   <Button
                     key={certification.id}
-                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-[#3B6768] text-white md:!py-0 lg:!py-0"
+                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-primary-40 text-white hover:!bg-primary-30 md:!py-0 lg:!py-0"
                   >
                     {certification.name}
                   </Button>

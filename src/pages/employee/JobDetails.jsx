@@ -86,17 +86,18 @@ const JobDetails = ({ setIsOverlay }) => {
         <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl lg:p-8">
           {/* Header Section */}
           <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
-            <div className="flex w-full items-start justify-between gap-4">
-              <h1 className="text-xl font-semibold text-primary-10 sm:text-2xl lg:text-3xl">
-                {job.title || "Job Title Unavailable"}
-              </h1>
+            <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-4">
               <button
+                type="button"
                 onClick={handleClose}
-                className="rounded-full p-1 text-neutral-500 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2"
+                className="order-1 flex shrink-0 justify-end self-stretch rounded-full p-1 text-neutral-500 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2 md:order-2 md:self-auto"
                 aria-label="Close job details"
               >
                 <X className="h-6 w-6 sm:h-7 sm:w-7" />
               </button>
+              <h1 className="order-2 min-w-0 w-full text-xl font-semibold text-primary-10 sm:text-2xl md:order-1 md:flex-1 lg:text-3xl">
+                {job.title || "Job Title Unavailable"}
+              </h1>
             </div>
 
             <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">

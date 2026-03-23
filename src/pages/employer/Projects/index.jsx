@@ -61,6 +61,7 @@ const Project = () => {
 
       <div className="flex w-full flex-col gap-8 md:gap-6">
         <PageTitle
+          className="max-md:px-3"
           tittle="My Projects"
           titleClassName="max-md:text-Semi-bold-Title-Medium"
         >

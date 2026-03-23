@@ -1,5 +1,5 @@
-
 import { useState, useEffect, useCallback } from "react"
+import Loading from "../../Loading"
 import { toast } from "react-toastify"
 import CoreButton from "../../../components/Button"
 import { Dropdown, DropdownItem } from "./dropdown"
@@ -193,7 +193,9 @@ export default function PaymentsTable() {
                     </button>
                 </div>
                 {isLoading ? (
-                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 px-4 text-left text-Regular-Body-Large text-neutral-40">Loading…</div>
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-neutral-90 bg-white py-12 px-4">
+                        <Loading />
+                    </div>
                 ) : (
                     <div className="flex flex-col gap-2 rounded-2xl bg-white">
                         {/* Figma 5008:11266 — mobile table header row */}
@@ -296,7 +298,9 @@ export default function PaymentsTable() {
 
                     <div className="overflow-x-auto">
                         {isLoading ? (
-                            <div className="py-12 text-left text-Regular-Body-Large text-neutral-40">Loading…</div>
+                            <div className="flex justify-center py-12">
+                                <Loading />
+                            </div>
                         ) : (
                             <table className="w-full min-w-[722px] table-fixed border-collapse">
                                 <colgroup>

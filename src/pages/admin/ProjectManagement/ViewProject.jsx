@@ -1,4 +1,5 @@
 import { Briefcase, MapPin, Calendar } from "lucide-react";
+import Loading from "../../../components/Loading";
 import { useGetProjectByIdQuery } from "../../../redux/profileSlice";
 import useMediaQuery from "./useMediaQuery";
 
@@ -7,7 +8,11 @@ const ViewProject = ({ projectId, onClose }) => {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
   if (isLoading)
-    return <div className="text-center">Loading project details...</div>;
+    return (
+      <div className="grid min-h-[min(50vh,20rem)] place-items-center">
+        <Loading />
+      </div>
+    );
   if (!project) return <div className="text-center">Project not found</div>;
 
   return (

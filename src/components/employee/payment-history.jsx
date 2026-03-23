@@ -81,45 +81,49 @@ export default function PaymentHistory() {
     }
 
     return (
-        <div className="mx-auto h-auto w-full rounded-lg bg-white px-8 md:px-10 shadow-md py-8">
-            <div>
-               
-                <div className="flex items-center justify-between mb-8">
-                    <h1 className="font-inter text-Medium-Title-Large text-neutral-20">My payment history</h1>
+        <div className="mx-auto h-auto w-full rounded-2xl bg-white p-4 shadow-md md:px-10 md:py-8">
+            <div className="min-w-0">
+                {/* Figma 4982:10723 — 16px card radius; 4982:10728 — 8px control radius */}
+                <div className="mb-6 flex min-w-0 flex-col gap-4 md:mb-8 md:flex-row md:items-center md:justify-between">
+                    <h1 className="min-w-0 shrink-0 font-inter text-Medium-Title-Large text-neutral-20">
+                        My payment history
+                    </h1>
 
-                    <div className="flex items-center gap-4">
-
-                        <div className="relative">
+                    <div className="grid w-full min-w-0 grid-cols-2 gap-2 md:flex md:w-auto md:flex-nowrap md:items-center md:gap-4">
+                        <div className="relative min-w-0">
                             <button
+                                type="button"
                                 onClick={() => {
                                     setIsDateDropdownOpen(!isDateDropdownOpen)
                                     setIsStatusDropdownOpen(false)
                                 }}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="flex h-[42px] w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-90 bg-white px-2.5 py-2 text-left text-Regular-Body-Large text-neutral-30 hover:bg-neutral-98 focus:outline-none focus:ring-2 focus:ring-primary-40/30 md:w-auto md:min-w-[7rem]"
                             >
-                                <span>{dateFilter === "all" ? "Date" : dateFilter}</span>
-                                <ChevronDown className="w-4 h-4" />
+                                <span className="truncate">{dateFilter === "all" ? "Date" : dateFilter}</span>
+                                <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
                             </button>
 
                             {isDateDropdownOpen && (
-                                <div className="absolute top-full mt-1 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 min-w-[150px]">
+                                <div className="absolute left-0 top-full z-10 mt-1 min-w-full rounded-lg border border-neutral-90 bg-white shadow-lg md:left-auto md:right-0">
                                     <button
+                                        type="button"
                                         onClick={() => {
                                             setDateFilter("all")
                                             setIsDateDropdownOpen(false)
                                         }}
-                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
+                                        className="block w-full px-4 py-2 text-left text-neutral-30 hover:bg-neutral-98"
                                     >
                                         All Dates
                                     </button>
                                     {uniqueDates.map((date) => (
                                         <button
                                             key={date}
+                                            type="button"
                                             onClick={() => {
                                                 setDateFilter(date)
                                                 setIsDateDropdownOpen(false)
                                             }}
-                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
+                                            className="block w-full px-4 py-2 text-left text-neutral-30 hover:bg-neutral-98"
                                         >
                                             {date}
                                         </button>
@@ -129,37 +133,40 @@ export default function PaymentHistory() {
                         </div>
 
 
-                        <div className="relative">
+                        <div className="relative min-w-0">
                             <button
+                                type="button"
                                 onClick={() => {
                                     setIsStatusDropdownOpen(!isStatusDropdownOpen)
                                     setIsDateDropdownOpen(false)
                                 }}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="flex h-[42px] w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-90 bg-white px-2.5 py-2 text-left text-Regular-Body-Large text-neutral-30 hover:bg-neutral-98 focus:outline-none focus:ring-2 focus:ring-primary-40/30 md:w-auto md:min-w-[7rem]"
                             >
-                                <span>{statusFilter === "all" ? "Status" : statusFilter}</span>
-                                <ChevronDown className="w-4 h-4" />
+                                <span className="truncate">{statusFilter === "all" ? "Status" : statusFilter}</span>
+                                <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
                             </button>
 
                             {isStatusDropdownOpen && (
-                                <div className="absolute top-full mt-1 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 min-w-[120px]">
+                                <div className="absolute right-0 top-full z-10 mt-1 min-w-full rounded-lg border border-neutral-90 bg-white shadow-lg md:min-w-[120px]">
                                     <button
+                                        type="button"
                                         onClick={() => {
                                             setStatusFilter("all")
                                             setIsStatusDropdownOpen(false)
                                         }}
-                                        className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
+                                        className="block w-full px-4 py-2 text-left text-neutral-30 hover:bg-neutral-98"
                                     >
                                         All Status
                                     </button>
                                     {uniqueStatuses.map((status) => (
                                         <button
                                             key={status}
+                                            type="button"
                                             onClick={() => {
                                                 setStatusFilter(status)
                                                 setIsStatusDropdownOpen(false)
                                             }}
-                                            className="block w-full text-left px-4 py-2 hover:bg-gray-50 text-neutral-30"
+                                            className="block w-full px-4 py-2 text-left text-neutral-30 hover:bg-neutral-98"
                                         >
                                             {status}
                                         </button>
@@ -168,43 +175,63 @@ export default function PaymentHistory() {
                             )}
                         </div>
 
-                       
                         <button
+                            type="button"
                             onClick={handleExport}
-                            className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-neutral-30 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="col-span-2 flex h-[42px] w-full items-center justify-center rounded-lg border border-neutral-90 bg-white px-2.5 py-2 text-Regular-Body-Large text-neutral-30 hover:bg-neutral-98 focus:outline-none focus:ring-2 focus:ring-primary-40/30 md:col-span-1 md:w-auto md:min-w-[6.75rem]"
                         >
                             Export
                         </button>
                     </div>
                 </div>
 
-
-                <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-                    <div className="overflow-x-auto">
-                        <table className="w-full">
+                <div className="overflow-hidden rounded-lg bg-white shadow-sm">
+                    <div className="-mx-1 overflow-x-auto overscroll-x-contain px-1 md:mx-0 md:px-0">
+                        <table className="w-full min-w-[36rem] md:min-w-full">
                             <thead className="bg-primary-98">
                                 <tr>
-                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Job Title</th>
-                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Date</th>
-                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Amount (₦)</th>
-                                    <th className="text-left py-4 px-6 text-Semi-bold-Title-Medium text-neutral-40">Status</th>
+                                    <th className="px-3 py-2 text-left text-Semi-bold-Title-Medium text-neutral-40 md:px-6 md:py-4">
+                                        Job Title
+                                    </th>
+                                    <th className="px-3 py-2 text-left text-Semi-bold-Title-Medium text-neutral-40 md:px-6 md:py-4">
+                                        Date
+                                    </th>
+                                    <th className="px-3 py-2 text-left text-Semi-bold-Title-Medium text-neutral-40 md:px-6 md:py-4">
+                                        Amount (₦)
+                                    </th>
+                                    <th className="px-3 py-2 text-left text-Semi-bold-Title-Medium text-neutral-40 md:px-6 md:py-4">
+                                        Status
+                                    </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-200">
+                            <tbody className="divide-y divide-neutral-90">
                                 {filteredData.length > 0 ? (
                                     filteredData.map((record) => (
-                                        <tr key={record.id} className="hover:bg-gray-50">
-                                            <td className="py-4 px-6 text-Medium-Body-Large text-neutral-40">{record.jobTitle}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{record.date}</td>
-                                            <td className="py-4 px-6 text-neutral-40">{formatAmount(record.amount)}</td>
-                                            <td className="py-4 px-6">
-                                                <span className={`text-Regular-Body-Large ${getStatusColor(record.status)}`}>{record.status}</span>
+                                        <tr key={record.id} className="hover:bg-neutral-98">
+                                            <td className="px-3 py-2 text-Medium-Body-Large text-neutral-40 md:px-6 md:py-4">
+                                                {record.jobTitle}
+                                            </td>
+                                            <td className="whitespace-nowrap px-3 py-2 text-Regular-Body-Large text-neutral-40 md:px-6 md:py-4">
+                                                {record.date}
+                                            </td>
+                                            <td className="whitespace-nowrap px-3 py-2 text-Regular-Body-Large text-neutral-40 md:px-6 md:py-4">
+                                                {formatAmount(record.amount)}
+                                            </td>
+                                            <td className="px-3 py-2 md:px-6 md:py-4">
+                                                <span
+                                                    className={`text-Regular-Body-Large ${getStatusColor(record.status)}`}
+                                                >
+                                                    {record.status}
+                                                </span>
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                            <td colSpan={4} className="py-8 px-6 text-center text-neutral-40">
+                                        <td
+                                            colSpan={4}
+                                            className="px-6 py-8 text-center text-neutral-40"
+                                        >
                                             No payment records found for the selected filters.
                                         </td>
                                     </tr>

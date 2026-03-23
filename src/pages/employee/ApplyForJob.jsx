@@ -58,18 +58,21 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
       {!isSuccess ? (
         <div className="w-full">
           <div
-            className={`flex items-start ${jobData?.user?.company_name ? "justify-between" : "justify-end"} border-b pb-4`}
+            className={`flex w-full flex-col gap-3 border-b pb-4 md:flex-row md:items-start md:gap-4 ${jobData?.user?.company_name ? "md:justify-between" : "md:justify-end"}`}
           >
+            <button
+              type="button"
+              onClick={() => setIsApplyForJob(false)}
+              className="order-1 flex shrink-0 justify-end self-stretch rounded-md p-0 text-gray-600 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-40 focus:ring-offset-2 md:order-2 md:self-auto"
+              aria-label="Close application form"
+            >
+              <X className="h-8 w-8" aria-hidden />
+            </button>
             {jobData?.user?.company_name && (
-              <h2 className="text-Semi-bold-Title-Large md:text-Semi-bold-Headline-Medium">
+              <h2 className="order-2 min-w-0 w-full text-Semi-bold-Title-Large md:order-1 md:flex-1 md:text-Semi-bold-Headline-Medium">
                 {jobData.title} at {jobData?.user?.company_name}
               </h2>
             )}
-
-            <X
-              onClick={() => setIsApplyForJob(false)}
-              className="h-8 w-8 cursor-pointer text-gray-600 hover:text-gray-800"
-            />
           </div>
 
           {/* Application Form */}
@@ -204,7 +207,7 @@ const SuccessModal = ({ jobData }) => {
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 p-4"></div>
 
       <div className="fixed left-1/2 top-1/2 z-50 w-[98%] -translate-x-1/2 -translate-y-1/2 md:w-auto lg:pl-[12rem]">
-        <div className="w-full rounded-xl bg-primary-20 md:p-[4rem] lg:mx-auto lg:w-[55rem]">
+        <div className="w-full rounded-xl bg-primary-20 px-6 py-8 sm:px-8 sm:py-10 md:p-[4rem] lg:mx-auto lg:w-[55rem]">
           {/* <div className="mb-6 flex w-full items-start justify-end border-b border-b-[#B3B3B3] pb-4"> */}
           {/* <button onClick={onClose}>
               <X className="text-primary-100" />

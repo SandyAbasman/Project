@@ -95,7 +95,7 @@ const Support = () => {
       <Upperlayout />
 
       <div className="flex w-full flex-col items-start justify-start gap-8 md:gap-10">
-        <PageTitle tittle="Contact Support">
+        <PageTitle tittle="Contact Support" className="max-md:px-4">
           <Button
             type="button"
             onClick={() => setIsOverlay(true)}

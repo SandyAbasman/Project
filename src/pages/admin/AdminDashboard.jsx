@@ -113,11 +113,11 @@ const AdminDashboard = () => {
 
 const DashboardStatsCards = ({ dashboardData }) => {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Active Jobs"
-        number={`${dashboardData?.active_jobs}`}
+        number={dashboardData?.active_jobs}
         percent={`${dashboardData?.active_jobs_change >= 0 ? "+" : ""}${dashboardData?.active_jobs_change}%`}
         icon="/images/dashboardsuitcase.svg"
         numberColor="text-[#466804]"
@@ -126,27 +126,25 @@ const DashboardStatsCards = ({ dashboardData }) => {
             ? "text-[#007128]"
             : "text-[#E52A25]"
         }
-        iconColor="bg-primary-40"
       />
       <DashboardCard
         bg="bg-[#D7E6E6]"
         title="Total Applicants"
-        number={`${dashboardData?.applicants}`}
+        number={dashboardData?.applicants}
         percent={`${dashboardData?.applicants_change >= 0 ? "+" : ""}${dashboardData?.applicants_change}%`}
-        icon="/images/trade.png"
+        icon="/images/userIcon.svg"
         numberColor="text-[#3B6768]"
         percentColor={
           dashboardData?.applicants_change >= 0
             ? "text-[#007128]"
             : "text-[#E52A25]"
         }
-        iconColor="bg-secondary-50"
       />
       <DashboardCard
         bg="bg-[#8DD7A3]"
         title="Active Projects"
         titleColor="text-[#00230C]"
-        number={`${dashboardData?.projects}`}
+        number={dashboardData?.projects}
         percent={`${dashboardData?.projects_change >= 0 ? "+" : ""}${dashboardData?.projects_change}%`}
         icon="/images/dashboardStar.svg"
         numberColor="text-[#003B12]"
@@ -158,16 +156,15 @@ const DashboardStatsCards = ({ dashboardData }) => {
       />
 
       <DashboardCard
-        bg="bg-[#DDE7C7]"
+        bg="bg-[#C6ECCF]"
         title="Registered Users"
-        number={`${dashboardData?.users}`}
+        number={dashboardData?.users}
         percent={`${dashboardData?.users_change >= 0 ? "+" : ""}${dashboardData?.users_change}%`}
-        icon="/images/danger.png"
+        icon="/images/user-plus.svg"
         numberColor="text-[#008C3C]"
         percentColor={
           dashboardData?.users_change >= 0 ? "text-[#007128]" : "text-[#E52A25]"
         }
-        iconColor="bg-success-30"
       />
     </div>
   );
@@ -175,7 +172,7 @@ const DashboardStatsCards = ({ dashboardData }) => {
 
 const RecentApplications = ({ jobsList, handleReject, pagination }) => {
   return (
-    <div className="flex w-full flex-col gap-4 px-[1rem]">
+    <div className="flex w-full max-w-full flex-col gap-4 px-3 sm:px-[1rem]">
       <div className="flex items-center justify-between">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications
@@ -183,7 +180,7 @@ const RecentApplications = ({ jobsList, handleReject, pagination }) => {
       </div>
 
       {jobsList.length > 0 && (
-        <div className="flex flex-col gap-4 rounded-lg bg-white p-2 shadow-md md:p-4">
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-3 py-2 shadow-md sm:p-4 md:p-5 md:py-4">
           {jobsList.map((application) => (
             <ApplicationItem
               key={application.id}
@@ -194,7 +191,7 @@ const RecentApplications = ({ jobsList, handleReject, pagination }) => {
         </div>
       )}
       {pagination && (
-        <div className="mt-4 flex w-full items-center justify-end gap-2">
+        <div className="mt-4 flex w-full flex-wrap items-center justify-center gap-2 sm:justify-end">
           <Button
             type="button"
             variant="outline"
@@ -223,27 +220,31 @@ const RecentApplications = ({ jobsList, handleReject, pagination }) => {
 
 const ApplicationItem = ({ application, handleReject }) => {
   return (
-    <div className="flex justify-between gap-3 rounded-lg p-4 hover:shadow-md md:flex-row md:items-center">
-      <div>
-        <h3 className="text-Semi-bold-Title-Small text-neutral-20 md:text-Semi-bold-Title-Medium">
+    <div className="flex flex-row items-center justify-between gap-3 rounded-lg px-3 py-3 transition-shadow hover:bg-neutral-95/50 max-md:hover:shadow-sm sm:gap-4 sm:px-4 md:gap-4 md:px-5 md:py-4 md:hover:bg-transparent md:hover:shadow-md">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 md:gap-1">
+        <h3 className="break-words text-Semi-bold-Title-Small text-neutral-30 md:text-Semi-bold-Title-Medium">
           {application.title}
         </h3>
 
-        <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
+        <p className="break-words text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Medium">
           {application?.user?.company_name}
         </p>
       </div>
 
-      <div className="flex gap-1 md:gap-3">
-        <Link to={`/admin/reviewJob/${application.id}`}>
-          <button className="rounded-full bg-primary-40 px-3 py-2 text-white hover:bg-primary-50 md:w-32 md:px-4">
+      <div className="flex shrink-0 items-center gap-2">
+        <Link to={`/admin/reviewJob/${application.id}`} className="shrink-0">
+          <button
+            type="button"
+            className="w-[90px] rounded-full bg-primary-40 px-6 py-1.5 text-center text-Medium-Body-Small font-medium leading-4 tracking-[0.4px] text-white hover:bg-primary-50 md:w-[125px]"
+          >
             Review
           </button>
         </Link>
 
         <button
+          type="button"
           onClick={() => handleReject(application)}
-          className="rounded-full border border-error-50 bg-white px-3 py-2 text-error-50 hover:bg-error-10 hover:text-white md:w-32 md:px-4"
+          className="w-[92px] shrink-0 rounded-full border border-error-50 bg-white px-6 py-1.5 text-center text-Medium-Body-Small font-medium leading-4 tracking-[0.4px] text-error-50 hover:bg-error-10 hover:text-white md:w-[125px]"
         >
           Reject
         </button>

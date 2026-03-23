@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react"
+import Loading from "../../Loading"
 import { toast } from "react-toastify"
 import { Button } from "../payment-history/button"
 import { InvoiceModal } from "./bulk-request-invoice-modal"
@@ -133,8 +134,8 @@ export default function BulkRequestInvoiceTable() {
             {/* Desktop only: header + table per Figma 4950:21768 */}
             <div className="hidden md:block">
                 {isLoading && (
-                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 text-center text-Regular-Body-Large text-neutral-40">
-                        Loading…
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-neutral-90 bg-white py-12">
+                        <Loading />
                     </div>
                 )}
 
@@ -284,8 +285,8 @@ export default function BulkRequestInvoiceTable() {
                 </div>
 
                 {isLoading && (
-                    <div className="rounded-2xl border border-neutral-90 bg-white py-12 text-center text-Regular-Body-Large text-neutral-40">
-                        Loading…
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-neutral-90 bg-white py-12">
+                        <Loading />
                     </div>
                 )}
 

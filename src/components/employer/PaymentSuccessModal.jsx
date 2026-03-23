@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { Modal } from "./payment-history/modal";
 
 const DEFAULT_MESSAGE =
@@ -20,19 +20,16 @@ export function PaymentSuccessModal({
       panelClassName="bg-primary-20"
       contentClassName="bg-primary-20"
     >
-      <div className="flex flex-col items-center px-6 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8">
-        <div className="flex w-full items-start justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
-            aria-label="Close"
-          >
-            <X className="h-6 w-6" />
-          </button>
-        </div>
-
-        <h2 className="mb-4 mt-2 text-center font-inter text-[1.375rem] font-medium leading-7 text-white">
+      <div className="flex flex-col items-stretch px-6 pb-8 pt-6 sm:px-8 sm:pb-10 sm:pt-8">
+        <MobileModalStackedCloseHeader
+          variant="inverse"
+          title={title}
+          onClose={onClose}
+          titleClassName="w-full text-left font-inter text-[1.375rem] font-medium leading-7 text-white"
+          closeIconClassName="h-6 w-6"
+          className="w-full !px-0 !pt-0"
+        />
+        <h2 className="mb-4 mt-2 hidden text-center font-inter text-[1.375rem] font-medium leading-7 text-white md:block">
           {title}
         </h2>
 

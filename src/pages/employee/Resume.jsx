@@ -23,7 +23,7 @@ const Resume = () => {
     <div className="mb-8 flex h-auto w-full flex-col items-stretch gap-4 bg-inherit md:gap-6">
       <EmployeeUpperLayout />
       <Tabs selectedIndex={selectedIndex} onSelect={index => setSelectedIndex(index)} className="w-full">
-        <TabList className="flex w-full flex-row justify-between text-nowrap md:justify-start md:gap-4">
+        <TabList className="flex w-full flex-row flex-wrap justify-start gap-1.5 text-nowrap md:gap-4">
           {[
             {
               icon: (
@@ -197,7 +197,7 @@ const ResumeDetails = () => {
           {/* Figma 938:25086 — Skills */}
           <div className="flex flex-col gap-4 rounded-lg bg-white p-6">
             <ResumeSectionHeader>Skills</ResumeSectionHeader>
-            <div className="flex min-h-[155px] flex-col items-start justify-center gap-4">
+            <div className="flex min-h-[155px] flex-wrap items-start gap-3 sm:gap-4">
               {profileData?.skills?.length > 0 ? (
                 profileData.skills.map((skill) => (
                   <div
@@ -223,7 +223,7 @@ const ResumeDetails = () => {
               target="_blank"
               rel="noopener noreferrer"
               download
-              className={`group flex w-full items-center justify-start gap-[0.62rem] rounded-full border border-primary-40 bg-transparent px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white ${
+              className={`group flex w-full items-center justify-center gap-[0.62rem] rounded-full border border-primary-40 bg-transparent px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white md:justify-start ${
                 !profileData.cv ? "pointer-events-none opacity-50" : ""
               }`}
             >

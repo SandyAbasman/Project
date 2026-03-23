@@ -1,4 +1,5 @@
 import { Copy, X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "./MobileModalStackedCloseHeader";
 import { Button } from "./employer/payment-history/button";
 import { Modal } from "./employer/payment-history/modal";
 
@@ -14,11 +15,23 @@ export const ReviewPaymentModal = ({
       <div className="">
         <div className="">
           {/* Header */}
-          <div className="mb-4 flex items-center justify-between">
+          <MobileModalStackedCloseHeader
+            title={
+              <h2 className="text-[2rem] font-semibold leading-tight text-neutral-20">
+                Review and Release Payment for Completed Job
+              </h2>
+            }
+            onClose={onClose}
+            closeButtonClassName="text-gray-500 hover:text-black"
+            closeIconClassName="h-5 w-5"
+            className="!px-0 !pt-0"
+          />
+          <div className="mb-4 hidden items-center justify-between md:flex">
             <h2 className="text-Medium-Title-Large text-neutral-20">
               Review and Release Payment for Completed Job
             </h2>
             <button
+              type="button"
               onClick={onClose}
               className="text-gray-500 hover:text-black"
             >

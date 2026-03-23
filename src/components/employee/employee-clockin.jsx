@@ -41,7 +41,7 @@ export default function EmployeeClockIn({ project }) {
   const isOnSite = currentStatus === "onsite";
 
   return (
-    <div className="mt-10 w-full space-y-6 rounded-lg bg-secondary-95 p-6">
+    <div className="mt-10 w-full space-y-6 rounded-lg bg-secondary-95 px-3 py-6 sm:px-4 md:p-6">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <Clock3 className="h-5 w-5 text-primary-40" />
@@ -106,23 +106,44 @@ export default function EmployeeClockIn({ project }) {
               View All
             </button>
           </div>
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
+          <div className="overflow-x-auto overscroll-x-contain">
+            <table className="w-full min-w-[36rem] divide-y divide-gray-200 md:min-w-full">
               <thead className="bg-primary-98">
-                <tr className="text-center">
-                  <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">
+                <tr>
+                  <th className="px-3 py-3 text-left text-xs font-semibold leading-snug text-neutral-40 sm:px-4 md:px-6 md:text-Semi-bold-Title-Medium">
                     Date
                   </th>
-                  <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">
-                    Clock-In Time
+                  <th className="px-3 py-3 text-left text-xs font-semibold leading-tight text-neutral-40 sm:px-4 md:px-6 md:text-Semi-bold-Title-Medium md:leading-snug">
+                    <span className="inline-block">
+                      <span className="md:hidden">
+                        Clock-In
+                        <br />
+                        Time
+                      </span>
+                      <span className="hidden md:inline">Clock-In Time</span>
+                    </span>
                   </th>
-                  <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">
-                    Clock-Out Time
+                  <th className="px-3 py-3 text-left text-xs font-semibold leading-tight text-neutral-40 sm:px-4 md:px-6 md:text-Semi-bold-Title-Medium md:leading-snug">
+                    <span className="inline-block">
+                      <span className="md:hidden">
+                        Clock-Out
+                        <br />
+                        Time
+                      </span>
+                      <span className="hidden md:inline">Clock-Out Time</span>
+                    </span>
                   </th>
-                  <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">
-                    Approval Time
+                  <th className="px-3 py-3 text-left text-xs font-semibold leading-tight text-neutral-40 sm:px-4 md:px-6 md:text-Semi-bold-Title-Medium md:leading-snug">
+                    <span className="inline-block">
+                      <span className="md:hidden">
+                        Approval
+                        <br />
+                        Time
+                      </span>
+                      <span className="hidden md:inline">Approval Time</span>
+                    </span>
                   </th>
-                  <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium text-neutral-40">
+                  <th className="px-3 py-3 text-left text-xs font-semibold leading-tight text-neutral-40 sm:px-4 md:px-6 md:text-Semi-bold-Title-Medium md:leading-snug">
                     Status
                   </th>
                 </tr>
@@ -130,18 +151,18 @@ export default function EmployeeClockIn({ project }) {
               <tbody className="divide-y divide-gray-100 bg-white">
                 {clockInHistory.map((entry, index) => (
                   <tr key={index}>
-                    <td className="px-6 py-4 text-sm text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-700 sm:px-4 md:px-6">
                       {formatDate(entry.created_at)}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-700 sm:px-4 md:px-6">
                       {formatNigeriaTime(entry.clock_in)}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700">
+                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-700 sm:px-4 md:px-6">
                       {entry.status === "offsite"
                         ? formatNigeriaTime(entry.clock_out)
                         : "--"}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-700">
+                    <td className="min-w-[7rem] px-3 py-4 text-sm text-gray-700 sm:px-4 md:px-6">
                       {entry.approval_status === "approved" ? (
                         formatNigeriaTime(entry.approval_time)
                       ) : (
@@ -153,7 +174,7 @@ export default function EmployeeClockIn({ project }) {
                         </p>
                       )}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="whitespace-nowrap px-3 py-4 sm:px-4 md:px-6">
                       <span
                         className={`inline-flex rounded-full px-2 py-1 text-Regular-Body-Large ${
                           entry.status === "onsite"

@@ -129,10 +129,10 @@ const JobPaymentRequestsTab = ({ paymentRequests, pagination }) => {
               <div className="flex flex-col gap-1">
                 <div className="relative w-full">
                   <div
-                    className={`absolute right-0 top-0 z-10 ${
+                    className={`absolute right-0 top-0 z-10 hidden md:flex ${
                       showPaymentCompletedChip
                         ? PAYMENT_COMPLETED_BADGE_CLASS
-                        : "flex items-center gap-1 rounded-[100px] bg-accent-95 px-2 py-1 text-accent-20"
+                        : "items-center gap-1 rounded-[100px] bg-accent-95 px-2 py-1 text-accent-20"
                     }`}
                   >
                     {showPaymentCompletedChip ? (
@@ -154,8 +154,8 @@ const JobPaymentRequestsTab = ({ paymentRequests, pagination }) => {
                       </>
                     )}
                   </div>
-                  {/* pr clears absolute chip */}
-                  <h3 className="w-full pr-[6.5rem] text-left text-Medium-Title-Large text-primary-10 sm:pr-[10.5rem]">
+                  {/* pr clears absolute chip (chip hidden below md) */}
+                  <h3 className="w-full pr-0 text-left text-Medium-Title-Large text-primary-10 md:pr-[6.5rem] lg:pr-[10.5rem]">
                     {payment?.title || "Job"}
                   </h3>
                 </div>

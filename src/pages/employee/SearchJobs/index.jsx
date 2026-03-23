@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import EmployeeUpperLayout from "../../../components/EmployeeUpperLayout";
-import PageTitle from "../../../components/PageTitle";
+import PageTitle, { mobileActionFirstLayout } from "../../../components/PageTitle";
 import Loading from "../../../components/Loading";
 import Button from "../../../components/Button";
 import { useGetSearchJobsMutation } from "../../../redux/employeeSlice";
@@ -91,7 +91,10 @@ const SearchJobs = () => {
   return (
     <div className="flex h-full w-full flex-col items-start gap-6 bg-inherit py-6 md:gap-8 md:py-2">
       <EmployeeUpperLayout />
-      <PageTitle tittle="Find Jobs That Match Your Skills">
+      <PageTitle
+        tittle="Find Jobs That Match Your Skills"
+        {...mobileActionFirstLayout}
+      >
         <p className="shrink-0 text-xs text-neutral-40 md:text-sm">
           {new Date().toLocaleDateString("en-US", {
             weekday: "long",

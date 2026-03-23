@@ -2,6 +2,7 @@
 
 import { jsPDF } from "jspdf";
 import { Calendar, CheckCircle, FileText, HelpCircle, X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { Modal } from "./payment-history/modal";
 import Button from "../Button";
 
@@ -181,34 +182,60 @@ export function ViewInvoiceModal({
     <Modal isOpen={isOpen} onClose={onClose} size="5xl" panelClassName="w-full bg-white">
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
         {/* Header – Figma 5481-14582 mobile: p-24, INVOICE 32px, subtitle 16px, X 20px; desktop unchanged */}
-        <div className="flex items-start justify-between gap-4 bg-secondary-40 px-4 py-6 sm:px-8 sm:py-6">
-          <div className="min-w-0 flex-1">
-            <h1 className="font-inter text-[32px] font-semibold leading-[40px] text-white md:text-Semi-bold-Headline-Large">
-              INVOICE
-            </h1>
-            <p className="mt-1 font-inter text-base font-normal leading-6 tracking-[0.5px] text-white md:text-Regular-Body-Large">
-              Bulk Labor Request Services
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {onHelp && (
+        <div className="bg-secondary-40 px-4 py-6 sm:px-8 sm:py-6">
+          <MobileModalStackedCloseHeader
+            variant="inverse"
+            title={
+              <h1 className="font-inter text-[2rem] font-semibold leading-[2.5rem] text-white">
+                INVOICE
+              </h1>
+            }
+            subTitle="Bulk Labor Request Services"
+            onClose={onClose}
+            closeIconClassName="h-5 w-5 md:h-6 md:w-6"
+            headerActions={
+              onHelp ? (
+                <button
+                  type="button"
+                  onClick={onHelp}
+                  className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  aria-label="Help"
+                >
+                  <HelpCircle className="h-5 w-5 md:h-6 md:w-6" />
+                </button>
+              ) : null
+            }
+            className="!px-0 !pt-0"
+          />
+          <div className="hidden items-start justify-between gap-4 md:flex">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-inter text-[32px] font-semibold leading-[40px] text-white md:text-Semi-bold-Headline-Large">
+                INVOICE
+              </h1>
+              <p className="mt-1 font-inter text-base font-normal leading-6 tracking-[0.5px] text-white md:text-Regular-Body-Large">
+                Bulk Labor Request Services
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              {onHelp && (
+                <button
+                  type="button"
+                  onClick={onHelp}
+                  className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  aria-label="Help"
+                >
+                  <HelpCircle className="h-5 w-5 md:h-6 md:w-6" />
+                </button>
+              )}
               <button
                 type="button"
-                onClick={onHelp}
+                onClick={onClose}
                 className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
-                aria-label="Help"
+                aria-label="Close"
               >
-                <HelpCircle className="h-5 w-5 md:h-6 md:w-6" />
+                <X className="h-5 w-5 md:h-6 md:w-6" />
               </button>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
-              aria-label="Close"
-            >
-              <X className="h-5 w-5 md:h-6 md:w-6" />
-            </button>
+            </div>
           </div>
         </div>
 

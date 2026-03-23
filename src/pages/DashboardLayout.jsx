@@ -229,7 +229,7 @@ export default function Index() {
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between bg-primary-10 px-4 py-3 shadow-md md:hidden">
+        <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between bg-primary-10 px-2 py-3 shadow-md md:hidden">
           <Profile />
 
           <button

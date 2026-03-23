@@ -28,10 +28,11 @@ export const SETTINGS_TOGGLE_DESCRIPTION =
 /** FAQ — Figma 938:26808, 938:26811, 938:26817 */
 export const SETTINGS_FAQ_ITEMS_STACK =
   "flex w-full flex-col gap-[1rem] md:gap-[1.25rem]";
+/** Mobile: one step smaller than desktop for accordion question rows */
 export const SETTINGS_FAQ_QUESTION =
-  "min-w-0 flex-1 text-left font-inter text-Medium-Title-Large text-primary-10";
+  "min-w-0 flex-1 text-left font-inter text-Medium-Title-Medium text-primary-10 md:text-Medium-Title-Large";
 export const SETTINGS_FAQ_ANSWER =
-  "font-inter text-Regular-Body-Large text-neutral-40";
+  "font-inter text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large";
 export const SETTINGS_FAQ_CHEVRON_CLASS = "size-5 shrink-0 text-primary-10";
 
 /** Row leading icons — compact vs prior 3rem circle / 1.5rem glyph */

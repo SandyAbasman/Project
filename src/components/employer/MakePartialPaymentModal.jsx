@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { Modal } from "./payment-history/modal";
 import Button from "../Button";
 
@@ -73,18 +74,28 @@ export function MakePartialPaymentModal({
     <Modal isOpen={isOpen} onClose={handleClose} size="5xl" panelClassName="w-full bg-white">
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
         {/* Orange header */}
-        <div className="flex items-center justify-between gap-4 bg-accent-50 px-4 py-4 sm:px-8">
-          <h2 className="font-inter text-Semi-bold-Headline-Small text-white">
-            Make Partial Payment
-          </h2>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
-            aria-label="Close"
-          >
-            <X className="h-6 w-6" />
-          </button>
+        <div className="bg-accent-50 px-4 py-4 sm:px-8">
+          <MobileModalStackedCloseHeader
+            variant="inverse"
+            title="Make Partial Payment"
+            titleClassName="font-inter text-Semi-bold-Headline-Small text-white"
+            onClose={handleClose}
+            closeIconClassName="h-6 w-6"
+            className="!px-0 !pt-0"
+          />
+          <div className="hidden items-center justify-between gap-4 md:flex">
+            <h2 className="font-inter text-Semi-bold-Headline-Small text-white">
+              Make Partial Payment
+            </h2>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
+              aria-label="Close"
+            >
+              <X className="h-6 w-6" />
+            </button>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 bg-white px-4 py-6 sm:px-8 sm:py-8">

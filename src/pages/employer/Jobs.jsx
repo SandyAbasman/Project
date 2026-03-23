@@ -8,7 +8,7 @@ import { Table } from "antd";
 import { NavLink } from "react-router";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import Upperlayout from "../../components/Upperlayout";
-import PageTitle from "../../components/PageTitle";
+import PageTitle, { mobileActionFirstLayout } from "../../components/PageTitle";
 
 const JOBS_PAGE_SIZE = 10;
 
@@ -135,11 +135,14 @@ export default function Jobs() {
       <Upperlayout />
 
       <PageTitle
+        {...mobileActionFirstLayout}
+        titleClassName="max-md:leading-snug"
+        subTitleClassName="max-md:!flex-nowrap max-md:!whitespace-nowrap max-md:overflow-x-auto max-md:w-full max-md:max-w-full max-md:[scrollbar-width:thin]"
         tittle="My Jobs"
         subTitle="Manage your job postings and create new opportunities"
       >
         <Link to={"/employer/createjobs"}>
-          <Button className="flex self-start px-2 py-1 text-sm md:self-center md:px-[0.7rem] md:py-[0.4rem] md:text-base">
+          <Button className="flex px-2 py-1 text-sm md:self-center md:px-[0.7rem] md:py-[0.4rem] md:text-base">
             <Plus />
             Create New Job
           </Button>

@@ -242,7 +242,7 @@ const Payment = () => {
                             )}
                           </div>
                           <div
-                            className={`flex shrink-0 items-center justify-center gap-1 rounded-[100px] px-2 py-1 ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"}`}
+                            className={`hidden shrink-0 items-center justify-center gap-1 rounded-[100px] px-2 py-1 md:flex ${payment?.status === "active" ? "bg-accent-95" : "bg-success-90"}`}
                           >
                             {payment?.status === "active" ? (
                               <>

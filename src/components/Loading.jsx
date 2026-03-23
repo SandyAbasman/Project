@@ -1,16 +1,16 @@
-import { ColorRing } from "react-loader-spinner";
-
-function Loading() {
+/**
+ * Shared loading indicator — thin border spinner (same visual as App Suspense fallback).
+ * Do not use inside primary button actions; those keep inline spinners / label changes.
+ */
+function Loading({ className = "" }) {
   return (
-    <ColorRing
-      visible={true}
-      height="80"
-      width="80"
-      ariaLabel="color-ring-loading"
-      wrapperStyle={{}}
-      wrapperClass="color-ring-wrapper"
-      colors={["#e15b64", "#f47e60", "#f8b26a", "#abbd81", "#849b87"]}
-    />
+    <div
+      role="status"
+      aria-label="Loading"
+      className={`inline-flex items-center justify-center ${className}`.trim()}
+    >
+      <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-neutral-900" />
+    </div>
   );
 }
 

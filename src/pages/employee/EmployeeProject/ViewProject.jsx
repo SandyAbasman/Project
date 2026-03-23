@@ -22,7 +22,7 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
   if (!project) return <div className="text-center">Project not found</div>;
 
   return (
-    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-3 self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:px-3 max-md:pb-4 md:gap-4 md:p-[1.5rem]">
+    <div className="flex h-auto w-full flex-shrink-0 flex-col gap-3 self-stretch rounded-[0.5rem] bg-[#fafafa] max-md:min-w-0 max-md:px-1 max-md:pb-0 md:gap-4 md:p-[1.5rem]">
       <div className="flex flex-col gap-[0.5px] self-stretch">
         <h2 className="font-inter text-[1.5rem] font-semibold leading-[normal] text-black">
           Project History
@@ -32,8 +32,8 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
         </p>
       </div>
 
-      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 max-md:min-w-0 max-md:gap-6 max-md:px-3 md:px-[1rem] md:pb-10">
-        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem] max-md:gap-4 max-md:p-4">
+      <div className="flex flex-col items-stretch gap-[2rem] self-stretch rounded-[1.5rem] bg-white pb-8 max-md:min-w-0 max-md:gap-6 max-md:px-1 md:px-[1rem] md:pb-10">
+        <div className="flex flex-col items-stretch gap-[1.5rem] self-stretch p-[1.5rem] max-md:gap-4 max-md:px-0 max-md:py-4">
           <div
             role="button"
             tabIndex={0}
@@ -43,7 +43,7 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
             }}
             className="mb-4 flex w-full cursor-pointer justify-end md:mb-6"
           >
-            <span className="text-Medium-Body-Medium text-neutral-40 transition-colors hover:text-error-40">
+            <span className="text-Medium-Body-Medium text-neutral-40 transition-colors hover:text-error-40 max-md:px-2">
               Close
             </span>
           </div>
@@ -118,18 +118,20 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
               return (
                 <div
                   key={update.id}
-                  className="flex w-full min-w-0 max-w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem]"
+                  className="flex w-full min-w-0 max-w-full flex-col items-start gap-[2rem] rounded-[1rem] border p-[1rem] max-md:overflow-hidden max-md:px-0 max-md:py-0"
                 >
                   {isMobile ? (
-                    <div className="scrollbar-hide flex w-full gap-4 overflow-x-auto pb-4">
-                      {update.media?.map((m) => (
-                        <img
-                          key={m.id}
-                          src={m.url || "images/projectImage.svg"}
-                          alt="Project update"
-                          className="h-48 min-w-[85vw] flex-shrink-0 rounded-xl object-cover"
-                        />
-                      ))}
+                    <div className="w-full py-4">
+                      <div className="scrollbar-hide flex w-full gap-4 overflow-x-auto pb-4 max-md:pb-0">
+                        {update.media?.map((m) => (
+                          <img
+                            key={m.id}
+                            src={m.url || "images/projectImage.svg"}
+                            alt="Project update"
+                            className="h-48 min-w-full w-full flex-shrink-0 object-cover"
+                          />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <div className="flex w-full min-w-0 items-start gap-[0.5rem]">

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Eye, Pencil, Trash2, X } from "lucide-react";
 import { toast } from "react-toastify";
+import { MobileModalStackedCloseHeader } from "../../components/MobileModalStackedCloseHeader";
 import { Modal } from "../../components/employer/payment-history/modal";
 import Button from "../../components/Button";
 import { RoleDetailCard } from "./RoleDetailsModal";
@@ -207,25 +208,12 @@ export function BulkRequestDetailModal({
     <>
       <Modal isOpen={isOpen} onClose={onClose} size="5xl" panelClassName="w-full bg-white" contentClassName="px-0 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white">
         <div className="flex w-full flex-col gap-6 rounded-2xl py-[0.5rem] bg-white">
-        {/* Header – Figma 5442-15293 mobile: "Bulk Labor Requests" 28px, subtitle, X 20px; desktop unchanged */}
-        <div className="flex flex-col gap-[11px] px-4 pt-0 md:hidden md:gap-2 md:px-0 md:pt-0">
-          <div className="flex w-full items-start justify-between gap-2">
-            <h2 className="font-inter text-[28px] font-semibold leading-9 tracking-[0.15px] text-primary-10">
-              Bulk Labor Requests
-            </h2>
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-md p-1 text-neutral-60 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40 shrink-0"
-              aria-label="Close"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-          <p className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
-            Track your bulk labor requests, review talent availability, and manage payments.
-          </p>
-        </div>
+        <MobileModalStackedCloseHeader
+          title="Bulk Labor Requests"
+          subTitle="Track your bulk labor requests, review talent availability, and manage payments."
+          subTitleClassName="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40"
+          onClose={onClose}
+        />
 
         {/* Desktop/tablet header: original layout (title + description block, Edit + X on the right) */}
         <div className="hidden flex-col gap-1 md:flex">
@@ -408,7 +396,16 @@ export function BulkRequestDetailModal({
           <>
             {showRoleDetails && (
               <div className="flex flex-col gap-4 pt-2">
-                <div className="flex items-center justify-between">
+                <MobileModalStackedCloseHeader
+                  title={
+                    <h3 className="font-inter text-[2rem] font-semibold leading-tight tracking-[0.15px] text-neutral-20">
+                      Role Details
+                    </h3>
+                  }
+                  onClose={() => setShowRoleDetails(false)}
+                  closeLabel="Close role details"
+                />
+                <div className="hidden md:flex md:items-center md:justify-between">
                   <h3 className="font-inter text-Semi-bold-Headline-Small tracking-[0.15px] text-neutral-20">
                     Role Details
                   </h3>

@@ -1,4 +1,5 @@
 import { Bell, PartyPopper, X } from "lucide-react";
+import { MobileModalStackedCloseHeader } from "./MobileModalStackedCloseHeader";
 import { useActOnJobOfferMutation } from "../redux/employeeSlice";
 import { useGetProfileQuery } from "../redux/profileSlice";
 import { toast } from "react-toastify";
@@ -47,31 +48,57 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
         className="mx-auto flex max-h-[calc(100dvh-3rem)] min-h-[min(26rem,72dvh)] w-full max-w-md flex-col gap-6 overflow-y-auto overflow-x-hidden rounded-2xl bg-white pb-6 shadow-lg sm:min-h-[28rem]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center justify-between rounded-t-2xl bg-primary-20 px-5 py-2.5 sm:px-6 sm:py-3">
-          <div className="flex items-center gap-2">
-            <Bell
-              className="size-8 shrink-0 text-neutral-100"
-              strokeWidth={1.5}
-              aria-hidden
-            />
-            <p
-              id="hired-modal-title"
-              className="whitespace-nowrap text-[1.375rem] font-normal leading-7 text-neutral-100"
-            >
-              You&apos;ve been hired
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
+        <div className="shrink-0 rounded-t-2xl bg-primary-20 px-5 py-2.5 sm:px-6 sm:py-3">
+          <MobileModalStackedCloseHeader
+            variant="inverse"
+            title={
+              <div className="flex items-center gap-2">
+                <Bell
+                  className="size-8 shrink-0 text-neutral-100"
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
+                <p
+                  id="hired-modal-title"
+                  className="whitespace-nowrap text-[2rem] font-normal leading-[2.5rem] text-neutral-100"
+                >
+                  You&apos;ve been hired
+                </p>
+              </div>
+            }
+            onClose={() => {
               closeModal(true);
               setShowModal(false);
             }}
-            className="flex size-6 shrink-0 items-center justify-center text-neutral-100"
-            aria-label="Close"
-          >
-            <X className="size-6" strokeWidth={1.75} />
-          </button>
+            closeIconClassName="size-6"
+            closeButtonClassName="flex size-6 shrink-0 items-center justify-center text-neutral-100"
+            className="!px-0 !pt-0"
+          />
+          <div className="hidden items-center justify-between md:flex">
+            <div className="flex items-center gap-2">
+              <Bell
+                className="size-8 shrink-0 text-neutral-100"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+              <p
+                className="whitespace-nowrap text-[1.375rem] font-normal leading-7 text-neutral-100"
+              >
+                You&apos;ve been hired
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                closeModal(true);
+                setShowModal(false);
+              }}
+              className="flex size-6 shrink-0 items-center justify-center text-neutral-100"
+              aria-label="Close"
+            >
+              <X className="size-6" strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-1 flex-col items-start justify-center gap-5 px-5 py-2 sm:px-6 sm:py-4">

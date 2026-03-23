@@ -14,7 +14,11 @@ const Profile = () => {
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       {/* edit profile */}
       <Upperlayout />
-      <PageTitle tittle="My Profile" titleBlockClassName="min-w-0 shrink-0">
+      <PageTitle
+        tittle="My Profile"
+        titleBlockClassName="min-w-0 shrink-0"
+        className="max-md:px-4"
+      >
         <Button
           type="button"
           variant="outline"
