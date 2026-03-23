@@ -9,22 +9,33 @@ const PageTitle = ({
   number,
   className,
   titleBlockClassName,
+  /** Stack action (children) above title on small screens, right-aligned — desktop layout unchanged. */
+  mobileActionTop = false,
 }) => {
+  const hasAction = Children.count(children) > 0;
+
+  const rootClass = mobileActionTop
+    ? "flex h-auto w-full flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4"
+    : "flex h-auto w-full flex-row items-start justify-between gap-x-3 gap-y-2 md:items-center md:gap-0";
+
+  const titleBlockClass = mobileActionTop
+    ? `flex min-w-0 flex-1 flex-col items-start gap-[2px] self-start order-2 w-full md:order-1 md:max-w-[60%] md:flex-none md:w-fit`
+    : `flex min-w-0 flex-1 flex-col items-start gap-[2px] self-start md:max-w-[60%] md:flex-none md:w-fit`;
+
+  const actionWrapClass = mobileActionTop
+    ? "flex shrink-0 items-start order-1 w-full justify-end self-stretch md:order-2 md:w-auto md:justify-start md:self-center"
+    : "flex shrink-0 items-start self-start";
+
   return (
-    <div
-      className={`flex h-auto  w-full flex-row items-start justify-between gap-x-3 gap-y-2 md:items-center md:gap-0 ${className ?? ""}`}
-    >
+    <div className={`${rootClass} ${className ?? ""}`}>
       <div
-        className={`flex min-w-0 flex-1 flex-col items-start gap-[2px] self-start md:max-w-[60%] md:flex-none md:w-fit ${titleBlockClassName ?? ""}`}
+        className={`${titleBlockClass} ${titleBlockClassName ?? ""}`}
       >
-      
-      
         <h2
           className={`text-Semi-bold-Title-Large text-primary-10 ${titleClassName ?? ""}`.trim()}
         >
           {tittle}
         </h2>
-
 
         {((subTitle != null && subTitle !== "") || number != null) && (
           <p
@@ -41,8 +52,8 @@ const PageTitle = ({
           </p>
         )}
       </div>
-      {Children.count(children) > 0 ? (
-        <div className="flex shrink-0 items-start self-start">{children}</div>
+      {hasAction ? (
+        <div className={actionWrapClass}>{children}</div>
       ) : null}
     </div>
   );

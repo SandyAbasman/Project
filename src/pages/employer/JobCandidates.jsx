@@ -29,6 +29,9 @@ function applicationStatusLabel(status) {
 function JobCandidatesHeader({ jobName }) {
   return (
     <PageTitle
+      mobileActionTop
+      titleClassName="max-md:text-Semi-bold-Title-Medium max-md:leading-snug"
+      subTitleClassName="max-md:!flex-nowrap max-md:!whitespace-nowrap max-md:overflow-x-auto max-md:w-full max-md:max-w-full max-md:[scrollbar-width:thin]"
       tittle={`Candidates for ${jobName} Job`}
       subTitle="Manage candidates and track their application status"
     >
