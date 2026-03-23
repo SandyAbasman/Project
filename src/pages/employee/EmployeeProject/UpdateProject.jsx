@@ -182,7 +182,7 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
                 <Button
                   type="submit"
                   variant="outline"
-                  className="group flex items-center justify-center !bg-transparent px-4 py-2 text-sm hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white active:!border-primary-40 active:!bg-primary-40 active:!text-white"
+                  className="group flex items-center justify-center !bg-transparent !text-primary-40 px-4 py-2 text-sm hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white active:!border-primary-40 active:!bg-primary-40 active:!text-white"
                 >
                   Update Projects
                 </Button>
