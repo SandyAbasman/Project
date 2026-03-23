@@ -170,7 +170,7 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
                         type="button"
                         onClick={() => setIsApplyForJob(false)}
                         variant="outline"
-                        className="flex w-full border border-primary-40 bg-white py-[0.5rem] text-primary-40 md:w-auto"
+                        className="flex w-full py-[0.5rem] md:w-auto"
                       >
                         Save Draft
                         <File className="mr-2 h-5 w-5" />

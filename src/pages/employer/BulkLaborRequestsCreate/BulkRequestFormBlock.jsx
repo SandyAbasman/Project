@@ -128,8 +128,9 @@ const BulkRequestFormBlock = ({
             </p>
             <Button
               type="button"
+              variant="outline"
               onClick={() => onBrowseClick(requestIndex)}
-              className="flex items-center gap-[0.62rem] border border-primary-40 bg-white text-primary-40"
+              className="flex items-center gap-[0.62rem]"
             >
               Browse Files
             </Button>

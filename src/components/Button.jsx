@@ -1,6 +1,10 @@
-/* eslint-disable react/prop-types */
+import { cn } from "../lib/cn";
 
-const baseStyles =
+/**
+ * Shared layout + focus/disabled only. No background, border, or text color —
+ * use for one-off buttons so styles live at the call site, not in variant recipes.
+ */
+export const buttonBaseStyles =
   "inline-flex items-center justify-center gap-[0.2rem] text-nowrap font-medium transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 md:gap-[0.625rem]";
 
 const variantStyles = {
@@ -24,6 +28,29 @@ const OUTLINE_BORDER = {
   borderColor: "#466804",
 };
 
+function variantClassFor(variant) {
+  if (variant === "unstyled") {
+    return "";
+  }
+  if (variant === "outline") {
+    return variantStyles.outline;
+  }
+  if (variant === "primary") {
+    return variantStyles.primary;
+  }
+  if (import.meta.env.DEV) {
+    console.warn(
+      `[Button] Unknown variant "${String(variant)}", using "primary". Valid: primary, outline, unstyled.`,
+    );
+  }
+  return variantStyles.primary;
+}
+
+/**
+ * Prefer putting visual overrides in `className` — they merge with `tailwind-merge`
+ * so call-site utilities win over variant defaults when they conflict.
+ * Use `!` on a utility only if something outside Tailwind still wins.
+ */
 const Button = ({
   children,
   className = "",
@@ -31,18 +58,35 @@ const Button = ({
   style,
   ...rest
 }) => {
-  const v = variantStyles[variant] ?? variantStyles.primary;
-  const outlineStyle = variant === "outline" ? OUTLINE_BORDER : undefined;
+  const v = variantClassFor(variant);
+  const outlineStyle =
+    variant === "outline" ? OUTLINE_BORDER : undefined;
 
   return (
     <button
       {...rest}
       style={outlineStyle ? { ...outlineStyle, ...style } : style}
-      className={`${baseStyles} ${v} ${className}`.trim()}
+      className={cn(buttonBaseStyles, v, className)}
     >
       {children}
     </button>
   );
 };
+
+/**
+ * `<button>` with shared focus/disabled behavior only. Supply all colors, borders,
+ * and padding via `className` in the parent file so changes stay local.
+ */
+export function ButtonBase({ children, className = "", style, ...rest }) {
+  return (
+    <button
+      {...rest}
+      style={style}
+      className={cn(buttonBaseStyles, className)}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default Button;

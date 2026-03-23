@@ -94,10 +94,11 @@ const BulkLaborRequests = () => {
           >
             <Button
               type="button"
-              className="flex shrink-0 items-center !gap-1.5 !px-3 !py-1.5 !text-xs border border-primary-40 bg-white text-primary-40 md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+              variant="outline"
+              className="group flex shrink-0 items-center !gap-1.5 !bg-transparent !px-3 !py-1.5 !text-xs hover:!bg-primary-40 hover:!text-white md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
             >
               <Plus
-                className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+                className="h-3.5 w-3.5 shrink-0 transition duration-200 group-hover:brightness-0 group-hover:invert md:h-4 md:w-4"
                 aria-hidden
               />
               Create a Bulk Labor Request
@@ -112,10 +113,11 @@ const BulkLaborRequests = () => {
         >
           <Button
             type="button"
-            className="flex w-full items-center justify-center !gap-1.5 !px-3 !py-1.5 !text-xs border border-primary-40 bg-white text-primary-40 md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+            variant="outline"
+            className="group flex w-full items-center justify-center !gap-1.5 !bg-transparent !px-3 !py-1.5 !text-xs hover:!bg-primary-40 hover:!text-white md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
           >
             <Plus
-              className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4"
+              className="h-3.5 w-3.5 shrink-0 transition duration-200 group-hover:brightness-0 group-hover:invert md:h-4 md:w-4"
               aria-hidden
             />
             Create a Bulk Labor Request

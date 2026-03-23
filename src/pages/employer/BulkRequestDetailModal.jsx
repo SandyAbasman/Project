@@ -471,7 +471,7 @@ export function BulkRequestDetailModal({
                     type="button"
                     onClick={handleRejectOffer}
                     disabled={isRejecting}
-                    className="flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] border border-error-80 bg-error-98 px-6 py-3 font-inter text-Medium-Body-Large text-error-60 tracking-[0.5px] hover:opacity-90 disabled:opacity-60 md:h-auto md:w-[16.9375rem] md:rounded-[6.25rem] md:text-Medium-Body-Medium md:text-accent-60"
+                    className="flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] border border-error-80 bg-error-98 px-6 py-3 font-inter text-Medium-Body-Large text-error-60 tracking-[0.5px] transition-colors duration-200 ease-out hover:border-error-40 hover:bg-error-40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-error-80 disabled:hover:bg-error-98 disabled:hover:text-error-60 md:h-auto md:w-[16.9375rem] md:rounded-[6.25rem] md:text-Medium-Body-Medium md:text-accent-60 md:hover:text-white"
                   >
                     {isRejecting ? "Rejecting…" : "Reject Offer"}
                   </button>
@@ -479,7 +479,7 @@ export function BulkRequestDetailModal({
                     type="button"
                     onClick={handleAcceptOffer}
                     disabled={isAccepting}
-                    className="flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] bg-primary-40 px-6 py-3 font-inter text-Medium-Body-Large text-white tracking-[0.5px] hover:bg-primary-50 disabled:opacity-60 md:h-auto md:w-[16.9375rem] md:rounded-[6.25rem] md:text-Medium-Body-Medium"
+                    className="flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] bg-primary-40 px-6 py-3 font-inter text-Medium-Body-Large text-white tracking-[0.5px] transition-colors duration-200 ease-out hover:bg-primary-50 active:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary-40 md:h-auto md:w-[16.9375rem] md:rounded-[6.25rem] md:text-Medium-Body-Medium"
                   >
                     {isAccepting ? "Accepting…" : "Accept Offer"}
                   </button>

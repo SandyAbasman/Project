@@ -130,7 +130,7 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
             type="button"
             onClick={() => handleAction("rejected")}
             disabled={isLoading}
-            className="flex flex-1 items-center justify-center rounded-full border border-error-90 bg-error-100 px-5 py-2.5 text-Medium-Body-Large font-medium text-error-40 disabled:opacity-60"
+            className="flex flex-1 items-center justify-center rounded-full border border-error-90 bg-error-100 px-5 py-2.5 text-Medium-Body-Large font-medium text-error-40 transition-colors duration-200 ease-out hover:border-error-40 hover:bg-error-40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-error-90 disabled:hover:bg-error-100 disabled:hover:text-error-40"
           >
             {isLoading ? "Loading..." : "Reject"}
           </button>
@@ -138,7 +138,7 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
             type="button"
             onClick={() => handleAction("accepted")}
             disabled={isLoading}
-            className="flex flex-1 items-center justify-center rounded-full bg-primary-40 px-5 py-2.5 text-Medium-Body-Large font-medium text-neutral-100 disabled:opacity-60"
+            className="flex flex-1 items-center justify-center rounded-full bg-primary-40 px-5 py-2.5 text-Medium-Body-Large font-medium text-neutral-100 transition-colors duration-200 ease-out hover:bg-primary-50 active:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary-40"
           >
             {isLoading ? "Loading..." : "Accept"}
           </button>

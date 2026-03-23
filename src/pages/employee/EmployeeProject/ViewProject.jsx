@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Briefcase, MapPin, Calendar, Clock3, Plus } from "lucide-react";
 import Button from "../../../components/Button";
+import { cn } from "../../../lib/cn";
 import Loading from "../../../components/Loading";
 import EmployeeClockIn from "../../../components/employee/employee-clockin";
 import { useGetProjectByIdQuery } from "../../../redux/profileSlice";
@@ -53,17 +54,37 @@ const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
             <div className="grid w-full max-w-full grid-cols-2 gap-2 max-md:min-w-0 md:flex md:w-auto md:shrink-0 md:grid-cols-none md:items-center md:justify-end md:gap-[1rem]">
               <Button
                 type="button"
-                onClick={() => setIsClockinModalActive(true)}
-                className="flex items-center justify-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small"
+                variant="outline"
+                aria-pressed={isClockinModalActive}
+                onClick={() => setIsClockinModalActive((open) => !open)}
+                className={cn(
+                  "group flex items-center justify-center gap-2 text-Medium-Body-Large max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small",
+                  isClockinModalActive
+                    ? "!border-primary-40 !bg-primary-40 !text-white hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white [&:active]:!border-primary-40 [&:active]:!bg-primary-40 [&:active]:!text-white"
+                    : "!bg-transparent text-primary-40 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white [&:active]:!border-primary-40 [&:active]:!bg-primary-40 [&:active]:!text-white",
+                )}
               >
-                <Clock3 className="h-4 w-4 shrink-0" /> Clock-In
+                <Clock3
+                  className={cn(
+                    "h-4 w-4 shrink-0 transition-colors duration-200",
+                    isClockinModalActive
+                      ? "!text-white"
+                      : "text-primary-40 group-hover:!text-white group-focus-visible:!text-white group-active:!text-white",
+                  )}
+                  aria-hidden
+                />{" "}
+                Clock-In
               </Button>
               <Button
                 type="button"
+                variant="outline"
                 onClick={() => onUpdateProject(projectId)}
-                className="flex items-center justify-center gap-2 rounded-[6.25rem] border border-primary-40 bg-white text-Medium-Body-Large text-primary-40 focus:bg-primary-40 focus:text-white active:bg-primary-40 active:text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small"
+                className="group flex items-center justify-center gap-2 !bg-transparent text-primary-40 text-Medium-Body-Large hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white [&:active]:!border-primary-40 [&:active]:!bg-primary-40 [&:active]:!text-white max-md:!w-full max-md:whitespace-normal max-md:px-3 max-md:py-2.5 max-md:text-Medium-Body-Small"
               >
-                <Plus className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
+                <Plus
+                  className="h-4 w-4 shrink-0 text-primary-40 transition-colors duration-200 group-hover:!text-white group-focus-visible:!text-white group-active:!text-white"
+                  aria-hidden
+                />
                 Update Projects
               </Button>
             </div>

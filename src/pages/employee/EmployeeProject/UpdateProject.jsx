@@ -180,8 +180,9 @@ const UpdateProject = ({ projectId, onClose, onUpdateSuccess }) => {
 
               <div className="flex justify-center">
                 <Button
-                  className="flex items-center justify-center rounded-full border border-primary-40 bg-white px-4 py-2 text-sm text-primary-40 hover:cursor-pointer"
                   type="submit"
+                  variant="outline"
+                  className="group flex items-center justify-center !bg-transparent px-4 py-2 text-sm hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white focus-visible:!border-primary-40 focus-visible:!bg-primary-40 focus-visible:!text-white active:!border-primary-40 active:!bg-primary-40 active:!text-white"
                 >
                   Update Projects
                 </Button>

@@ -55,7 +55,7 @@ const CreateInvoiceModal = ({ isOpen, onClose }) => {
                     <Button onClick={handleInvoiceCreation} className="w-full !rounded-full">
                         Create Invoice
                     </Button>
-                    <Button variant="outline" onClick={handleCancel} className="w-full bg-transparent !rounded-full">
+                    <Button variant="outline" onClick={handleCancel} className="w-full !bg-transparent !rounded-full">
                         Cancel
                     </Button>
                 </div>

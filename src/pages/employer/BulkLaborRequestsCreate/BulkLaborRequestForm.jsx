@@ -151,8 +151,9 @@ const BulkLaborRequestForm = ({
             <div className="flex w-full flex-shrink-0 flex-col gap-3 py-4 md:flex-row md:justify-between md:items-start">
               <Button
                 type="button"
+                variant="outline"
                 onClick={() => arrayHelpers.push({ ...initialRequestValues })}
-                className="flex w-full items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-white py-3 text-Medium-Body-Small font-medium text-primary-40 sm:text-Medium-Body-Large md:w-auto md:gap-[0.62rem]"
+                className="flex w-full items-center justify-center gap-2 !rounded-[100px] py-3 text-Medium-Body-Small font-medium sm:text-Medium-Body-Large md:w-auto md:gap-[0.62rem]"
               >
                 <Plus size={20} className="shrink-0" />
                 Add Another Request

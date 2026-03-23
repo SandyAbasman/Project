@@ -168,8 +168,10 @@ export function MakePartialPaymentModal({
           <div className="flex h-[2.75rem] w-full self-stretch items-center justify-between gap-4 pt-2">
             <Button
               type="button"
+              variant="outline"
               onClick={handleClose}
-              className="flex h-full w-[25rem] items-center justify-center rounded-[6.25rem] border border-neutral-90 bg-white px-6 py-2.5 font-inter text-Medium-Body-Medium text-neutral-40 hover:bg-neutral-98"
+              style={{ borderColor: "#E3E3E3" }}
+              className="flex h-full w-[25rem] items-center justify-center !rounded-[6.25rem] !border-neutral-90 !bg-white px-6 py-2.5 font-inter text-Medium-Body-Medium !text-neutral-40 hover:!border-neutral-90 hover:!bg-neutral-98 hover:!text-neutral-40"
             >
               Cancel
             </Button>

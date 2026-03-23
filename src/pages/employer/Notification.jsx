@@ -79,37 +79,40 @@ const Notification = () => {
     );
   }
 
-  // filter out any notification whose user is null and job is active (employer notifications)
   const notificationsList = Array.isArray(notificationsData?.notifications)
     ? notificationsData.notifications
     : [];
-  const validNotifications = notificationsList.filter(
-    (n) => n && n.user != null && n.job?.status === "active",
+
+  const unreadNotifications = notificationsList.filter(
+    (n) => n && n.is_read !== true && n.read !== true,
   );
-  const totalPages = Math.max(1, Math.ceil(validNotifications.length / NOTIFICATIONS_PAGE_SIZE));
-  const paginatedNotifications = validNotifications.slice(
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(unreadNotifications.length / NOTIFICATIONS_PAGE_SIZE),
+  );
+  const paginatedNotifications = unreadNotifications.slice(
     page * NOTIFICATIONS_PAGE_SIZE,
     (page + 1) * NOTIFICATIONS_PAGE_SIZE,
   );
-  const unreadCount = notificationsData?.unread_count ?? validNotifications.length;
+  const unreadCount =
+    typeof notificationsData?.unread_count === "number"
+      ? notificationsData.unread_count
+      : unreadNotifications.length;
 
-  if (validNotifications.length === 0) {
+  if (unreadNotifications.length === 0) {
     return (
       <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
         <Upperlayout />
         <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white px-3 py-4 md:px-[1rem] md:py-[1.5rem]">
-          <PageTitle
-            tittle="Notifications"
-            subTitle="You have no unread notifications"
-          />
+          <PageTitle tittle="Notifications" subTitle="No unread notifications" />
           <EmptyState
             hideTitle
             img="/images/emptyNotification.svg"
-            description="You have no notifications yet!"
+            description="You're all caught up"
             subDescription={
               <p>
-                Looks like you have not received any notification yet. <br /> Your
-                notifications will appear here when you do.
+                You have no unread notifications. New ones will show up here.
               </p>
             }
           />

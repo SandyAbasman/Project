@@ -54,8 +54,9 @@ const BulkLaborRequestReview = ({
       <div className="flex w-full flex-shrink-0 flex-col gap-3 border-t border-neutral-90 bg-white pt-4 md:flex-row md:items-center md:justify-between">
         <Button
           type="button"
+          variant="outline"
           onClick={onBack}
-          className="flex w-full items-center justify-center gap-2 rounded-[100px] border border-primary-40 bg-white py-3 text-Medium-Body-Small font-medium text-primary-40 sm:text-Medium-Body-Large md:w-auto"
+          className="flex w-full items-center justify-center gap-2 !rounded-[100px] py-3 text-Medium-Body-Small font-medium sm:text-Medium-Body-Large md:w-auto"
         >
           <X size={20} className="shrink-0" />
           Back

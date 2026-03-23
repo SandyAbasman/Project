@@ -16,6 +16,24 @@ import BulkLabourTab from "./BulkLabourTab";
 
 const PAYMENT_REQUESTS_PAGE_SIZE = 10;
 
+/** Newest first; supports API field names used on job / payment-request payloads. */
+function paymentRequestCreatedMs(p) {
+  const raw =
+    p?.date_created ??
+    p?.created_at ??
+    p?.payment_request?.date_created ??
+    p?.payment_request?.created_at;
+  if (raw == null || raw === "") return 0;
+  const t = new Date(raw).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+
+function sortPaymentRequestsByCreatedDesc(items) {
+  return [...items].sort(
+    (a, b) => paymentRequestCreatedMs(b) - paymentRequestCreatedMs(a),
+  );
+}
+
 /** Match employee payment tabs (EmployeePayment.jsx). */
 const PAYMENT_TAB_CLASS =
   "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-3 py-2 text-center text-Medium-Body-Medium tracking-[0.5px] text-primary-40 outline-none ring-0 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 md:px-4 md:py-2.5 md:text-Medium-Body-Large";
@@ -39,6 +57,7 @@ const Payment = () => {
   const paymentRequestsTotal = paymentRequestsRaw?.count ?? paymentRequestsRaw?.total ?? paymentRequestsList.length;
   const paymentRequestsTotalPages = Math.max(1, Math.ceil(paymentRequestsTotal / PAYMENT_REQUESTS_PAGE_SIZE));
   const showPaymentRequestsPagination = paymentRequestsList.length > 0;
+  const paymentRequestsSorted = sortPaymentRequestsByCreatedDesc(paymentRequestsList);
 
   if (isLoading || isPaymentLoading)
     return (
@@ -87,7 +106,7 @@ const Payment = () => {
             </TabList>
             <TabPanel>
               <JobPaymentRequestsTab
-                paymentRequests={paymentRequestsList}
+                paymentRequests={paymentRequestsSorted}
                 pagination={
                   showPaymentRequestsPagination
                     ? {
@@ -104,7 +123,7 @@ const Payment = () => {
             </TabPanel>
             <TabPanel>
               <TalentPaymentRequestsTab
-                paymentRequests={paymentRequestsList}
+                paymentRequests={paymentRequestsSorted}
                 onReviewPayment={handleReviewPayment}
                 pagination={
                   showPaymentRequestsPagination

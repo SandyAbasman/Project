@@ -1,59 +1,65 @@
+import { useState } from "react";
 import { X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useActOnRequestPaymentMutation } from "../../redux/employerSlice";
 import { formatToNaira } from "../../utils/date-formatter";
 import { employeeNameFromPayment } from "../../utils/employee-display-name";
+import SuccessModal from "./SuccessModal";
+
+const SUCCESS_COPY = {
+  approved: "Payment Approved Successfully!",
+  rejected: "Payment Request Rejected Successfully!",
+};
+
+const TOAST_COPY = {
+  approved: "Payment approved successfully!",
+  rejected: "Payment request rejected successfully!",
+};
 
 const PaymentModal = ({ payment, onClose }) => {
-  const [requestPayment] = useActOnRequestPaymentMutation();
+  const [requestPayment, { isLoading }] = useActOnRequestPaymentMutation();
+  const [outcome, setOutcome] = useState(null);
 
-  // const [proof, setProof] = useState("");
+  const paymentRequestId = payment?.payment_request?.id;
 
-  console.log(payment);
-
-  const handleApprovePaymentRequest = async (paymentId) => {
+  const runAct = async (status) => {
+    if (paymentRequestId == null) {
+      toast.error("Missing payment request. Cannot update.");
+      return;
+    }
     try {
-      const response = await requestPayment({
-        payment_request_id: paymentId,
-        status: "approved",
+      await requestPayment({
+        payment_request_id: paymentRequestId,
+        status,
       }).unwrap();
-      console.log("Payment request response:", response);
-      if (response) {
-        toast.success("Payment request  accpeted successfully!");
-      } else {
-        toast.error("Failed to approve payment. Please try again.");
-      }
+      toast.success(TOAST_COPY[status]);
+      setOutcome(status);
     } catch (error) {
-      console.error("Error requesting payment:", error);
+      console.error("Error updating payment request:", error);
+      const detail =
+        error?.data?.detail ??
+        error?.data?.message ??
+        (typeof error?.data === "string" ? error.data : null);
       toast.error(
-        error.detail || "Failed to approve payment. Please try again.",
+        detail ||
+          (status === "approved"
+            ? "Failed to approve payment. Please try again."
+            : "Failed to reject payment request. Please try again."),
       );
-    } finally {
-      onClose();
     }
   };
 
-  const handleRejectPaymentRequest = async (paymentId) => {
-    try {
-      const response = await requestPayment({
-        payment_request_id: paymentId,
-        status: "rejected",
-      }).unwrap();
-      console.log("Payment request response:", response);
-      if (response) {
-        toast.success("Payment request rejected successfully!");
-      } else {
-        toast.error("Failed to reject payment request. Please try again.");
-      }
-    } catch (error) {
-      console.error("Error requesting payment:", error);
-      toast.error(
-        error.detail || "Failed to reject payment . Please try again.",
-      );
-    } finally {
-      onClose();
-    }
-  };
+  const handleApprovePaymentRequest = () => runAct("approved");
+  const handleRejectPaymentRequest = () => runAct("rejected");
+
+  if (outcome) {
+    return (
+      <SuccessModal
+        onClose={onClose}
+        description={SUCCESS_COPY[outcome]}
+      />
+    );
+  }
 
   return (
     <>
@@ -68,7 +74,7 @@ const PaymentModal = ({ payment, onClose }) => {
             <h1 className="mb-4 text-Semi-bold-Title-Medium text-primary-100 md:text-Semi-bold-Headline-Small">
               Review Payment Request
             </h1>
-            <button onClick={onClose}>
+            <button type="button" onClick={onClose}>
               <X className="text-primary-100" />
             </button>
           </div>
@@ -99,25 +105,21 @@ const PaymentModal = ({ payment, onClose }) => {
               {formatToNaira(payment?.salary)}
             </p>
           </div>
-          {/* <div className="mb-6">
-                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Approval Notes</h3>
-                        <textarea name="approval-notes" id="approval-notes" rows={4} className="w-full rounded-lg bg-transparent border border-primary-70"></textarea>
-                    </div> */}
 
           <div className="flex flex-col gap-4 md:flex-row md:justify-between">
             <button
-              className="order-2 flex-1 rounded-full border border-primary-40 bg-primary-100 px-6 py-2 text-Medium-Body-Small text-primary-40 md:order-none"
-              onClick={() =>
-                handleRejectPaymentRequest(payment.payment_request?.id)
-              }
+              type="button"
+              disabled={isLoading}
+              className="order-2 flex-1 rounded-full border border-primary-40 bg-primary-100 px-6 py-2 text-Medium-Body-Small text-primary-40 disabled:opacity-60 md:order-none"
+              onClick={handleRejectPaymentRequest}
             >
               Reject Request
             </button>
             <button
-              onClick={() =>
-                handleApprovePaymentRequest(payment.payment_request?.id)
-              }
-              className="flex-1 rounded-full bg-primary-40 px-6 py-2 text-Medium-Body-Small text-primary-100"
+              type="button"
+              disabled={isLoading}
+              onClick={handleApprovePaymentRequest}
+              className="flex-1 rounded-full bg-primary-40 px-6 py-2 text-Medium-Body-Small text-primary-100 disabled:opacity-60"
             >
               Approve & Release Payment
             </button>

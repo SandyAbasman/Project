@@ -165,10 +165,11 @@ const JobDetails = ({ setIsOverlay }) => {
           {/* Action Buttons */}
           <div className="flex w-full flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
             <Button
+              variant="outline"
               onClick={() => setIsApplyForJob(true)}
-              className="flex w-full items-center justify-center gap-2 border border-primary-40 bg-white px-4 py-2.5 text-sm text-primary-40 hover:bg-primary-50 sm:w-auto sm:text-base"
+              className="w-full gap-2 py-2.5 sm:w-auto sm:text-base md:py-[0.75rem]"
             >
-              <Send className="h-5 w-5" />
+              <Send className="h-5 w-5 shrink-0" />
               Apply for this Job
             </Button>
             <Button

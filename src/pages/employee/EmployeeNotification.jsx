@@ -76,34 +76,38 @@ const Notification = () => {
   const notificationsList = Array.isArray(notificationsData?.notifications)
     ? notificationsData.notifications
     : [];
-  const validNotifications = notificationsList.filter(
-    (n) => n && n.user != null && n.job?.status === "active",
+
+  /** Unread only; omit job/user/status filtering — use API payload as-is. */
+  const unreadNotifications = notificationsList.filter(
+    (n) => n && n.is_read !== true && n.read !== true,
   );
-  const totalPages = Math.max(1, Math.ceil(validNotifications.length / NOTIFICATIONS_PAGE_SIZE));
-  const paginatedNotifications = validNotifications.slice(
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(unreadNotifications.length / NOTIFICATIONS_PAGE_SIZE),
+  );
+  const paginatedNotifications = unreadNotifications.slice(
     page * NOTIFICATIONS_PAGE_SIZE,
     (page + 1) * NOTIFICATIONS_PAGE_SIZE,
   );
   const unreadCount =
-    notificationsData?.unread_count ?? validNotifications.length;
+    typeof notificationsData?.unread_count === "number"
+      ? notificationsData.unread_count
+      : unreadNotifications.length;
 
-  if (validNotifications.length === 0) {
+  if (unreadNotifications.length === 0) {
     return (
       <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
         <EmployeeUpperLayout />
         <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
-          <PageTitle
-            tittle="Notifications"
-            subTitle="You have no unread notifications"
-          />
+          <PageTitle tittle="Notifications" subTitle="No unread notifications" />
           <EmptyState
             hideTitle
             img="/images/emptyNotification.svg"
-            description="You have no notifications yet!"
+            description="You're all caught up"
             subDescription={
               <p>
-                Looks like you have not received any notification yet. <br /> Your
-                notifications will appear here when you do.
+                You have no unread notifications. New ones will show up here.
               </p>
             }
           />
@@ -118,7 +122,7 @@ const Notification = () => {
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
         <PageTitle
           tittle="Notifications"
-          subTitle={`Unread Notifications `}
+          subTitle="Unread Notifications"
           number={`${unreadCount}`}
         />
 
@@ -648,20 +652,22 @@ export const HiredModal = ({ closeModal, notification }) => {
           <p className="text-Regular-Body-Large text-neutral-40">
             Tap Accept to confirm or Reject if you&apos;re unavailable.
           </p>
-          <div className="flex items-center justify-between">
+          <div className="flex gap-3">
             <button
-              onClick={() => handleAction("accepted")}
-              disabled={isLoading}
-              className="w-2/5 rounded-full bg-PrimaryColor px-4 py-3 text-success-100"
-            >
-              {isLoading ? "Loading..." : "Accept"}
-            </button>
-            <button
+              type="button"
               onClick={() => handleAction("rejected")}
               disabled={isLoading}
-              className="w-2/5 rounded-full bg-red-600 px-4 py-3 text-success-100"
+              className="flex flex-1 items-center justify-center rounded-full border border-error-90 bg-error-100 px-5 py-2.5 text-Medium-Body-Large font-medium text-error-40 transition-colors duration-200 ease-out hover:border-error-40 hover:bg-error-40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-error-90 disabled:hover:bg-error-100 disabled:hover:text-error-40"
             >
               {isLoading ? "Loading..." : "Reject"}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleAction("accepted")}
+              disabled={isLoading}
+              className="flex flex-1 items-center justify-center rounded-full bg-primary-40 px-5 py-2.5 text-Medium-Body-Large font-medium text-neutral-100 transition-colors duration-200 ease-out hover:bg-primary-50 active:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary-40"
+            >
+              {isLoading ? "Loading..." : "Accept"}
             </button>
           </div>
         </div>

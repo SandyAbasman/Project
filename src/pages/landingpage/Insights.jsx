@@ -47,7 +47,10 @@ const Insights = () => {
 
       <div className="flex w-full justify-center lg:hidden">
         <Link to={"/login"} className="w-full max-w-md sm:w-auto">
-          <Button className="h-auto w-full border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 sm:w-auto">
+          <Button
+            variant="outline"
+            className="h-auto w-full px-[1.5rem] py-[0.75rem] sm:w-auto"
+          >
             See More
           </Button>
         </Link>

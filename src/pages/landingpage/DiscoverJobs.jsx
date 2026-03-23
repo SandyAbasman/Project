@@ -43,7 +43,10 @@ const DiscoverJobs = () => {
             to={"/login"}
             className="flex h-auto w-full flex-row items-start justify-end lg:justify-center"
           >
-            <Button className="h-auto shrink-0 border border-primary-40 bg-white px-[1.5rem] py-[0.75rem] text-primary-40 lg:w-[22.25rem] lg:items-center lg:justify-center lg:border-none lg:bg-primary-40 lg:text-white">
+            <Button
+              variant="outline"
+              className="h-auto w-full shrink-0 px-[1.5rem] py-[0.75rem] lg:w-[22.25rem] lg:justify-center lg:!border-transparent lg:!bg-primary-40 lg:!text-OnPrimaryColor lg:hover:!bg-primary-50 lg:hover:!text-OnPrimaryColor"
+            >
               See More
             </Button>
           </Link>

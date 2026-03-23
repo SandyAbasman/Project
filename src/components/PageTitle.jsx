@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import { Children } from "react";
 
 const PageTitle = ({
@@ -29,12 +28,16 @@ const PageTitle = ({
 
         {((subTitle != null && subTitle !== "") || number != null) && (
           <p
-            className={`text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large ${subTitleClassName ?? ""}`}
+            className={`flex flex-wrap items-baseline gap-x-2 text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large ${subTitleClassName ?? ""}`}
           >
-            {subTitle}
-            <span className="text-Semi-bold-Body-Medium text-primary-40">
-              {number}
-            </span>
+            {subTitle != null && subTitle !== "" ? (
+              <span>{subTitle}</span>
+            ) : null}
+            {number != null && number !== "" ? (
+              <span className="text-Semi-bold-Body-Medium text-primary-40">
+                {number}
+              </span>
+            ) : null}
           </p>
         )}
       </div>

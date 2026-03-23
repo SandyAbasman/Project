@@ -124,9 +124,10 @@ const JobCard = ({ job }) => {
             {hasApplied ? "Applied" : "Apply Now"}
           </Button>
           <Button
+            variant="outline"
             onClick={() => handleSaveJob(job?.id)}
             disabled={isSaving}
-            className="flex w-full items-center justify-center border border-primary-40 !bg-white !text-primary-40 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto disabled:cursor-not-allowed disabled:opacity-60 outline-none ring-0 disabled:hover:!border-primary-40 disabled:hover:!bg-white disabled:hover:!text-primary-40"
+            className="flex w-full items-center justify-center text-sm outline-none ring-0 hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:w-auto md:text-base disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:!border-[#466804] disabled:hover:!bg-white disabled:hover:!text-primary-40"
           >
             <Bookmark
               className={`h-[1.25rem] w-[1.25rem] ${isSaved ? "fill-current" : ""}`}
