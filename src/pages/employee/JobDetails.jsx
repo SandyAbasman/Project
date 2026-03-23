@@ -168,9 +168,9 @@ const JobDetails = ({ setIsOverlay }) => {
             <Button
               variant="outline"
               onClick={() => setIsApplyForJob(true)}
-              className="w-full gap-2 py-2.5 sm:w-auto sm:text-base md:py-[0.75rem]"
+              className="w-full gap-2 py-2.5 sm:w-auto sm:text-base md:py-[0.75rem] hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white active:!border-primary-30 active:!bg-primary-30 active:!text-white"
             >
-              <Send className="h-5 w-5 shrink-0" />
+              <Send className="h-5 w-5 shrink-0 text-inherit" aria-hidden />
               Apply for this Job
             </Button>
             <Button

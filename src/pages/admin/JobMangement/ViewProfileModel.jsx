@@ -3,12 +3,14 @@ import { useState } from "react";
 import { Mail, Phone, X } from "lucide-react";
 import { toast } from "react-toastify";
 import SuccessModal from "../../employer/SuccessModal";
+import CandidateProfileModal from "../../../components/employer/CandidateProfileModal";
 import { useUpdateApplicationMutation } from "../../../redux/adminSlice";
 import InterviewInviteModal from "./InterviewInviteModal";
 
 const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const [sheduleInterview, setSheduleInterview] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [showFullProfileModal, setShowFullProfileModal] = useState(false);
   const [updateApplication] = useUpdateApplicationMutation();
 
   const handleScheduleInterview = async (data) => {
@@ -109,7 +111,16 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
               {candidate.user?.phone || "N/A"}
             </p>
           </div>
-          <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem] md:flex-nowrap">
+
+          <button
+            type="button"
+            onClick={() => setShowFullProfileModal(true)}
+            className="w-full rounded-full border border-white/90 bg-white/10 px-3 py-1.5 text-center text-Medium-Body-Small font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-primary-40"
+          >
+            View Profile
+          </button>
+
+          <div className="flex h-auto w-full flex-row flex-wrap items-center justify-between gap-[1rem] md:flex-nowrap">
             <button
               type="button"
               onClick={() => setSheduleInterview(true)}
@@ -151,6 +162,21 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
           description="Candidate has been invited to an interview successfully"
         />
       )}
+
+      {showFullProfileModal ? (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#93939380]/90 p-2 md:p-4"
+          onClick={() => setShowFullProfileModal(false)}
+          role="presentation"
+        >
+          <div className="max-h-full w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+            <CandidateProfileModal
+              application={candidate}
+              onClose={() => setShowFullProfileModal(false)}
+            />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 };

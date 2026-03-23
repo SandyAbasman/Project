@@ -66,7 +66,7 @@ const CandidateTable = ({ candidates }) => {
                     onClick={() => setSelectedCandidate(candidate)}
                     className="w-24 text-nowrap rounded-full bg-primary-40 py-1.5 text-white sm:w-36"
                   >
-                    View Profile
+                    Take Action
                   </button>
                 </td>
               </tr>
