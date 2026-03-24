@@ -140,6 +140,7 @@ export const employerSlice = createApi({
       query: () => ({
         url: `/profile/get-notifications/`,
         method: "GET",
+        params: { all: true },
       }),
       providesTags: ["profile"],
       refetchOnMountOrArgChange: 30,
@@ -159,6 +160,7 @@ export const employerSlice = createApi({
             if (!draft?.notifications) return;
             draft.notifications.forEach((n) => {
               if (n && ids.includes(n.id)) {
+                n.viewed = true;
                 n.is_read = true;
               }
             });

@@ -26,6 +26,7 @@ import {
 } from "../../redux/employerSlice";
 import Loading from "../../components/Loading";
 import { formatDate } from "../../utils/date-formatter";
+import { isNotificationViewed } from "../../utils/notification-read-state";
 import Button from "../../components/Button";
 import Upperlayout from "../../components/Upperlayout";
 
@@ -36,8 +37,14 @@ const Notification = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } = useGetNotificationQuery();
-  const [viewNotifications] = useViewNotificationsMutation();
+  const [viewNotifications, { isLoading: isMarkingAllRead }] =
+    useViewNotificationsMutation();
   const [triggerJobPayment] = useLazyMakePaymentForJobQuery();
+
+  const notificationsList = Array.isArray(notificationsData?.notifications)
+    ? notificationsData.notifications
+    : [];
+  const allNotifications = notificationsList.filter(Boolean);
 
   const handleMakePaymentFromNotification = async (jobId) => {
     if (!jobId) {
@@ -65,7 +72,10 @@ const Notification = () => {
   };
 
   const handleNotificationCardClick = (notification) => {
-    if (notification?.key === "make_payment") {
+    const needsPayment =
+      notification?.key === "make_payment" &&
+      notification?.job?.payment_complete !== true;
+    if (needsPayment) {
       handleMakePaymentFromNotification(notification?.job?.id);
       return;
     }
@@ -80,40 +90,49 @@ const Notification = () => {
     );
   }
 
-  const notificationsList = Array.isArray(notificationsData?.notifications)
-    ? notificationsData.notifications
-    : [];
-
-  const unreadNotifications = notificationsList.filter(
-    (n) => n && n.is_read !== true && n.read !== true,
+  const unreadNotifications = allNotifications.filter(
+    (n) => !isNotificationViewed(n),
   );
+
+  const handleMarkAllAsRead = async () => {
+    const ids = unreadNotifications.map((n) => n.id).filter(Boolean);
+    if (ids.length === 0) return;
+    try {
+      await viewNotifications({ notification_ids: ids }).unwrap();
+      toast.success("All notifications marked as read");
+    } catch {
+      toast.error("Could not mark all notifications as read");
+    }
+  };
 
   const totalPages = Math.max(
     1,
-    Math.ceil(unreadNotifications.length / NOTIFICATIONS_PAGE_SIZE),
+    Math.ceil(allNotifications.length / NOTIFICATIONS_PAGE_SIZE),
   );
-  const paginatedNotifications = unreadNotifications.slice(
-    page * NOTIFICATIONS_PAGE_SIZE,
-    (page + 1) * NOTIFICATIONS_PAGE_SIZE,
+  const maxPageIndex = Math.max(0, totalPages - 1);
+  const safePageIndex = Math.min(page, maxPageIndex);
+  const paginatedNotifications = allNotifications.slice(
+    safePageIndex * NOTIFICATIONS_PAGE_SIZE,
+    (safePageIndex + 1) * NOTIFICATIONS_PAGE_SIZE,
   );
   const unreadCount =
     typeof notificationsData?.unread_count === "number"
       ? notificationsData.unread_count
       : unreadNotifications.length;
 
-  if (unreadNotifications.length === 0) {
+  if (allNotifications.length === 0) {
     return (
       <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
         <Upperlayout />
         <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white px-3 py-4 md:px-[1rem] md:py-[1.5rem]">
-          <PageTitle tittle="Notifications" subTitle="No unread notifications" />
+          <PageTitle tittle="Notifications" subTitle="No notifications yet" />
           <EmptyState
             hideTitle
             img="/images/emptyNotification.svg"
-            description="You're all caught up"
+            description="Nothing here yet"
             subDescription={
               <p>
-                You have no unread notifications. New ones will show up here.
+                You have no notifications. New ones will show up here when they arrive.
               </p>
             }
           />
@@ -126,11 +145,22 @@ const Notification = () => {
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
       <Upperlayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white px-3 py-4 md:px-[1rem] md:py-[1.5rem]">
-        <PageTitle
-          tittle="Notifications"
-          subTitle="Unread Notifications"
-          number={String(unreadCount)}
-        />
+        <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          <PageTitle
+            tittle="Notifications"
+            subTitle="All notifications"
+            number={`${unreadCount} unread`}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isMarkingAllRead || unreadNotifications.length === 0}
+            onClick={handleMarkAllAsRead}
+            className="shrink-0 self-start"
+          >
+            {isMarkingAllRead ? "Marking…" : "Mark all as read"}
+          </Button>
+        </div>
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
           {paginatedNotifications.map((notification) => (
@@ -146,19 +176,19 @@ const Notification = () => {
           <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
             <Button
               type="button"
-              disabled={page === 0}
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              disabled={safePageIndex === 0}
+              onClick={() => setPage(Math.max(0, safePageIndex - 1))}
               variant="outline"
             >
               Previous
             </Button>
             <span className="font-inter text-Regular-Body-Small text-neutral-40">
-              Page {page + 1} of {totalPages}
+              Page {safePageIndex + 1} of {totalPages}
             </span>
             <Button
               type="button"
-              disabled={page >= totalPages - 1}
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              disabled={safePageIndex >= maxPageIndex}
+              onClick={() => setPage(Math.min(maxPageIndex, safePageIndex + 1))}
               variant="outline"
             >
               Next
@@ -180,7 +210,7 @@ const Notification = () => {
   );
 };
 
-/** Figma: green for all types; application_deadline and make_payment use red accent */
+/** Figma: green for all types; application_deadline and unpaid make_payment use red accent */
 const greenNotificationBorder =
   "border-solid border-[0.5px] border-primary-40";
 const deadlineNotificationBorder =
@@ -197,11 +227,13 @@ const deadlineIconWell = "bg-error-40";
 const readIconStyle = "bg-primary-20";
 
 const NotificationCard = ({ notification, onClick, onMakePayment }) => {
-  const isRead = notification?.is_read === true || notification?.read === true;
+  const isRead = isNotificationViewed(notification);
   const isMakePayment = notification.key === "make_payment";
+  const paymentComplete = notification?.job?.payment_complete === true;
+  const showMakePaymentCta = isMakePayment && !paymentComplete;
   const isDeadline =
     notification.key === "application_deadline" ||
-    notification.key === "make_payment";
+    (isMakePayment && !paymentComplete);
   const cardStyle = isRead
     ? readCardStyle
     : isDeadline
@@ -262,7 +294,7 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
               </p>
               <ChevronRight className="shrink-0 md:hidden md:h-[1.5rem] md:w-[1.5rem] text-neutral-40" />
             </div>
-            {isMakePayment ? (
+            {showMakePaymentCta ? (
               <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
                 Your job post for{" "}
                 {notification?.job?.title?.trim() || "this role"} is active.
@@ -276,7 +308,7 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
             )}
           </div>
 
-          {isMakePayment && (
+          {showMakePaymentCta && (
             <button
               type="button"
               className="mt-3 self-start py-0 text-left font-inter text-Medium-Body-Large leading-snug text-accent-50 transition-colors hover:text-accent-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-50 focus-visible:ring-offset-2 rounded-sm md:mt-5"
@@ -289,7 +321,7 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
             </button>
           )}
 
-          {!isMakePayment && (
+          {(!isMakePayment || paymentComplete) && (
             <div className="flex items-center gap-[0.2rem] md:flex-wrap md:gap-[1rem]">
               {notification?.job?.user?.company_name && (
                 <div className="flex items-center gap-[0.25rem] text-nowrap">

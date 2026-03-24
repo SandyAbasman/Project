@@ -14,6 +14,8 @@ import {
 } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import { isNotificationViewed } from "../../utils/notification-read-state";
+import { toast } from "react-toastify";
 
 const formatDate = (isoString) => {
   if (!isoString) return "N/A";
@@ -45,7 +47,8 @@ const AdminNotification = () => {
     isLoading,
     isError,
   } = useGetAdminNotificationsQuery();
-  const [viewNotifications] = useViewNotificationsMutation();
+  const [viewNotifications, { isLoading: isMarkingAllRead }] =
+    useViewNotificationsMutation();
 
   const handleNotificationClick = (notification) => {
     if (notification?.id) {
@@ -56,6 +59,25 @@ const AdminNotification = () => {
   const notificationsList = Array.isArray(notificationData?.notifications)
     ? notificationData.notifications
     : [];
+
+  const handleMarkAllAsRead = async () => {
+    const ids = notificationsList
+      .filter((n) => n && !isNotificationViewed(n))
+      .map((n) => n.id)
+      .filter(Boolean);
+    if (ids.length === 0) return;
+    try {
+      await viewNotifications({ notification_ids: ids }).unwrap();
+      toast.success("All notifications marked as read");
+    } catch {
+      toast.error("Could not mark all notifications as read");
+    }
+  };
+
+  const hasUnreadInList = notificationsList.some(
+    (n) => n && !isNotificationViewed(n),
+  );
+
   const allNotifications = notificationsList.filter(
     (n) => n && n.job?.user != null && n.job?.payment_complete === true,
   );
@@ -122,10 +144,21 @@ const AdminNotification = () => {
     <div className="mb-[4rem] flex min-h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <AdminUpperLayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] px-[0.5rem]">
-        <PageTitle
-          tittle="Notifications"
-          subTitle={`You have ${notificationData?.unread_count || "0"} unread notifications`}
-        />
+        <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          <PageTitle
+            tittle="Notifications"
+            subTitle={`You have ${notificationData?.unread_count || "0"} unread notifications`}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isMarkingAllRead || !hasUnreadInList}
+            onClick={handleMarkAllAsRead}
+            className="shrink-0 self-start"
+          >
+            {isMarkingAllRead ? "Marking…" : "Mark all as read"}
+          </Button>
+        </div>
 
         <Tabs
           selectedIndex={activeTab}
@@ -441,7 +474,7 @@ const NotificationCard = ({ notification, onClick }) => {
 
   const location = notification.job?.location || "N/A";
   const formattedDate = formatDate(notification.created_at);
-  const isRead = notification?.is_read === true || notification?.read === true;
+  const isRead = isNotificationViewed(notification);
   /** Figma: green for all types; only application_deadline uses red accent */
   const greenNotificationBorder =
     "border-solid border-[0.5px] border-primary-40";

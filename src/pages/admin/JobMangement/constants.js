@@ -18,6 +18,19 @@ export function formatJobStatusLabel(status) {
   return String(status).replace(/_/g, " ");
 }
 
+/** Title-case each whitespace-delimited word for admin POSITION column (display only). */
+export function formatJobTitleAsTitleCase(title) {
+  const s = String(title ?? "").trim();
+  if (!s) return "";
+  return s
+    .split(/\s+/)
+    .map((word) => {
+      if (!word) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
 /** Pill styles per status — tokens aligned with Figma 1442:27117 rows. */
 export function jobStatusBadgeClass(status) {
   const s = String(status ?? "")

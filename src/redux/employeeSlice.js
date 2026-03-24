@@ -46,10 +46,10 @@ export const employeeSlice = createApi({
     }),
 
     getEmployeeNotifications: builder.query({
-      query: (payload) => ({
+      query: () => ({
         url: `/profile/get-notifications/`,
         method: "GET",
-        data: payload,
+        params: { all: true },
       }),
       providesTags: ["notifications"],
       // Refetch when component mounts so we don't show stale cached data when navigating back
@@ -70,6 +70,7 @@ export const employeeSlice = createApi({
             if (!draft?.notifications) return;
             draft.notifications.forEach((n) => {
               if (n && ids.includes(n.id)) {
+                n.viewed = true;
                 n.is_read = true;
               }
             });

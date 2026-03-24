@@ -34,6 +34,7 @@ import {
   getApiSuccessMessage,
   showActOnJobOfferErrorToast,
 } from "../../utils/actOnJobOfferErrorToast";
+import { isNotificationViewed } from "../../utils/notification-read-state";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
@@ -48,7 +49,13 @@ const Notification = () => {
   const [selectedNotification, setSelectedNotification] = useState(null);
   const { data: notificationsData, isLoading } =
     useGetEmployeeNotificationsQuery();
-  const [viewNotifications] = useViewNotificationsMutation();
+  const [viewNotifications, { isLoading: isMarkingAllRead }] =
+    useViewNotificationsMutation();
+
+  const notificationsList = Array.isArray(notificationsData?.notifications)
+    ? notificationsData.notifications
+    : [];
+  const allNotifications = notificationsList.filter(Boolean);
 
   const handleNotificationClick = (notification) => {
     if (notification?.id) {
@@ -74,41 +81,50 @@ const Notification = () => {
     );
   }
 
-  const notificationsList = Array.isArray(notificationsData?.notifications)
-    ? notificationsData.notifications
-    : [];
-
-  /** Unread only; omit job/user/status filtering — use API payload as-is. */
-  const unreadNotifications = notificationsList.filter(
-    (n) => n && n.is_read !== true && n.read !== true,
+  /** For mark-all and unread badge; API uses `viewed`; legacy `is_read` / `read` still supported. */
+  const unreadNotifications = allNotifications.filter(
+    (n) => !isNotificationViewed(n),
   );
+
+  const handleMarkAllAsRead = async () => {
+    const ids = unreadNotifications.map((n) => n.id).filter(Boolean);
+    if (ids.length === 0) return;
+    try {
+      await viewNotifications({ notification_ids: ids }).unwrap();
+      toast.success("All notifications marked as read");
+    } catch {
+      toast.error("Could not mark all notifications as read");
+    }
+  };
 
   const totalPages = Math.max(
     1,
-    Math.ceil(unreadNotifications.length / NOTIFICATIONS_PAGE_SIZE),
+    Math.ceil(allNotifications.length / NOTIFICATIONS_PAGE_SIZE),
   );
-  const paginatedNotifications = unreadNotifications.slice(
-    page * NOTIFICATIONS_PAGE_SIZE,
-    (page + 1) * NOTIFICATIONS_PAGE_SIZE,
+  const maxPageIndex = Math.max(0, totalPages - 1);
+  const safePageIndex = Math.min(page, maxPageIndex);
+  const paginatedNotifications = allNotifications.slice(
+    safePageIndex * NOTIFICATIONS_PAGE_SIZE,
+    (safePageIndex + 1) * NOTIFICATIONS_PAGE_SIZE,
   );
   const unreadCount =
     typeof notificationsData?.unread_count === "number"
       ? notificationsData.unread_count
       : unreadNotifications.length;
 
-  if (unreadNotifications.length === 0) {
+  if (allNotifications.length === 0) {
     return (
       <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
         <EmployeeUpperLayout />
         <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
-          <PageTitle tittle="Notifications" subTitle="No unread notifications" />
+          <PageTitle tittle="Notifications" subTitle="No notifications yet" />
           <EmptyState
             hideTitle
             img="/images/emptyNotification.svg"
-            description="You're all caught up"
+            description="Nothing here yet"
             subDescription={
               <p>
-                You have no unread notifications. New ones will show up here.
+                You have no notifications. New ones will show up here when they arrive.
               </p>
             }
           />
@@ -121,11 +137,22 @@ const Notification = () => {
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] rounded-[1rem] border-neutral-80 bg-white md:px-[1rem] md:py-[1.5rem]">
-        <PageTitle
-          tittle="Notifications"
-          subTitle="Unread Notifications"
-          number={`${unreadCount}`}
-        />
+        <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between">
+          <PageTitle
+            tittle="Notifications"
+            subTitle="All notifications"
+            number={`${unreadCount} unread`}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isMarkingAllRead || unreadNotifications.length === 0}
+            onClick={handleMarkAllAsRead}
+            className="shrink-0 self-start"
+          >
+            {isMarkingAllRead ? "Marking…" : "Mark all as read"}
+          </Button>
+        </div>
 
         <div className="flex h-auto w-full flex-col items-start justify-start gap-[1.5rem]">
           {paginatedNotifications.map((notification) => (
@@ -144,19 +171,19 @@ const Notification = () => {
           <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
             <Button
               type="button"
-              disabled={page === 0}
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              disabled={safePageIndex === 0}
+              onClick={() => setPage(Math.max(0, safePageIndex - 1))}
               variant="outline"
             >
               Previous
             </Button>
             <span className="font-inter text-Regular-Body-Small text-neutral-40">
-              Page {page + 1} of {totalPages}
+              Page {safePageIndex + 1} of {totalPages}
             </span>
             <Button
               type="button"
-              disabled={page >= totalPages - 1}
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              disabled={safePageIndex >= maxPageIndex}
+              onClick={() => setPage(Math.min(maxPageIndex, safePageIndex + 1))}
               variant="outline"
             >
               Next
@@ -210,7 +237,7 @@ const deadlineIconWell = "bg-error-40";
 const readIconStyle = "bg-primary-20";
 
 const NotificationCard = ({ notification, onClick }) => {
-  const isRead = notification?.is_read === true || notification?.read === true;
+  const isRead = isNotificationViewed(notification);
   const isDeadline = notification.key === "application_deadline";
   const cardStyle = isRead
     ? readCardStyle

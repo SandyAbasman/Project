@@ -6,6 +6,7 @@ import {
   adminCandidateAppliedPillClassName,
   formatAdminJobTableStatusLabel,
   adminJobTableStatusPillClasses,
+  formatJobTitleAsTitleCase,
 } from "./constants";
 
 function formatJobSalaryForRow(job) {
@@ -58,10 +59,10 @@ const CandidateTable = ({ candidates, job }) => {
                 ACTIONS
               </th>
             </tr>
-          {candidates.map((candidate, rowIndex) => {
+          {candidates.map((candidate) => {
             const emailLine = candidate.user?.email ?? "N/A";
             const statusKey = String(candidate.status ?? "").toLowerCase();
-            const jobTitle = String(job?.title ?? "").trim();
+            const jobTitle = formatJobTitleAsTitleCase(job?.title);
             const salaryLine = formatJobSalaryForRow(job);
             const mobileMeta =
               jobTitle || salaryLine ? (

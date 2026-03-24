@@ -219,6 +219,7 @@ export const adminSlice = createApi({
       query: () => ({
         url: `/profile/get-notifications/`,
         method: "GET",
+        params: { all: true },
       }),
       providesTags: ["adminNotifications"],
       refetchOnMountOrArgChange: 30,
@@ -238,6 +239,7 @@ export const adminSlice = createApi({
             if (!draft?.notifications) return;
             draft.notifications.forEach((n) => {
               if (n && ids.includes(n.id)) {
+                n.viewed = true;
                 n.is_read = true;
               }
             });

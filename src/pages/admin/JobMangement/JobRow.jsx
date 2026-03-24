@@ -5,6 +5,7 @@ import CandidateTable from "./CandidateTable";
 import {
   formatAdminJobTableStatusLabel,
   adminJobTableStatusPillClasses,
+  formatJobTitleAsTitleCase,
   formatSubmittedIsoDate,
 } from "./constants";
 
@@ -67,7 +68,7 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
             <td className="hidden p-2.5 py-2 text-center align-middle md:table-cell md:h-12 md:w-[116px]">
               <div className="flex flex-col items-center gap-1">
                 <span className="font-inter text-Medium-Body-Medium not-italic text-primary-10">
-                  {job.title || "N/A"}
+                  {formatJobTitleAsTitleCase(job.title) || "N/A"}
                 </span>
                 {experienceLabel != null && experienceLabel !== "" ? (
                   <span className="text-Regular-Body-Medium text-neutral-40">

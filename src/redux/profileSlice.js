@@ -224,7 +224,7 @@ export const profileSlice = createApi({
       query: (payload) => ({
         url: `/profile/get-notifications/${payload.notif_type}/`,
         method: "GET",
-        data: payload,
+        params: { all: true },
       }),
       providesTags: ["profile"],
       refetchOnMountOrArgChange: 30,
