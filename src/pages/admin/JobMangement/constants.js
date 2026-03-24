@@ -51,7 +51,17 @@ export const adminJobCompletedStatusPillClassName = [
   "bg-neutral-95 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-neutral-40",
 ].join(" ");
 
-/** Figma 1442:27158 (Interview) & 1442:27260 (Hired) — Success-98 / Success-30 pill */
+/**
+ * Figma 1442:28605 — Application `status: "pending"` → “Applied” (admin candidate table).
+ * Neutral-90 bg, Neutral-20 text.
+ */
+export const adminCandidateAppliedPillClassName = [
+  "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+  "items-center justify-center rounded-[6.25rem] text-center",
+  "bg-neutral-90 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-neutral-20",
+].join(" ");
+
+/** Figma 1442:28642 (Hired) — same Success-98 / Success-30 pill as Interview. */
 export const adminJobSuccessStatusPillClassName = [
   "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
   "items-center justify-center rounded-[6.25rem] text-center",
@@ -61,9 +71,9 @@ export const adminJobSuccessStatusPillClassName = [
 /**
  * STATUS column for admin jobs list.
  * - job.status completed/closed → "Completed" (Figma 1442:27277)
- * - candidate_hired === true → "Hired" (Figma 1442:27260)
+ * - candidate_hired === true → "Hired" (Figma 1442:28642)
  * - shortlisted_count > 0 → "Interview" (Figma 1442:27158)
- * - candidate_hired === false → "Under Review" (Figma 1442:27141)
+ * - candidate_hired === false → "Under Review" (Figma 1442:28582)
  * - else → server status label
  */
 export function formatAdminJobTableStatusLabel(job) {
@@ -82,28 +92,106 @@ export function formatAdminJobTableStatusLabel(job) {
   return formatJobStatusLabel(job?.status);
 }
 
-/** Full className for the STATUS pill span (layout + color + type per variant). */
+/** Label typography inside admin **job** STATUS chips — Neutral-20, Medium/Body/Medium. */
+const adminJobStatusChipLabelClassName =
+  "font-inter text-Medium-Body-Medium not-italic leading-[normal] text-neutral-20";
+
+/**
+ * Figma 4753:14925 (Interview) & 1442:28642 (Hired) — Success-98 (#F5FCF7), Success-30 label, p-2.5, pill.
+ */
+const adminJobInterviewChipLabelClassName =
+  "font-inter text-Medium-Body-Medium not-italic leading-[normal] text-success-30";
+
+/** Figma 1442:28582 — Under Review chip: Accent-98, Accent-30 label, p-[10px] → p-2.5, pill. */
+const adminJobUnderReviewChipLabelClassName =
+  "font-inter text-Medium-Body-Medium not-italic leading-[normal] text-accent-30";
+
+function isUnderReviewServerStatus(job) {
+  const s = String(job?.status ?? "")
+    .trim()
+    .toLowerCase();
+  return s === "review" || s === "pending";
+}
+
+function isHiredServerStatus(job) {
+  return String(job?.status ?? "")
+    .trim()
+    .toLowerCase() === "hired";
+}
+
+function jobStatusBadgeBgOnly(status) {
+  const full = jobStatusBadgeClass(status);
+  return full
+    .split(/\s+/)
+    .filter((c) => c && !c.startsWith("text-"))
+    .join(" ");
+}
+
+/** Full className for the STATUS pill span on the main jobs table & JOB STATUS in CandidateTable. */
 export function adminJobTableStatusPillClasses(job) {
   if (job && isJobCompletedOrClosed(job)) {
-    return adminJobCompletedStatusPillClassName;
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center bg-neutral-95",
+      adminJobStatusChipLabelClassName,
+    ].join(" ");
   }
   if (job && job.candidate_hired === true) {
-    return adminJobSuccessStatusPillClassName;
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center",
+      "bg-[#F5FCF7]",
+      adminJobInterviewChipLabelClassName,
+    ].join(" ");
   }
   if (job && shortlistedCount(job) > 0) {
-    return adminJobSuccessStatusPillClassName;
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center",
+      "bg-[#F5FCF7]",
+      adminJobInterviewChipLabelClassName,
+    ].join(" ");
   }
   if (job && job.candidate_hired === false) {
     return [
-      "inline-flex min-h-[2.25rem] min-w-[6.5rem] items-center justify-center",
-      "rounded-full px-2.5 py-2 text-center",
-      "bg-accent-98 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-accent-30",
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center bg-accent-98",
+      adminJobUnderReviewChipLabelClassName,
+    ].join(" ");
+  }
+  if (
+    job &&
+    String(job?.status ?? "")
+      .trim()
+      .toLowerCase() === "interview"
+  ) {
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center",
+      "bg-[#F5FCF7]",
+      adminJobInterviewChipLabelClassName,
+    ].join(" ");
+  }
+  if (job && isUnderReviewServerStatus(job)) {
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center bg-accent-98",
+      adminJobUnderReviewChipLabelClassName,
+    ].join(" ");
+  }
+  if (job && isHiredServerStatus(job)) {
+    return [
+      "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+      "items-center justify-center rounded-[6.25rem] text-center",
+      "bg-[#F5FCF7]",
+      adminJobInterviewChipLabelClassName,
     ].join(" ");
   }
   return [
     "inline-flex min-h-[2.25rem] min-w-[6.5rem] items-center justify-center",
-    "rounded-full px-2.5 py-2 text-center text-sm font-medium",
-    jobStatusBadgeClass(job?.status),
+    "rounded-full px-2.5 py-2 text-center",
+    adminJobStatusChipLabelClassName,
+    jobStatusBadgeBgOnly(job?.status),
   ].join(" ");
 }
 

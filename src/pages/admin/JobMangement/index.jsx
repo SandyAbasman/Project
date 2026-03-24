@@ -174,9 +174,12 @@ const JobManagement = () => {
           </Link>
         </div>
 
-        <div id="manage-applications-table" className="w-full overflow-x-auto">
-          {/* Table header — Figma 1442:27122 */}
-          <table className="h-auto w-full min-w-[640px] table-fixed md:min-w-[834px]">
+        <div
+          id="manage-applications-table"
+          className="w-full max-md:overflow-x-visible md:overflow-x-auto"
+        >
+          {/* Table header — desktop Figma 1442:27122; mobile Figma 1442:30428 */}
+          <table className="h-auto w-full min-w-0 table-fixed sm:min-w-[640px] md:min-w-[834px]">
             <thead className="w-full bg-primary-90">
               <tr className="font-inter text-Semi-bold-Body-Large not-italic text-neutral-30">
                 <th className="w-2/5 py-4 pl-2 pr-2.5 text-start align-middle whitespace-nowrap sm:pl-4 md:w-[230px]">
@@ -185,13 +188,13 @@ const JobManagement = () => {
                 <th className="w-1/4 px-2.5 py-4 text-center align-middle whitespace-nowrap md:w-[124px]">
                   STATUS
                 </th>
-                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[116px]">
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap md:table-cell md:w-[116px]">
                   POSITION
                 </th>
-                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[131px]">
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap md:table-cell md:w-[131px]">
                   APPLICATIONS
                 </th>
-                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap sm:table-cell md:w-[123px]">
+                <th className="hidden px-2.5 py-4 text-center align-middle whitespace-nowrap md:table-cell md:w-[123px]">
                   SUBMITTED
                 </th>
                 <th className="w-1/4 px-2.5 py-4 text-center align-middle whitespace-nowrap md:w-[110px]">

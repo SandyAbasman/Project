@@ -26,14 +26,14 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
 
   return (
     <div className="w-full border-b border-neutral-95">
-      <table className="h-auto w-full min-w-[640px] table-fixed md:min-w-[834px]">
+      <table className="h-auto w-full min-w-0 table-fixed sm:min-w-[640px] md:min-w-[834px]">
         <tbody>
           <tr className="h-auto w-full text-Medium-Body-Small text-neutral-40 sm:text-Medium-Body-Medium">
             <td className="w-2/5 p-2.5 py-2 pl-2 text-start align-middle sm:pl-4 md:w-[230px]">
               <div className="flex items-center gap-3">
                 <img
                   src={job.user?.photo || "/no_photo.jpg"}
-                  className="h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover"
+                  className="hidden h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover md:block"
                   alt=""
                 />
                 <div className="flex min-w-0 flex-col gap-1">
@@ -58,13 +58,15 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
               </div>
             </td>
             <td className="w-1/4 p-2.5 py-2 text-center align-middle md:h-12 md:w-[124px]">
-              <span className={adminJobTableStatusPillClasses(job)}>
+              <span
+                className={`${adminJobTableStatusPillClasses(job)} max-md:!h-7 max-md:!min-h-[1.75rem] max-md:!w-[6.5rem] max-md:!max-w-[6.5rem] max-md:!gap-0 max-md:!p-2 max-md:!text-xs max-md:!leading-snug`}
+              >
                 {formatAdminJobTableStatusLabel(job)}
               </span>
             </td>
-            <td className="hidden p-2.5 py-2 text-center align-middle sm:table-cell md:h-12 md:w-[116px]">
+            <td className="hidden p-2.5 py-2 text-center align-middle md:table-cell md:h-12 md:w-[116px]">
               <div className="flex flex-col items-center gap-1">
-                <span className="font-inter text-Medium-Body-Large not-italic text-primary-10">
+                <span className="font-inter text-Medium-Body-Medium not-italic text-primary-10">
                   {job.title || "N/A"}
                 </span>
                 {experienceLabel != null && experienceLabel !== "" ? (
@@ -76,10 +78,10 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
                 ) : null}
               </div>
             </td>
-            <td className="hidden p-2.5 py-2 text-center align-middle text-Medium-Title-Medium text-primary-10 sm:table-cell md:w-[131px]">
+            <td className="hidden p-2.5 py-2 text-center align-middle text-Medium-Title-Medium text-primary-10 md:table-cell md:w-[131px]">
               {job.applicants_count ?? 0}
             </td>
-            <td className="hidden p-2.5 py-2 text-center align-middle font-inter text-Regular-Title-Medium not-italic text-primary-10 sm:table-cell md:w-[123px]">
+            <td className="hidden p-2.5 py-2 text-center align-middle font-inter text-Regular-Title-Medium not-italic text-primary-10 md:table-cell md:w-[123px]">
               {formatSubmittedIsoDate(job.created_at)}
             </td>
             <td className="w-1/4 p-2.5 py-2 text-center align-middle md:w-[110px]">
@@ -110,7 +112,7 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
         </div>
       ) : null}
       {isOpen && !isLoadingCandidates ? (
-        <CandidateTable candidates={candidates} />
+        <CandidateTable candidates={candidates} job={job} />
       ) : null}
     </div>
   );

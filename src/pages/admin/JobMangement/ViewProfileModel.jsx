@@ -13,6 +13,30 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const [showFullProfileModal, setShowFullProfileModal] = useState(false);
   const [updateApplication] = useUpdateApplicationMutation();
 
+  const applicationStatus = String(candidate?.status ?? "").toLowerCase();
+  const isHired = applicationStatus === "hired";
+  const isShortlisted = applicationStatus === "shortlisted";
+  const isTerminal =
+    applicationStatus === "hired" || applicationStatus === "rejected";
+
+  /** Shortlisted: interview already scheduled — only Schedule is inactive. */
+  const scheduleInterviewDisabled = isShortlisted || isTerminal;
+  /** Hired/rejected: no further actions. */
+  const hireRejectDisabled = isTerminal;
+
+  const scheduleInterviewButtonClass =
+    scheduleInterviewDisabled
+      ? "cursor-not-allowed bg-neutral-80 text-neutral-50"
+      : "bg-white text-primary-40";
+
+  const hireButtonClass = hireRejectDisabled
+    ? "cursor-not-allowed bg-neutral-70 text-neutral-40"
+    : "bg-primary-40 text-white";
+
+  const rejectButtonClass = hireRejectDisabled
+    ? "cursor-not-allowed bg-neutral-80 text-neutral-50"
+    : "bg-white text-primary-40";
+
   const handleScheduleInterview = async (data) => {
     const { date, time, interviewType, interviewLink, message } = data;
     const interviewDate = new Date(`${date}T${time}:00`).toISOString();
@@ -120,29 +144,34 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
             View Profile
           </button>
 
-          <div className="flex h-auto w-full flex-row flex-wrap items-center justify-between gap-[1rem] md:flex-nowrap">
-            <button
-              type="button"
-              onClick={() => setSheduleInterview(true)}
-              className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36"
-            >
-              Schedule Interview
-            </button>
-            <button
-              type="button"
-              onClick={handleHire}
-              className="w-[8.875rem] text-nowrap rounded-full bg-primary-40 px-[0.5rem] py-1.5 text-Medium-Body-Small text-white sm:w-36"
-            >
-              Hire
-            </button>
-            <button
-              type="button"
-              onClick={handleReject}
-              className="w-[8.875rem] text-nowrap rounded-full bg-white px-[0.5rem] py-1.5 text-Medium-Body-Small text-primary-40 sm:w-36"
-            >
-              Reject
-            </button>
-          </div>
+          {!isHired ? (
+            <div className="flex h-auto w-full flex-row flex-wrap items-center justify-between gap-[1rem] md:flex-nowrap">
+              <button
+                type="button"
+                disabled={scheduleInterviewDisabled}
+                onClick={() => setSheduleInterview(true)}
+                className={`w-[8.875rem] text-nowrap rounded-full px-[0.5rem] py-1.5 text-Medium-Body-Small sm:w-36 ${scheduleInterviewButtonClass}`}
+              >
+                Schedule Interview
+              </button>
+              <button
+                type="button"
+                disabled={hireRejectDisabled}
+                onClick={handleHire}
+                className={`w-[8.875rem] text-nowrap rounded-full px-[0.5rem] py-1.5 text-Medium-Body-Small sm:w-36 ${hireButtonClass}`}
+              >
+                Hire
+              </button>
+              <button
+                type="button"
+                disabled={hireRejectDisabled}
+                onClick={handleReject}
+                className={`w-[8.875rem] text-nowrap rounded-full px-[0.5rem] py-1.5 text-Medium-Body-Small sm:w-36 ${rejectButtonClass}`}
+              >
+                Reject
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
       {sheduleInterview && (
