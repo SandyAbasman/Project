@@ -194,10 +194,10 @@ const ResumeDetails = () => {
             </div>
           </div>
 
-          {/* Figma 938:25086 — Skills */}
-          <div className="flex flex-col gap-4 rounded-lg bg-white p-6">
+          {/* Figma 938:25086 — Skills; mobile rhythm matches profile preview (keep secondary-60 chips). */}
+          <div className="flex flex-col gap-[0.2rem] rounded-lg bg-white p-6 md:gap-4">
             <ResumeSectionHeader>Skills</ResumeSectionHeader>
-            <div className="flex min-h-[155px] flex-wrap items-start gap-3 sm:gap-4">
+            <div className="flex max-md:mt-2 flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:mt-0 md:min-h-[155px] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-3">
               {profileData?.skills?.length > 0 ? (
                 profileData.skills.map((skill) => (
                   <div

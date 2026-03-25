@@ -114,7 +114,7 @@ const BulkLaborRequests = () => {
           <Button
             type="button"
             variant="outline"
-            className="group flex w-full items-center justify-center !gap-1.5 !bg-transparent !px-3 !py-1.5 !text-xs hover:!bg-primary-40 hover:!text-white md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
+            className="group flex w-full items-center justify-center !gap-1.5 !bg-transparent !px-3 !py-2.5 !text-xs hover:!bg-primary-40 hover:!text-white md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base"
           >
             <Plus
               className="h-3.5 w-3.5 shrink-0 transition duration-200 group-hover:brightness-0 group-hover:invert md:h-4 md:w-4"

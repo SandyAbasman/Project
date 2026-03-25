@@ -427,7 +427,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
                   <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-8 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium md:px-10">
                     Status
                   </th>
-                  <th className="px-0 py-2 text-right font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                  <th className="px-0 py-2 text-right font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium md:text-left">
                     Action
                   </th>
                 </tr>

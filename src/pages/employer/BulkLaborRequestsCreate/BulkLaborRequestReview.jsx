@@ -30,8 +30,8 @@ const BulkLaborRequestReview = ({
 
         <ReviewSummaryCards totalWorkers={totalWorkers} laborTypeCount={laborTypeCount} />
 
-        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[16px] bg-secondary-90 px-4 py-4 md:p-6">
-          <h2 className="font-inter text-[1.375rem] font-medium leading-7 text-neutral-20">
+        <div className="flex w-full min-w-0 max-w-none flex-col gap-6 rounded-[16px] bg-secondary-90 px-4 py-4 max-md:-mx-2 max-md:w-[calc(100%+1rem)] md:mx-0 md:w-full md:p-6">
+          <h2 className="font-inter text-Semi-bold-Headline-Small text-neutral-20 md:text-[1.375rem] md:font-medium md:leading-7">
             Labor Roles Requested:
           </h2>
           {values.requests?.map((request, idx) => (

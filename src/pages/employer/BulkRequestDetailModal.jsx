@@ -373,8 +373,8 @@ export function BulkRequestDetailModal({
 
         {/* Role Details – when Paid; Figma 5449-18446 mobile: secondary-90, gap-32, title 22px; desktop unchanged */}
         {effectiveStatus === "Paid" && (
-          <div className="flex w-full flex-col gap-8 rounded-2xl bg-secondary-90 px-4 py-4 md:rounded-[16px] md:p-6">
-            <h3 className="font-inter text-[22px] font-medium leading-7 text-neutral-20">
+          <div className="flex w-full max-w-none flex-col gap-8 rounded-2xl bg-secondary-90 px-0 py-4 max-md:-mx-4 max-md:w-[calc(100%+2rem)] md:mx-0 md:w-full md:rounded-[16px] md:p-6">
+            <h3 className="px-4 font-inter text-Semi-bold-Headline-Small text-neutral-20 md:px-0 md:text-[22px] md:font-medium md:leading-7">
               Role Details
             </h3>
             <div className="flex flex-col gap-6">

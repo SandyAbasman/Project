@@ -170,7 +170,7 @@ export const ProfileData = ({ profileData }) => {
           {/* Skills */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
-            <div className="flex flex-wrap gap-[0.5rem]">
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
               {profileData?.skills?.length > 0 ? (
                 profileData.skills.map((skill) => (
                   <Button
@@ -191,7 +191,7 @@ export const ProfileData = ({ profileData }) => {
             <h3 className="text-Medium-Title-Medium text-primary-10">
               Certifications
             </h3>
-            <div className="flex flex-wrap gap-[0.5rem]">
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
               {profileData?.certifications?.length > 0 ? (
                 profileData.certifications.map((certification) => (
                   <Button

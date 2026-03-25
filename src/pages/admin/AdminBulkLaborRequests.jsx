@@ -55,19 +55,6 @@ function formatEmployer(user) {
   return name || user.email || "—";
 }
 
-function formatDate(isoString) {
-  if (!isoString) return "—";
-  try {
-    return new Date(isoString).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-    });
-  } catch {
-    return isoString;
-  }
-}
-
 function formatPercent(percentageChange) {
   if (percentageChange == null || percentageChange === 0) return "0%";
   const n = Number(percentageChange);
@@ -103,9 +90,6 @@ function AdminBulkLabourRequestRow({ row, onView }) {
     <tr className="border-b border-neutral-90">
       <td className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Regular-Body-Large">
         {row.reference}
-      </td>
-      <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
-        {row.dateCreated}
       </td>
       <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
         {row.employer}
@@ -194,7 +178,6 @@ const AdminBulkLaborRequests = () => {
     return {
       id: item.id,
       reference: item.reference ?? item.id,
-      dateCreated: formatDate(item.created_at),
       employer: formatEmployer(item.user),
       rolesRequested: formatRoles(item.job_roles),
       status: item.status,
@@ -205,13 +188,12 @@ const AdminBulkLaborRequests = () => {
   });
 
   const handleExport = () => {
-    const headers = ["Request ID", "Date Created", "Employer", "Roles Requested", "Status"];
+    const headers = ["Request ID", "Employer", "Roles Requested", "Status"];
     const csvContent = [
       headers.join(","),
       ...rows.map((row) =>
         [
           row.reference,
-          row.dateCreated,
           row.employer,
           row.rolesRequested,
           row.statusLabel,
@@ -383,9 +365,6 @@ const AdminBulkLaborRequests = () => {
                         Request ID
                       </th>
                       <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
-                        Date Created
-                      </th>
-                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
                         Employer
                       </th>
                       <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
@@ -403,7 +382,7 @@ const AdminBulkLaborRequests = () => {
                   {rows.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={6}
+                        colSpan={5}
                         className="px-0 py-12 text-center font-inter text-Regular-Body-Medium text-neutral-40 sm:px-4"
                       >
                         No bulk labour requests yet.

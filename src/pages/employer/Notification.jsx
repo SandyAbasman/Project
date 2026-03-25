@@ -388,7 +388,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             variant="inverse"
             title={notification?.title ?? "Notification"}
             onClose={onClose}
-            titleClassName="min-w-0 max-w-full text-wrap break-words text-Medium-Title-Medium text-white md:text-Medium-Headline-Small"
+            titleClassName="min-w-0 max-w-full text-wrap break-words text-white"
             closeIconClassName="h-8 w-8 md:h-6 md:w-6"
             className="!px-0 !pt-0"
           />

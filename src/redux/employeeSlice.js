@@ -244,6 +244,7 @@ export const employeeSlice = createApi({
         method: "PUT",
         data: { status: payload.status },
       }),
+      invalidatesTags: ["notifications", "jobs"],
     }),
     clockIn: builder.mutation({
       query: (payload) => ({

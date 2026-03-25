@@ -4,9 +4,9 @@ import { cn } from "../lib/cn";
 const defaultClose =
   "rounded-md p-1 text-neutral-60 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40 shrink-0";
 
-/** Mobile-only header (`md:hidden`); title size is 2rem on small screens. */
+/** Mobile-only header (`md:hidden`); default title size on small screens. */
 const defaultTitle =
-  "font-inter text-[2rem] font-semibold leading-tight tracking-[0.15px] text-primary-10";
+  "font-inter text-[1.3rem] font-semibold leading-snug tracking-[0.15px] text-primary-10";
 
 const defaultSubtitle =
   "font-inter text-Regular-Body-Small tracking-[0.5px] text-neutral-40";
@@ -15,7 +15,7 @@ const inverseClose =
   "rounded-md p-1.5 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50 shrink-0";
 
 const inverseTitle =
-  "font-inter text-[2rem] font-semibold leading-[2.5rem] text-white";
+  "font-inter text-[1.3rem] font-semibold leading-[1.625rem] text-white";
 
 const inverseSubtitle =
   "mt-1 font-inter text-base font-normal leading-6 tracking-[0.5px] text-white";
@@ -47,7 +47,6 @@ export function MobileModalStackedCloseHeader({
   const titleCls = cn(
     variant === "inverse" ? inverseTitle : defaultTitle,
     titleClassName,
-    "text-[2rem]",
   );
   const subCls =
     subTitleClassName ??

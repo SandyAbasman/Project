@@ -22,7 +22,6 @@ import { useState } from "react";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
 import {
-  useActOnJobOfferMutation,
   useGetAppliedJobsQuery,
   useGetEmployeeNotificationsQuery,
   useLazySaveEmployeeJobsQuery,
@@ -30,17 +29,36 @@ import {
 } from "../../redux/employeeSlice";
 import Loading from "../../components/Loading";
 import { formatDate, formatJobStartDate } from "../../utils/date-formatter";
-import {
-  getApiSuccessMessage,
-  showActOnJobOfferErrorToast,
-} from "../../utils/actOnJobOfferErrorToast";
 import { isNotificationViewed } from "../../utils/notification-read-state";
+import { HiredModal } from "../../components/hired-modal";
 
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
 import { toast } from "react-toastify";
 
 const NOTIFICATIONS_PAGE_SIZE = 10;
+
+/**
+ * Show hired offer modal only while `acceptance_status` is still open.
+ * `accepted` / `rejected` → no modal (toast on click instead).
+ */
+function isHiredOfferPending(notification) {
+  if (notification?.key !== "hired" || !notification?.application?.id) {
+    return false;
+  }
+  const ac = notification.application.acceptance_status;
+  if (ac === "accepted" || ac === "rejected") return false;
+  return ac === "pending" || ac == null || ac === "";
+}
+
+/** Shared HiredModal expects `application` with nested `job`. */
+function applicationForHiredModal(notification) {
+  const app = notification?.application;
+  if (!app?.id) return null;
+  const job = app.job ?? notification?.job;
+  if (!job) return null;
+  return { ...app, job };
+}
 
 const Notification = () => {
   const [page, setPage] = useState(0);
@@ -71,6 +89,37 @@ const Notification = () => {
     }
     setSelectedNotification(notification);
     setTakeAction(true);
+  };
+
+  const handleHiredNotificationClick = (notification) => {
+    if (notification?.key !== "hired") {
+      handleNotificationClick(notification);
+      return;
+    }
+    if (!notification?.application?.id) {
+      handleNotificationClick(notification);
+      return;
+    }
+    const ac = notification.application.acceptance_status;
+    if (ac === "accepted") {
+      if (notification.id) {
+        viewNotifications({ notification_ids: [notification.id] });
+      }
+      toast.info("You already accepted this job");
+      return;
+    }
+    if (ac === "rejected") {
+      if (notification.id) {
+        viewNotifications({ notification_ids: [notification.id] });
+      }
+      toast.info("You already rejected this job");
+      return;
+    }
+    if (isHiredOfferPending(notification)) {
+      handleTakeAction(notification);
+      return;
+    }
+    handleNotificationClick(notification);
   };
 
   if (isLoading) {
@@ -133,6 +182,11 @@ const Notification = () => {
     );
   }
 
+  const hiredModalApplication =
+    takeAction && selectedNotification
+      ? applicationForHiredModal(selectedNotification)
+      : null;
+
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
@@ -159,11 +213,7 @@ const Notification = () => {
             <NotificationCard
               key={notification.id}
               notification={notification}
-              onClick={() => {
-                notification?.key === "hired"
-                  ? handleTakeAction(notification)
-                  : handleNotificationClick(notification);
-              }}
+              onClick={() => handleHiredNotificationClick(notification)}
             />
           ))}
         </div>
@@ -201,21 +251,18 @@ const Notification = () => {
           }}
         />
       )}
-{/* todo: are you sure modesl */}
-      <div>
-        {selectedNotification?.application?.status === "pending" ? (
-          <>
-            {takeAction && (
-              <HiredModal
-                notification={selectedNotification}
-                closeModal={() => setTakeAction(false)}
-              />
-            )}
-          </>
-        ) : (
-          " "
-        )}
-      </div>
+      {hiredModalApplication ? (
+        <HiredModal
+          application={hiredModalApplication}
+          closeModal={() => {
+            setTakeAction(false);
+            setSelectedNotification(null);
+          }}
+          setShowModal={(open) => {
+            if (!open) setTakeAction(false);
+          }}
+        />
+      ) : null}
     </div>
   );
 };
@@ -395,7 +442,7 @@ const NotificationOverlay = ({ notification, onClose }) => {
             variant="inverse"
             title={notification?.title || "Notification"}
             onClose={onClose}
-            titleClassName="min-w-0 max-w-full text-wrap break-words text-Medium-Title-Medium text-white md:text-Medium-Headline-Small"
+            titleClassName="min-w-0 max-w-full text-wrap break-words text-white"
             closeIconClassName="h-8 w-8 md:h-6 md:w-6"
             className="!px-0 !pt-0"
           />
@@ -614,104 +661,3 @@ const JobSection = ({ title, content, variant = "dark" }) => {
 };
 
 export default Notification;
-
-export const HiredModal = ({ closeModal, notification }) => {
-  const [actOnJob, { isLoading }] = useActOnJobOfferMutation();
-
-  const handleAction = async (status) => {
-    try {
-      const res = await actOnJob({
-        application_id: notification?.application?.id,
-        status: status,
-      }).unwrap();
-      const backendMsg = getApiSuccessMessage(res);
-      toast.success(backendMsg || `Job ${status} successfully`);
-
-      closeModal(true);
-    } catch (error) {
-      console.error("Failed to update job status:", error);
-      showActOnJobOfferErrorToast(error);
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-      <div
-        className="w-full max-w-md space-y-4 rounded-2xl bg-white shadow-lg"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between rounded-tl-2xl rounded-tr-2xl bg-PrimaryColor p-4">
-          <div className="flex items-center gap-2">
-            <Bell className="text-success-100" />
-            <p className="text-Regular-Title-Large text-neutral-100">
-              You&apos;ve been hired
-            </p>
-          </div>
-          <button
-            onClick={() => {
-              closeModal(true);
-            }}
-            className="text-success-100"
-          >
-            <X />
-          </button>
-        </div>
-        <div className="mt-8 flex flex-col space-y-6 p-4">
-          <h2 className="flex gap-2">
-            <img src="/images/gratulations.svg" alt="congratulations-icon" />
-            <span className="text-Regular-Title-Large text-neutral-40">
-              Congratulations,
-            </span>
-            <span className="text-Semi-bold-Title-Large text-neutral-20"></span>
-          </h2>
-          <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
-            <p>
-              You&apos;ve been selected for the job{" "}
-              <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {notification?.job?.title}
-              </span>
-              {`by `}
-              {notification?.job?.user?.company_name}
-            </p>
-            <p>Please review the job details and confirm your availability.</p>
-          </div>
-          <div className="space-y-2 text-Regular-Body-Large text-neutral-40">
-            <p className="flex items-center gap-2">
-              Start Date:
-              <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {formatJobStartDate(notification?.job)}
-              </span>
-            </p>
-            <p className="flex items-center gap-2">
-              Location:
-              <span className="text-Medium-Body-Large capitalize text-neutral-20">
-                {notification?.job?.location} State, Nigeria
-              </span>
-            </p>
-          </div>
-          <p className="text-Regular-Body-Large text-neutral-40">
-            Tap Accept to confirm or Reject if you&apos;re unavailable.
-          </p>
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={() => handleAction("rejected")}
-              disabled={isLoading}
-              className="flex flex-1 items-center justify-center rounded-full border border-error-90 bg-error-100 px-5 py-2.5 text-Medium-Body-Large font-medium text-error-40 transition-colors duration-200 ease-out hover:border-error-40 hover:bg-error-40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-error-90 disabled:hover:bg-error-100 disabled:hover:text-error-40"
-            >
-              {isLoading ? "Loading..." : "Reject"}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleAction("accepted")}
-              disabled={isLoading}
-              className="flex flex-1 items-center justify-center rounded-full bg-primary-40 px-5 py-2.5 text-Medium-Body-Large font-medium text-neutral-100 transition-colors duration-200 ease-out hover:bg-primary-50 active:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-primary-40"
-            >
-              {isLoading ? "Loading..." : "Accept"}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};

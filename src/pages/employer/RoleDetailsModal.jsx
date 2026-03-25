@@ -15,7 +15,7 @@ export function RoleDetailCard({ role, index }) {
   const specialRequirements = (role.notes ?? role.special_requirements ?? "").trim() || "None";
 
   return (
-    <div className="flex min-w-0 flex-col gap-4 rounded-2xl bg-neutral-98 p-6">
+    <div className="flex min-w-0 flex-col gap-4 rounded-2xl bg-neutral-98 p-4 md:p-6">
       <div className="flex items-center gap-2 border-b border-neutral-90 pb-2">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-40 text-Medium-Body-Small font-medium text-white">
           {index + 1}
@@ -106,8 +106,13 @@ export function RoleDetailsModal({ isOpen, onClose, roles = DEFAULT_ROLE_DETAILS
   const list = Array.isArray(roles) && roles.length > 0 ? roles : DEFAULT_ROLE_DETAILS;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="5xl">
-      <div className="flex w-full flex-col gap-6 rounded-2xl bg-white py-2">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      size="5xl"
+      contentClassName="px-0 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white"
+    >
+      <div className="flex w-full flex-col gap-6 rounded-2xl bg-white px-4 py-2 sm:px-0">
         <MobileModalStackedCloseHeader
           title={
             <h2 className="font-inter text-[2rem] font-semibold leading-tight tracking-[0.15px] text-neutral-20">
@@ -115,6 +120,7 @@ export function RoleDetailsModal({ isOpen, onClose, roles = DEFAULT_ROLE_DETAILS
             </h2>
           }
           onClose={onClose}
+          className="!px-0"
         />
         <div className="hidden border-b border-neutral-90 pb-4 md:flex md:flex-row md:items-center md:justify-between">
           <h2 className="font-inter text-Semi-bold-Headline-Small tracking-[0.15px] text-neutral-20">
