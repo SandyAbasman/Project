@@ -17,7 +17,7 @@ import {
   useGetBulkLabourMessagesQuery,
   useMakeBulkLabourPaymentMutation,
 } from "../../redux/employerSlice";
-import { formatDate } from "./BulkLaborRequestsCreate/formatters";
+import { formatDate, formatRoleLabel } from "./BulkLaborRequestsCreate/formatters";
 
 const STATUS_STYLES = {
   "Pending Review": "text-[#990009]",
@@ -45,10 +45,13 @@ function formatStatus(apiStatus) {
 
 function formatRoles(jobRoles) {
   if (!Array.isArray(jobRoles)) return "";
-  return jobRoles
-    .map((r) => (typeof r === "string" ? r : r?.name ?? r?.role ?? ""))
-    .filter(Boolean)
-    .join(", ") || "—";
+  const parts = jobRoles
+    .map((r) => {
+      const raw = typeof r === "string" ? r : r?.name ?? r?.role ?? "";
+      return formatRoleLabel(raw);
+    })
+    .filter(Boolean);
+  return parts.length ? parts.join(", ") : "—";
 }
 
 function mapApiItemToRow(item) {
@@ -310,7 +313,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
     const invoiceServices = invoicesList.map((inv) => {
       const tr = talentRequests.find((t) => t.id === inv.talent_request_id);
       return {
-        role: tr?.job_role ?? tr?.job_title ?? "—",
+        role: formatRoleLabel(tr?.job_role ?? tr?.job_title ?? "") || "—",
         talents: Number(tr?.number_of_workers) ?? 0,
         duration: tr?.duration_days ? `${tr.duration_days} days` : "—",
         amount: Number(inv.amount) ?? 0,
@@ -331,7 +334,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
     const adminResponseText =
       requestDetails?.admin_responses?.[0]?.message ?? requestDetails?.admin_responses?.[0]?.response ?? "";
     const services = invoiceServices.length > 0 ? invoiceServices : talentRequests.map((tr) => ({
-      role: tr.job_role ?? tr.job_title ?? "—",
+      role: formatRoleLabel(tr.job_role ?? tr.job_title ?? "") || "—",
       talents: Number(tr.number_of_workers) || 0,
       duration: tr.duration_days ? `${tr.duration_days} days` : "—",
       amount: Number(tr.budget) || 0,

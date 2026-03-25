@@ -5,7 +5,7 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import Loading from "../../components/Loading";
 import PageTitle from "../../components/PageTitle";
-import { AdminBulkOfferRejectedModal } from "./AdminBulkOfferRejectedModal";
+import { formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
 import { DashboardCard } from "../employer/DashboardCard";
 import {
   useGetAdminBulkLabourDashboardQuery,
@@ -44,10 +44,13 @@ const STATUS_FILTER_OPTIONS = [
 
 function formatRoles(jobRoles) {
   if (!Array.isArray(jobRoles)) return "—";
-  return jobRoles
-    .map((r) => (typeof r === "string" ? r : r?.name ?? r?.role ?? ""))
-    .filter(Boolean)
-    .join(", ") || "—";
+  const parts = jobRoles
+    .map((r) => {
+      const raw = typeof r === "string" ? r : r?.name ?? r?.role ?? "";
+      return formatRoleLabel(raw);
+    })
+    .filter(Boolean);
+  return parts.length ? parts.join(", ") : "—";
 }
 
 function formatEmployer(user) {
@@ -230,12 +233,12 @@ const AdminBulkLaborRequests = () => {
   };
 
   const handleView = (row) => {
-    if (row.statusStyleKey === "offer_rejected") {
-      setOfferRejectedRow(row);
-      return;
-    }
-    // Use Payment Management view (Figma 5402:70232) for both awaiting_payment and paid
-    if (row.status === "awaiting_payment" || row.statusStyleKey === "paid") {
+    // Payment Management (full overview + invoice) for awaiting payment, paid, and offer rejected
+    if (
+      row.status === "awaiting_payment" ||
+      row.statusStyleKey === "paid" ||
+      row.statusStyleKey === "offer_rejected"
+    ) {
       navigate(`/admin/bulk-labor-requests/${row.id}/awaiting-payment`, {
         state: { request: row._raw },
       });
@@ -444,12 +447,6 @@ const AdminBulkLaborRequests = () => {
           </div>
         )}
       </div>
-
-      <AdminBulkOfferRejectedModal
-        isOpen={offerRejectedRow != null}
-        onClose={() => setOfferRejectedRow(null)}
-        row={offerRejectedRow}
-      />
     </div>
   );
 };

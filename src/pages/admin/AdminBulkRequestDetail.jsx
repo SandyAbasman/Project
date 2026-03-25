@@ -10,7 +10,7 @@ import {
   useRespondToAdminBulkLabourRequestMutation,
   useCreateAdminBulkLabourInvoicesMutation,
 } from "../../redux/adminSlice";
-import { formatLocation } from "../employer/BulkLaborRequestsCreate/formatters";
+import { formatLocation, formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
 import { InvoiceSentSuccessModal } from "./InvoiceSentSuccessModal";
 
 /**
@@ -112,7 +112,7 @@ export function AdminBulkRequestDetail() {
     if (showSendResponseForm && talentRows.length > 0 && budgetByRole.length === 0) {
       setBudgetByRole(
         talentRows.map((tr) => ({
-          role: tr.job_role || tr.job_title || "Role",
+          role: formatRoleLabel(tr.job_role || tr.job_title || "Role") || "Role",
           workers: tr.number_of_workers ?? 0,
           amount: "",
         }))
@@ -386,7 +386,7 @@ export function AdminBulkRequestDetail() {
                         <div className="flex items-center justify-between px-3 md:justify-start md:px-0">
                           <span className="text-Semi-bold-Title-Medium text-neutral-40 md:hidden">Role</span>
                           <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
-                            {row.job_role || row.job_title || "—"}
+                            {formatRoleLabel(row.job_role || row.job_title || "") || "—"}
                           </span>
                         </div>
                         <div className="flex items-center justify-between px-3 md:justify-start md:px-0">

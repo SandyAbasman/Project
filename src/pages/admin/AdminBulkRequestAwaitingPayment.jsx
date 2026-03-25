@@ -6,7 +6,7 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import { Modal } from "../../components/employer/payment-history/modal";
 import { ViewInvoiceModal } from "../../components/employer/ViewInvoiceModal";
-import { formatDate, formatLocation } from "../employer/BulkLaborRequestsCreate/formatters";
+import { formatDate, formatLocation, formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
 import {
   useGetBulkLabourRequestDetailsQuery,
   useGetBulkLabourPaymentSummaryQuery,
@@ -47,8 +47,12 @@ export function AdminBulkRequestAwaitingPayment() {
   const employer =
     requestDetails?.user?.company_name ??
     (([requestDetails?.user?.name, requestDetails?.user?.last_name].filter(Boolean).join(" ") || request?.employer) ?? "—");
-  const rolesLabel =
-    firstTalent?.job_role ?? firstTalent?.job_title ?? request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ?? "—";
+  const rolesLabel = formatRoleLabel(
+    firstTalent?.job_role ??
+      firstTalent?.job_title ??
+      request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ??
+      ""
+  ) || "—";
   const locationLabel = formatLocation(firstTalent?.location ?? request?.location ?? "") || "—";
   const dateSubmitted = requestDetails?.created_at
     ? new Date(requestDetails.created_at).toLocaleDateString(undefined, { year: "numeric", month: "2-digit", day: "2-digit" })
@@ -63,7 +67,8 @@ export function AdminBulkRequestAwaitingPayment() {
     0
   );
   const shortfall = Math.max(0, totalRequested - totalAvailable);
-  const roleLabelForCount = firstTalent?.job_role ?? firstTalent?.job_title ?? "Workers";
+  const roleLabelForCount =
+    formatRoleLabel(firstTalent?.job_role ?? firstTalent?.job_title ?? "") || "Workers";
   const specialRequirements = firstTalent?.notes ?? requestDetails?.notes ?? "";
 
   const invoiceAmount = useMemo(() => {
@@ -93,6 +98,7 @@ export function AdminBulkRequestAwaitingPayment() {
 
   const isOfferRejected =
     request?.terms_rejected === true || requestDetails?.terms_rejected === true;
+  const overviewStatusLabel = isOfferRejected ? "Offer Rejected" : paymentStatus;
 
   const { data: paymentsData } = useGetBulkLabourPaymentsQuery(bulkRequestId, {
     skip: !bulkRequestId,
@@ -202,7 +208,7 @@ export function AdminBulkRequestAwaitingPayment() {
     return invoicesList.map((inv) => {
       const tr = talentRequests.find((t) => t.id === inv.talent_request_id);
       return {
-        role: tr?.job_role ?? tr?.job_title ?? "—",
+        role: formatRoleLabel(tr?.job_role ?? tr?.job_title ?? "") || "—",
         talents: Number(tr?.number_of_workers) ?? 0,
         duration: tr?.duration_days ? `${tr.duration_days} days` : "—",
         amount: Number(inv.amount) ?? 0,
@@ -233,9 +239,9 @@ export function AdminBulkRequestAwaitingPayment() {
     submittedDate: dateSubmitted,
     dueDate: startDateLabel,
     paymentTerms: "Net 7 days",
-    status: paymentStatus,
+    status: overviewStatusLabel,
     services: invoiceServices.length > 0 ? invoiceServices : talentRequests.map((tr) => ({
-      role: tr.job_role ?? tr.job_title ?? "—",
+      role: formatRoleLabel(tr.job_role ?? tr.job_title ?? "") || "—",
       talents: Number(tr.number_of_workers) || 0,
       duration: tr.duration_days ? `${tr.duration_days} days` : "—",
       amount: Number(tr.budget) || 0,
@@ -295,7 +301,7 @@ export function AdminBulkRequestAwaitingPayment() {
               type="button"
               onClick={() => setShowInvoiceModal(true)}
               className={`inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[100px] border px-6 py-2 text-Medium-Body-Small font-medium sm:w-auto sm:min-w-[12rem] md:text-Medium-Body-Large ${
-                paymentStatus === "Paid"
+                paymentStatus === "Paid" && !isOfferRejected
                   ? "border-primary-40 bg-white text-primary-40 hover:bg-primary-98"
                   : "border-secondary-40 bg-primary-100 text-secondary-40 hover:bg-secondary-98"
               }`}
@@ -320,14 +326,16 @@ export function AdminBulkRequestAwaitingPayment() {
                 <span className="font-inter text-Regular-Body-Small text-neutral-40">Status</span>
                 <span
                   className={`inline-flex w-fit rounded-full px-3 py-1 text-Medium-Body-Large font-medium ${
-                    paymentStatus === "Paid"
+                    isOfferRejected
+                      ? "bg-error-95 text-error-40"
+                      : paymentStatus === "Paid"
                       ? "bg-success-95 text-success-40"
                       : paymentStatus === "Part Payment"
                         ? "bg-accent-95 text-accent-60"
                         : "bg-accent-30/20 text-accent-30"
                   }`}
                 >
-                  {paymentStatus}
+                  {overviewStatusLabel}
                 </span>
               </div>
             </div>
@@ -419,14 +427,20 @@ export function AdminBulkRequestAwaitingPayment() {
                 <span className="text-Regular-Body-Small text-neutral-40">Status</span>
                 <span
                   className={`text-Medium-Title-Medium font-medium ${
-                    paymentStatus === "Paid"
+                    isOfferRejected
+                      ? "text-error-40"
+                      : paymentStatus === "Paid"
                       ? "text-success-40"
                       : paymentStatus === "Part Payment"
                         ? "text-error-50"
                         : "text-neutral-40"
                   }`}
                 >
-                  {paymentStatus === "Paid" ? "Fully Paid" : paymentStatus}
+                  {isOfferRejected
+                    ? overviewStatusLabel
+                    : paymentStatus === "Paid"
+                      ? "Fully Paid"
+                      : paymentStatus}
                 </span>
               </div>
             </div>
@@ -586,12 +600,18 @@ export function AdminBulkRequestAwaitingPayment() {
                 <span className="text-Regular-Body-Small text-neutral-60">Status</span>
                 <span
                   className={
-                    outstanding > 0
+                    isOfferRejected
                       ? "text-Regular-Body-Small text-error-70"
-                      : "text-Regular-Body-Small text-neutral-20"
+                      : outstanding > 0
+                        ? "text-Regular-Body-Small text-error-70"
+                        : "text-Regular-Body-Small text-neutral-20"
                   }
                 >
-                  {outstanding > 0 ? "Outstanding Balance" : paymentStatus}
+                  {isOfferRejected
+                    ? "Offer Rejected"
+                    : outstanding > 0
+                      ? "Outstanding Balance"
+                      : paymentStatus}
                 </span>
               </div>
             </div>

@@ -9,6 +9,7 @@ import {
   useGetAdminBulkLabourTalentRequestsQuery,
 } from "../../redux/adminSlice";
 import { InvoiceSentSuccessModal } from "./InvoiceSentSuccessModal";
+import { formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
 
 /**
  * Send Response to Employer page. Design: Figma 5356:52681
@@ -26,7 +27,8 @@ export function AdminBulkRequestSendResponse() {
   const id = requestId ?? request?.id ?? "B-0016";
   const requestIdDisplay = request?.reference ?? request?.id ?? requestId ?? "—";
   const employer = request?.employer ?? "ABC Ltd";
-  const rolesLabel = request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ?? "Plumber";
+  const rolesLabel =
+    formatRoleLabel(request?.rolesRequested?.split(/[(\n]/)[0]?.trim() ?? "") || "Plumber";
 
   const { data: talentData } = useGetAdminBulkLabourTalentRequestsQuery(id, {
     skip: !id,
@@ -56,7 +58,7 @@ export function AdminBulkRequestSendResponse() {
       // If user already started editing, don't overwrite
       if (prev.length) return prev;
       return talentRows.map((tr) => ({
-        role: tr.job_role || tr.job_title || "Role",
+        role: formatRoleLabel(tr.job_role || tr.job_title || "Role") || "Role",
         workers: tr.number_of_workers ?? 0,
         amount: "",
       }));
@@ -416,7 +418,7 @@ export function AdminBulkRequestSendResponse() {
                         return (
                           <tr key={tr.id} className="border-b border-neutral-90">
                             <td className="p-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:p-4">
-                              {tr.job_role || tr.job_title || "—"}
+                              {formatRoleLabel(tr.job_role || tr.job_title || "") || "—"}
                             </td>
                             <td className="p-2.5 text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:p-4">
                               {requested}

@@ -13,6 +13,7 @@ import {
   useAcceptBulkLabourTermsMutation,
   useRejectBulkLabourTermsMutation,
 } from "../../redux/employerSlice";
+import { formatRoleLabel, formatRolesRequestedDisplay } from "./BulkLaborRequestsCreate/formatters";
 
 const STATUS_PILL_STYLES = {
   "Pending Review": "bg-[#FFEAE4] text-[#990009]", /* Error-95, Error-30 per Figma 5440-15026 */
@@ -80,7 +81,11 @@ export function BulkRequestDetailModal({
     if (apiTalentRequests?.length > 0) {
       return apiTalentRequests.map((tr) => ({
         id: tr.id,
-        title: tr.job_title ?? tr.job_role,
+        title:
+          formatRoleLabel(tr.job_title ?? tr.job_role ?? "") ||
+          tr.job_title ??
+          tr.job_role ??
+          "",
         job_title: tr.job_title,
         job_role: tr.job_role,
         budget: tr.budget,
@@ -126,10 +131,10 @@ export function BulkRequestDetailModal({
   const rolesRequestedLabel =
     apiTalentRequests?.length > 0
       ? apiTalentRequests
-          .map((tr) => tr.job_role || tr.job_title || "—")
+          .map((tr) => formatRoleLabel(tr.job_role || tr.job_title || "") || "")
           .filter(Boolean)
-          .join(", ")
-      : (request?.rolesRequested ?? "—");
+          .join(", ") || "—"
+      : formatRolesRequestedDisplay(request?.rolesRequested);
 
   const adminResponses = requestDetails?.admin_responses ?? [];
   const hasAdminResponse = Array.isArray(adminResponses) && adminResponses.length > 0;

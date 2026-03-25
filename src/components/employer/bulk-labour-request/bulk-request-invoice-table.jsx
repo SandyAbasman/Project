@@ -7,6 +7,7 @@ import { downloadBulkReceiptPdf } from "./bulk-payment-pdf"
 import { useGetBulkLabourRequestsQuery, useMakeBulkLabourPaymentMutation } from "../../../redux/employerSlice"
 import { formatDate } from "../../../utils/date-formatter"
 import { formatAmount } from "../../../utils/date-formatter"
+import { formatRoleLabel } from "../../../pages/employer/BulkLaborRequestsCreate/formatters"
 
 /** Map API bulk labour request item to table/modal row shape */
 function mapRequestToPayment(item) {
@@ -18,8 +19,13 @@ function mapRequestToPayment(item) {
       ? created.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
       : "—"
   const description = Array.isArray(item.job_roles) && item.job_roles.length > 0
-    ? item.job_roles.join(", ")
-    : (item.talent_requests?.[0]?.job_role || item.talent_requests?.[0]?.job_title) || "Bulk labor request"
+    ? item.job_roles
+        .map((r) => formatRoleLabel(typeof r === "string" ? r : r?.name ?? r?.role ?? ""))
+        .filter(Boolean)
+        .join(", ")
+    : formatRoleLabel(
+        (item.talent_requests?.[0]?.job_role || item.talent_requests?.[0]?.job_title) ?? ""
+      ) || "Bulk labor request"
   const totalAmount = Array.isArray(item.invoices) && item.invoices.length > 0
     ? item.invoices.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0)
     : 0
