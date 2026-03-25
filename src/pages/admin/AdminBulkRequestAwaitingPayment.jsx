@@ -91,6 +91,9 @@ export function AdminBulkRequestAwaitingPayment() {
     return "Awaiting Payment";
   }, [totalAmount, amountPaid, outstanding]);
 
+  const isOfferRejected =
+    request?.terms_rejected === true || requestDetails?.terms_rejected === true;
+
   const { data: paymentsData } = useGetBulkLabourPaymentsQuery(bulkRequestId, {
     skip: !bulkRequestId,
   });
@@ -466,7 +469,7 @@ export function AdminBulkRequestAwaitingPayment() {
                 )}
               </ul>
             </div>
-            {paymentStatus !== "Paid" && (
+            {paymentStatus !== "Paid" && !isOfferRejected && (
               <Button
                 type="button"
                 onClick={() => setShowReminderModal(true)}

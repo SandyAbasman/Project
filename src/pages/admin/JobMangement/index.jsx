@@ -72,15 +72,18 @@ const JobManagement = () => {
     setCandidates([]);
   }, [page]);
 
-  const filteredJobs = jobs.filter((job) => job.user !== null);
+  const filteredJobs = jobs.filter(
+    (job) => job.user !== null && job.payment_complete === true
+  );
   const totalPages =
     jobsTotalCount != null
       ? Math.max(1, Math.ceil(jobsTotalCount / JOB_MANAGEMENT_PAGE_SIZE))
       : null;
+  /** Use raw page length so “Next” still works when this page has no payment-complete rows. */
   const hasNext =
     totalPages != null
       ? page < totalPages - 1
-      : filteredJobs.length >= JOB_MANAGEMENT_PAGE_SIZE;
+      : jobs.length >= JOB_MANAGEMENT_PAGE_SIZE;
   const hasPrev = page > 0;
   const showPagination = hasNext || hasPrev;
 

@@ -5,6 +5,7 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import Loading from "../../components/Loading";
 import PageTitle from "../../components/PageTitle";
+import { AdminBulkOfferRejectedModal } from "./AdminBulkOfferRejectedModal";
 import { DashboardCard } from "../employer/DashboardCard";
 import {
   useGetAdminBulkLabourDashboardQuery,
@@ -56,10 +57,25 @@ function formatEmployer(user) {
   return name || user.email || "—";
 }
 
+/** Single-line employer cell: cap length so the column stays compact (full value in `title`). */
+function formatEmployerForTableCell(employer, maxLen = 22) {
+  const s = String(employer ?? "").trim();
+  if (!s || s === "—") return s || "—";
+  if (s.length <= maxLen) return s;
+  return `${s.slice(0, Math.max(1, maxLen - 1))}…`;
+}
+
 function formatPercent(percentageChange) {
   if (percentageChange == null || percentageChange === 0) return "0%";
   const n = Number(percentageChange);
   return n > 0 ? `+${n}%` : `${n}%`;
+}
+
+/** Request ID column: show at most 6 characters (full value in `title` for hover). */
+function formatBulkRequestIdForDisplay(reference) {
+  const s = String(reference ?? "").trim();
+  if (!s) return "—";
+  return s.length <= 6 ? s : s.slice(0, 6);
 }
 
 /** Renders one table row; fetches payment summary for Offer Accepted and shows status from get-payment-summary:
@@ -72,8 +88,8 @@ function AdminBulkLabourRequestRow({ row, onView }) {
   const { data: paymentSummary } = useGetAdminBulkLabourPaymentSummaryQuery(row.id, {
     skip: !row.id || !needSummary,
   });
-  const totalAmount = Number(paymentSummary?.total_amount) ?? 0;
-  const outstanding = Number(paymentSummary?.outstanding_amount) ?? 0;
+  const totalAmount = Number(paymentSummary?.total_amount) || 0;
+  const outstanding = Number(paymentSummary?.outstanding_amount) || 0;
   let displayStatus = row.statusLabel;
   let displayStyleKey = row.statusStyleKey;
   if (needSummary && outstanding > 0) {
@@ -85,15 +101,20 @@ function AdminBulkLabourRequestRow({ row, onView }) {
       displayStyleKey = "part_payment";
     }
   }
-  const isViewDisabled = row.statusStyleKey === "offer_rejected";
 
   return (
     <tr className="border-b border-neutral-90">
-      <td className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Regular-Body-Large">
-        {row.reference}
+      <td
+        className="px-0 py-2 font-inter text-Regular-Body-Medium tracking-[0.5px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Regular-Body-Large"
+        title={String(row.reference ?? "").trim() || undefined}
+      >
+        {formatBulkRequestIdForDisplay(row.reference)}
       </td>
-      <td className="hidden px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
-        {row.employer}
+      <td
+        className="hidden max-w-[min(100%,12rem)] min-w-0 whitespace-nowrap px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell"
+        title={row.employer && row.employer !== "—" ? row.employer : undefined}
+      >
+        {formatEmployerForTableCell(row.employer)}
       </td>
       <td className="hidden whitespace-pre-line break-words px-4 py-4 font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 sm:table-cell">
         {row.rolesRequested}
@@ -106,13 +127,8 @@ function AdminBulkLabourRequestRow({ row, onView }) {
       <td className="px-0 py-2 sm:px-4 sm:py-4">
         <button
           type="button"
-          onClick={() => !isViewDisabled && onView(row)}
-          disabled={isViewDisabled}
-          className={`flex w-[4.75rem] items-center justify-center gap-2.5 rounded-lg border px-2 py-1.5 text-Medium-Body-Small font-medium sm:w-[8.875rem] sm:p-2.5 sm:text-Medium-Body-Large ${
-            isViewDisabled
-              ? "cursor-not-allowed border-neutral-90 bg-neutral-80 text-neutral-50"
-              : "border border-neutral-95 bg-primary-40 text-white hover:bg-primary-50"
-          }`}
+          onClick={() => onView(row)}
+          className="flex w-[4.75rem] items-center justify-center gap-2.5 rounded-lg border border-neutral-95 bg-primary-40 px-2 py-1.5 text-Medium-Body-Small font-medium text-white hover:bg-primary-50 sm:w-[8.875rem] sm:p-2.5 sm:text-Medium-Body-Large"
         >
           View
         </button>
@@ -125,6 +141,7 @@ const AdminBulkLaborRequests = () => {
   const [page, setPage] = useState(0);
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [offerRejectedRow, setOfferRejectedRow] = useState(null);
 
   const navigate = useNavigate();
   const { data: dashboardData } = useGetAdminBulkLabourDashboardQuery();
@@ -213,6 +230,10 @@ const AdminBulkLaborRequests = () => {
   };
 
   const handleView = (row) => {
+    if (row.statusStyleKey === "offer_rejected") {
+      setOfferRejectedRow(row);
+      return;
+    }
     // Use Payment Management view (Figma 5402:70232) for both awaiting_payment and paid
     if (row.status === "awaiting_payment" || row.statusStyleKey === "paid") {
       navigate(`/admin/bulk-labor-requests/${row.id}/awaiting-payment`, {
@@ -357,10 +378,10 @@ const AdminBulkLaborRequests = () => {
                 <table className="w-full min-w-0 border-collapse sm:min-w-[640px]">
                   <thead>
                     <tr className="bg-primary-98 ">
-                      <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                      <th className="whitespace-nowrap px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
                         Request ID
                       </th>
-                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                      <th className="hidden whitespace-nowrap px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
                         Employer
                       </th>
                       <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
@@ -423,6 +444,12 @@ const AdminBulkLaborRequests = () => {
           </div>
         )}
       </div>
+
+      <AdminBulkOfferRejectedModal
+        isOpen={offerRejectedRow != null}
+        onClose={() => setOfferRejectedRow(null)}
+        row={offerRejectedRow}
+      />
     </div>
   );
 };

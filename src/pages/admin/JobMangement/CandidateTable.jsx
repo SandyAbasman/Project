@@ -35,8 +35,7 @@ function candidateAcceptanceIsNo(acceptanceStatus) {
 const candidateStatusYesClassName =
   "font-inter text-Regular-Body-Large text-success-40";
 const candidateStatusNoClassName =
-  "font-inter text-Regular-Body-Large text-error-40";
-
+  "font-inter text-Regular-Body-Large text-error-40"
 const CandidateTable = ({ candidates, job }) => {
   const [selectedCandidate, setSelectedCandidate] = useState(null);
 
