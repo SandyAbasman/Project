@@ -230,6 +230,7 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
   const isRead = isNotificationViewed(notification);
   const isMakePayment = notification.key === "make_payment";
   const paymentComplete = notification?.job?.payment_complete === true;
+  const showPaidBadge = paymentComplete;
   const showMakePaymentCta = isMakePayment && !paymentComplete;
   const isDeadline =
     notification.key === "application_deadline" ||
@@ -292,20 +293,33 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
               <p className="min-w-0 text-wrap text-Semi-bold-Body-Small text-primary-10 md:text-nowrap md:text-Semi-bold-Body-Large">
                 {notification.title}
               </p>
-              <ChevronRight className="shrink-0 md:hidden md:h-[1.5rem] md:w-[1.5rem] text-neutral-40" />
+              <div className="flex shrink-0 items-center gap-2">
+                <ChevronRight className="shrink-0 md:hidden md:h-[1.5rem] md:w-[1.5rem] text-neutral-40" />
+              </div>
             </div>
-            {showMakePaymentCta ? (
-              <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
-                Your job post for{" "}
-                {notification?.job?.title?.trim() || "this role"} is active.
-                Payment is required before a talent is assigned to you. Make
-                payment now.
-              </p>
-            ) : (
-              <p className="max-w-full text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
-                {notification.description}
-              </p>
-            )}
+            <div className="flex w-full items-start justify-between gap-2">
+              {showMakePaymentCta ? (
+                <p className="max-w-full flex-1 text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
+                  Your job post for{" "}
+                  {notification?.job?.title?.trim() || "this role"} is active.
+                  Payment is required before a talent is assigned to you. Make
+                  payment now.
+                </p>
+              ) : (
+                <p className="max-w-full flex-1 text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
+                  {notification.description}
+                </p>
+              )}
+              {showPaidBadge && (
+                <div className="ml-2 flex shrink-0 items-start">
+                  <img
+                    src="/images/Paid_badge.png"
+                    alt="Paid"
+                    className="h-14 w-auto object-contain md:h-16"
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           {showMakePaymentCta && (

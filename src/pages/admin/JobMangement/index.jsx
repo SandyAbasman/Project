@@ -11,7 +11,6 @@ import {
   useGetExportMutation,
 } from "../../../redux/adminSlice";
 import {
-  DEFAULT_JOB_STATUS,
   JOB_MANAGEMENT_PAGE_SIZE,
 } from "./constants";
 import JobRow from "./JobRow";
@@ -51,7 +50,6 @@ const JobManagement = () => {
       try {
         const response = await getAllAdminJobs({
           page,
-          status: DEFAULT_JOB_STATUS,
         }).unwrap();
         const { list, totalCount } = normalizeJobsResponse(response);
         setJobs(list);

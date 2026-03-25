@@ -367,7 +367,7 @@ const CandidateProfileModalBody = ({ user }) => {
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
-            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:gap-y-2">
               {user?.skills?.length > 0 ? (
                 user.skills.map((skill) => (
                   <Button
@@ -387,7 +387,7 @@ const CandidateProfileModalBody = ({ user }) => {
             <h3 className="text-Medium-Title-Medium text-primary-10">
               Certifications
             </h3>
-            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:gap-y-2">
               {user?.certifications?.length > 0 ? (
                 user.certifications.map((certification) => (
                   <Button

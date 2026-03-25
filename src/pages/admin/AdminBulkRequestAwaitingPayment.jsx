@@ -385,11 +385,11 @@ export function AdminBulkRequestAwaitingPayment() {
                 <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-error-50">{shortfall}</span>
               </div>
             </div>
-            <div className="rounded-lg border border-secondary-40 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
+            <div className="flex self-stretch flex-col items-start gap-2.5 rounded-[0.5rem] border border-secondary-40 bg-white p-4">
               <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                 Special Requirements
               </h3>
-              <p className="mt-1 font-inter whitespace-pre-line text-Regular-Body-Large tracking-[0.5px] text-neutral-30">
+              <p className="font-inter whitespace-pre-line text-Regular-Body-Large font-normal leading-6 tracking-[0.03125rem] text-neutral-30">
                 {specialRequirements || "—"}
               </p>
             </div>

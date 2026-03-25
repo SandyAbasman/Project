@@ -83,9 +83,7 @@ export function BulkRequestDetailModal({
         id: tr.id,
         title:
           formatRoleLabel(tr.job_title ?? tr.job_role ?? "") ||
-          tr.job_title ??
-          tr.job_role ??
-          "",
+          (tr.job_title ?? tr.job_role ?? ""),
         job_title: tr.job_title,
         job_role: tr.job_role,
         budget: tr.budget,
