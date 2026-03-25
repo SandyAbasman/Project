@@ -74,6 +74,13 @@ export const adminCandidateAppliedPillClassName = [
   "bg-neutral-90 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-neutral-20",
 ].join(" ");
 
+/** Application `status: "rejected"` — JOB STATUS column in expanded candidate table. */
+export const adminCandidateRejectedJobStatusPillClassName = [
+  "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",
+  "items-center justify-center rounded-[6.25rem] text-center",
+  "bg-error-95 font-inter text-Medium-Body-Medium not-italic leading-[normal] text-error-40",
+].join(" ");
+
 /** Figma 1442:28642 (Hired) — same Success-98 / Success-30 pill as Interview. */
 export const adminJobSuccessStatusPillClassName = [
   "inline-flex w-[8.3125rem] shrink-0 gap-2.5 p-2.5",

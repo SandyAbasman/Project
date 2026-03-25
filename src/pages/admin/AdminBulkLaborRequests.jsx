@@ -4,6 +4,7 @@ import { ChevronDown, Users, TriangleAlert } from "lucide-react";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import Loading from "../../components/Loading";
+import PageTitle from "../../components/PageTitle";
 import { DashboardCard } from "../employer/DashboardCard";
 import {
   useGetAdminBulkLabourDashboardQuery,
@@ -272,16 +273,11 @@ const AdminBulkLaborRequests = () => {
           />
         </section>
 
-        {/* Header */}
-        <header className="flex w-full flex-col gap-2">
-          <h1 className="text-Semi-bold-Headline-Small text-primary-10 md:text-Semi-bold-Headline-Medium">
-            Manage Bulk Labor Request
-          </h1>
-          <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
-            Track, review, and manage all bulk labor requests. Approve requests, send invoices, and
-            update payment status directly from this dashboard.
-          </p>
-        </header>
+        <PageTitle
+          className="w-full"
+          tittle="Manage Bulk Labor Request"
+          subTitle="Track, review, and manage all bulk labor requests. Approve requests, send invoices, and update payment status directly from this dashboard."
+        />
 
         {/* Search & filter card */}
         <section className="flex w-full flex-col gap-4 rounded-2xl bg-white px-4 py-4 md:px-4">

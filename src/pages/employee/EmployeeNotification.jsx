@@ -269,19 +269,19 @@ const Notification = () => {
 
 /** Figma: green for all types; only application_deadline uses red accent */
 const greenNotificationBorder =
-  "border-solid border-[0.5px] border-primary-40";
+  "bg-white border-solid border-[0.5px] border-primary-40";
 const deadlineNotificationBorder =
   "border-solid border-[0.5px] border-error-40";
 
-/** Read state: Figma 938:24804 — white surface, neutral-80 hairline, primary-20 icon well */
+/** Read state: no solid card fill; green border + green icon well + white bell */
 const readCardStyle =
-  "bg-white border-solid border-[0.5px] border-neutral-80";
+  "border-solid border-[0.5px] border-primary-40";
 
 const greenIconWell = "bg-primary-40";
 const deadlineIconWell = "bg-error-40";
 
-/** Inner well only; read icon column uses nested frame per Figma 938:24805 + 6086:33680 */
-const readIconStyle = "bg-primary-20";
+/** Read uses same icon well as default unread (primary-40) */
+const readIconStyle = "bg-primary-40";
 
 const NotificationCard = ({ notification, onClick }) => {
   const isRead = isNotificationViewed(notification);

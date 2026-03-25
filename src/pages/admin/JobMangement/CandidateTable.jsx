@@ -4,6 +4,7 @@ import ViewProfileModel from "./ViewProfileModel";
 import { formatToNaira } from "../../../utils/date-formatter";
 import {
   adminCandidateAppliedPillClassName,
+  adminCandidateRejectedJobStatusPillClassName,
   formatAdminJobTableStatusLabel,
   adminJobTableStatusPillClasses,
   formatJobTitleAsTitleCase,
@@ -114,6 +115,12 @@ const CandidateTable = ({ candidates, job }) => {
                     {statusKey === "pending" ? (
                       <span className={adminCandidateAppliedPillClassName}>
                         Applied
+                      </span>
+                    ) : statusKey === "rejected" ? (
+                      <span
+                        className={adminCandidateRejectedJobStatusPillClassName}
+                      >
+                        Rejected
                       </span>
                     ) : (
                       <span className={adminJobTableStatusPillClasses(job)}>
