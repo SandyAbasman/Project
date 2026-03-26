@@ -14,6 +14,7 @@ import {
 } from "../../redux/adminSlice";
 import Loading from "../../components/Loading";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import { NotificationDetailModal } from "../../components/NotificationDetailModal";
 import { isNotificationViewed } from "../../utils/notification-read-state";
 import { toast } from "react-toastify";
 
@@ -39,9 +40,18 @@ const NoNotificationsMessage = ({ type }) => (
 
 const NOTIFICATIONS_PAGE_SIZE = 10;
 
+/** Figma 1442:27009 / 27010 / 27011 — same pill tabs as Payment screens */
+const NOTIFICATION_TAB_CLASS =
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-solid border-primary-40 bg-primary-100 px-3 py-2 text-center text-Medium-Body-Medium tracking-[0.5px] text-primary-40 outline-none ring-0 transition-colors duration-200 hover:!bg-primary-40 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 md:px-6 md:py-2.5 md:text-Medium-Body-Large lg:px-8";
+
+const NOTIFICATION_TAB_SELECTED_CLASS =
+  "!border-primary-40 !bg-primary-40 !text-white outline-none ring-0 transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0";
+
 const AdminNotification = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(0);
+  const [isOverlay, setIsOverlay] = useState(false);
+  const [selectedNotification, setSelectedNotification] = useState(null);
   const {
     data: notificationData,
     isLoading,
@@ -54,6 +64,8 @@ const AdminNotification = () => {
     if (notification?.id) {
       viewNotifications({ notification_ids: [notification.id] });
     }
+    setSelectedNotification(notification);
+    setIsOverlay(true);
   };
 
   const notificationsList = Array.isArray(notificationData?.notifications)
@@ -78,16 +90,18 @@ const AdminNotification = () => {
     (n) => n && !isNotificationViewed(n),
   );
 
-  const allNotifications = notificationsList.filter(
-    (n) => n && n.job?.user != null && n.job?.payment_complete === true,
-  );
+  const allNotifications = notificationsList.filter((n) => {
+    if (!n) return false;
+    if (n.key === "project_updates") return true;
+    return n.job?.user != null && n.job?.payment_complete === true;
+  });
 
   const jobsNotifications = allNotifications.filter((n) =>
     ["job_application", "job_approved", "new_job"].includes(n.key),
   );
 
-  const applicationsNotifications = allNotifications.filter((n) =>
-    ["job_status", "application_deadline"].includes(n.key),
+  const projectsNotifications = allNotifications.filter(
+    (n) => n.key === "project_updates",
   );
 
   const accountNotifications = allNotifications.filter(
@@ -109,7 +123,7 @@ const AdminNotification = () => {
 
   const allPaginated = paginate(allNotifications);
   const jobsPaginated = paginate(jobsNotifications);
-  const applicationsPaginated = paginate(applicationsNotifications);
+  const projectsPaginated = paginate(projectsNotifications);
   const accountPaginated = paginate(accountNotifications);
 
   if (isLoading)
@@ -126,6 +140,7 @@ const AdminNotification = () => {
         <AdminUpperLayout />
         <div className="flex h-full w-full flex-col items-start gap-[1.5rem] px-[0.5rem]">
           <PageTitle
+            className="w-full"
             tittle="Notifications"
             subTitle="You have no notifications"
           />
@@ -144,11 +159,11 @@ const AdminNotification = () => {
     <div className="mb-[4rem] flex min-h-screen w-full flex-col items-start gap-[1.69rem] bg-inherit">
       <AdminUpperLayout />
       <div className="flex h-full w-full flex-col items-start gap-[1.5rem] px-[0.5rem]">
-        <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between">
-          <PageTitle
-            tittle="Notifications"
-            subTitle={`You have ${notificationData?.unread_count || "0"} unread notifications`}
-          />
+        <PageTitle
+          className="w-full"
+          tittle="Notifications"
+          subTitle={`You have ${notificationData?.unread_count ?? 0} unread notifications`}
+        >
           <Button
             type="button"
             variant="outline"
@@ -158,27 +173,26 @@ const AdminNotification = () => {
           >
             {isMarkingAllRead ? "Marking…" : "Mark all as read"}
           </Button>
-        </div>
+        </PageTitle>
 
         <Tabs
           selectedIndex={activeTab}
           onSelect={setActiveTab}
-          className="flex h-auto w-full flex-col gap-[2rem]"
+          className="flex h-auto w-full flex-col"
         >
-          <TabList className="scrollbar-hide flex w-full gap-2 overflow-x-auto text-nowrap pb-2">
+          <TabList className="scrollbar-hide mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">
             {[
-              { label: "All", count: allNotifications.length },
-              { label: "Job Applications", count: jobsNotifications.length },
-              { label: "Job Status", count: applicationsNotifications.length },
-              // { label: "Account", count: accountNotifications.length },
-            ].map(({ label, count }) => (
+              { label: "All" },
+              { label: "Applications" },
+              { label: "Projects" },
+              // { label: "Account" },
+            ].map(({ label }) => (
               <Tab
                 key={label}
-                selectedClassName="!bg-[#466804] !text-white outline-none border-[#466804]"
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-[6.25rem] border border-primary-40 px-[1rem] py-[0.75rem] text-center text-Medium-Body-Small text-primary-40 hover:bg-gray-100 md:px-[1.5rem] md:text-Medium-Body-Large"
+                className={NOTIFICATION_TAB_CLASS}
+                selectedClassName={NOTIFICATION_TAB_SELECTED_CLASS}
               >
                 {label}
-                <span>{count}</span>
               </Tab>
             ))}
           </TabList>
@@ -267,18 +281,18 @@ const AdminNotification = () => {
             </div>
           </TabPanel>
 
-          {/* Applications */}
+          {/* Projects (project_updates) */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
-              {applicationsNotifications.length > 0 ? (
+              {projectsNotifications.length > 0 ? (
                 <>
-                  {applicationsPaginated.slice.map((notification) => (
+                  {projectsPaginated.slice.map((notification) => (
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
                     />
                   ))}
-                  {applicationsPaginated.totalPages > 1 && (
+                  {projectsPaginated.totalPages > 1 && (
                     <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
                       <Button
                         type="button"
@@ -289,12 +303,12 @@ const AdminNotification = () => {
                         Previous
                       </Button>
                       <span className="font-inter text-Regular-Body-Small text-neutral-40">
-                        Page {page + 1} of {applicationsPaginated.totalPages}
+                        Page {page + 1} of {projectsPaginated.totalPages}
                       </span>
                       <Button
                         type="button"
-                        disabled={page >= applicationsPaginated.totalPages - 1}
-                        onClick={() => setPage((p) => Math.min(applicationsPaginated.totalPages - 1, p + 1))}
+                        disabled={page >= projectsPaginated.totalPages - 1}
+                        onClick={() => setPage((p) => Math.min(projectsPaginated.totalPages - 1, p + 1))}
                         variant="outline"
                       >
                         Next
@@ -303,7 +317,7 @@ const AdminNotification = () => {
                   )}
                 </>
               ) : (
-                <NoNotificationsMessage type="Applications" />
+                <NoNotificationsMessage type="Projects" />
               )}
             </div>
           </TabPanel>
@@ -351,6 +365,17 @@ const AdminNotification = () => {
           </TabPanel>
         </Tabs>
       </div>
+
+      {isOverlay && (
+        <NotificationDetailModal
+          key={selectedNotification?.id ?? "notification-modal"}
+          notification={selectedNotification}
+          onClose={() => {
+            setIsOverlay(false);
+            setSelectedNotification(null);
+          }}
+        />
+      )}
     </div>
   );
 };
