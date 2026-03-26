@@ -138,7 +138,7 @@ export function AdminBulkRequestSendResponse() {
             </h1>
             <Link
               to="/admin/bulk-labor-requests"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Small font-medium tracking-[0.5px] text-primary-40 hover:bg-primary-100 sm:w-auto sm:min-w-[200px] md:text-Medium-Body-Large"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Small font-medium tracking-[0.5px] text-primary-40 transition-all duration-700 hover:bg-primary-40 hover:text-white sm:w-auto sm:min-w-[200px] md:text-Medium-Body-Large"
             >
               <ArrowLeft size={20} className="shrink-0" aria-hidden />
               Back to Dashboard

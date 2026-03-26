@@ -222,7 +222,7 @@ export function AdminBulkRequestDetail() {
           </div>
           <Link
             to="/admin/bulk-labor-requests"
-            className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large font-medium tracking-[0.5px] text-primary-40 hover:bg-primary-98 md:w-auto md:min-w-[240px]"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-3 text-Medium-Body-Large font-medium tracking-[0.5px] text-primary-40 transition-all duration-700 hover:bg-primary-40 hover:text-white md:w-auto md:min-w-[240px]"
           >
             <ArrowLeft size={20} className="shrink-0" aria-hidden />
             Back to Dashboard

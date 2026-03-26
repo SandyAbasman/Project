@@ -264,7 +264,7 @@ export function ViewInvoiceModal({
             </div>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <Calendar className="h-8 w-8 shrink-0 text-secondary-40" aria-hidden />
+                <Calendar className="h-7 w-7 shrink-0 text-secondary-40" aria-hidden />
                 <span className="font-inter text-[22px] font-normal leading-7 text-neutral-20">
                   Payment Terms
                 </span>

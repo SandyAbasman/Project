@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link, useParams, useLocation } from "react-router";
 import { toast } from "react-toastify";
-import { ArrowLeft, Calendar, Check, Eye, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Eye, Receipt, X } from "lucide-react";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import { Modal } from "../../components/employer/payment-history/modal";
@@ -140,6 +140,12 @@ export function AdminBulkRequestAwaitingPayment() {
   }, [paymentsData]);
 
   const paymentHistoryTimeline = useMemo(() => {
+    /** Figma 5417:74837 / 5417:74838 — shared card shell */
+    const timelineCardClass =
+      "flex h-[4.5rem] w-full shrink-0 items-center gap-[4.125rem] self-stretch rounded-lg border-l-4 border-l-secondary-40 bg-secondary-95 p-4";
+    const timelineSubtitleClass = "text-Regular-Body-Large text-secondary-50";
+    const iconCircleClass = "bg-secondary-40";
+
     const apiTimeline = requestDetails?.timeline ?? [];
     const items = apiTimeline.map((entry) => {
       const text = entry?.text ?? "";
@@ -163,10 +169,10 @@ export function AdminBulkRequestAwaitingPayment() {
           type: "payment",
           title: text,
           subtitle: dateStr,
-          borderClass: "border-success-40",
-          bgClass: "bg-success-98",
-          iconBgClass: "bg-success-40",
-          icon: "check",
+          cardClass: timelineCardClass,
+          subtitleClass: timelineSubtitleClass,
+          iconBgClass: iconCircleClass,
+          icon: "checkCircle",
         };
       }
       if (isPending) {
@@ -175,10 +181,10 @@ export function AdminBulkRequestAwaitingPayment() {
           type: "pending",
           title: text,
           subtitle: dateStr,
-          borderClass: "border-accent-60",
-          bgClass: "bg-accent-98",
-          iconBgClass: "bg-accent-60",
-          icon: "calendar",
+          cardClass: timelineCardClass,
+          subtitleClass: timelineSubtitleClass,
+          iconBgClass: iconCircleClass,
+          icon: "receipt",
         };
       }
       return {
@@ -186,10 +192,10 @@ export function AdminBulkRequestAwaitingPayment() {
         type: "event",
         title: text,
         subtitle: dateStr,
-        borderClass: "border-neutral-90",
-        bgClass: "bg-neutral-95",
-        iconBgClass: "bg-neutral-40",
-        icon: "check",
+        cardClass: timelineCardClass,
+        subtitleClass: timelineSubtitleClass,
+        iconBgClass: iconCircleClass,
+        icon: "checkCircle",
       };
     });
     return items;
@@ -280,7 +286,7 @@ export function AdminBulkRequestAwaitingPayment() {
             </div>
             <Link
               to="/admin/bulk-labor-requests"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-2.5 font-inter text-[12px] font-medium tracking-[0.4px] text-primary-40 hover:bg-primary-100 sm:w-auto md:py-3 md:tracking-[0.5px] md:text-Medium-Body-Large"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-[100px] border border-primary-40 bg-white px-6 py-2.5 font-inter text-[12px] font-medium tracking-[0.4px] text-primary-40 transition-all duration-700 hover:bg-primary-40 hover:text-white sm:w-auto md:py-3 md:tracking-[0.5px] md:text-Medium-Body-Large"
             >
               <ArrowLeft size={20} className="shrink-0" aria-hidden />
               Back to Dashboard
@@ -314,7 +320,7 @@ export function AdminBulkRequestAwaitingPayment() {
             <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Invoice Amount</span>
-                <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+                <span className="font-inter text-Medium-Headline-Medium text-secondary-40">
                   ₦{invoiceAmount.toLocaleString()}
                 </span>
               </div>
@@ -325,14 +331,14 @@ export function AdminBulkRequestAwaitingPayment() {
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-inter text-Regular-Body-Small text-neutral-40">Status</span>
                 <span
-                  className={`inline-flex w-fit rounded-full px-3 py-1 text-Medium-Body-Large font-medium ${
+                  className={`font-inter text-Medium-Title-Medium tracking-[0.15px] ${
                     isOfferRejected
-                      ? "bg-error-95 text-error-40"
+                      ? "text-error-40"
                       : paymentStatus === "Paid"
-                      ? "bg-success-95 text-success-40"
-                      : paymentStatus === "Part Payment"
-                        ? "bg-accent-95 text-accent-60"
-                        : "bg-accent-30/20 text-accent-30"
+                        ? "text-success-40"
+                        : paymentStatus === "Part Payment"
+                          ? "text-accent-60"
+                          : "text-accent-30"
                   }`}
                 >
                   {overviewStatusLabel}
@@ -454,7 +460,9 @@ export function AdminBulkRequestAwaitingPayment() {
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="text-Semi-bold-Title-Medium text-neutral-20">Payment History</span>
+              <span className="font-normal text-Regular-Title-Medium tracking-[0.00938rem] text-neutral-20">
+                History
+              </span>
               <ul className="flex flex-col gap-2">
                 {paymentHistory.length === 0 ? (
                   <li className="rounded-lg border border-neutral-90 bg-secondary-95 px-4 py-3 text-Regular-Body-Large text-neutral-40">
@@ -467,9 +475,14 @@ export function AdminBulkRequestAwaitingPayment() {
                       className="flex items-center justify-between gap-4 rounded-lg border border-neutral-90 bg-secondary-95 px-4 py-3"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success-40">
-                          <Check size={16} className="text-white" strokeWidth={3} aria-hidden />
-                        </div>
+                        <img
+                          src="/images/payment_check_cirle.svg"
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 shrink-0"
+                          aria-hidden
+                        />
                         <span className="text-Regular-Body-Large text-neutral-40">
                           <span className="font-medium text-neutral-20">
                             ₦{item.amount.toLocaleString()}
@@ -495,50 +508,49 @@ export function AdminBulkRequestAwaitingPayment() {
           </div>
         </div>
 
-        {/* Payment History Timeline Card – from request details + get-payments */}
+        {/* Payment timeline – Figma 5417:74825 / 74837 / 74838; icons 5417:74815 / 5417:74817 */}
         <div className="overflow-hidden rounded-2xl bg-secondary-98">
           <div className="px-4 py-4 md:px-6">
-            <h2 className="text-Semi-bold-Title-Medium text-neutral-20">Payment History</h2>
+            <h2 className="font-inter text-Semi-bold-Title-Large text-neutral-20">
+              Payment Timeline
+            </h2>
           </div>
-          <div className="flex flex-col gap-4 p-4 md:p-6">
+          <div className="flex flex-col gap-3 p-4 md:gap-3 md:p-6">
             {paymentHistoryTimeline.length === 0 ? (
-              <div className="rounded-lg border-l-4 border-neutral-90 bg-neutral-95 p-4 text-Regular-Body-Large text-neutral-40">
+              <div className="flex min-h-[4.5rem] w-full items-center rounded-lg border-l-4 border-l-secondary-40 bg-secondary-95 p-4 text-Regular-Body-Large text-neutral-40">
                 No payment history yet.
               </div>
             ) : (
               paymentHistoryTimeline.map((item) => (
-                <div
-                  key={item.key}
-                  className={`flex items-start gap-4 rounded-lg border-l-4 p-4 ${item.borderClass} ${item.bgClass}`}
-                >
+                <div key={item.key} className={item.cardClass}>
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.iconBgClass}`}
                   >
-                    {item.icon === "check" && (
-                      <Check size={20} className="text-white" strokeWidth={3} aria-hidden />
+                    {item.icon === "checkCircle" && (
+                      <CheckCircle2
+                        size={20}
+                        className="text-white"
+                        strokeWidth={2.25}
+                        aria-hidden
+                      />
                     )}
-                    {item.icon === "calendar" && (
-                      <Calendar size={20} className="text-white" aria-hidden />
+                    {item.icon === "receipt" && (
+                      <Receipt size={20} className="text-white" strokeWidth={2.25} aria-hidden />
                     )}
                   </div>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-Medium-Title-Medium text-neutral-20">{item.title}</span>
-                    <span
-                      className={
-                        item.type === "pending"
-                          ? "text-Regular-Body-Large text-accent-30"
-                          : "text-Regular-Body-Large text-neutral-40"
-                      }
-                    >
-                      {item.subtitle}
+                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
+                    <span className="font-inter text-Semi-bold-Body-Large text-neutral-20">
+                      {item.title}
                     </span>
+                    <span className={`font-inter ${item.subtitleClass}`}>{item.subtitle}</span>
                   </div>
                 </div>
               ))
             )}
-            <p className="w-full rounded-lg  text-Regular-Body-Small text-secondary-50">
-             <span className="text-black font-medium py-2">Note:</span>  Employer will be notified automatically when payment is marked as paid. All
-              bulk order payments are tracked separately from regular job payments.
+            <p className="mt-1 font-inter text-Regular-Body-Small leading-normal tracking-[0.025rem] text-secondary-40">
+              <span className="font-medium text-secondary-40">Note:</span> Employer will be notified
+              automatically when payment is marked as paid. All bulk order payments are tracked
+              separately from regular job payments.
             </p>
           </div>
         </div>
