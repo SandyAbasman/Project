@@ -6,6 +6,7 @@ export default {
     "./node_modules/@heroui/theme/dist/components/navbar.js",
   ],
 
+
   theme: {
     extend: {
       fontSize: {
@@ -27,7 +28,7 @@ export default {
           "2.25rem",
           { lineHeight: "2.75rem", letterSpacing: "0", fontWeight: "400" },
         ],
-
+        
         "Regular-Headline-Large": [
           "2rem",
           { lineHeight: "2.5rem", letterSpacing: "0", fontWeight: "400" },

@@ -92,7 +92,7 @@ const AdminNotification = () => {
 
   const allNotifications = notificationsList.filter((n) => {
     if (!n) return false;
-    if (n.key === "project_updates") return true;
+    if (n.key === "projects") return true;
     return n.job?.user != null && n.job?.payment_complete === true;
   });
 
@@ -101,7 +101,7 @@ const AdminNotification = () => {
   );
 
   const projectsNotifications = allNotifications.filter(
-    (n) => n.key === "project_updates",
+    (n) => n.key === "projects",
   );
 
   const accountNotifications = allNotifications.filter(
@@ -281,7 +281,7 @@ const AdminNotification = () => {
             </div>
           </TabPanel>
 
-          {/* Projects (project_updates) */}
+          {/* Projects (projects) */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {projectsNotifications.length > 0 ? (
