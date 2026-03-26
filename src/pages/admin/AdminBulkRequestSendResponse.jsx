@@ -205,7 +205,7 @@ export function AdminBulkRequestSendResponse() {
                   <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-error-50">0</span>
                 </div>
               </div>
-              <div className="rounded-lg border border-secondary-40 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
+              <div className="rounded-lg border border-secondary-90 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
                 <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                   Special Requirements
                 </h3>

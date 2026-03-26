@@ -292,8 +292,8 @@ export function AdminBulkRequestDetail() {
                   </span>
                 </div>
               </div>
-              {/* Special Requirements – Figma 5402:70087: border 0.5px secondary-40, rounded-8, p-16, body neutral-30 */}
-              <div className="rounded-lg border border-secondary-40 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
+              {/* Special Requirements – Figma 5417:74786: lighter border secondary-90, rounded-8, body neutral-30 */}
+              <div className="rounded-lg border border-secondary-90 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
                 <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                   Special Requirements
                 </h3>
