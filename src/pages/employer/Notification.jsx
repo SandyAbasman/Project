@@ -230,7 +230,7 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
   const isRead = isNotificationViewed(notification);
   const isMakePayment = notification.key === "make_payment";
   const paymentComplete = notification?.job?.payment_complete === true;
-  const showPaidBadge = paymentComplete;
+  const showPaidBadge = isMakePayment && paymentComplete;
   const showMakePaymentCta = isMakePayment && !paymentComplete;
   const isDeadline =
     notification.key === "application_deadline" ||
