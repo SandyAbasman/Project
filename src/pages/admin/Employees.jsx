@@ -1,12 +1,13 @@
 import { useEffect, useState, useCallback } from "react";
-import Button from "../../components/Button";
-import { ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
+import Button, { ButtonBase } from "../../components/Button";
+import { CheckCircle2, ChevronDown, Mail, Phone, TriangleAlert } from "lucide-react";
 import {
   useGetEmployeesMutation,
   useGetExportMutation,
   useUpdateUsersMutation,
 } from "../../redux/adminSlice";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
+import PageTitle from "../../components/PageTitle";
 import Loading from "../../components/Loading";
 import { toast } from "react-toastify";
 
@@ -19,6 +20,8 @@ function Employees() {
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
   const [isExporting, setIsExporting] = useState(false);
   const [deleteEmployeeId, setDeleteEmployeeId] = useState(null);
+  const [deactivateEmployeeId, setDeactivateEmployeeId] = useState(null);
+  const [activateEmployeeId, setActivateEmployeeId] = useState(null);
   const [getExport] = useGetExportMutation();
 
   const [getEmployees, { data: employeesResponse, isLoading }] =
@@ -90,31 +93,35 @@ function Employees() {
     }
   };
 
-  // Function to deactivate an employee
-  const handleDeactivate = async (employee) => {
+  const handleConfirmActivate = async () => {
+    if (!activateEmployeeId) return;
     try {
       await updateUsers({
-        user_id: employee.id,
+        user_id: activateEmployeeId,
         delete: false,
-        deactivate: true, // Set to true to deactivate user
+        deactivate: false,
       }).unwrap();
-      await fetchEmployees(); // Refetch after update
+      await fetchEmployees();
     } catch (error) {
-      console.error("Error deactivating user:", error);
+      console.error("Error activating user:", error);
+    } finally {
+      setActivateEmployeeId(null);
     }
   };
 
-  // Function to activate an employee
-  const handleActivate = async (employee) => {
+  const handleConfirmDeactivate = async () => {
+    if (!deactivateEmployeeId) return;
     try {
       await updateUsers({
-        user_id: employee.id,
+        user_id: deactivateEmployeeId,
         delete: false,
-        deactivate: false, // Set to false to activate user
+        deactivate: true,
       }).unwrap();
-      await fetchEmployees(); // Refetch after update
+      await fetchEmployees();
     } catch (error) {
-      console.error("Error activating user:", error);
+      console.error("Error deactivating user:", error);
+    } finally {
+      setDeactivateEmployeeId(null);
     }
   };
 
@@ -159,45 +166,34 @@ function Employees() {
   return (
     <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit md:gap-6 md:p-6">
       <AdminUpperLayout />
-      {/* Header Section */}
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-full md:gap-[0.6875rem]">
-          <div className="flex w-full items-start justify-between">
-            <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
-              Employee Management
-            </h2>
-            <Button
-              className="flex"
-              onClick={handleExport}
-              disabled={isExporting}
-            >
-              {isExporting ? "Exporting..." : "Export Data"}
-            </Button>
-          </div>
-          <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-            Manage all the employees on Uwa here
-          </p>
-        </div>
-      </div>
+      <PageTitle
+        className="w-full"
+        tittle="Employee Management"
+        subTitle="Manage all the employees on Uwa here"
+      >
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Data"}
+        </Button>
+      </PageTitle>
 
       {/* Filter Section */}
-      <div className="w-full p-4">
+      <section className="flex w-full flex-col gap-4 rounded-2xl bg-white p-4">
         <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="relative w-full">
+          <div className="flex h-[3.875rem] w-full max-w-[31.25rem] items-center justify-between gap-2 rounded-lg border border-neutral-60 bg-white p-2.5">
             <input
               type="text"
               placeholder="Search Employees"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded border border-neutral-90 bg-white p-2 pr-10"
+              className="min-w-0 flex-1 border-0 bg-transparent text-Regular-Body-Large text-neutral-60 outline-none placeholder:text-neutral-60"
             />
             <img
               src="/images/search.svg"
-              className="absolute right-3 top-3 h-5 w-5 cursor-pointer"
-              alt="Search"
+              className="h-5 w-5 shrink-0 cursor-pointer opacity-60"
+              alt=""
             />
           </div>
-          <div className="flex w-full gap-4">
+          <div className="flex w-full max-w-[31.25rem] gap-4 md:w-[31.25rem] md:flex-shrink-0">
             <DropDown
               options={["All Categories", "skilled", "unskilled"]}
               selected={selectedCategory}
@@ -210,7 +206,7 @@ function Employees() {
             />
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Employee Cards */}
       <div className="flex w-full flex-col gap-4">
@@ -218,8 +214,8 @@ function Employees() {
           <EmployeeCard
             key={employee.id}
             employee={employee}
-            onActivate={() => handleActivate(employee)}
-            onDeactivate={() => handleDeactivate(employee)}
+            onActivate={() => setActivateEmployeeId(employee.id)}
+            onDeactivate={() => setDeactivateEmployeeId(employee.id)}
             onDelete={() => setDeleteEmployeeId(employee.id)}
           />
         ))}
@@ -249,9 +245,34 @@ function Employees() {
         </div>
       )}
 
+      {/* Activate Confirmation Modal */}
+      {activateEmployeeId && (
+        <ActionOverlay
+          title="Activate Employee"
+          message="Are you sure you want to activate this employee?"
+          confirmLabel="Yes, Activate"
+          onCancel={() => setActivateEmployeeId(null)}
+          onConfirm={handleConfirmActivate}
+        />
+      )}
+
+      {/* Deactivate Confirmation Modal */}
+      {deactivateEmployeeId && (
+        <ActionOverlay
+          title="Deactivate Employee"
+          message="Are you sure you want to deactivate this employee?"
+          confirmLabel="Yes, Deactivate"
+          onCancel={() => setDeactivateEmployeeId(null)}
+          onConfirm={handleConfirmDeactivate}
+        />
+      )}
+
       {/* Delete Confirmation Modal */}
       {deleteEmployeeId && (
-        <DeleteOverlay
+        <ActionOverlay
+          title="Delete Employee"
+          message="Are you sure you want to delete this employee?"
+          confirmLabel="Yes, Delete"
           onCancel={() => setDeleteEmployeeId(null)}
           onConfirm={handleConfirmDelete}
         />
@@ -266,8 +287,9 @@ const DropDown = ({ options, selected, setSelected }) => {
   return (
     <div className="relative w-full">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white px-2 py-2.5 text-Medium-Body-Medium text-neutral-60"
+        className="flex h-[3.875rem] w-full items-center justify-between rounded-lg border border-neutral-60 bg-white p-2.5 text-Medium-Body-Medium text-neutral-60"
       >
         {selected}
         <ChevronDown className="h-5 w-5" />
@@ -298,7 +320,7 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
   const fullName = `${employee.name} ${employee.last_name || ""}`.trim();
 
   return (
-    <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
+    <div className="flex w-full flex-col gap-4 rounded-xl bg-white px-4 py-6 transition-shadow duration-200 hover:shadow-sm">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
           <img
@@ -316,12 +338,8 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
                   <Mail className="h-4 w-4" /> <span> {employee.email}</span>
                 </span>
                 {employee.email_verified && (
-                  <span className="flex-row text-success-30">
-                    <span className="hidden md:inline-block">
-                      {" "}
-                      Email verified
-                    </span>{" "}
-                    <span>✓ </span>
+                  <span className="inline-flex items-center" aria-label="Email verified">
+                    <CheckCircle2 className="h-4 w-4 text-success-30" />
                   </span>
                 )}
               </p>
@@ -329,83 +347,91 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
                 <Phone className="h-4 w-4" />
                 {employee.phone}
                 {employee.phone_verified && (
-                  <span className="text-success-30"> Phone verified✓</span>
+                  <span className="inline-flex items-center" aria-label="Phone verified">
+                    <CheckCircle2 className="h-4 w-4 text-success-30" />
+                  </span>
                 )}
               </p>
             </div>
           </div>
         </div>
         <div className="flex flex-nowrap items-center gap-1 md:gap-2">
-          <span
-            className={`rounded-full px-3 py-1 text-Regular-Body-Small md:text-Regular-Body-Medium ${
-              status === "Active"
-                ? "bg-[#f2f9f4] text-success-30"
-                : "bg-neutral-50 text-neutral-60"
-            }`}
-          >
-            {status}
-          </span>
+          {status === "Active" ? (
+            <span className="box-border inline-flex h-[1.375rem] min-w-[4.1875rem] w-max shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] bg-[#E5F7E9] px-2.5 py-1.5 text-Regular-Body-Small text-success-30">
+              {status}
+            </span>
+          ) : (
+            <span className="box-border inline-flex h-[1.375rem] min-w-[4.1875rem] w-max shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] bg-neutral-95 px-2.5 py-1.5 text-Regular-Body-Small text-neutral-20">
+              {status}
+            </span>
+          )}
           <span className="rounded-full bg-[#f2f9f4] px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
             {employee.employee_skill_category || "N/A"}
           </span>
         </div>
       </div>
-      <div className="flex w-full flex-row items-center justify-between gap-2 md:justify-end">
-        {/* Conditionally render Activate or Deactivate button */}
+      <div className="flex w-full flex-wrap items-center justify-end gap-2 md:gap-3">
         {employee.disabled ? (
-          <button
+          <ButtonBase
+            type="button"
             onClick={onActivate}
-            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large"
+            className="box-border inline-flex h-8 w-[8.875rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-success-60 bg-white px-2.5 text-Medium-Body-Small text-success-60 hover:bg-success-90"
           >
             Activate
-          </button>
+          </ButtonBase>
         ) : (
-          <button
+          <ButtonBase
+            type="button"
             onClick={onDeactivate}
-            className="rounded-full border border-neutral-50 px-4 py-2 text-Medium-Body-Small hover:bg-neutral-50 md:text-Medium-Body-Large"
+            className="box-border inline-flex h-8 shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-neutral-60 bg-white px-5 text-Medium-Body-Large text-neutral-50 hover:bg-neutral-98"
           >
             Deactivate
-          </button>
+          </ButtonBase>
         )}
-        <button
+        <ButtonBase
+          type="button"
           onClick={onDelete}
-          className="rounded-full border border-error-50 px-4 py-2 text-Medium-Body-Small text-error-50 hover:bg-error-50/10 md:text-Medium-Body-Large"
+          className="box-border inline-flex h-8 w-[7.74263rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-error-50 bg-white px-2.5 text-Medium-Body-Large text-error-50 hover:bg-error-50/10"
         >
           Delete
-        </button>
+        </ButtonBase>
       </div>
     </div>
   );
 };
 
-const DeleteOverlay = ({ onCancel, onConfirm }) => {
+const ActionOverlay = ({ title, message, confirmLabel, onCancel, onConfirm }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/40 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-xl bg-white p-6">
-        <div className="flex items-start gap-4">
-          <TriangleAlert className="h-8 w-8 text-error-50" />
-          <div className="flex flex-col gap-2">
-            <h3 className="text-Semi-bold-Title-Large text-neutral-40">
-              Delete User
-            </h3>
-            <p className="text-Regular-Body-Large text-neutral-40">
-              Are you sure you want to delete this user?
-            </p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8">
+      <div className="animate-fade-in-up w-[90%] max-w-md rounded-lg bg-white p-6 shadow-lg">
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-[1rem]">
+            <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
+            <div className="flex flex-col gap-[0.5rem]">
+              <h3 className="text-Semi-bold-Title-Medium text-neutral-40 md:text-Semi-bold-Title-Large">
+                {title}
+              </h3>
+              <p className="text-Regular-Body-Small text-neutral-40 md:text-Regular-Body-Large">
+                {message}
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="mt-4 flex flex-col gap-2 md:flex-row md:justify-end">
-          <button
-            onClick={onCancel}
-            className="rounded-full border border-neutral-40 px-6 py-2 hover:bg-neutral-50 md:w-auto"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            className="hover:bg-error-600 rounded-full border border-error-50 bg-error-50 px-6 py-2 text-white md:w-auto"
-          >
-            Delete User
-          </button>
+          <div className="flex justify-center gap-8">
+            <button
+              type="button"
+              onClick={onConfirm}
+              className="w-full rounded-[6.25rem] bg-error-50 px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-white hover:bg-error-40 hover:text-white md:w-auto"
+            >
+              {confirmLabel}
+            </button>
+            <button
+              type="button"
+              onClick={onCancel}
+              className="w-full rounded-[6.25rem] border border-neutral-40 bg-white px-[1.5rem] py-[0.375rem] text-Regular-Body-Small text-neutral-40 hover:border-neutral-20 hover:text-neutral-20 md:w-auto"
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       </div>
     </div>
