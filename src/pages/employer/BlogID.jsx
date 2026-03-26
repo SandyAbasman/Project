@@ -71,6 +71,44 @@ const EmployeeBlogID = () => {
     }
   };
 
+  const getAllTags = (rawTags) => {
+    if (!rawTags) return [];
+
+    const normalizeItem = (item) => {
+      if (!item) return "";
+      if (typeof item === "string") return item.trim();
+      if (typeof item === "object") {
+        return String(item.text ?? item.name ?? item.tag ?? item.label ?? "").trim();
+      }
+      return "";
+    };
+
+    if (Array.isArray(rawTags)) {
+      return rawTags.map((item) => normalizeItem(item)).filter(Boolean);
+    }
+
+    if (typeof rawTags === "string") {
+      const trimmed = rawTags.trim();
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.map((item) => normalizeItem(item)).filter(Boolean);
+        }
+        const one = normalizeItem(parsed);
+        return one ? [one] : [];
+      } catch {
+        const one = trimmed
+          .replace(/^\[|\]$/g, "")
+          .replace(/^['"]|['"]$/g, "")
+          .trim();
+        return one ? [one] : [];
+      }
+    }
+
+    const one = normalizeItem(rawTags);
+    return one ? [one] : [];
+  };
+
   if (!blogPost || loading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
@@ -105,9 +143,16 @@ const EmployeeBlogID = () => {
             />
             <div className="flex w-full flex-col items-start gap-[1rem] rounded-b-[0.5rem] bg-white p-[1.5rem]">
               <div className="flex w-full items-center justify-between">
-                <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
-                  {blogPost?.tags[0]?.text}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {getAllTags(blogPost?.tags).map((tag) => (
+                    <p
+                      key={tag}
+                      className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20"
+                    >
+                      {tag}
+                    </p>
+                  ))}
+                </div>
                 <p className="text-Regular-Body-Medium text-primary-10">
                   {formatDate(blogPost?.created_at)}
                 </p>

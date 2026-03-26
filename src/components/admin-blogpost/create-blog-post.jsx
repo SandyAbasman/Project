@@ -1,28 +1,101 @@
-import { useState, useRef } from "react";
-import { useCreateBlogMutation } from "../../redux/profileSlice";
+import { useEffect, useRef, useState } from "react";
+import {
+  useCreateBlogMutation,
+  useUpdateBlogPostMutation,
+} from "../../redux/profileSlice";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { ArrowUpFromLine } from "lucide-react";
 
+function normalizeTagsToArray(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) {
+    return raw
+      .map((item) => {
+        if (typeof item === "string") return item.trim();
+        if (item && typeof item === "object") {
+          const candidate = String(
+            item.text ?? item.name ?? item.tag ?? item.label ?? "",
+          ).trim();
+          if (!candidate) return "";
+          try {
+            const parsed = JSON.parse(candidate);
+            if (Array.isArray(parsed)) {
+              return parsed
+                .map((v) => String(v).trim())
+                .filter(Boolean)
+                .join(",");
+            }
+          } catch {
+            // ignore non-JSON text
+          }
+          return candidate;
+        }
+        return "";
+      })
+      .flatMap((item) =>
+        String(item)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      );
+  }
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed.map((t) => String(t).trim()).filter(Boolean);
+      }
+      if (typeof parsed === "string") {
+        return parsed
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+    } catch {
+      // not JSON, use as comma-separated
+    }
+    return trimmed
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+  }
+  if (typeof raw === "object") {
+    const one = String(raw.name ?? raw.tag ?? raw.label ?? "").trim();
+    return one ? [one] : [];
+  }
+  return [];
+}
+
 export default function CreateBlogPost({
   setShowCreateForm,
   refetchBlogPosts,
+  editingPost = null,
 }) {
 
   const [createBlog, { isLoading, error }] = useCreateBlogMutation();
+  const [updateBlogPost] = useUpdateBlogPostMutation();
+  const isEditMode = Boolean(editingPost?.id);
 
-  
   const [image, setImage] = useState(null);
+  const [tagInput, setTagInput] = useState("");
+  const [tagChips, setTagChips] = useState(normalizeTagsToArray(editingPost?.tags));
 
   const [isDragging, setIsDragging] = useState(false);
- 
+
   const fileInputRef = useRef(null);
 
+  useEffect(() => {
+    setTagChips(normalizeTagsToArray(editingPost?.tags));
+    setTagInput("");
+  }, [editingPost]);
 
   const validationSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
     content: Yup.string().required("Content is required"),
-    tags: Yup.string().trim(),
+    tags: Yup.array().of(Yup.string().trim()),
     status: Yup.string().required("Status is required"),
     scheduled_time: Yup.string(),
   });
@@ -87,23 +160,15 @@ export default function CreateBlogPost({
     if (fileInputRef.current) fileInputRef.current.value = null;
   };
 
-  /** Normalize user input: comma-separated tags, trim, drop empties */
-  const parseCommaSeparatedTags = (raw) => {
-    if (!raw || typeof raw !== "string") return [];
-    return raw
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-  };
-
   const onSubmit = async (values) => {
-    const tagArr = parseCommaSeparatedTags(values.tags);
-    const tagsPayload = tagArr.join(",");
+    const tagArr = normalizeTagsToArray(values.tags);
 
     const formDataPayload = new FormData();
     formDataPayload.append("title", values.title);
     formDataPayload.append("content", values.content);
-    formDataPayload.append("tags", tagsPayload);
+    tagArr.forEach((tag) => {
+      formDataPayload.append("tags", tag);
+    });
     formDataPayload.append("status", values.status);
     formDataPayload.append(
       "scheduled_time",
@@ -115,42 +180,56 @@ export default function CreateBlogPost({
     }
 
     try {
-      const response = await createBlog(formDataPayload).unwrap();
-      console.log(response);
+      if (isEditMode) {
+        await updateBlogPost({
+          blog_id: editingPost.id,
+          formDataPayload,
+        }).unwrap();
+      } else {
+        await createBlog(formDataPayload).unwrap();
+      }
 
       setImage(null);
       if (setShowCreateForm) {
         setShowCreateForm(false);
-        refetchBlogPosts();
+        if (typeof refetchBlogPosts === "function") {
+          refetchBlogPosts();
+        }
       }
     } catch (err) {
-      console.error("Error creating blog post:", err);
+      console.error(
+        isEditMode ? "Error updating blog post:" : "Error creating blog post:",
+        err,
+      );
     }
   };
 
   return (
-    <div className="mx-auto max-w-4xl rounded-lg bg-white p-4 shadow-md md:p-6">
+    <div className="w-full rounded-lg bg-white p-4 shadow-md md:p-6">
       <div className="mb-8 flex flex-col">
         <h1 className="text-Semi-bold-Title-Large font-bold text-primary-10">
-          Create a New Blog Post
+          {isEditMode ? "Edit Blog Post" : "Create a New Blog Post"}
         </h1>
         <p className="text mt-1 text-Regular-Body-Large text-neutral-40">
-          Craft engaging articles for Uwa audience.
+          {isEditMode
+            ? "Update your blog post details."
+            : "Craft engaging articles for Uwa audience."}
         </p>
       </div>
 
       <Formik
+        enableReinitialize
         initialValues={{
-          title: "",
-          content: "",
-          tags: "",
-          status: "",
-          scheduled_time: "",
+          title: editingPost?.title ?? "",
+          content: editingPost?.content ?? "",
+          tags: normalizeTagsToArray(editingPost?.tags),
+          status: editingPost?.status ?? "",
+          scheduled_time: editingPost?.scheduled_time ?? "",
         }}
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({ setFieldValue }) => (
+        {({ setFieldValue, values }) => (
           <Form className="space-y-6">
             {/* Title Field */}
             <div>
@@ -173,7 +252,7 @@ export default function CreateBlogPost({
               />
             </div>
 
-            {/* Tags: comma-separated */}
+            {/* Tags: chip input */}
             <div>
               <label
                 htmlFor="tags"
@@ -181,16 +260,55 @@ export default function CreateBlogPost({
               >
                 Tags
               </label>
-              <Field
-                name="tags"
+              <input
+                id="tags"
                 type="text"
-                placeholder="e.g. Hiring, Remote work, Career tips"
+                value={tagInput}
+                onChange={(e) => setTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== ",") return;
+                  e.preventDefault();
+                  const next = tagInput.trim();
+                  if (!next) return;
+                  if (tagChips.some((t) => t.toLowerCase() === next.toLowerCase())) {
+                    setTagInput("");
+                    return;
+                  }
+                  const updated = [...tagChips, next];
+                  setTagChips(updated);
+                  setFieldValue("tags", updated);
+                  setTagInput("");
+                }}
+                placeholder="Type a tag and press Enter"
                 className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
                 autoComplete="off"
               />
+              {tagChips.length > 0 ? (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {tagChips.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center gap-1 rounded-full bg-primary-95 px-3 py-1 text-Regular-Body-Small text-primary-20"
+                    >
+                      {tag}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updated = tagChips.filter((t) => t !== tag);
+                          setTagChips(updated);
+                          setFieldValue("tags", updated);
+                        }}
+                        className="leading-none text-primary-30 hover:text-primary-10"
+                        aria-label={`Remove ${tag}`}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               <p className="mt-1 text-xs text-neutral-50">
-                Separate multiple tags with commas. Spaces around commas are
-                optional.
+                Press Enter or comma to add tags.
               </p>
             </div>
 
@@ -206,7 +324,7 @@ export default function CreateBlogPost({
                 as="textarea"
                 name="content"
                 placeholder="Write your content here..."
-                rows="6"
+                rows="10"
                 className="mt-1 w-full rounded border border-gray-300 px-3 py-2"
               />
               <ErrorMessage
@@ -264,6 +382,15 @@ export default function CreateBlogPost({
                   </button>
                 </div>
               )}
+              {!image && editingPost?.image ? (
+                <div className="relative mt-4 inline-block">
+                  <img
+                    src={editingPost.image}
+                    alt="Current blog"
+                    className="h-24 w-24 rounded object-cover"
+                  />
+                </div>
+              ) : null}
             </div>
 
             <Field name="status" type="hidden" />
@@ -282,11 +409,14 @@ export default function CreateBlogPost({
                 className="cursor-pointer rounded-full border border-primary-40 px-5 py-2 text-primary-40 transition-all hover:bg-primary-40 hover:text-primary-100"
                 onClick={() => {
                   setFieldValue("status", "draft");
-                  setFieldValue("scheduled_time", new Date().toISOString());
+                  setFieldValue(
+                    "scheduled_time",
+                    values.scheduled_time || new Date().toISOString(),
+                  );
                 }}
                 disabled={isLoading}
               >
-                Save Draft
+                {isEditMode ? "Save Changes" : "Save Draft"}
               </button>
 
               <button

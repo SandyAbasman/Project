@@ -12,6 +12,44 @@ import { Link } from "react-router";
 import { useBlogSubscribeMutation } from "../../redux/authSlice";
 import { toast } from "react-toastify";
 
+const getAllTags = (rawTags) => {
+  if (!rawTags) return [];
+
+  const normalizeItem = (item) => {
+    if (!item) return "";
+    if (typeof item === "string") return item.trim();
+    if (typeof item === "object") {
+      return String(item.text ?? item.name ?? item.tag ?? item.label ?? "").trim();
+    }
+    return "";
+  };
+
+  if (Array.isArray(rawTags)) {
+    return rawTags.map((item) => normalizeItem(item)).filter(Boolean);
+  }
+
+  if (typeof rawTags === "string") {
+    const trimmed = rawTags.trim();
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed.map((item) => normalizeItem(item)).filter(Boolean);
+      }
+      const one = normalizeItem(parsed);
+      return one ? [one] : [];
+    } catch {
+      const one = trimmed
+        .replace(/^\[|\]$/g, "")
+        .replace(/^['"]|['"]$/g, "")
+        .trim();
+      return one ? [one] : [];
+    }
+  }
+
+  const one = normalizeItem(rawTags);
+  return one ? [one] : [];
+};
+
 const Blog = () => {
   const { data: tags = [], isLoading: isTagsLoading } = useGetBlogTagsQuery();
   const [getBlog] = useGetBlogMutation();
@@ -238,9 +276,22 @@ const UpperBlog = ({ posts, formatDate, searchQuery }) => {
           />
           <div className="flex min-h-0 w-full flex-1 flex-col items-start gap-[1.5rem] bg-white px-[1.5rem] py-[1rem]">
             <div className="flex w-full shrink-0 flex-col items-start gap-4 md:flex-row md:items-center md:justify-between md:gap-[1.875rem]">
-              <p className="flex w-full items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20 md:w-[7rem]">
-                {mainPost?.tags[0]?.text || "Hiring Tips"}
-              </p>
+              <div className="flex w-full flex-wrap items-center gap-2">
+                {getAllTags(mainPost?.tags).length > 0 ? (
+                  getAllTags(mainPost?.tags).map((tag) => (
+                    <p
+                      key={`${mainPost?.id}-${tag}`}
+                      className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20"
+                    >
+                      {tag}
+                    </p>
+                  ))
+                ) : (
+                  <p className="flex items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-98 px-[0.625rem] py-[0.5rem] text-Regular-Body-Medium text-primary-20">
+                    Hiring Tips
+                  </p>
+                )}
+              </div>
               <p className="text-Regular-Body-Medium text-primary-10">
                 {formatDate(mainPost?.created_at)}
               </p>
@@ -343,9 +394,22 @@ const LowerBlog = ({ posts, formatDate, handleShowMore, visiblePosts }) => (
           />
           <div className="mt-4 flex min-h-0 w-full flex-1 flex-col items-start gap-[1rem] md:mt-0">
             <div className="flex w-full items-center justify-between">
-              <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
-                {post.tags[0]?.text || "Industry Trends"}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {getAllTags(post.tags).length > 0 ? (
+                  getAllTags(post.tags).map((tag) => (
+                    <p
+                      key={`${post.id}-${tag}`}
+                      className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20"
+                    >
+                      {tag}
+                    </p>
+                  ))
+                ) : (
+                  <p className="flex items-center gap-2 rounded-[6.25rem] bg-primary-95 px-[0.625rem] py-2 text-Regular-Body-Medium text-primary-20">
+                    Industry Trends
+                  </p>
+                )}
+              </div>
               <p className="text-Regular-Body-Medium text-primary-10">
                 {formatDate(post.created_at)}
               </p>

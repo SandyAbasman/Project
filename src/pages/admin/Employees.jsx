@@ -193,7 +193,7 @@ function Employees() {
               alt=""
             />
           </div>
-          <div className="flex w-full max-w-[31.25rem] gap-4 md:w-[31.25rem] md:flex-shrink-0">
+          <div className="flex w-full max-w-[31.25rem] flex-col gap-4 sm:flex-row md:w-[31.25rem] md:flex-shrink-0">
             <DropDown
               options={["All Categories", "skilled", "unskilled"]}
               selected={selectedCategory}
@@ -365,17 +365,17 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
               {status}
             </span>
           )}
-          <span className="rounded-full bg-[#f2f9f4] px-3 py-1 text-Regular-Body-Small text-secondary-10 md:text-Regular-Body-Medium">
+          <span className="hidden rounded-full bg-[#f2f9f4] px-3 py-1 text-Regular-Body-Small text-secondary-10 md:inline-flex md:text-Regular-Body-Medium">
             {employee.employee_skill_category || "N/A"}
           </span>
         </div>
       </div>
-      <div className="flex w-full flex-wrap items-center justify-end gap-2 md:gap-3">
+      <div className="flex w-full flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end md:gap-3">
         {employee.disabled ? (
           <ButtonBase
             type="button"
             onClick={onActivate}
-            className="box-border inline-flex h-8 w-[8.875rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-success-60 bg-white px-2.5 text-Medium-Body-Small text-success-60 hover:bg-success-90"
+            className="box-border inline-flex h-8 w-full shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-success-60 bg-white px-2.5 text-Medium-Body-Small text-success-60 hover:bg-success-90 sm:w-[8.875rem]"
           >
             Activate
           </ButtonBase>
@@ -383,7 +383,7 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
           <ButtonBase
             type="button"
             onClick={onDeactivate}
-            className="box-border inline-flex h-8 shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-neutral-60 bg-white px-5 text-Medium-Body-Large text-neutral-50 hover:bg-neutral-98"
+            className="box-border inline-flex h-8 w-full shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-neutral-60 bg-white px-5 text-Medium-Body-Large text-neutral-50 hover:bg-neutral-98 sm:w-auto"
           >
             Deactivate
           </ButtonBase>
@@ -391,7 +391,7 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
         <ButtonBase
           type="button"
           onClick={onDelete}
-          className="box-border inline-flex h-8 w-[7.74263rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-error-50 bg-white px-2.5 text-Medium-Body-Large text-error-50 hover:bg-error-50/10"
+          className="box-border inline-flex h-8 w-full shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-solid border-error-50 bg-white px-2.5 text-Medium-Body-Large text-error-50 hover:bg-error-50/10 sm:w-[7.74263rem]"
         >
           Delete
         </ButtonBase>
@@ -402,8 +402,8 @@ const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
 
 const ActionOverlay = ({ title, message, confirmLabel, onCancel, onConfirm }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8">
-      <div className="animate-fade-in-up w-[90%] max-w-md rounded-lg bg-white p-6 shadow-lg">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 px-4 py-8">
+      <div className="animate-fade-in-up max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-lg bg-white p-6 shadow-lg">
         <div className="flex flex-col gap-4">
           <div className="flex gap-[1rem]">
             <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
@@ -416,7 +416,7 @@ const ActionOverlay = ({ title, message, confirmLabel, onCancel, onConfirm }) =>
               </p>
             </div>
           </div>
-          <div className="flex justify-center gap-8">
+          <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-center md:gap-8">
             <button
               type="button"
               onClick={onConfirm}
