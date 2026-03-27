@@ -10,6 +10,8 @@ import {
   useCreateJobMutation,
   useEditJobMutation,
 } from "../../../redux/employerSlice";
+import { useGetProfileQuery } from "../../../redux/profileSlice";
+import { VerifyIdentityModal } from "../../../components/verification-modal";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
 import ChipInput from "./ChipInput";
@@ -19,10 +21,16 @@ import SubmitForApprovalOverlay from "./SubmitForApprovalOverlay";
 const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [EditJob] = useEditJobMutation();
   const location = useLocation();
   const person = location.state || {};
+  const { refetch: refetchProfile } = useGetProfileQuery();
+
+  useEffect(() => {
+    refetchProfile();
+  }, [refetchProfile]);
 
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", isOverlay);
@@ -100,6 +108,24 @@ const CreateJobs = () => {
     }
   };
 
+  const handleSubmitForApproval = async (values, formikHelpers) => {
+    const result = await refetchProfile();
+    if (result.error) {
+      console.error("Profile refetch error:", result.error);
+      return;
+    }
+    const verificationStatus = result.data?.id_verification_status;
+    if (verificationStatus !== "success") {
+      setShowVerifyModal(true);
+      return;
+    }
+    if (person.id) {
+      await handleEditSubmit(values, formikHelpers);
+    } else {
+      await handleSubmit(values, formikHelpers);
+    }
+  };
+
   return (
     <div className="mb-10 flex h-auto w-full flex-col items-start gap-6 bg-inherit">
       <Upperlayout />
@@ -128,7 +154,7 @@ const CreateJobs = () => {
             start_date: person.start_date || "",
           }}
           validationSchema={validationSchema}
-          onSubmit={person.id ? handleEditSubmit : handleSubmit}
+          onSubmit={handleSubmitForApproval}
         >
           {({ errors, touched, setFieldValue, values, resetForm }) => (
             <Form className="flex w-full flex-col gap-6">
@@ -218,6 +244,12 @@ const CreateJobs = () => {
       </div>
       {isOverlay && (
         <SubmitForApprovalOverlay onClose={handleSuccessModalClose} />
+      )}
+      {showVerifyModal && (
+        <VerifyIdentityModal
+          setShowVerificationModal={setShowVerifyModal}
+          setIsVerified={() => {}}
+        />
       )}
     </div>
   );

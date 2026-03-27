@@ -74,10 +74,10 @@ export default function EmployeeDashboard() {
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
       <div className="flex items-center gap-16">
-        {profileData?.id_verification_status === "pending" ||
-          (profileData?.id_verification_status === "failed" && (
-            <VerificationBanner status={profileData?.id_verification_status} />
-          ))}
+        {(profileData?.id_verification_status === "pending" ||
+          profileData?.id_verification_status === "failed") && (
+          <VerificationBanner status={profileData?.id_verification_status} />
+        )}
 
         {/* {profileData?.id_verification_status === "pending" ||
           (profileData?.id_verification_status === "failed" && (

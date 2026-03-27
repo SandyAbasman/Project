@@ -67,10 +67,10 @@ export default function EmployerDashboard() {
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
-      {profileData?.id_verification_status === "pending" ||
-        (profileData?.id_verification_status === "failed" && (
-          <VerificationBanner status={profileData?.id_verification_status} />
-        ))}
+      {(profileData?.id_verification_status === "pending" ||
+        profileData?.id_verification_status === "failed") && (
+        <VerificationBanner status={profileData?.id_verification_status} />
+      )}
 
       {/* <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0"> */}
       {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
