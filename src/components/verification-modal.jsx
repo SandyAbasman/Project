@@ -2,6 +2,45 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { useVerifyUserMutation } from "../redux/profileSlice";
 
+/** Readable message from backend JSON / primitives for toast text */
+function messageFromApiResponse(data) {
+  if (data == null) return "";
+  if (typeof data === "string") return data;
+  if (typeof data !== "object") return String(data);
+
+  if (typeof data.message === "string") return data.message;
+  if (typeof data.detail === "string") return data.detail;
+
+  if (Array.isArray(data.detail)) {
+    return data.detail
+      .map((item) => {
+        if (typeof item === "string") return item;
+        if (item && typeof item === "object") {
+          if (typeof item.msg === "string") return item.msg;
+          if (typeof item.message === "string") return item.message;
+        }
+        return "";
+      })
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  if (data.detail != null && typeof data.detail === "object") {
+    return messageFromApiResponse(data.detail);
+  }
+
+  if (data.data != null) {
+    const nested = messageFromApiResponse(data.data);
+    if (nested) return nested;
+  }
+
+  try {
+    return JSON.stringify(data);
+  } catch {
+    return "";
+  }
+}
+
 export const VerifyIdentityModal = ({
   setIsVerified,
   setShowVerificationModal,
@@ -21,14 +60,21 @@ export const VerifyIdentityModal = ({
         id_type: idType,
         id_number: idNumber,
       }).unwrap();
-      toast.success(`${res}`);
+      const successText = messageFromApiResponse(res) || "Verification submitted";
+      toast.success(successText);
       setIsVerified(true);
       setShowVerificationModal(false);
       setIdNumber("");
       setIdType("");
     } catch (error) {
       console.error(error);
-      toast.error(`${error}`);
+      const errBody = error?.data ?? error;
+      const errorText =
+        messageFromApiResponse(errBody) ||
+        error?.error ||
+        error?.message ||
+        "Verification failed";
+      toast.error(errorText);
     } finally {
       setLoading(false);
     }
