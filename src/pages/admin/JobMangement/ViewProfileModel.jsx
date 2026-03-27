@@ -19,8 +19,8 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
   const isTerminal =
     applicationStatus === "hired" || applicationStatus === "rejected";
 
-  /** Shortlisted: interview already scheduled — only Schedule is inactive. */
-  const scheduleInterviewDisabled = isShortlisted || isTerminal;
+  /** Only terminal states disable scheduling. */
+  const scheduleInterviewDisabled = isTerminal;
   /** Hired/rejected: no further actions. */
   const hireRejectDisabled = isTerminal;
 
@@ -49,7 +49,7 @@ const ViewProfileModel = ({ candidate, setViewProfile }) => {
         message,
       }).unwrap();
 
-      toast.success(`${res.status}`);
+      toast.success("candidate shortlisted sucessfully");
 
       setSheduleInterview(false);
       setSuccess(true);
