@@ -248,7 +248,7 @@ export default function EmployerDashboard() {
 
       {userJobs?.length === 0 && (
         <EmptyState
-          img={"/images/emptyJob.svg"}
+          img="/images/upcoming%20_interviews.png"
           description={"Your Job List Is Empty"}
           subDescription={`Looks like you have not created a job yet. 
 Click on the ‘Create New Job’ button below to create your first job 
