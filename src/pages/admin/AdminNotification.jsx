@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
-import { Bell, ChevronRight, CircleAlert } from "lucide-react";
+import { Bell, ChevronRight, CircleAlert, Clock } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
@@ -500,29 +500,37 @@ const NotificationCard = ({ notification, onClick }) => {
   const location = notification.job?.location || "N/A";
   const formattedDate = formatDate(notification.created_at);
   const isRead = isNotificationViewed(notification);
+  const isProjectUpdate = notification.key === "projects";
   /** Figma: green for all types; only application_deadline uses red accent */
   const greenNotificationBorder =
     "bg-white border-solid border-[0.5px] border-primary-40";
+  const projectNotificationBorder =
+    "border-solid border-[0.5px] border-secondary-40";
   const deadlineNotificationBorder =
     "border-solid border-[0.5px] border-error-40";
   /** Read state: no solid card fill; green border + green icon well + white bell */
   const readCardStyle =
     "border-solid border-[0.5px] border-primary-40";
   const isDeadline = notification.key === "application_deadline";
-  const cardStyle = isRead
-    ? readCardStyle
-    : isDeadline
-      ? deadlineNotificationBorder
-      : greenNotificationBorder;
+  const cardStyle = isProjectUpdate
+    ? projectNotificationBorder
+    : isRead
+      ? readCardStyle
+      : isDeadline
+        ? deadlineNotificationBorder
+        : greenNotificationBorder;
   /** Read uses same icon well as default unread (primary-40) */
   const readIconWell = "bg-primary-40";
+  const projectIconWell = "bg-secondary-40";
   const greenIconWell = "bg-primary-40";
   const deadlineIconWell = "bg-error-40";
-  const iconStyle = isRead
-    ? readIconWell
-    : isDeadline
-      ? deadlineIconWell
-      : greenIconWell;
+  const iconStyle = isProjectUpdate
+    ? projectIconWell
+    : isRead
+      ? readIconWell
+      : isDeadline
+        ? deadlineIconWell
+        : greenIconWell;
 
   const isAccount = notification.key === "account_update";
   const iconStrokeRead = 1.5;
@@ -538,7 +546,9 @@ const NotificationCard = ({ notification, onClick }) => {
             <span
               className={`flex shrink-0 items-center justify-center rounded-full p-2 ${readIconWell}`}
             >
-              {isAccount ? (
+              {isProjectUpdate ? (
+                <Clock className="size-5 text-white" aria-hidden />
+              ) : isAccount ? (
                 <CircleAlert
                   className="size-5 text-white"
                   strokeWidth={iconStrokeRead}
@@ -557,7 +567,9 @@ const NotificationCard = ({ notification, onClick }) => {
           <span
             className={`flex w-[2rem] shrink-0 items-start justify-center rounded-[6.25rem] px-[0.5rem] md:w-[2.5rem] ${iconStyle}`}
           >
-            {isAccount ? (
+            {isProjectUpdate ? (
+              <Clock className="h-[2rem] w-[2rem] text-white" />
+            ) : isAccount ? (
               <CircleAlert className="h-[2rem] w-[2rem] text-white" />
             ) : (
               <Bell className="h-[2rem] w-[2rem] text-white" />
