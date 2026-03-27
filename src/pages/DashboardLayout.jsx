@@ -212,7 +212,7 @@ export default function Index() {
         : adminNav;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAFAFA]">
+    <div className="flex min-h-0 h-dvh max-h-dvh w-full overflow-hidden bg-[#FAFAFA]">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-black bg-opacity-40 md:hidden"
@@ -240,7 +240,7 @@ export default function Index() {
           </button>
         </div>
 
-        <div className="mx-auto min-h-0 flex-1 w-full overflow-y-auto bg-[#fafafa] px-1 pt-[6rem] md:px-[4rem] md:pt-[1.31rem] ">
+        <div className="mx-auto min-h-0 min-w-0 flex-1 w-full overflow-y-auto overflow-x-hidden overscroll-y-contain bg-[#fafafa] px-1 pt-[6rem] md:px-[4rem] md:pt-[1.31rem]">
           <Outlet />
         </div>
       </div>

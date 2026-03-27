@@ -1,51 +1,97 @@
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   useDeleteProjectMutation,
   useGetAdminProjectMutation,
   useGetExportMutation,
 } from "../../../redux/adminSlice";
 import AdminUpperLayout from "../../../components/AdminUpperLayout";
+import PageTitle from "../../../components/PageTitle";
 import { toast } from "react-toastify";
 import Button from "../../../components/Button";
-import { TAB_LABELS, STATUS_VALUES } from "./constants";
+import { STATUS_FILTER_LABELS } from "./constants";
 import ProjectList from "./ProjectList";
 import ViewProject from "./ViewProject";
+import { normalizeProjectStatus } from "./projectUtils";
 
 const PROJECTS_PAGE_SIZE = 10;
+
+const normalizeListResponse = (res) =>
+  Array.isArray(res) ? res : (res?.results ?? res?.data ?? []);
 
 const ProjectManagement = () => {
   const [projectsPage, setProjectsPage] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [mode, setMode] = useState(null);
-  const [selectedStatus, setSelectedStatus] = useState("ongoing");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [selectedStatusUi, setSelectedStatusUi] = useState("All Statuses");
+  const [projects, setProjects] = useState([]);
+  const [listLoading, setListLoading] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
-  const [getProjects, { data: projectsResponse = [], isLoading }] =
-    useGetAdminProjectMutation();
+  const [getProjects] = useGetAdminProjectMutation();
   const [deleteProject] = useDeleteProjectMutation();
   const [getExport] = useGetExportMutation();
 
-  const projects = Array.isArray(projectsResponse) ? projectsResponse : (projectsResponse?.results ?? projectsResponse?.data ?? []);
-  const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PAGE_SIZE));
-  const paginatedProjects = projects.slice(
+  const statusFilteredProjects = projects.filter((p) => {
+    const ns = normalizeProjectStatus(p);
+    if (selectedStatusUi === "All Statuses") return true;
+    if (selectedStatusUi === "Ongoing") return ns === "ongoing";
+    if (selectedStatusUi === "Completed") return ns === "completed";
+    if (selectedStatusUi === "On Hold") return ns === "on_hold";
+    return true;
+  });
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(statusFilteredProjects.length / PROJECTS_PAGE_SIZE),
+  );
+  const paginatedProjects = statusFilteredProjects.slice(
     projectsPage * PROJECTS_PAGE_SIZE,
     (projectsPage + 1) * PROJECTS_PAGE_SIZE,
   );
-  const showPagination = projects.length > 0;
+  const showPagination = statusFilteredProjects.length > 0;
 
   useEffect(() => {
-    getProjects({ text: "", status: selectedStatus });
-  }, [selectedStatus, getProjects]);
+    const t = setTimeout(() => setDebouncedSearch(searchQuery.trim()), 300);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
+  const fetchProjects = useCallback(async () => {
+    setListLoading(true);
+    try {
+      const text = debouncedSearch;
+      const [ongoingRes, completedRes] = await Promise.all([
+        getProjects({ text, status: "ongoing", page: 0 }).unwrap(),
+        getProjects({ text, status: "completed", page: 0 }).unwrap(),
+      ]);
+      const merged = [
+        ...normalizeListResponse(ongoingRes),
+        ...normalizeListResponse(completedRes),
+      ];
+      const byId = new Map(merged.map((item) => [item.id, item]));
+      setProjects([...byId.values()]);
+    } catch (err) {
+      console.error("Failed to load projects:", err);
+      setProjects([]);
+    } finally {
+      setListLoading(false);
+    }
+  }, [getProjects, debouncedSearch]);
+
+  useEffect(() => {
+    fetchProjects();
+  }, [fetchProjects]);
 
   useEffect(() => {
     setProjectsPage(0);
-  }, [selectedStatus]);
+  }, [selectedStatusUi, debouncedSearch]);
 
   const handleDeleteProject = async (projectId) => {
     try {
       await deleteProject(projectId).unwrap();
-      await getProjects({ text: "", status: selectedStatus });
+      await fetchProjects();
     } catch (err) {
       console.error("Failed to delete project:", err);
     }
@@ -72,98 +118,131 @@ const ProjectManagement = () => {
     }
   };
 
-  const handleTabSelect = (index) => {
-    setSelectedStatus(STATUS_VALUES[index] ?? "ongoing");
-    if (mode != null) {
-      setMode(null);
-      setSelectedProjectId(null);
-    }
-  };
-
   return (
-    <div className="flex h-full w-full flex-col items-start gap-4 bg-inherit p-4 md:gap-6 md:p-6 md:py-[0.5rem]">
+    <div className="flex w-full max-w-full flex-col items-start gap-4 bg-inherit p-4 pb-8 md:gap-6 md:p-6 md:py-[0.5rem] md:pb-10">
       <AdminUpperLayout />
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-[60%] flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
-            My Projects
-          </h2>
-          <p className="w-[80%] text-wrap text-Regular-Body-Small text-neutral-40 md:w-fit md:text-nowrap md:text-Regular-Body-Large">
-            Manage all the projects on Uwa here
-          </p>
-        </div>
-        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+      <PageTitle
+        className="w-full"
+        tittle="Project Management"
+        subTitle="Manage all the projects on Uwa here"
+      >
+        <Button className="flex shrink-0" onClick={handleExport} disabled={isExporting}>
           {isExporting ? "Exporting..." : "Export Data"}
         </Button>
+      </PageTitle>
+
+      <section className="flex w-full flex-col gap-4 rounded-2xl bg-white p-4">
+        <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex h-[3.875rem] w-full max-w-[31.25rem] items-center justify-between gap-2 rounded-lg border border-neutral-60 bg-white p-2.5">
+            <input
+              type="search"
+              placeholder="Search Projects"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="min-w-0 flex-1 border-0 bg-transparent text-Regular-Body-Large text-neutral-60 outline-none placeholder:text-neutral-60"
+            />
+            <img
+              src="/images/search.svg"
+              className="h-5 w-5 shrink-0 cursor-pointer opacity-60"
+              alt=""
+            />
+          </div>
+          <div className="flex w-full max-w-[31.25rem] md:w-[31.25rem] md:flex-shrink-0">
+            <StatusFilterDropDown
+              options={STATUS_FILTER_LABELS}
+              selected={selectedStatusUi}
+              setSelected={(v) => {
+                setSelectedStatusUi(v);
+                if (mode != null) {
+                  setMode(null);
+                  setSelectedProjectId(null);
+                }
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-0 w-full">
+        {mode === "view" ? (
+          <ViewProject
+            projectId={selectedProjectId}
+            onClose={() => setMode(null)}
+          />
+        ) : (
+          <>
+            <ProjectList
+              projects={paginatedProjects}
+              isLoading={listLoading}
+              onView={(id) => {
+                setSelectedProjectId(id);
+                setMode("view");
+              }}
+              onDelete={handleDeleteProject}
+            />
+            {showPagination && (
+              <div className="mt-4 flex w-full flex-nowrap items-center justify-between gap-2 border-t border-neutral-90 pt-4 max-md:pt-3 md:justify-end">
+                <Button
+                  type="button"
+                  disabled={projectsPage === 0}
+                  onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
+                  variant="outline"
+                  className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
+                >
+                  Previous
+                </Button>
+                <span className="shrink-0 whitespace-nowrap px-1 text-center font-inter text-xs text-neutral-40 md:px-2 md:text-Regular-Body-Small">
+                  Page {projectsPage + 1} of {totalPages}
+                </span>
+                <Button
+                  type="button"
+                  disabled={projectsPage >= totalPages - 1}
+                  onClick={() =>
+                    setProjectsPage((p) => Math.min(totalPages - 1, p + 1))
+                  }
+                  variant="outline"
+                  className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
+                >
+                  Next
+                </Button>
+              </div>
+            )}
+          </>
+        )}
       </div>
+    </div>
+  );
+};
 
-      <Tabs
-        defaultIndex={0}
-        className="w-full"
-        onSelect={handleTabSelect}
+const StatusFilterDropDown = ({ options, selected, setSelected }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative w-full">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="flex h-[3.875rem] w-full items-center justify-between rounded-lg border border-neutral-60 bg-white p-2.5 text-Medium-Body-Medium capitalize text-neutral-60"
       >
-        <TabList className="flex w-full flex-row gap-3 md:gap-4">
-          {TAB_LABELS.map((tab) => (
-            <Tab
-              key={tab}
-              selectedClassName="rounded-full bg-[#466804] text-white"
-              className="flex items-center justify-center rounded-full border border-primary-40 px-4 py-2 text-sm text-primary-40 transition-colors duration-200 hover:cursor-pointer hover:bg-primary-40 hover:text-white"
+        {selected}
+        <ChevronDown className="h-5 w-5 shrink-0" aria-hidden />
+      </button>
+      {open && (
+        <ul className="absolute left-0 z-10 mt-1 max-h-60 w-full overflow-y-auto border border-neutral-90 bg-white shadow-lg">
+          {options.map((option) => (
+            <li
+              key={option}
+              className="cursor-pointer p-2 text-Regular-Body-Medium capitalize text-neutral-40 hover:bg-primary-40 hover:text-white"
+              onClick={() => {
+                setSelected(option);
+                setOpen(false);
+              }}
             >
-              {tab}
-            </Tab>
+              {option}
+            </li>
           ))}
-        </TabList>
-
-        {STATUS_VALUES.map((_, idx) => (
-          <TabPanel key={idx}>
-            <div className="mt-4 w-full">
-              {mode === "view" ? (
-                <ViewProject
-                  projectId={selectedProjectId}
-                  onClose={() => setMode(null)}
-                />
-              ) : mode === "update" ? null : (
-                <>
-                  <ProjectList
-                    projects={paginatedProjects}
-                    isLoading={isLoading}
-                    onView={(id) => {
-                      setSelectedProjectId(id);
-                      setMode("view");
-                    }}
-                    onDelete={handleDeleteProject}
-                  />
-                  {showPagination && (
-                    <div className="mt-4 flex w-full flex-nowrap items-center justify-between gap-2 border-t border-neutral-90 pt-4 max-md:pt-3 md:justify-end">
-                      <Button
-                        type="button"
-                        disabled={projectsPage === 0}
-                        onClick={() => setProjectsPage((p) => Math.max(0, p - 1))}
-                        variant="outline"
-                        className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
-                      >
-                        Previous
-                      </Button>
-                      <span className="shrink-0 whitespace-nowrap px-1 text-center font-inter text-xs text-neutral-40 md:px-2 md:text-Regular-Body-Small">
-                        Page {projectsPage + 1} of {totalPages}
-                      </span>
-                      <Button
-                        type="button"
-                        disabled={projectsPage >= totalPages - 1}
-                        onClick={() => setProjectsPage((p) => Math.min(totalPages - 1, p + 1))}
-                        variant="outline"
-                        className="shrink-0 !px-2.5 !py-1 !text-xs md:!px-4 md:!py-2 md:!text-Medium-Body-Small"
-                      >
-                        Next
-                      </Button>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          </TabPanel>
-        ))}
-      </Tabs>
+        </ul>
+      )}
     </div>
   );
 };

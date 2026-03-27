@@ -4,29 +4,29 @@ import ProjectCard from "./ProjectCard";
 const ProjectList = ({ projects, isLoading, onView, onDelete }) => {
   if (isLoading)
     return (
-      <div className="flex h-auto w-full justify-center">
+      <div className="flex h-auto w-full justify-center py-8">
         <Loading />
       </div>
     );
 
   return (
-    <div className="mt-4 flex flex-col gap-4">
+    <div className="mt-4 flex w-full flex-col gap-6">
       {projects.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
-          {projects
-            .filter((n) => n.job?.user)
-            .map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onView={onView}
-                onDelete={onDelete}
-              />
-            ))}
-        </div>
+        projects
+          .filter((n) => n.job?.user)
+          .map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onView={onView}
+              onDelete={onDelete}
+            />
+          ))
       ) : (
-        <div className="flex h-auto w-full justify-center">
-          <p>No project available</p>
+        <div className="flex h-auto w-full justify-center py-8">
+          <p className="text-Regular-Body-Medium text-neutral-40">
+            No project available
+          </p>
         </div>
       )}
     </div>

@@ -81,13 +81,13 @@ const ViewProject = ({ projectId, onClose }) => {
                   ))}
                 </div>
               ) : (
-                <div className="flex w-full min-w-0 items-start gap-[0.5rem]">
-                  <div className="flex w-4 shrink-0 flex-col items-center">
-                    <div className="flex min-h-[2.25rem] w-full items-center justify-center">
+                <div className="flex w-full min-w-0 items-stretch gap-[0.5rem]">
+                  <div className="flex w-4 shrink-0 flex-col items-center self-stretch">
+                    <div className="flex min-h-[2.25rem] w-full shrink-0 items-center justify-center">
                       <div className="size-4 shrink-0 rounded-[6.25rem] bg-[#008000]" />
                     </div>
                     {index !== project.updates.length - 1 && (
-                      <div className="mt-1 min-h-[28.6875rem] w-px shrink-0 bg-[#CBCED2]" />
+                      <div className="mt-1 w-px flex-1 min-h-[1.5rem] bg-[#CBCED2]" aria-hidden />
                     )}
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col gap-[1.125rem]">

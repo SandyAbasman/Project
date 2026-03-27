@@ -1,2 +1,6 @@
-export const TAB_LABELS = ["Ongoing Projects", "Completed Projects"];
-export const STATUS_VALUES = ["ongoing", "completed"];
+export const STATUS_FILTER_LABELS = [
+  "All Statuses",
+  "Ongoing",
+  "On Hold",
+  "Completed",
+];
