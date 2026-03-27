@@ -7,6 +7,8 @@ import { useForgotPasswordMutation } from "../../redux/authSlice";
 import { TextInput } from "../../components/InputField";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
+import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../../utils/authApiToast";
 
 const ForgotpasswordSchema = Yup.object().shape({
   identifier: Yup.string()
@@ -23,12 +25,11 @@ function ForgotPassword() {
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
-      const response = await forgetpassword(values).unwrap();
-      console.log("Response:", response);
-      // Navigate to checkemail with the email value from the form
+      await forgetpassword(values).unwrap();
       navigate("/checkemail", { state: { email: values.identifier } });
     } catch (error) {
       console.log("Error:", error);
+      toast.error(getApiErrorToastMessage(error));
     } finally {
       setSubmitting(false);
     }

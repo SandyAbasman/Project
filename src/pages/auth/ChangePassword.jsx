@@ -10,6 +10,8 @@ import { EyeOff, Eye } from "lucide-react";
 import { useChangePasswordMutation } from "../../redux/authSlice";
 import { useState } from "react";
 import AuthTitle from "./AuthTitle";
+import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../../utils/authApiToast";
 
 const ChangePasswordSchema = Yup.object().shape({
   password:Yup.string()
@@ -39,20 +41,23 @@ function ChangePassword() {
   const handleSubmit = async (values, { setSubmitting }) => {
     if (!otp) {
       console.error("No otp found in the query parameters.");
+      toast.error(
+        "Reset link is invalid or expired. Request a new password reset from the login page.",
+      );
       setSubmitting(false);
       return;
     }
     try {
       // Update payload to match the backend's expected keys:
       // { otp: "string", new_password: "stringst" }
-      const response = await changePassword({
+      await changePassword({
         otp,
         new_password: values.password,
       }).unwrap();
-      console.log(response);
       navigate("/passwordcompleted");
     } catch (error) {
       console.error("Failed to change password", error);
+      toast.error(getApiErrorToastMessage(error));
     } finally {
       setSubmitting(false);
     }

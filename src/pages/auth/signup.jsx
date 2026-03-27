@@ -12,9 +12,11 @@ import Divider from "./Divider"; // Import divider component
 import { useState } from "react"; // Import React state hook
 import { useNavigate } from "react-router"; // Import navigation hook
 import GoogleLogin from "../../components/GoogleLogin"; // Import Google login component
+import GoogleSignupCompleteModal from "../../components/GoogleSignupCompleteModal";
 import Toast from "../../components/Toast"; // Import toast notification component
 import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../../utils/authApiToast";
 import RoleTypeahead from "../employer/BulkLaborRequestsCreate/RoleTypeahead";
 import { JOB_ROLE_SUGGESTIONS } from "../employer/BulkLaborRequestsCreate/constants";
 
@@ -38,6 +40,34 @@ export default function Signup() {
     message: "",
   });
 
+  const [googleSignupModalOpen, setGoogleSignupModalOpen] = useState(false);
+  const [googleAccessToken, setGoogleAccessToken] = useState(null);
+  const [googleProfile, setGoogleProfile] = useState(null);
+
+  const handleSignupGoogleSuccess = async (accessToken) => {
+    try {
+      const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!res.ok) throw new Error("Failed userinfo");
+      const data = await res.json();
+      setGoogleProfile({
+        email: data.email ?? "",
+        name: data.name ?? "",
+      });
+    } catch {
+      setGoogleProfile({ email: "", name: "" });
+    }
+    setGoogleAccessToken(accessToken);
+    setGoogleSignupModalOpen(true);
+  };
+
+  const closeGoogleSignupModal = () => {
+    setGoogleSignupModalOpen(false);
+    setGoogleAccessToken(null);
+    setGoogleProfile(null);
+  };
+
   const signupSchema = Yup.object().shape({
     email: Yup.string()
       .email()
@@ -46,7 +76,8 @@ export default function Signup() {
       .trim()
       .label("Email"),
 
-    name: Yup.string().required().trim().label("Full name"),
+    name: Yup.string().required().trim().label("First name"),
+    last_name: Yup.string().required().trim().label("Last name"),
 
     phone: Yup.string()
       .required("Phone number is required")
@@ -98,25 +129,34 @@ export default function Signup() {
   };
 
   const handleSubmit = async (values) => {
-    const updatedValues = { ...values, phone: String(values.phone) };
+    const payload = {
+      name: values.name.trim(),
+      last_name: values.last_name.trim(),
+      email: values.email.trim().toLowerCase(),
+      phone: String(values.phone),
+      password: values.password,
+      user_class: values.user_class,
+      employee_skill_category: values.employee_skill_category,
+      job: values.job,
+    };
     try {
-      const response = await signUp(updatedValues).unwrap();
-      console.log(response);
-      toast.success("Account created successfully");
+      await signUp(payload).unwrap();
       // Navigation logic based on user type and skill category
       if (
-        updatedValues.user_class === "employee" &&
-        updatedValues.employee_skill_category === "unskilled"
+        payload.user_class === "employee" &&
+        payload.employee_skill_category === "unskilled"
       ) {
-        navigate("/verifyphone", { state: { phone: updatedValues.phone } });
+        navigate("/verifyphone", { state: { phone: payload.phone } });
       } else {
-        navigate("/verifyemail", { state: { email: updatedValues.email } });
+        navigate("/verifyemail", { state: { email: payload.email } });
       }
     } catch (error) {
-      setResponseDetails({ status: "error", message: error.detail });
-      toast.error(
-        error.detail || "Failed to create account. Please try again.",
+      const msg = getApiErrorToastMessage(
+        error,
+        "Failed to create account. Please try again.",
       );
+      setResponseDetails({ status: "error", message: msg });
+      toast.error(msg);
     }
   };
 
@@ -131,6 +171,7 @@ export default function Signup() {
       <Formik
         initialValues={{
           name: "",
+          last_name: "",
           email: "",
           user_class: "",
           password: "",
@@ -179,12 +220,20 @@ export default function Signup() {
                   // Step 1: Personal information
                   <div className="flex h-auto w-full flex-col items-end gap-[0.5rem] self-stretch">
                     {/* Input fields for step 1 */}
-                    <TextInput
-                      label="Full Name"
-                      name="name"
-                      type="text"
-                      placeholder="Please enter your full name"
-                    />
+                    <div className="grid w-full grid-cols-1 gap-[0.5rem] sm:grid-cols-2 sm:gap-3">
+                      <TextInput
+                        label="First name"
+                        name="name"
+                        type="text"
+                        placeholder="First name"
+                      />
+                      <TextInput
+                        label="Last name"
+                        name="last_name"
+                        type="text"
+                        placeholder="Last name"
+                      />
+                    </div>
                     <TextInput
                       label="Email Address"
                       name="email"
@@ -294,7 +343,8 @@ export default function Signup() {
                       disabled={
                         values.email === "" ||
                         values.password.length < 8 ||
-                        values.name === "" ||
+                        values.name.trim() === "" ||
+                        values.last_name.trim() === "" ||
                         values.phone.length < 10
                       }
                     >
@@ -328,7 +378,10 @@ export default function Signup() {
                   <div className="flex h-auto w-full flex-col items-center justify-between gap-[1rem] md:flex-row">
                     {/* <FacebookLoginButton /> */}
                     <FacebookLogin />
-                    <GoogleLogin />
+                    <GoogleLogin
+                      variant="signup"
+                      onSignupGoogleSuccess={handleSignupGoogleSuccess}
+                    />
                   </div>
                 </div>
               </Form>
@@ -346,6 +399,14 @@ export default function Signup() {
           </div>
         )}
       </Formik>
+
+      <GoogleSignupCompleteModal
+        open={googleSignupModalOpen}
+        onClose={closeGoogleSignupModal}
+        accessToken={googleAccessToken}
+        googleEmail={googleProfile?.email ?? ""}
+        googleName={googleProfile?.name ?? ""}
+      />
     </div>
   );
 }

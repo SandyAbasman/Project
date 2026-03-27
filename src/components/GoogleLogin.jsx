@@ -4,8 +4,17 @@ import google from "../assets/googleIcon.svg";
 import { useGoogleLoginMutation } from "../redux/authSlice";
 // import { Navigate } from "react-router";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../utils/authApiToast";
 
-export default function GoogleLogin() {
+/**
+ * @param {"login" | "signup"} [variant] - `signup` defers the API call to the parent (e.g. completion modal).
+ * @param {(accessToken: string) => void} [onSignupGoogleSuccess] - Called with Google access token when `variant` is `signup`.
+ */
+export default function GoogleLogin({
+  variant = "login",
+  onSignupGoogleSuccess,
+}) {
   const [googleLogin, { isLoading }] = useGoogleLoginMutation();
 
   const navigate = useNavigate();
@@ -13,6 +22,10 @@ export default function GoogleLogin() {
   const loginWithGoggle = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
       console.log(tokenResponse);
+      if (variant === "signup" && typeof onSignupGoogleSuccess === "function") {
+        onSignupGoogleSuccess(tokenResponse.access_token);
+        return;
+      }
       try {
         const response = await googleLogin({
           token: tokenResponse.access_token,
@@ -39,6 +52,7 @@ export default function GoogleLogin() {
         }
       } catch (error) {
         console.log(error);
+        toast.error(getApiErrorToastMessage(error));
       }
     },
   });

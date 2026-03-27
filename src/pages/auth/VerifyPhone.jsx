@@ -5,12 +5,13 @@ import { useVerifyEmailMutation } from "../../redux/authSlice";
 import { useResendOtpMutation } from "../../redux/authSlice";
 import Button from "../../components/Button";
 import { useNavigate, useLocation } from "react-router";
+import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../../utils/authApiToast";
 // import background from "../../assets/authBackground.svg";
 
 const VerifyPhone = () => {
   const [code, setCode] = useState(["", "", "", ""]);
-  const [verifyCode, { isLoading, error: errorVerify }] =
-    useVerifyEmailMutation();
+  const [verifyCode, { isLoading }] = useVerifyEmailMutation();
   const [resendCode] = useResendOtpMutation();
   const inputsRef = useRef([]);
 
@@ -49,12 +50,11 @@ const VerifyPhone = () => {
         const payload = {
           otp: String(fullCode),
         };
-        const response = await verifyCode(payload).unwrap();
-        console.log(response);
-        // If verification is successful, navigate to the "/completed" page
+        await verifyCode(payload).unwrap();
         navigate("/completed");
       } catch (err) {
         console.log(err);
+        toast.error(getApiErrorToastMessage(err));
       }
     }
   };
@@ -71,6 +71,7 @@ const VerifyPhone = () => {
       await resendCode(payload).unwrap();
     } catch (err) {
       console.log(err);
+      toast.error(getApiErrorToastMessage(err));
     }
   };
 
@@ -85,23 +86,9 @@ const VerifyPhone = () => {
         <div className="flex h-auto w-full flex-col items-center gap-[0.4rem]">
           <img src={phoneImage} className="h-[7.875rem] w-[6rem]" alt="phone" />
 
-          <div className="flex flex-col items-center gap-[0.5rem]">
-            <p className="text-Semi-bold-Title-Medium text-primary-10">
-              Phone Number Verification
-            </p>
-
-            {isLoading && (
-              <div className="rounded-[6.25rem] bg-accent-90 px-[0.625rem] py-[0.25rem]">
-                <p className="text-accent-60">Pending</p>
-              </div>
-            )}
-
-            {errorVerify && (
-              <div className="rounded-[6.25rem] bg-accent-90 px-[0.625rem] py-[0.25rem]">
-                <p className="text-accent-60">{errorVerify.detail}</p>
-              </div>
-            )}
-          </div>
+          <p className="text-Semi-bold-Title-Medium text-primary-10">
+            Phone Number Verification
+          </p>
 
           <form
             className="flex w-full flex-col items-center gap-[1rem]"

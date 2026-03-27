@@ -16,6 +16,7 @@ import GoogleLogin from "../../components/GoogleLogin";
 import Toast from "../../components/Toast";
 import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
+import { getApiErrorToastMessage } from "../../utils/authApiToast";
 // import FacebookLoginButton from "../../components/FacebookLoginButton";
 // import { localStorageResponse } from "../../utils/token";
 
@@ -56,7 +57,6 @@ export default function Login() {
         "userData",
         JSON.stringify({ user_class, userId: id, access_token }),
       );
-      // toast.success("Login successful!");
       if (user_class == "employee") {
         navigate("/employee/dashboard", { replace: true });
       } else if (user_class == "employer") {
@@ -67,25 +67,37 @@ export default function Login() {
 
       // Handle successful login as needed
     } catch (error) {
-      setResponseDetails({ status: "error", message: error.detail });
-      console.log(error);
-      toast.error(
-        error.detail || "An error occurred during login. Please try again.",
+      const rawPayload =
+        error && typeof error === "object" && error.data !== undefined
+          ? error.data
+          : error;
+      const detailString =
+        rawPayload &&
+        typeof rawPayload === "object" &&
+        typeof rawPayload.detail === "string"
+          ? rawPayload.detail
+          : null;
+      const msg = getApiErrorToastMessage(
+        error,
+        "An error occurred during login. Please try again.",
       );
-      if (error.detail === "Please verify your account.") {
+      setResponseDetails({ status: "error", message: msg });
+      console.log(error);
+      toast.error(msg);
+      if (detailString === "Please verify your account.") {
         try {
-          // Send the verification OTP with the backend-required payload format
-          const otpResponse = await sendVerifyOtp({
+          await sendVerifyOtp({
             identifier: values.email_or_phone,
           }).unwrap();
-          console.log("OTP sent successfully:", otpResponse);
           navigate("/verifyemail", { state: { email: values.email_or_phone } });
         } catch (otpError) {
           console.error("Error sending OTP:", otpError);
-          setResponseDetails({
-            status: "error",
-            message: "Error sending OTP. Please try again.",
-          });
+          const otpMsg = getApiErrorToastMessage(
+            otpError,
+            "Error sending OTP. Please try again.",
+          );
+          setResponseDetails({ status: "error", message: otpMsg });
+          toast.error(otpMsg);
         }
       }
     }
