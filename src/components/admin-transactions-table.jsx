@@ -69,30 +69,90 @@ const PaymentTransactionLogTable = () => {
   }, [searchQuery]);
 
   return (
-    <div className="rounded-xl bg-white px-6 py-4">
-      <div className="mb-4 mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <h4 className="text-Medium-Title-Medium text-neutral-20">
+    <div className="rounded-2xl bg-white p-4 md:rounded-xl md:px-6 md:py-4">
+      <div className="mb-4 hidden items-center justify-between pb-4 pt-2 md:flex">
+        <div className="max-w-[30.375rem]">
+          <h4 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
             Payment Transaction Log
           </h4>
-          <p className="text-sm text-neutral-40">
+          <p className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
             Complete transaction history for all payments
           </p>
         </div>
-        <div className="flex items-center gap-8 overflow-x-auto">
-          <input
-            type="text"
-            placeholder="Search"
-            value={searchQuery}
-            onChange={(e)=>setSearchQuery(e.target.value)}
-            className="rounded-md border border-neutral-30 px-3 py-1.5 text-sm focus:outline-none"
-          />
-          <Button className="!rounded-full">
-            Export
-          </Button>
+        <div className="flex items-center gap-2">
+          <label className="relative h-[2.8125rem] w-[18.0625rem]">
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e)=>setSearchQuery(e.target.value)}
+              className="h-full w-full rounded-[0.25rem] border border-neutral-80 bg-white px-4 py-[0.8125rem] pr-11 text-Regular-Body-Medium text-neutral-60 outline-none placeholder:text-neutral-60"
+            />
+            <img
+              src="/images/search.svg"
+              alt=""
+              className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 opacity-70"
+            />
+          </label>
+          <Button className="!rounded-full !px-6 !py-3">Export</Button>
         </div>
       </div>
-<div className="w-full overflow-x-auto">
+
+      {/* Mobile: Transaction ID + Date Paid only (Figma 4982:11756 etc.) */}
+      <div className="block md:!hidden">
+        <div className="flex items-start justify-between pb-4 pt-2">
+          <div className="max-w-[13.5rem] space-y-1">
+            <h4 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+              Payment Transaction Log
+            </h4>
+            <p className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
+              Complete transaction history for all payments
+            </p>
+          </div>
+          <Button className="!rounded-full !px-6 !py-3">Export</Button>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between bg-primary-98 py-2">
+            <div className="w-[8.375rem] px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
+                Transaction ID
+              </span>
+            </div>
+            <div className="w-[8.875rem] px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
+                Date Paid
+              </span>
+            </div>
+          </div>
+
+          {paginatedLogs.length > 0 ? (
+            paginatedLogs.map((tx) => (
+              <div
+                key={tx.id}
+                className="flex items-center justify-between border-b border-neutral-90 py-2"
+              >
+                <div className="w-[8.375rem] px-2.5 py-2.5">
+                  <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
+                    {tx.id}
+                  </span>
+                </div>
+                <div className="w-[8.875rem] px-2.5 py-2.5">
+                  <span className="whitespace-nowrap text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
+                    {tx.date}
+                  </span>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="border-b border-neutral-90 px-2.5 py-4 text-Regular-Body-Large text-neutral-40">
+              No matching transactions found.
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="hidden w-full overflow-x-auto md:!block">
        <table className="min-w-full">
         <thead className="w-full border-b border-gray-200 bg-primary-98">
           <tr>

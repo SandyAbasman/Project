@@ -8,15 +8,15 @@ export const SUPPORT_PRIORITY_OPTIONS = ["urgent", "high", "medium", "low"];
 export const getStatusBgColor = (status) => {
   switch (status?.toLowerCase()) {
     case "open":
-      return "bg-green-200";
+      return "bg-[#E7F1FF] text-secondary-20";
     case "resolved":
-      return "bg-green-200 text-success-40";
+      return "bg-[#E5F7E9] text-success-30";
     case "in_progress":
-      return "bg-blue-100";
+      return "bg-[#FFEE97] text-secondary-10";
     case "closed":
-      return "bg-gray-300";
+      return "bg-neutral-90 text-neutral-40";
     default:
-      return "bg-[#FFEE97]";
+      return "bg-neutral-90 text-neutral-40";
   }
 };
 

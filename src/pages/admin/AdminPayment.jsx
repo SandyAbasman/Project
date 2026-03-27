@@ -1,17 +1,14 @@
 import { Tabs, TabList, TabPanel, Tab } from "react-tabs";
 import Loading from "../../components/Loading";
 import { useGetJobsPaymentRequestsQuery } from "../../redux/employerSlice";
-import PaymentModal from "../employer/payment-modal";
-import { useState } from "react";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import AdminPendingPayoutsTable from "../../components/admin-pending-payouts-table";
 import AdminCompletedPayoutsTable from "../../components/admin-completed-payouts";
 import PaymentTransactionLogTable from "../../components/admin-transactions-table";
+import PageTitle from "../../components/PageTitle";
 
 const AdminPayment = () => {
-  const [selectedPayment, setSelectedPayment] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const { data: payments, isLoading } = useGetJobsPaymentRequestsQuery();
+  const { isLoading } = useGetJobsPaymentRequestsQuery();
 
   if (isLoading)
     return (
@@ -20,26 +17,25 @@ const AdminPayment = () => {
       </div>
     );
   return (
-    <div className="md:mx-auto md:w-[95%]">
+    <div className="flex w-full flex-col items-start gap-4 bg-inherit p-4 pb-8 md:gap-6 md:p-6 md:py-[0.5rem] md:pb-10">
       <AdminUpperLayout />
-      <section className="mt-4 w-full rounded-2xl bg-inherit md:p-4">
-        <div className="mb-6">
-          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-            Payment Management
-          </h1>
-          <p className="mt-1 text-Semi-bold-Body-Large text-neutral-40">
-            Manage talent payouts and track payment history
-          </p>
-        </div>
+      <section className="w-full rounded-2xl bg-inherit">
+        <PageTitle
+          className="w-full"
+          tittle="Payment Management"
+          subTitle="Manage talent payouts and track payment history"
+          titleClassName="text-Semi-bold-Headline-Medium"
+          subTitleClassName="text-Regular-Body-Large"
+        />
 
-        <div>
+        <div className="mt-4 md:mt-6">
           <Tabs defaultIndex={0}>
-            <TabList className="mb-8 flex flex-nowrap items-center gap-4 overflow-x-auto pb-2 md:gap-10">
+            <TabList className="mb-8 flex w-full flex-nowrap items-center gap-4 overflow-x-auto pb-2 md:gap-4">
               <Tab
-                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-95 hover:text-primary-40 focus:outline-none"
+                className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
                 selectedClassName="!bg-primary-40 !text-white !border-primary-40"
               >
-                Pending payouts
+                Pending Payouts
               </Tab>
               <Tab
                 className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-primary-40 bg-primary-100 px-6 py-3 text-center text-Medium-Body-Large text-primary-40 transition-all duration-200 hover:bg-primary-40 hover:text-white focus:outline-none"
@@ -55,25 +51,28 @@ const AdminPayment = () => {
               </Tab>
             </TabList>
 
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg">
+            <TabPanel
+              className="hidden rounded-2xl bg-neutral-95 p-4 md:p-5"
+              selectedClassName="!block rounded-2xl bg-neutral-95 p-4 md:p-5"
+            >
               <AdminPendingPayoutsTable />
             </TabPanel>
 
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg mt-7">
+            <TabPanel
+              className="mt-7 hidden rounded-2xl bg-neutral-95 p-4 md:p-5"
+              selectedClassName="!block mt-7 rounded-2xl bg-neutral-95 p-4 md:p-5"
+            >
               <AdminCompletedPayoutsTable />
             </TabPanel>
-            <TabPanel className="bg-neutral-95 p-5 rounded-lg mt-7">
+            <TabPanel
+              className="mt-7 hidden rounded-2xl bg-neutral-95 p-4 md:p-5"
+              selectedClassName="!block mt-7 rounded-2xl bg-neutral-95 p-4 md:p-5"
+            >
               <PaymentTransactionLogTable />
             </TabPanel>
           </Tabs>
         </div>
       </section>
-      {showModal && (
-        <PaymentModal
-          payment={selectedPayment}
-          onClose={() => setShowModal(false)}
-        />
-      )}
     </div>
   );
 };

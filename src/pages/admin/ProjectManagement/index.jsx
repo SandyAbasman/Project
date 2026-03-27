@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, TriangleAlert } from "lucide-react";
 import {
   useDeleteProjectMutation,
   useGetAdminProjectMutation,
@@ -23,6 +23,7 @@ const ProjectManagement = () => {
   const [projectsPage, setProjectsPage] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [mode, setMode] = useState(null);
+  const [pendingDeleteProjectId, setPendingDeleteProjectId] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedStatusUi, setSelectedStatusUi] = useState("All Statuses");
@@ -39,7 +40,6 @@ const ProjectManagement = () => {
     if (selectedStatusUi === "All Statuses") return true;
     if (selectedStatusUi === "Ongoing") return ns === "ongoing";
     if (selectedStatusUi === "Completed") return ns === "completed";
-    if (selectedStatusUi === "On Hold") return ns === "on_hold";
     return true;
   });
 
@@ -178,7 +178,7 @@ const ProjectManagement = () => {
                 setSelectedProjectId(id);
                 setMode("view");
               }}
-              onDelete={handleDeleteProject}
+              onDelete={(id) => setPendingDeleteProjectId(id)}
             />
             {showPagination && (
               <div className="mt-4 flex w-full flex-nowrap items-center justify-between gap-2 border-t border-neutral-90 pt-4 max-md:pt-3 md:justify-end">
@@ -210,6 +210,16 @@ const ProjectManagement = () => {
           </>
         )}
       </div>
+
+      {pendingDeleteProjectId && (
+        <DeleteProjectOverlay
+          onCancel={() => setPendingDeleteProjectId(null)}
+          onConfirm={async () => {
+            await handleDeleteProject(pendingDeleteProjectId);
+            setPendingDeleteProjectId(null);
+          }}
+        />
+      )}
     </div>
   );
 };
@@ -243,6 +253,45 @@ const StatusFilterDropDown = ({ options, selected, setSelected }) => {
           ))}
         </ul>
       )}
+    </div>
+  );
+};
+
+const DeleteProjectOverlay = ({ onCancel, onConfirm }) => {
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#00000080] px-4">
+      <div className="flex w-full max-w-[28rem] flex-col items-end justify-center gap-4 rounded-2xl bg-white p-6">
+        <div className="flex w-full items-start gap-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+            <TriangleAlert className="h-8 w-8 text-error-50" strokeWidth={1.8} />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+            <p className="text-Semi-bold-Title-Large text-neutral-40">
+              Delete Project
+            </p>
+            <p className="text-Regular-Body-Large text-neutral-40">
+              Are you sure you want to delete this project?
+            </p>
+          </div>
+        </div>
+
+        <div className="ml-auto flex items-start gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="flex h-8 w-[10.1875rem] items-center justify-center rounded-[6.25rem] border border-neutral-40 px-6 py-1.5 text-Medium-Body-Small text-neutral-40 transition-colors hover:bg-neutral-95"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="flex h-8 w-[9.125rem] items-center justify-center rounded-[6.25rem] bg-error-50 px-6 py-1.5 text-Medium-Body-Small text-white transition-opacity hover:opacity-95"
+          >
+            Delete Project
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Button from "../../../components/Button";
 import AdminUpperLayout from "../../../components/AdminUpperLayout";
+import PageTitle from "../../../components/PageTitle";
 import { toast } from "react-toastify";
 import { useGetSupportMutation } from "../../../redux/profileSlice";
 import { useGetExportMutation } from "../../../redux/adminSlice";
@@ -15,7 +16,6 @@ const AdminSupport = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
-  const [selectedPriority, setSelectedPriority] = useState("All Priorities");
   const [getSupports] = useGetSupportMutation();
   const [isExporting, setIsExporting] = useState(false);
   const [getExport] = useGetExportMutation();
@@ -27,10 +27,6 @@ const AdminSupport = () => {
         status:
           selectedStatus !== "All Statuses"
             ? selectedStatus.toLowerCase()
-            : undefined,
-        priority:
-          selectedPriority !== "All Priorities"
-            ? selectedPriority.toLowerCase()
             : undefined,
         category:
           selectedCategory !== "All Categories"
@@ -48,7 +44,6 @@ const AdminSupport = () => {
     searchQuery,
     selectedCategory,
     selectedStatus,
-    selectedPriority,
     getSupports,
   ]);
 
@@ -58,7 +53,7 @@ const AdminSupport = () => {
 
   useEffect(() => {
     setPage(0);
-  }, [searchQuery, selectedCategory, selectedStatus, selectedPriority]);
+  }, [searchQuery, selectedCategory, selectedStatus]);
 
   const totalPages = Math.max(1, Math.ceil(tickets.length / SUPPORT_PAGE_SIZE));
   const paginatedTickets = tickets.slice(
@@ -89,25 +84,17 @@ const AdminSupport = () => {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-start gap-[1.69rem] bg-inherit">
+    <div className="flex w-full flex-col items-start gap-4 bg-inherit p-4 pb-8 md:gap-6 md:p-6 md:py-[0.5rem] md:pb-10">
       <AdminUpperLayout />
-
-      <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-full md:gap-[0.6875rem]">
-          <div className="flex w-full items-center justify-between">
-            <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
-              Support Management
-            </h2>
-            <Button
-              className="flex"
-              onClick={handleExport}
-              disabled={isExporting}
-            >
-              {isExporting ? "Exporting..." : "Export Data"}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <PageTitle
+        className="w-full"
+        tittle="Support Management"
+        titleClassName="text-Semi-bold-Headline-Large"
+      >
+        <Button className="flex" onClick={handleExport} disabled={isExporting}>
+          {isExporting ? "Exporting..." : "Export Tickets"}
+        </Button>
+      </PageTitle>
 
       <FilterComponent
         searchQuery={searchQuery}
@@ -116,11 +103,9 @@ const AdminSupport = () => {
         setSelectedCategory={setSelectedCategory}
         selectedStatus={selectedStatus}
         setSelectedStatus={setSelectedStatus}
-        selectedPriority={selectedPriority}
-        setSelectedPriority={setSelectedPriority}
       />
 
-      <div className="flex w-full flex-col gap-[4rem]">
+      <div className="flex w-full flex-col gap-4">
         {paginatedTickets.map((ticket) => (
           <SupportCard
             key={ticket.id}

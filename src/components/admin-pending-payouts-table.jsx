@@ -52,11 +52,12 @@ const AdminPendingPayoutsTable = () => {
 
   const handleConfirmPayment = () => {
     console.log("Marked as Paid:", selectedPayment);
-    handleCloseModal();
   };
 
   const exportBtnClass =
     "flex items-center justify-center rounded-[100px] bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50";
+  const desktopGridClass =
+    "grid w-full grid-cols-[1.1fr_1fr_0.9fr_0.8fr_0.9fr_0.9fr_0.9fr] items-center";
 
   return (
     <div className="rounded-2xl bg-white p-4 md:p-6">
@@ -74,7 +75,7 @@ const AdminPendingPayoutsTable = () => {
         <div className="flex flex-col gap-2 rounded-2xl bg-white">
           <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
             <div className="min-w-[150px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Talent</span>
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Talent</span>
             </div>
             <div className="min-w-[142px] shrink-0 px-2.5 py-2.5 text-right">
               <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
@@ -105,57 +106,57 @@ const AdminPendingPayoutsTable = () => {
       {/* Desktop: full table per Figma 4963:31046 */}
       <div className="hidden md:block">
         <div className="flex flex-col gap-2 rounded-2xl bg-white">
-          <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
-            <div className="min-w-[150px] px-2.5 py-2.5">
+          <div className={`${desktopGridClass} rounded-t-2xl bg-primary-98 px-2 py-2`}>
+            <div className="px-2.5 py-2.5">
               <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Talent</span>
             </div>
-            <div className="min-w-[143px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Job Title</span>
+            <div className="px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Job Title</span>
             </div>
-            <div className="min-w-[137px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Employer</span>
+            <div className="px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Employer</span>
             </div>
-            <div className="min-w-[118px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
+            <div className="px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Amount (N)</span>
             </div>
-            <div className="min-w-[125px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Date Completed</span>
+            <div className="px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Date Completed</span>
             </div>
-            <div className="min-w-[118px] px-2.5 py-2.5">
-              <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Status</span>
+            <div className="px-2.5 py-2.5">
+              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Status</span>
             </div>
-<div className="min-w-[142px] shrink-0 px-2.5 py-2.5">
-                <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
+            <div className="px-2.5 py-2.5 text-right">
+                <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Action</span>
             </div>
           </div>
           {paginatedPayments.map((payment) => (
             <div
               key={payment.id}
-              className="flex items-center justify-between border-b border-neutral-90 py-2"
+              className={`${desktopGridClass} border-b border-neutral-90 px-2 py-2`}
             >
-              <div className="min-w-[150px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.Talent}</span>
               </div>
-              <div className="min-w-[143px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.job}</span>
               </div>
-              <div className="min-w-[137px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.employerName}</span>
               </div>
-              <div className="min-w-[118px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{formatAmount(payment.amount)}</span>
               </div>
-              <div className="min-w-[125px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-neutral-40">{payment.date}</span>
               </div>
-              <div className="min-w-[118px] px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <span className="text-Regular-Body-Large tracking-[0.5px] text-accent-60">{payment.status}</span>
               </div>
-              <div className="min-w-[142px] shrink-0 px-2.5 py-2.5">
+              <div className="px-2.5 py-2.5">
                 <button
                   type="button"
                   onClick={() => handleReviewClick(payment)}
-                  className="w-full shrink-0 whitespace-nowrap rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
+                  className="ml-auto block w-fit shrink-0 whitespace-nowrap rounded-lg border border-neutral-95 bg-primary-40 px-2.5 py-2.5 text-center text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50"
                 >
                   Review & Pay
                 </button>

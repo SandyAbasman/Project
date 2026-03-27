@@ -10,17 +10,17 @@ const DropDown = ({ selected, setSelected, options }) => {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex h-[3.875rem] w-full items-center justify-between rounded-[0.25rem] border border-neutral-90 bg-white p-[0.625rem] text-Medium-Body-Medium text-neutral-60"
+        className="flex h-12 w-full items-center justify-between rounded-lg border border-neutral-60 bg-white px-4 py-2.5 text-Regular-Body-Large text-neutral-60 md:h-[3.875rem]"
       >
         {selected}
         <ChevronDown className="h-[1.25rem] w-[1.25rem]" />
       </button>
       {open && (
-        <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white text-Regular-Body-Medium shadow-lg">
+        <ul className="absolute left-0 z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-neutral-90 bg-white text-Regular-Body-Medium shadow-lg">
           {options.map((option) => (
             <li
               key={option}
-              className="cursor-pointer px-4 py-2 hover:bg-neutral-40 hover:text-white"
+              className="cursor-pointer px-4 py-2 capitalize text-neutral-40 hover:bg-primary-40 hover:text-white"
               onClick={() => {
                 setSelected(option);
                 setOpen(false);

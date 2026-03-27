@@ -1,5 +1,5 @@
-import { Copy, X } from "lucide-react";
-import { MobileModalStackedCloseHeader } from "./MobileModalStackedCloseHeader";
+import { useEffect, useState } from "react";
+import { Check, Copy, X } from "lucide-react";
 import { Button } from "./employer/payment-history/button";
 import { Modal } from "./employer/payment-history/modal";
 
@@ -10,142 +10,215 @@ export const ReviewPaymentModal = ({
   job,
   isOpen,
 }) => {
-  return (
-    <Modal isOpen={isOpen} onClose={onClose} size="2xl">
-      <div className="">
-        <div className="">
-          {/* Header */}
-          <MobileModalStackedCloseHeader
-            title={
-              <h2 className="text-[2rem] font-semibold leading-tight text-neutral-20">
-                Review and Release Payment for Completed Job
-              </h2>
-            }
-            onClose={onClose}
-            closeButtonClassName="text-gray-500 hover:text-black"
-            closeIconClassName="h-5 w-5"
-            className="!px-0 !pt-0"
-          />
-          <div className="mb-4 hidden items-center justify-between md:flex">
-            <h2 className="text-Medium-Title-Large text-neutral-20">
-              Review and Release Payment for Completed Job
-            </h2>
+  const [showPaidSuccess, setShowPaidSuccess] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) setShowPaidSuccess(false);
+  }, [isOpen]);
+
+  const handleMarkAsPaid = async () => {
+    try {
+      await Promise.resolve(onConfirm?.());
+      setShowPaidSuccess(true);
+    } catch (error) {
+      console.error("Failed to mark payment as paid:", error);
+    }
+  };
+
+  if (showPaidSuccess) {
+    return (
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        size="2xl"
+        panelClassName="bg-primary-20 border border-[#B3B3B3] rounded-2xl"
+        contentClassName="bg-primary-20 p-6 md:p-12"
+      >
+        <div className="flex flex-col items-center gap-8 md:gap-12">
+          <div className="flex w-full justify-end border-b border-[#B3B3B3] pb-6">
             <button
               type="button"
               onClick={onClose}
-              className="text-gray-500 hover:text-black"
+              className="text-white transition-opacity hover:opacity-80"
+              aria-label="Close"
             >
-              <X className="h-5 w-5" />
+              <X className="h-6 w-6" />
             </button>
           </div>
 
-          {/* Talent Details */}
-          <div className="mb-4 rounded-xl border border-gray-100 bg-neutral-98 p-4">
-            <h3 className="mb-2 text-Semi-bold-Title-Medium text-neutral-20">
-              Talent Details
-            </h3>
-            <div className="grid grid-cols-2 gap-3 text-sm text-gray-800">
-              <div>
-                <p className="text-neutral-40">Name</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {talent.name}
-                </p>
+          <p className="text-center text-Medium-Title-Large text-white">
+            Congratulations!
+          </p>
+
+          <img
+            src="/images/success.png"
+            alt="Success"
+            className="h-[14.5rem] w-[13.875rem] object-contain"
+          />
+
+          <p className="text-center text-Regular-Body-Large text-white">
+            Candidate has been paid successfully
+          </p>
+        </div>
+      </Modal>
+    );
+  }
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} size="2xl">
+      <div className="flex flex-col gap-6 p-1 md:gap-8">
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="text-Medium-Title-Large text-neutral-20 md:text-Medium-Title-Large">
+            Review and Release Payment for Completed Job
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 text-neutral-40 transition-colors hover:text-neutral-20"
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <div className="rounded-2xl bg-neutral-98 p-4">
+            <div className="mb-4 border-b border-neutral-90 pb-2">
+              <p className="text-Semi-bold-Title-Medium text-neutral-20">
+                Talent Details
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">Name</p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {talent.name}
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">Role</p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {talent.role}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-neutral-40">Role</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {talent.role}
-                </p>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">Bank</p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {talent.bank}
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="flex items-center gap-1 text-Regular-Body-Large text-neutral-40">
+                    Account Number
+                    <button
+                      type="button"
+                      className="text-primary-40 hover:text-primary-30"
+                      onClick={() =>
+                        navigator.clipboard.writeText(talent.accountNumber)
+                      }
+                      aria-label="Copy account number"
+                    >
+                      <Copy className="h-4 w-4" />
+                    </button>
+                  </p>
+                  <p className="text-Medium-Title-Medium text-secondary-40">
+                    {talent.accountNumber}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-neutral-40">Bank</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {talent.bank}
-                </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-neutral-98 p-4">
+            <div className="mb-4 border-b border-neutral-90 pb-2">
+              <p className="text-Semi-bold-Title-Medium text-neutral-20">
+                Job Details
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">
+                    Job Title
+                  </p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {job.title}
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">
+                    Employer
+                  </p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {job.employer}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="flex items-center text-neutral-40">
-                  Account Number{" "}
-                  <Button
-                    onClick={() =>
-                      navigator.clipboard.write(talent.accountNumber)
-                    }
-                    size="sm"
-                    variant="ghost"
-                    className="ml-4 text-primary-40"
-                  >
-                    <Copy className="h-4 w-4" />
-                  </Button>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">Salary</p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {job.salary}
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-Regular-Body-Large text-neutral-40">
+                    Completion Date
+                  </p>
+                  <p className="text-Medium-Title-Medium text-neutral-30">
+                    {job.completionDate}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-secondary-95 p-2">
+                <p className="text-Semi-bold-Title-Medium text-neutral-40">
+                  Job Description
                 </p>
-                <p className="cursor-pointer text-Medium-Title-Medium text-secondary-40">
-                  {talent.accountNumber}
+                <p className="text-Regular-Body-Large text-neutral-40">
+                  {job.description}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Job Details */}
-          <div className="mb-4 rounded-xl bg-neutral-98 p-4">
-            <h3 className="mb-4 border-b border-b-neutral-90 pb-2 text-Semi-bold-Title-Medium text-neutral-20">
-              Job Details
-            </h3>
-            <div className="grid grid-cols-2 gap-3 text-sm text-gray-800">
-              <div>
-                <p className="text-neutral-40">Job Title</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {job.title}
-                </p>
-              </div>
-              <div>
-                <p className="text-neutral-40">Employer</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {job.employer}
-                </p>
-              </div>
-              <div>
-                <p className="text-neutral-40">Salary</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {job.salary}
-                </p>
-              </div>
-              <div>
-                <p className="font-medium">Completion Date</p>
-                <p className="text-Medium-Title-Medium text-neutral-30">
-                  {job.completionDate}
-                </p>
-              </div>
+          <div className="rounded-2xl border border-secondary-70 bg-secondary-98 p-4">
+            <div className="mb-4 border-b border-secondary-95 pb-2">
+              <p className="text-Semi-bold-Title-Medium text-neutral-20">
+                Actions
+              </p>
             </div>
 
-            <div className="mt-4 space-y-2 rounded-md bg-secondary-95 p-4">
+            <div className="mb-4">
               <p className="text-Semi-bold-Title-Medium text-neutral-40">
-                Job Description
+                Payment Sent Manually?
               </p>
-              <p className="text-neutral-40">{job.description}</p>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div className="rounded-xl border border-secondary-95 bg-secondary-98 p-4">
-            <p className="mb-4 text-Semi-bold-Title-Medium text-neutral-20">
-              Actions
-            </p>
-            <div className="mb-8 space-y-1">
-              <h5 className="text-neutral-40 text-Semi-bold-Title-Medium">Payment sent manually?</h5>
-              <p className="text-sm text-gray-500">
-                Confirm only after you&apos;ve manually credited the
-                talent&apos;s account.
+              <p className="text-Regular-Body-Large text-neutral-40">
+                Confirm only after you've manually credited the talent's
+                account.
               </p>
             </div>
 
-            <div className="flex justify-between gap-12">
-              <Button variant="outline" className="!rounded-full" onClick={onClose}>
+            <div className="flex items-center justify-between gap-3">
+              <Button
+                variant="outline"
+                onClick={onClose}
+                className="!h-11 !rounded-[6.25rem] !border-neutral-80 !px-6 !py-2 !text-Medium-Body-Large !text-neutral-20"
+              >
+                <X className="h-5 w-5" />
                 Cancel
               </Button>
               <Button
-                className="!rounded-full"
-                onClick={onConfirm}
+                onClick={handleMarkAsPaid}
+                className="!h-11 !rounded-[6.25rem] !bg-primary-40 !px-6 !py-2 !text-Medium-Body-Large !text-white"
               >
-                ✓ Mark as Paid
+                <Check className="h-5 w-5" />
+                Mark as Paid
               </Button>
             </div>
           </div>

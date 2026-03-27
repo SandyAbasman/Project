@@ -8,13 +8,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useUpdateSupportMutation } from "../../../redux/profileSlice";
-import { getStatusBgColor, getPriorityBgColor, SUPPORT_STATUS_OPTIONS, SUPPORT_PRIORITY_OPTIONS } from "./constants";
+import { getStatusBgColor, SUPPORT_STATUS_OPTIONS } from "./constants";
 import TicketDetails from "./TicketDetails";
 
 const SupportCard = ({ ticket, fetchTickets }) => {
   const [openTicketDetails, setOpenTicketDetails] = useState(false);
   const [openStatusDropdown, setOpenStatusDropdown] = useState(false);
-  const [openPriorityDropdown, setOpenPriorityDropdown] = useState(false);
   const [updateSupport] = useUpdateSupportMutation();
 
   const adminResponseExists = ticket.messages && ticket.messages.length > 0;
@@ -36,38 +35,43 @@ const SupportCard = ({ ticket, fetchTickets }) => {
     setOpenStatusDropdown(false);
   };
 
-  const handlePriorityChange = async (newPriority) => {
-    try {
-      await updateSupport({
-        support_id: ticket.id,
-        description: ticket.description,
-        subject: ticket.subject,
-        status: ticket.status,
-        priority: newPriority,
-        category: ticket.category,
-      }).unwrap();
-      await fetchTickets();
-    } catch (error) {
-      console.error("Failed to update priority:", error);
+  const createdAtLabel = (() => {
+    if (!ticket.created_at) return "";
+    const createdTs = new Date(ticket.created_at).getTime();
+    if (Number.isNaN(createdTs)) return "";
+
+    const diffMs = Date.now() - createdTs;
+    const hourMs = 1000 * 60 * 60;
+    const dayMs = hourMs * 24;
+    const monthMs = dayMs * 30;
+
+    if (diffMs < dayMs) {
+      const hours = Math.max(1, Math.floor(diffMs / hourMs));
+      return `About ${hours} hour${hours === 1 ? "" : "s"} ago`;
     }
-    setOpenPriorityDropdown(false);
-  };
+    if (diffMs < monthMs) {
+      const days = Math.max(1, Math.floor(diffMs / dayMs));
+      return `About ${days} day${days === 1 ? "" : "s"} ago`;
+    }
+    const months = Math.max(1, Math.floor(diffMs / monthMs));
+    return `About ${months} month${months === 1 ? "" : "s"} ago`;
+  })();
+
+  const titleCase = (value) =>
+    String(value ?? "")
+      .toLowerCase()
+      .replace(/\b\w/g, (char) => char.toUpperCase());
 
   return (
-    <div className="flex h-auto w-full flex-col gap-[0.5rem] rounded-[1.5rem] border bg-white p-[1.5rem] shadow-md">
-      <div className="flex flex-col gap-[1rem] border-b border-neutral-80 pb-[1rem] md:flex-row md:justify-between">
+    <div className="flex h-auto w-full flex-col gap-4 rounded-[1rem] border border-neutral-90 bg-white p-4 md:gap-6 md:rounded-[1.5rem] md:p-6">
+      <div className="flex flex-col gap-[0.75rem] border-b border-neutral-80 pb-[0.75rem] md:gap-[1rem] md:pb-[1rem] md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col gap-[0.5rem]">
           <div className="flex flex-wrap items-center gap-[0.5rem]">
-            <h2 className="text-Semi-bold-Title-Medium">{ticket.subject}</h2>
-            <span
-              className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] capitalize ${getPriorityBgColor(
-                ticket.priority,
-              )}`}
-            >
-              {ticket.priority}
-            </span>
+            <h2 className="text-Semi-bold-Title-Medium text-primary-10">
+              {titleCase(ticket.subject)}
+            </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-[0.5rem] text-Regular-Body-Medium capitalize text-neutral-50">
+          <div className="flex flex-wrap items-center gap-[0.35rem] text-Regular-Body-Medium capitalize text-neutral-50 md:gap-[0.5rem]">
             <MessageCircle className="h-[1.25rem] w-[1.25rem]" />
             <span>
               {ticket.messages?.length || 0} message
@@ -78,22 +82,22 @@ const SupportCard = ({ ticket, fetchTickets }) => {
             <span>{ticket.category}</span>
             <Dot />
             <Clock className="h-[1.25rem] w-[1.25rem]" />
-            <span>{new Date(ticket.created_at).toLocaleDateString()}</span>
+            <span>{createdAtLabel}</span>
           </div>
         </div>
-        <div className="mt-[0.5rem] md:mt-0">
+        <div className="mt-[0.25rem] flex w-full justify-start md:mt-0 md:w-auto md:justify-end">
           <span
-            className={`rounded-[6.25rem] px-[1rem] py-[0.25rem] capitalize ${getStatusBgColor(
+            className={`rounded-[6.25rem] px-4 py-1 text-Medium-Body-Small capitalize ${getStatusBgColor(
               ticket.status,
             )}`}
           >
-            {ticket.status === "in_progress" ? "In-Progress" : ticket.status}
+            {ticket.status === "in_progress" ? "In-progress" : ticket.status}
           </span>
         </div>
       </div>
 
       <div className="flex flex-col gap-[0.5rem]">
-        <p className="flex flex-wrap items-center gap-[0.1rem] text-Regular-Body-Large text-neutral-50">
+        <p className="flex flex-wrap items-center gap-1 text-Regular-Body-Medium text-neutral-60 md:text-Regular-Body-Large md:text-neutral-50">
           <span>From:</span> {ticket.user?.company_name}{" "}
           <span>{ticket.user?.name}</span> <span>({ticket.user?.email})</span>
         </p>
@@ -107,7 +111,7 @@ const SupportCard = ({ ticket, fetchTickets }) => {
         {ticket.messages?.map((message) => (
           <div
             key={message.id}
-            className="mb-4 rounded-md bg-primary-20 p-4 text-white"
+            className="mb-4 rounded-md bg-primary-95 p-4 text-primary-10"
           >
             <div className="mb-4 flex items-center gap-2">
               <img
@@ -119,7 +123,7 @@ const SupportCard = ({ ticket, fetchTickets }) => {
                 <p className="text-Medium-Body-Large capitalize">
                   {message.user?.name}
                 </p>
-                <p className="text-Regular-Body-Large text-neutral-80">
+                    <p className="text-Regular-Body-Large text-black/50">
                   {new Date(message.created_at).toLocaleString()}
                 </p>
               </div>
@@ -131,15 +135,15 @@ const SupportCard = ({ ticket, fetchTickets }) => {
         ))}
       </div>
 
-      <div className="flex w-full flex-wrap justify-end gap-[1rem]">
-        <div className="flex w-full gap-4 md:w-auto">
+      <div className="flex w-full items-center justify-between gap-2 md:flex-wrap md:justify-end md:gap-[1rem]">
+        <div className="flex w-auto gap-2 md:w-auto md:gap-4">
           <div className="relative w-full md:w-auto">
             <button
               type="button"
               onClick={() => setOpenStatusDropdown(!openStatusDropdown)}
-              className="flex w-full items-center justify-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 capitalize text-primary-40 md:w-auto md:justify-start"
+              className="flex w-auto items-center justify-center gap-1 rounded-[6.25rem] px-2 py-1 capitalize text-Medium-Body-Medium text-primary-40 md:w-auto md:justify-start md:gap-2 md:px-3"
             >
-              {ticket.status === "in_progress" ? "In-Progress" : ticket.status}
+              {ticket.status === "in_progress" ? "In Progress" : ticket.status}
               <ChevronDown className="h-4 w-4" />
             </button>
             {openStatusDropdown && (
@@ -156,39 +160,16 @@ const SupportCard = ({ ticket, fetchTickets }) => {
               </ul>
             )}
           </div>
-
-          <div className="relative w-full md:w-auto">
-            <button
-              type="button"
-              onClick={() => setOpenPriorityDropdown(!openPriorityDropdown)}
-              className="flex w-full items-center justify-center gap-2 rounded-[6.25rem] bg-primary-95 px-3 py-1 text-center text-primary-40 md:w-auto md:justify-start"
-            >
-              {ticket.priority}
-              <ChevronDown className="h-4 w-4" />
-            </button>
-            {openPriorityDropdown && (
-              <ul className="absolute right-0 z-20 mt-2 min-w-[10rem] rounded border border-neutral-90 bg-white shadow-lg">
-                {SUPPORT_PRIORITY_OPTIONS.map((option) => (
-                  <li
-                    key={option}
-                    className="cursor-pointer px-4 py-2 hover:bg-primary-40 hover:text-white"
-                    onClick={() => handlePriorityChange(option)}
-                  >
-                    {option}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </div>
 
         {!adminResponseExists ? (
           <button
             type="button"
             onClick={() => setOpenTicketDetails(true)}
-            className="flex w-full items-center justify-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.38rem] text-center text-white md:w-auto md:justify-start"
+            className="flex min-w-[8.125rem] items-center justify-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1rem] py-[0.38rem] text-center text-Medium-Body-Small text-white md:w-auto md:justify-start md:px-[1.5rem]"
           >
-            Add Response
+            View Details
+            <ChevronDown className="h-4 w-4" />
           </button>
         ) : (
           <div
@@ -198,9 +179,10 @@ const SupportCard = ({ ticket, fetchTickets }) => {
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") setOpenTicketDetails(true);
             }}
-            className="flex w-full cursor-pointer items-center justify-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1.5rem] py-[0.38rem] text-center text-white md:w-auto md:justify-start"
+            className="flex min-w-[8.125rem] cursor-pointer items-center justify-center gap-[0.62rem] rounded-[6.25rem] bg-primary-40 px-[1rem] py-[0.38rem] text-center text-Medium-Body-Small text-white md:w-auto md:justify-start md:px-[1.5rem]"
           >
-            View Response
+            View Details
+            <ChevronDown className="h-4 w-4" />
           </div>
         )}
       </div>
