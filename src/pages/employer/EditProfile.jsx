@@ -6,7 +6,8 @@ import {
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
 import * as Yup from "yup";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { STANDARD_INDUSTRIES } from "../../constants/standardIndustries";
 import { Upload } from "lucide-react";
 import { toast } from "react-toastify";
 
@@ -27,6 +28,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
     website: Yup.string().url("Invalid URL format").nullable(),
     size: Yup.string().required("Company size is required"),
     location: Yup.string().required("Location is required"),
+    industry: Yup.string().required("Industry is required"),
     linkedin: Yup.string().url("Invalid URL format").nullable().optional(),
     facebook: Yup.string().url("Invalid URL format").nullable().optional(),
     twitter: Yup.string().url("Invalid URL format").nullable().optional(),
@@ -75,6 +77,14 @@ const EditProfile = ({ setEditprofile, profileData }) => {
   };
 
   const fieldClass = "py-[13px]";
+
+  const industryOptions = useMemo(() => {
+    const current = profileData?.industry?.trim();
+    if (current && !STANDARD_INDUSTRIES.includes(current)) {
+      return [current, ...STANDARD_INDUSTRIES];
+    }
+    return STANDARD_INDUSTRIES;
+  }, [profileData?.industry]);
 
   return (
     <div className="flex w-full flex-col gap-12 rounded-[24px] border border-primary-60 bg-white p-6">
@@ -169,8 +179,16 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   className={fieldClass}
                   label="Industry"
                   name="industry"
+                  as="select"
                   type="text"
-                />
+                >
+                  <option value="">Select industry</option>
+                  {industryOptions.map((label) => (
+                    <option key={label} value={label}>
+                      {label}
+                    </option>
+                  ))}
+                </TextInput>
               </div>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
