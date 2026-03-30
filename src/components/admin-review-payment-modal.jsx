@@ -9,6 +9,7 @@ export const ReviewPaymentModal = ({
   talent,
   job,
   isOpen,
+  confirmLoading = false,
 }) => {
   const [showPaidSuccess, setShowPaidSuccess] = useState(false);
 
@@ -18,7 +19,7 @@ export const ReviewPaymentModal = ({
 
   const handleMarkAsPaid = async () => {
     try {
-      await Promise.resolve(onConfirm?.());
+      await onConfirm?.();
       setShowPaidSuccess(true);
     } catch (error) {
       console.error("Failed to mark payment as paid:", error);
@@ -215,10 +216,11 @@ export const ReviewPaymentModal = ({
               </Button>
               <Button
                 onClick={handleMarkAsPaid}
-                className="!h-11 !rounded-[6.25rem] !bg-primary-40 !px-6 !py-2 !text-Medium-Body-Large !text-white"
+                disabled={confirmLoading}
+                className="!h-11 !rounded-[6.25rem] !bg-primary-40 !px-6 !py-2 !text-Medium-Body-Large !text-white disabled:opacity-60"
               >
                 <Check className="h-5 w-5" />
-                Mark as Paid
+                {confirmLoading ? "Saving…" : "Mark as Paid"}
               </Button>
             </div>
           </div>

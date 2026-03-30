@@ -67,10 +67,10 @@ export const employerSlice = createApi({
     }),
 
     actOnRequestPayment: builder.mutation({
-      query: ({ payment_request_id, status }) => ({
+      query: ({ payment_request_id, ...data }) => ({
         url: `/payments/act-payment-request/${payment_request_id}/`,
         method: "PUT",
-        data: { status },
+        data,
       }),
       invalidatesTags: ["payments"],
     }),

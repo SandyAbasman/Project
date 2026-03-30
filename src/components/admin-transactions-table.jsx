@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { formatAmount } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
 import PaginationBtn from "./Button";
@@ -6,24 +6,30 @@ import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-/** Replace with API data when wired; empty shows shared admin empty state. */
-const transactionLogs = [];
-
-const PaymentTransactionLogTable = () => {
+const PaymentTransactionLogTable = ({ items = [] }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(0);
 
-  const filteredLogs = transactionLogs.filter((tx) => {
-    const query = searchQuery.toLowerCase();
-    return (
-      tx.id.toLowerCase().includes(query) ||
-      tx.job.toLowerCase().includes(query) ||
-      tx.talent.toLowerCase().includes(query) ||
-      tx.employer.toLowerCase().includes(query) ||
-      tx.status.toLowerCase().includes(query) ||
-      tx.date.toLowerCase().includes(query)
-    );
-  });
+  const transactionLogs = items;
+
+  const filteredLogs = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return items;
+    return items.filter((tx) => {
+      const hay = [
+        tx.id,
+        tx.job,
+        tx.talent,
+        tx.employer,
+        tx.amount,
+        tx.status,
+        tx.date,
+      ]
+        .map((v) => String(v ?? "").toLowerCase())
+        .join(" ");
+      return hay.includes(query);
+    });
+  }, [searchQuery, items]);
 
   const totalPages = Math.max(1, Math.ceil(filteredLogs.length / PAGE_SIZE));
   const paginatedLogs = filteredLogs.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
@@ -31,7 +37,7 @@ const PaymentTransactionLogTable = () => {
 
   useEffect(() => {
     setPage(0);
-  }, [searchQuery]);
+  }, [searchQuery, items.length]);
 
   const emptyDescription =
     transactionLogs.length === 0

@@ -166,7 +166,7 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[0.5rem]">
+    <div className="flex min-h-dvh w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[0.5rem]">
       {/* // Formik form wrapper with initial values and validation */}
       <Formik
         initialValues={{

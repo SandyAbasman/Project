@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 import { formatAmount } from "../utils/date-formatter";
+import { useActOnRequestPaymentMutation } from "../redux/employerSlice";
 import { Button } from "./employer/payment-history/button";
 import PaginationBtn from "./Button";
 import { ReviewPaymentModal } from "./admin-review-payment-modal";
@@ -7,14 +9,14 @@ import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-/** Replace with API data when wired; empty shows shared admin empty state. */
-const pendingPayouts = [];
-
-const AdminPendingPayoutsTable = () => {
+const AdminPendingPayoutsTable = ({ items = [] }) => {
   const [page, setPage] = useState(0);
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [actOnPayment, { isLoading: isMarkingPaid }] =
+    useActOnRequestPaymentMutation();
 
+  const pendingPayouts = items;
   const totalPages = Math.max(1, Math.ceil(pendingPayouts.length / PAGE_SIZE));
   const paginatedPayments = pendingPayouts.slice(
     page * PAGE_SIZE,
@@ -32,8 +34,27 @@ const AdminPendingPayoutsTable = () => {
     setSelectedPayment(null);
   };
 
-  const handleConfirmPayment = () => {
-    console.log("Marked as Paid:", selectedPayment);
+  const handleConfirmPayment = async () => {
+    const paymentRequestId = selectedPayment?.raw?.payment_request?.id;
+    if (paymentRequestId == null) {
+      toast.error("Missing payment request. Cannot mark as paid.");
+      throw new Error("Missing payment_request id");
+    }
+    try {
+      await actOnPayment({
+        payment_request_id: paymentRequestId,
+        payment_complete: true,
+      }).unwrap();
+    } catch (error) {
+      const detail =
+        error?.data?.detail ??
+        error?.data?.message ??
+        (typeof error?.data === "string" ? error.data : null);
+      toast.error(
+        detail || "Could not mark payment as paid. Please try again.",
+      );
+      throw error;
+    }
   };
 
   const exportBtnClass =
@@ -196,11 +217,16 @@ const AdminPendingPayoutsTable = () => {
             isOpen={isModalOpen}
             onClose={handleCloseModal}
             onConfirm={handleConfirmPayment}
+            confirmLoading={isMarkingPaid}
             talent={{
               name: selectedPayment.Talent,
               role: selectedPayment.job,
-              bank: "Access Bank",
-              accountNumber: "1234567890",
+              bank:
+                selectedPayment.raw?.payment_request?.user?.bank_name?.trim() ||
+                "—",
+              accountNumber:
+                selectedPayment.raw?.payment_request?.user?.account_number?.trim() ||
+                "—",
             }}
             job={{
               title: selectedPayment.job,
@@ -208,9 +234,8 @@ const AdminPendingPayoutsTable = () => {
               salary: formatAmount(selectedPayment.amount),
               completionDate: selectedPayment.date,
               description:
-                "This is a placeholder job description for " +
-                selectedPayment.job +
-                ".",
+                selectedPayment.raw?.description?.trim() ||
+                "No description provided.",
             }}
           />
         )}

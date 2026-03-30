@@ -8,8 +8,10 @@ import Header from "./Header";
 import Hero from "./Hero";
 import HowItWorks from "./HowItWorks";
 import Insights from "./Insights";
+import LandingFaq from "./LandingFaq";
 import WhatOurUsersSay from "./WhatOurUsersSay";
 import MobileNavbar from "./MobileNavbar";
+import CookieConsentBanner from "./CookieConsentBanner";
 import { useGetLandingPageJobsMutation } from "../../redux/authSlice";
 
 function LandingPage() {
@@ -35,7 +37,9 @@ function LandingPage() {
       <WhatOurUsersSay />
       <Insights />
       <ContactUs />
+      <LandingFaq />
       <Footer />
+      <CookieConsentBanner />
     </div>
   );
 }

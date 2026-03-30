@@ -6,11 +6,9 @@ import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-/** Replace with API data when wired; empty shows shared admin empty state. */
-const completedPayouts = [];
-
-const AdminCompletedPayoutsTable = () => {
+const AdminCompletedPayoutsTable = ({ items = [] }) => {
   const [page, setPage] = useState(0);
+  const completedPayouts = items;
   const totalPages = Math.max(1, Math.ceil(completedPayouts.length / PAGE_SIZE));
   const paginatedPayments = completedPayouts.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
   const showPagination = completedPayouts.length > 0;
@@ -82,7 +80,7 @@ const AdminCompletedPayoutsTable = () => {
               </div>
               <div className="w-[8.875rem] px-2.5 py-2.5">
                 <span className="whitespace-nowrap text-Regular-Body-Large tracking-[0.5px] text-neutral-40">
-                  {payment.date}
+                  {payment.datePaid ?? payment.date}
                 </span>
               </div>
             </div>
@@ -113,7 +111,9 @@ const AdminCompletedPayoutsTable = () => {
                   {formatAmount(payment.amount)}
                 </td>
                 <td className="px-6 py-4 text-sm text-neutral-40">{payment.status}</td>
-                <td className="px-6 py-4 text-sm text-neutral-40">{payment.date}</td>
+                <td className="px-6 py-4 text-sm text-neutral-40">
+                  {payment.datePaid ?? payment.date}
+                </td>
               </tr>
             ))}
           </tbody>
