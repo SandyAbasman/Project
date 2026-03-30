@@ -27,45 +27,47 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
     Boolean(job?.user?.company_verified);
 
   return (
-    <div className="relative w-full border-b border-neutral-95">
-      {isPaid ? (
-        <img
-          src="/images/Paid_badge.png"
-          alt="Paid"
-          width={88}
-          height={88}
-          className="pointer-events-none absolute right-2 top-2 z-10 h-12 w-auto max-w-[4.75rem] select-none object-contain sm:right-3 sm:h-14 sm:max-w-[5.25rem] md:right-4 md:h-16 md:max-w-[5.5rem]"
-        />
-      ) : null}
+    <div className="w-full border-b border-neutral-95">
       <table className="h-auto w-full min-w-0 table-fixed sm:min-w-[640px] md:min-w-[834px]">
         <tbody>
           <tr className="h-auto w-full text-Medium-Body-Small text-neutral-40 sm:text-Medium-Body-Medium">
             <td className="w-2/5 p-2.5 py-2 pl-2 text-start align-middle sm:pl-4 md:w-[230px]">
-              <div className="flex items-center gap-3">
-                <img
-                  src={job?.user?.photo || "/no_photo.jpg"}
-                  className="hidden h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover md:block"
-                  alt=""
-                />
-                <div className="flex min-w-0 flex-col gap-1">
-                  <div className="flex min-w-0 items-center gap-1">
-                    <span className="truncate font-inter text-Medium-Title-Medium not-italic text-primary-10">
-                      {job?.user?.company_name || "N/A"}
-                    </span>
-                    {isVerified ? (
-                      <img
-                        src="/images/checkBlue.svg"
-                        alt="Verified employer"
-                        width={16}
-                        height={16}
-                        className="size-4 shrink-0"
-                      />
-                    ) : null}
+              <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <img
+                    src={job?.user?.photo || "/no_photo.jpg"}
+                    className="hidden h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover md:block"
+                    alt=""
+                  />
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <div className="flex min-w-0 items-center gap-1">
+                      <span className="truncate font-inter text-Medium-Title-Medium not-italic text-primary-10">
+                        {job?.user?.company_name || "N/A"}
+                      </span>
+                      {isVerified ? (
+                        <img
+                          src="/images/checkBlue.svg"
+                          alt="Verified employer"
+                          width={16}
+                          height={16}
+                          className="size-4 shrink-0"
+                        />
+                      ) : null}
+                    </div>
+                    <p className="truncate font-inter text-Regular-Body-Medium not-italic text-neutral-40">
+                      {job?.user?.email || "N/A"}
+                    </p>
                   </div>
-                  <p className="truncate font-inter text-Regular-Body-Medium not-italic text-neutral-40">
-                    {job?.user?.email || "N/A"}
-                  </p>
                 </div>
+                {isPaid ? (
+                  <img
+                    src="/images/Paid_badge.png"
+                    alt="Paid"
+                    width={88}
+                    height={88}
+                    className="pointer-events-none h-9 w-auto max-w-[3.25rem] shrink-0 select-none object-contain sm:h-10 sm:max-w-[3.75rem] md:h-12 md:max-w-[4.5rem]"
+                  />
+                ) : null}
               </div>
             </td>
             <td className="w-1/4 p-2.5 py-2 text-center align-middle md:h-12 md:w-[124px]">
