@@ -1,16 +1,31 @@
+import { useEffect, useState } from "react";
 import { useGetProfileQuery } from "../redux/profileSlice";
 
+/** Exists in `public/` — `/no_photo.jpg` is not shipped, so avoid broken fallback. */
+const AVATAR_FALLBACK = "/images/profileImage.svg";
+
+function isExternalPhotoUrl(url) {
+  return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+}
+
 export default function Profile() {
-  // Force refetch on every mount (page reload) and on focus/reconnect as needed
   const { data: profileData } = useGetProfileQuery(undefined, {
     refetchOnMountOrArgChange: true,
     refetchOnFocus: true,
     refetchOnReconnect: true,
   });
 
-  // If you need to manually trigger a refetch at any point, just call refetch()
+  const [imgFailed, setImgFailed] = useState(false);
+  const rawPhoto = profileData?.photo;
+  const preferredSrc =
+    rawPhoto == null || String(rawPhoto).trim() === ""
+      ? null
+      : String(rawPhoto).trim();
+  const avatarSrc = imgFailed || !preferredSrc ? AVATAR_FALLBACK : preferredSrc;
 
-  const avatarSrc = profileData?.photo || "/no_photo.jpg";
+  useEffect(() => {
+    setImgFailed(false);
+  }, [preferredSrc]);
 
   return (
     <div className="flex w-full items-center gap-3 text-white">
@@ -19,6 +34,10 @@ export default function Profile() {
           src={avatarSrc}
           alt="User avatar"
           className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12"
+          referrerPolicy={
+            isExternalPhotoUrl(avatarSrc) ? "no-referrer" : undefined
+          }
+          onError={() => setImgFailed(true)}
         />
       </div>
       <div className="flex flex-1 flex-col">
