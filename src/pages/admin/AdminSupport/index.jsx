@@ -7,6 +7,8 @@ import { useGetSupportMutation } from "../../../redux/profileSlice";
 import { useGetExportMutation } from "../../../redux/adminSlice";
 import FilterComponent from "./FilterComponent";
 import SupportCard from "./SupportCard";
+import Loading from "../../../components/Loading";
+import { AdminEmptyState } from "../../../components/admin-empty-state";
 
 const SUPPORT_PAGE_SIZE = 10;
 
@@ -16,7 +18,7 @@ const AdminSupport = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [selectedStatus, setSelectedStatus] = useState("All Statuses");
-  const [getSupports] = useGetSupportMutation();
+  const [getSupports, { isLoading: supportsLoading }] = useGetSupportMutation();
   const [isExporting, setIsExporting] = useState(false);
   const [getExport] = useGetExportMutation();
 
@@ -106,13 +108,24 @@ const AdminSupport = () => {
       />
 
       <div className="flex w-full flex-col gap-4">
-        {paginatedTickets.map((ticket) => (
-          <SupportCard
-            key={ticket.id}
-            ticket={ticket}
-            fetchTickets={fetchTickets}
+        {supportsLoading ? (
+          <div className="grid min-h-[12rem] w-full place-items-center rounded-2xl bg-white py-12">
+            <Loading />
+          </div>
+        ) : tickets.length === 0 ? (
+          <AdminEmptyState
+            hideTitle
+            description="No support tickets to display. Tickets will appear here when users contact support."
           />
-        ))}
+        ) : (
+          paginatedTickets.map((ticket) => (
+            <SupportCard
+              key={ticket.id}
+              ticket={ticket}
+              fetchTickets={fetchTickets}
+            />
+          ))
+        )}
       </div>
       {showPagination && (
         <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">

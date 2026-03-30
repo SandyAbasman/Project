@@ -2,53 +2,42 @@ import { useState } from "react";
 import { formatAmount } from "../utils/date-formatter"
 import { Button } from "./employer/payment-history/button"
 import PaginationBtn from "./Button";
+import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-const initialPayments = [
-    {
-        id: "1",
-        date: "May 21, 2025",
-        job: "Residential Housing Development",
-        amount: "100,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "2",
-        date: "May 21, 2025",
-        job: "Site Supervisor",
-        amount: "150,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "3",
-        date: "May 21, 2025",
-        job: "Site Engineer",
-        amount: "250,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    {
-        id: "4",
-        date: "May 21, 2025",
-        job: "Supervisor",
-        amount: "500,000",
-        status: "Paid",
-        employerName: "Ayoola Ltd",
-        Talent: "Jude Okoye",
-    },
-    
-]
+/** Replace with API data when wired; empty shows shared admin empty state. */
+const completedPayouts = [];
+
 const AdminCompletedPayoutsTable = () => {
   const [page, setPage] = useState(0);
-  const totalPages = Math.max(1, Math.ceil(initialPayments.length / PAGE_SIZE));
-  const paginatedPayments = initialPayments.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-  const showPagination = initialPayments.length > 0;
+  const totalPages = Math.max(1, Math.ceil(completedPayouts.length / PAGE_SIZE));
+  const paginatedPayments = completedPayouts.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  const showPagination = completedPayouts.length > 0;
+
+  if (completedPayouts.length === 0) {
+    return (
+      <div className="rounded-2xl bg-white p-4 md:rounded-xl md:px-6 md:py-4">
+        <div className="pb-4 pt-2">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <h4 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+                Completed Payouts
+              </h4>
+              <p className="max-w-[11rem] text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:max-w-none">
+                View previously disbursed salaries
+              </p>
+            </div>
+            <Button className="!rounded-full !px-6 !py-3">Export</Button>
+          </div>
+        </div>
+        <AdminEmptyState
+          hideTitle
+          description="No completed payouts yet. Disbursed payments will be listed here."
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl bg-white p-4 md:rounded-xl md:px-6 md:py-4">

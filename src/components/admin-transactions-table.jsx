@@ -2,47 +2,12 @@ import { useEffect, useState } from "react";
 import { formatAmount } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
 import PaginationBtn from "./Button";
+import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-const transactionLogs = [
-  {
-    id: "TX-000011",
-    job: "Architect",
-    talent: "Michael Adebayo",
-    employer: "Premium Homes Ltd",
-    amount: "100000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-000010",
-    job: "Interior Designer",
-    talent: "Grace Okoro",
-    employer: "Luxury Interior",
-    amount: "250000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-00009",
-    job: "Supervisor",
-    talent: "David Okafor",
-    employer: "Build Solutions",
-    amount: "500000",
-    status: "Paid",
-    date: "5/18/2025",
-  },
-  {
-    id: "TX-00008",
-    job: "Plumber",
-    talent: "John Okoye",
-    employer: "BuildPro Ltd",
-    amount: "150000",
-    status: "Pending",
-    date: "5/18/2025",
-  },
-];
+/** Replace with API data when wired; empty shows shared admin empty state. */
+const transactionLogs = [];
 
 const PaymentTransactionLogTable = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -67,6 +32,11 @@ const PaymentTransactionLogTable = () => {
   useEffect(() => {
     setPage(0);
   }, [searchQuery]);
+
+  const emptyDescription =
+    transactionLogs.length === 0
+      ? "No payment transactions yet. Completed payouts will appear in this log."
+      : "No transactions match your search.";
 
   return (
     <div className="rounded-2xl bg-white p-4 md:rounded-xl md:px-6 md:py-4">
@@ -113,18 +83,20 @@ const PaymentTransactionLogTable = () => {
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between bg-primary-98 py-2">
-            <div className="w-[8.375rem] px-2.5 py-2.5">
-              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
-                Transaction ID
-              </span>
+          {transactionLogs.length > 0 ? (
+            <div className="flex items-center justify-between bg-primary-98 py-2">
+              <div className="w-[8.375rem] px-2.5 py-2.5">
+                <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
+                  Transaction ID
+                </span>
+              </div>
+              <div className="w-[8.875rem] px-2.5 py-2.5">
+                <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
+                  Date Paid
+                </span>
+              </div>
             </div>
-            <div className="w-[8.875rem] px-2.5 py-2.5">
-              <span className="whitespace-nowrap text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">
-                Date Paid
-              </span>
-            </div>
-          </div>
+          ) : null}
 
           {paginatedLogs.length > 0 ? (
             paginatedLogs.map((tx) => (
@@ -145,15 +117,14 @@ const PaymentTransactionLogTable = () => {
               </div>
             ))
           ) : (
-            <div className="border-b border-neutral-90 px-2.5 py-4 text-Regular-Body-Large text-neutral-40">
-              No matching transactions found.
-            </div>
+            <AdminEmptyState hideTitle description={emptyDescription} />
           )}
         </div>
       </div>
 
       <div className="hidden w-full overflow-x-auto md:!block">
        <table className="min-w-full">
+        {transactionLogs.length > 0 ? (
         <thead className="w-full border-b border-gray-200 bg-primary-98">
           <tr>
             <th className="px-6 py-3 text-left text-Semi-bold-Title-Medium tracking-wider text-neutral-40">
@@ -179,6 +150,7 @@ const PaymentTransactionLogTable = () => {
             </th>
           </tr>
         </thead>
+        ) : null}
 
         <tbody className="divide-y divide-gray-100">
            {paginatedLogs.length > 0 ? (
@@ -207,11 +179,8 @@ const PaymentTransactionLogTable = () => {
           ))
           ) : (
             <tr>
-              <td
-                colSpan={7}
-                className="px-4 py-6 text-center text-sm text-neutral-40"
-              >
-                No matching transactions found.
+              <td colSpan={7} className="p-0">
+                <AdminEmptyState hideTitle description={emptyDescription} />
               </td>
             </tr>
           )}

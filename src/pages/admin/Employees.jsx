@@ -9,6 +9,7 @@ import {
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import PageTitle from "../../components/PageTitle";
 import Loading from "../../components/Loading";
+import { AdminEmptyState } from "../../components/admin-empty-state";
 import { toast } from "react-toastify";
 
 const EMPLOYEES_PAGE_SIZE = 10;
@@ -142,7 +143,7 @@ function Employees() {
   };
 
   // Filter employees based on search text, category and status
-  const filteredEmployees = employees?.filter((employee) => {
+  const filteredEmployees = (employees ?? []).filter((employee) => {
     const fullName = `${employee.name} ${employee.last_name}`.toLowerCase();
     const matchesSearch =
       fullName.includes(searchQuery.toLowerCase()) ||
@@ -156,6 +157,9 @@ function Employees() {
       (selectedStatus === "Inactive" && employee.disabled);
     return matchesSearch && matchesCategory && matchesStatus;
   });
+
+  const employeesEmpty = (employees?.length ?? 0) === 0;
+  const filteredEmpty = filteredEmployees.length === 0;
 
   if (isLoading)
     return (
@@ -210,15 +214,26 @@ function Employees() {
 
       {/* Employee Cards */}
       <div className="flex w-full flex-col gap-4">
-        {filteredEmployees?.map((employee) => (
-          <EmployeeCard
-            key={employee.id}
-            employee={employee}
-            onActivate={() => setActivateEmployeeId(employee.id)}
-            onDeactivate={() => setDeactivateEmployeeId(employee.id)}
-            onDelete={() => setDeleteEmployeeId(employee.id)}
+        {filteredEmpty ? (
+          <AdminEmptyState
+            hideTitle
+            description={
+              employeesEmpty
+                ? "No employees registered yet."
+                : "No employees match your search or filters."
+            }
           />
-        ))}
+        ) : (
+          filteredEmployees.map((employee) => (
+            <EmployeeCard
+              key={employee.id}
+              employee={employee}
+              onActivate={() => setActivateEmployeeId(employee.id)}
+              onDeactivate={() => setDeactivateEmployeeId(employee.id)}
+              onDelete={() => setDeleteEmployeeId(employee.id)}
+            />
+          ))
+        )}
       </div>
       {showPagination && (
         <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">

@@ -9,6 +9,7 @@ import {
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import PageTitle from "../../components/PageTitle";
 import Loading from "../../components/Loading";
+import { AdminEmptyState } from "../../components/admin-empty-state";
 import { toast } from "react-toastify";
 
 const EMPLOYERS_PAGE_SIZE = 10;
@@ -138,7 +139,7 @@ function Employers() {
     }
   };
 
-  const filteredEmployers = employers?.filter((employer) => {
+  const filteredEmployers = (employers ?? []).filter((employer) => {
     const fullName = `${employer.name} ${employer.last_name}`.toLowerCase();
     const matchesSearch =
       fullName.includes(searchQuery.toLowerCase()) ||
@@ -151,6 +152,9 @@ function Employers() {
 
     return matchesSearch && statusMatch;
   });
+
+  const employersEmpty = (employers?.length ?? 0) === 0;
+  const filteredEmpty = filteredEmployers.length === 0;
 
   if (isLoading)
     return (
@@ -200,15 +204,26 @@ function Employers() {
 
       {/* Employer Cards */}
       <div className="flex w-full flex-col gap-4">
-        {filteredEmployers?.map((employer) => (
-          <EmployerCard
-            key={employer.id}
-            employer={employer}
-            onActivate={() => setActivateEmployerId(employer.id)}
-            onDeactivate={() => setDeactivateEmployerId(employer.id)}
-            onDelete={() => setDeleteEmployerId(employer.id)}
+        {filteredEmpty ? (
+          <AdminEmptyState
+            hideTitle
+            description={
+              employersEmpty
+                ? "No employers registered yet."
+                : "No employers match your search or filters."
+            }
           />
-        ))}
+        ) : (
+          filteredEmployers.map((employer) => (
+            <EmployerCard
+              key={employer.id}
+              employer={employer}
+              onActivate={() => setActivateEmployerId(employer.id)}
+              onDeactivate={() => setDeactivateEmployerId(employer.id)}
+              onDelete={() => setDeleteEmployerId(employer.id)}
+            />
+          ))
+        )}
       </div>
       {showPagination && (
         <div className="mt-4 flex w-full items-center justify-end gap-2 border-t border-neutral-90 pt-4">

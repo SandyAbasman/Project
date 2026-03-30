@@ -3,42 +3,24 @@ import { formatAmount } from "../utils/date-formatter";
 import { Button } from "./employer/payment-history/button";
 import PaginationBtn from "./Button";
 import { ReviewPaymentModal } from "./admin-review-payment-modal";
+import { AdminEmptyState } from "./admin-empty-state";
 
 const PAGE_SIZE = 10;
 
-const initialPayments = [
-  {
-    id: "1",
-    date: "May 21, 2025",
-    job: "Residential Housing Development",
-    amount: "100,000",
-    status: "Payment Requested",
-    employerName: "Ayoola Ltd",
-    Talent: "Jude Okoye",
-  },
-  {
-    id: "2",
-    date: "May 21, 2025",
-    job: "Site Supervisor",
-    amount: "150,000",
-    status: "Payment Requested",
-    employerName: "Ayoola Ltd",
-    Talent: "Jude Okoye",
-  },
-  // ...more payments
-];
+/** Replace with API data when wired; empty shows shared admin empty state. */
+const pendingPayouts = [];
 
 const AdminPendingPayoutsTable = () => {
   const [page, setPage] = useState(0);
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const totalPages = Math.max(1, Math.ceil(initialPayments.length / PAGE_SIZE));
-  const paginatedPayments = initialPayments.slice(
+  const totalPages = Math.max(1, Math.ceil(pendingPayouts.length / PAGE_SIZE));
+  const paginatedPayments = pendingPayouts.slice(
     page * PAGE_SIZE,
     (page + 1) * PAGE_SIZE,
   );
-  const showPagination = initialPayments.length > 0;
+  const showPagination = pendingPayouts.length > 0;
 
   const handleReviewClick = (payment) => {
     setSelectedPayment(payment);
@@ -58,6 +40,25 @@ const AdminPendingPayoutsTable = () => {
     "flex items-center justify-center rounded-[100px] bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.5px] text-white hover:bg-primary-50";
   const desktopGridClass =
     "grid w-full grid-cols-[1.1fr_1fr_0.9fr_0.8fr_0.9fr_0.9fr_0.9fr] items-center";
+
+  if (pendingPayouts.length === 0) {
+    return (
+      <div className="rounded-2xl bg-white p-4 md:p-6">
+        <div className="flex items-center justify-between pb-4 pt-2">
+          <h4 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">
+            Pending Talent Payouts
+          </h4>
+          <button type="button" className={exportBtnClass}>
+            Export
+          </button>
+        </div>
+        <AdminEmptyState
+          hideTitle
+          description="No pending talent payouts. Payout requests will appear here when employers approve completed work."
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl bg-white p-4 md:p-6">
