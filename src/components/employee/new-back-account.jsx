@@ -4,6 +4,7 @@ import {
   useGetAccountsQuery,
   useDeleteAccountMutation,
 } from "../../redux/employeeSlice";
+import { getUserIdFromStorage } from "../../utils/token";
 import { toast } from "react-toastify";
 import Button from "../Button";
 import Loading from "../Loading";
@@ -11,7 +12,10 @@ import { BankAccountModal } from "./add-bank-modal";
 // import { WithdrawalModal } from "./withdrawal-modal";
 
 export default function BankAccounts() {
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+  const userId = getUserIdFromStorage();
+  const { data: accountsData, isLoading } = useGetAccountsQuery(userId, {
+    skip: !userId,
+  });
   const [deleteAccount] = useDeleteAccountMutation();
   const [showAddBank, setShowAddBank] = useState(false);
   const [showWithdrawalModal, setShowWithdrawalModal] = useState(false);
@@ -41,6 +45,14 @@ export default function BankAccounts() {
       setConfirmDelete(null);
     }
   };
+
+  if (!userId) {
+    return (
+      <div className="mx-auto w-full max-w-lg rounded-2xl bg-white p-8 text-center text-Regular-Body-Large text-neutral-40 shadow-md">
+        Sign in again to manage withdrawal accounts.
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

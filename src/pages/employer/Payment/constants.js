@@ -3,6 +3,7 @@ export const TAB_LABELS = {
   TALENT_PAYMENT_REQUESTS: "Talent Payment Requests",
   TRANSACTION_HISTORY: "Transaction History",
   BULK_LABOUR: "Bulk Labour Requests & Invoices",
+  WITHDRAWAL_ACCOUNT: "Withdrawal Account",
 };
 
 export const SECTION_TITLES = {
@@ -17,4 +18,7 @@ export const SECTION_TITLES = {
   BULK_LABOUR: "Bulk Labor Requests & Invoices",
   BULK_LABOUR_DESC:
     "View complete log of every bulk labor requests and invoices you've created.",
+  WITHDRAWAL_ACCOUNT: "Withdrawal Account",
+  WITHDRAWAL_ACCOUNT_DESC:
+    "Bank accounts linked to your profile for payouts and withdrawals.",
 };

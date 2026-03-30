@@ -204,8 +204,8 @@ export const employeeSlice = createApi({
     }),
 
     getAccounts: builder.query({
-      query: () => ({
-        url: `/payments/get-accounts/`,
+      query: (userId) => ({
+        url: `/payments/get-accounts/${userId}/`,
         method: "GET",
       }),
       providesTags: ["payments"],

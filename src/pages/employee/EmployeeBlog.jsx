@@ -11,6 +11,7 @@ import PageTitle from "../../components/PageTitle";
 import { Link } from "react-router";
 import { useBlogSubscribeMutation } from "../../redux/authSlice";
 import { toast } from "react-toastify";
+import { EmptyState } from "../employer/EmptyState";
 
 const getAllTags = (rawTags) => {
   if (!rawTags) return [];
@@ -168,8 +169,15 @@ const EmployeeBlog = () => {
           />
         </>
       ) : (
-        <div className="flex h-64 w-full items-center justify-center text-primary-40">
-          No articles found matching your criteria
+        <div className="w-full">
+          <EmptyState
+            hideTitle
+            description={
+              blogPosts.length === 0
+                ? "No blog articles are available yet. Check back soon for new insights."
+                : "No articles match your search or category. Try different filters or clear your search."
+            }
+          />
         </div>
       )}
     </div>

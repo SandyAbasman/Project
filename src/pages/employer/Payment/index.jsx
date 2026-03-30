@@ -13,6 +13,7 @@ import JobPaymentRequestsTab from "./JobPaymentRequestsTab";
 import TalentPaymentRequestsTab from "./TalentPaymentRequestsTab";
 import TransactionHistoryTab from "./TransactionHistoryTab";
 import BulkLabourTab from "./BulkLabourTab";
+import EmployerWithdrawalAccountTab from "./EmployerWithdrawalAccountTab";
 
 const PAYMENT_REQUESTS_PAGE_SIZE = 10;
 
@@ -103,6 +104,12 @@ const Payment = () => {
               >
                 {TAB_LABELS.BULK_LABOUR}
               </Tab>
+              <Tab
+                className={PAYMENT_TAB_CLASS}
+                selectedClassName={PAYMENT_TAB_SELECTED_CLASS}
+              >
+                {TAB_LABELS.WITHDRAWAL_ACCOUNT}
+              </Tab>
             </TabList>
             <TabPanel>
               <JobPaymentRequestsTab
@@ -144,6 +151,9 @@ const Payment = () => {
             </TabPanel>
             <TabPanel>
               <BulkLabourTab />
+            </TabPanel>
+            <TabPanel>
+              <EmployerWithdrawalAccountTab />
             </TabPanel>
           </Tabs>
         </div>

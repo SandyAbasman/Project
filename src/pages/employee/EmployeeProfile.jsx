@@ -83,12 +83,14 @@ export const ProfileData = ({ profileData }) => {
               {profileData?.name} {profileData?.last_name}
             </h2>
             {profileData?.id_verification_status === "success" && (
-              <img src="/images/blueTick.svg" />
+              <img src="/images/blueTick.svg" alt="" />
             )}
           </div>
 
           <p className="text-Regular-Body-Small text-neutral-60">
-            {profileData?.current_role || "No job title"}
+            {profileData?.current_role?.trim()
+              ? profileData.current_role.trim()
+              : "N/A"}
           </p>
         </div>
       </div>
@@ -140,7 +142,9 @@ export const ProfileData = ({ profileData }) => {
                 Current role
               </h3>
               <p className="text-nowrap text-Regular-Body-Small text-neutral-60">
-                {profileData?.current_role}
+                {profileData?.current_role?.trim()
+                  ? profileData.current_role.trim()
+                  : "N/A"}
               </p>
             </div>
 

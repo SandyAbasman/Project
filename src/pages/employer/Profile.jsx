@@ -59,7 +59,29 @@ const Profile = () => {
 
 export default Profile;
 
+const PLACEHOLDER_COMPANY_NAME = "No company name added yet";
+const PLACEHOLDER_COMPANY_DESCRIPTION =
+  "No company description yet. Edit your profile to share what your organization does, your mission, and the kind of talent you’re looking for.";
+
+function previewText(value, placeholder) {
+  const t = value == null ? "" : String(value).trim();
+  return t ? t : placeholder;
+}
+
 const ProfileData = ({ profileData }) => {
+  const companyName = previewText(
+    profileData?.company_name,
+    PLACEHOLDER_COMPANY_NAME,
+  );
+  const companyDescription = previewText(
+    profileData?.company_description,
+    PLACEHOLDER_COMPANY_DESCRIPTION,
+  );
+  const hasCompanyName = Boolean(profileData?.company_name?.trim());
+  const hasCompanyDescription = Boolean(
+    profileData?.company_description?.trim(),
+  );
+
   return (
     <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-neutral-80 bg-[#F8FAF3] p-4 md:gap-6 md:rounded-2xl md:p-6">
       {/* Company Info Section */}
@@ -75,12 +97,22 @@ const ProfileData = ({ profileData }) => {
           />
         </div>
 
-        <div className="flex flex-col gap-1 md:gap-2">
-          <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
-            {profileData?.company_name}
+        <div className="flex min-w-0 flex-col gap-1 md:gap-2">
+          <h2
+            className={`text-[1.2rem] font-semibold leading-snug ${
+              hasCompanyName ? "text-primary-10" : "italic text-neutral-50"
+            }`}
+          >
+            {companyName}
           </h2>
-          <p className="text-sm text-neutral-60 md:text-base">
-            {profileData?.company_description}
+          <p
+            className={`text-sm md:text-base ${
+              hasCompanyDescription
+                ? "text-neutral-60"
+                : "italic text-neutral-50"
+            }`}
+          >
+            {companyDescription}
           </p>
         </div>
       </div>
@@ -93,27 +125,62 @@ const ProfileData = ({ profileData }) => {
 
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "First Name", value: profileData?.name },
-            { label: "Last Name", value: profileData?.last_name },
-            { label: "Email", value: profileData?.email },
-            { label: "Phone Number", value: profileData?.phone },
-            { label: "Industry", value: profileData?.industry },
-            { label: "Website", value: profileData?.website },
+            {
+              label: "First Name",
+              value: profileData?.name,
+              empty: "Not provided",
+            },
+            {
+              label: "Last Name",
+              value: profileData?.last_name,
+              empty: "Not provided",
+            },
+            { label: "Email", value: profileData?.email, empty: "Not provided" },
+            {
+              label: "Phone Number",
+              value: profileData?.phone,
+              empty: "Not provided",
+            },
+            {
+              label: "Industry",
+              value: profileData?.industry,
+              empty: "Not specified",
+            },
+            {
+              label: "Website",
+              value: profileData?.website,
+              empty: "No website added yet",
+            },
             {
               label: "Company Size",
-              value: `${profileData?.company_size ? profileData?.company_size : "-"} employees`,
+              value: profileData?.company_size
+                ? `${profileData.company_size} employees`
+                : "",
+              empty: "Company size not specified",
             },
-            { label: "Location", value: profileData?.location },
-          ].map((item, index) => (
-            <div key={index} className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-primary-10 md:text-base">
-                {item.label}
-              </h3>
-              <p className="truncate text-sm text-neutral-60 md:text-base">
-                {item.value || "-"}
-              </p>
-            </div>
-          ))}
+            {
+              label: "Location",
+              value: profileData?.location,
+              empty: "Not specified",
+            },
+          ].map((item, index) => {
+            const hasVal = Boolean(item.value && String(item.value).trim());
+            const display = hasVal ? item.value : item.empty;
+            return (
+              <div key={index} className="flex flex-col gap-1">
+                <h3 className="text-sm font-medium text-primary-10 md:text-base">
+                  {item.label}
+                </h3>
+                <p
+                  className={`truncate text-sm md:text-base ${
+                    hasVal ? "text-neutral-60" : "italic text-neutral-50"
+                  }`}
+                >
+                  {display}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -128,16 +195,26 @@ const ProfileData = ({ profileData }) => {
             { label: "Linkedin", value: profileData?.linkedin },
             { label: "Twitter", value: profileData?.twitter },
             { label: "Facebook", value: profileData?.facebook },
-          ].map((item, index) => (
-            <div key={index} className="flex flex-col gap-1">
-              <h3 className="text-sm font-medium text-primary-10 md:text-base">
-                {item.label}
-              </h3>
-              <p className="truncate text-sm text-neutral-60 md:text-base">
-                {item.value || "-"}
-              </p>
-            </div>
-          ))}
+          ].map((item, index) => {
+            const hasVal = Boolean(item.value && String(item.value).trim());
+            const display = hasVal
+              ? item.value
+              : "No link added yet";
+            return (
+              <div key={index} className="flex flex-col gap-1">
+                <h3 className="text-sm font-medium text-primary-10 md:text-base">
+                  {item.label}
+                </h3>
+                <p
+                  className={`truncate text-sm md:text-base ${
+                    hasVal ? "text-neutral-60" : "italic text-neutral-50"
+                  }`}
+                >
+                  {display}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

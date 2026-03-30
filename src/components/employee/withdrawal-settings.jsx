@@ -8,11 +8,15 @@ import { useState } from "react";
 import { BankAccountModal } from "./add-bank-modal";
 import BankAccounts from "./bank-accounts";
 import { useGetAccountsQuery } from "../../redux/employeeSlice";
+import { getUserIdFromStorage } from "../../utils/token";
 import Loading from "../Loading";
 
 /** Payment page: intro copy only when user has linked a bank account. */
 export function WithdrawalAccountTabContent() {
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+  const userId = getUserIdFromStorage();
+  const { data: accountsData, isLoading } = useGetAccountsQuery(userId, {
+    skip: !userId,
+  });
   const accounts = Array.isArray(accountsData) ? accountsData : [];
   const hasAccounts = accounts.length > 0;
 
@@ -36,7 +40,18 @@ export function WithdrawalAccountTabContent() {
 
 export function WithdrawalSettings() {
   const [showAddBank, setShowAddBank] = useState(false);
-  const { data: accountsData, isLoading } = useGetAccountsQuery();
+  const userId = getUserIdFromStorage();
+  const { data: accountsData, isLoading } = useGetAccountsQuery(userId, {
+    skip: !userId,
+  });
+
+  if (!userId) {
+    return (
+      <div className="mx-auto w-full max-w-lg rounded-2xl bg-white p-8 text-center text-Regular-Body-Large text-neutral-40 shadow-md">
+        Sign in again to manage withdrawal accounts.
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
