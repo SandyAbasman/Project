@@ -19,19 +19,6 @@ function paymentJobId(payment) {
     return payment?.id ?? payment?.job_id ?? payment?.jobId ?? null
 }
 
-/** Transaction history: only rows where the related account has passed ID verification. */
-function paymentHasSuccessfulIdVerification(payment) {
-    if (payment == null || typeof payment !== "object") return false
-    const status =
-        payment?.user?.id_verification_status ??
-        payment?.candidate?.id_verification_status ??
-        payment?.employee?.id_verification_status ??
-        payment?.job_application?.user?.id_verification_status ??
-        payment?.application?.user?.id_verification_status ??
-        payment?.id_verification_status
-    return String(status ?? "").trim().toLowerCase() === "success"
-}
-
 export default function PaymentsTable() {
     // Filter and sort state
     const [sortBy, setSortBy] = useState("date")
@@ -61,13 +48,11 @@ export default function PaymentsTable() {
         setPage(0)
     }, [paymentStatus])
 
-    const paymentHistoryData = (
-        Array.isArray(paymentHistoryRaw)
-            ? paymentHistoryRaw
-            : Array.isArray(paymentHistoryRaw?.results)
-                ? paymentHistoryRaw.results
-                : paymentHistoryRaw?.data ?? []
-    ).filter(paymentHasSuccessfulIdVerification)
+    const paymentHistoryData = Array.isArray(paymentHistoryRaw)
+        ? paymentHistoryRaw
+        : Array.isArray(paymentHistoryRaw?.results)
+            ? paymentHistoryRaw.results
+            : paymentHistoryRaw?.data ?? []
     const totalCount = paymentHistoryRaw?.count ?? paymentHistoryRaw?.total ?? paymentHistoryData.length
     const pageSize = 10
     const totalPages = Math.max(1, Math.ceil(totalCount / pageSize))

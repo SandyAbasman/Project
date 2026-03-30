@@ -16,31 +16,41 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
     job?.experience ??
     null;
   const idVerificationSuccess =
-    String(job.user?.id_verification_status ?? "")
+    String(job?.user?.id_verification_status ?? "")
       .trim()
       .toLowerCase() === "success";
+  const isPaid = job?.payment_complete === true;
   const isVerified =
     idVerificationSuccess ||
-    Boolean(job.user?.is_verified) ||
-    Boolean(job.user?.verified) ||
-    Boolean(job.user?.company_verified);
+    Boolean(job?.user?.is_verified) ||
+    Boolean(job?.user?.verified) ||
+    Boolean(job?.user?.company_verified);
 
   return (
-    <div className="w-full border-b border-neutral-95">
+    <div className="relative w-full border-b border-neutral-95">
+      {isPaid ? (
+        <img
+          src="/images/Paid_badge.png"
+          alt="Paid"
+          width={88}
+          height={88}
+          className="pointer-events-none absolute right-2 top-2 z-10 h-12 w-auto max-w-[4.75rem] select-none object-contain sm:right-3 sm:h-14 sm:max-w-[5.25rem] md:right-4 md:h-16 md:max-w-[5.5rem]"
+        />
+      ) : null}
       <table className="h-auto w-full min-w-0 table-fixed sm:min-w-[640px] md:min-w-[834px]">
         <tbody>
           <tr className="h-auto w-full text-Medium-Body-Small text-neutral-40 sm:text-Medium-Body-Medium">
             <td className="w-2/5 p-2.5 py-2 pl-2 text-start align-middle sm:pl-4 md:w-[230px]">
               <div className="flex items-center gap-3">
                 <img
-                  src={job.user?.photo || "/no_photo.jpg"}
+                  src={job?.user?.photo || "/no_photo.jpg"}
                   className="hidden h-[2.75rem] w-[2.75rem] shrink-0 rounded-[2.26381rem] bg-neutral-90 object-cover md:block"
                   alt=""
                 />
                 <div className="flex min-w-0 flex-col gap-1">
                   <div className="flex min-w-0 items-center gap-1">
                     <span className="truncate font-inter text-Medium-Title-Medium not-italic text-primary-10">
-                      {job.user?.company_name || "N/A"}
+                      {job?.user?.company_name || "N/A"}
                     </span>
                     {isVerified ? (
                       <img
@@ -53,7 +63,7 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
                     ) : null}
                   </div>
                   <p className="truncate font-inter text-Regular-Body-Medium not-italic text-neutral-40">
-                    {job.user?.email || "N/A"}
+                    {job?.user?.email || "N/A"}
                   </p>
                 </div>
               </div>

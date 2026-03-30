@@ -71,14 +71,10 @@ const JobManagement = () => {
     setCandidates([]);
   }, [page]);
 
-  const filteredJobs = jobs.filter(
-    (job) => job.user !== null && job.payment_complete === true
-  );
   const totalPages =
     jobsTotalCount != null
       ? Math.max(1, Math.ceil(jobsTotalCount / JOB_MANAGEMENT_PAGE_SIZE))
       : null;
-  /** Use raw page length so “Next” still works when this page has no payment-complete rows. */
   const hasNext =
     totalPages != null
       ? page < totalPages - 1
@@ -176,16 +172,12 @@ const JobManagement = () => {
           </Link>
         </div>
 
-        {filteredJobs.length === 0 ? (
+        {jobs.length === 0 ? (
           <div className="w-full px-2 py-6 sm:px-4">
             <AdminEmptyState
               hideTitle
               img="/images/emptyJob.svg"
-              description={
-                jobs.length === 0
-                  ? "No applications to show yet. Jobs with completed employer payment will appear here for candidate review."
-                  : "No jobs on this page match the payment-complete filter. Try another page or check back later."
-              }
+              description="No job postings on this page yet. Try another page or check back later."
             />
           </div>
         ) : (
@@ -221,7 +213,7 @@ const JobManagement = () => {
               </table>
             </div>
 
-            {filteredJobs.map((job) => (
+            {jobs.map((job) => (
               <JobRow
                 key={job.id}
                 job={job}
