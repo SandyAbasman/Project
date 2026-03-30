@@ -10,6 +10,7 @@ import { formatDate } from "./formatters";
 import Filter from "./Filter";
 import UpperBlog from "./UpperBlog";
 import LowerBlog from "./LowerBlog";
+import { AdminEmptyState } from "../../../components/admin-empty-state";
 
 const BlogPreview = () => {
   const { data: tags = [], isLoading: isTagsLoading } = useGetBlogTagsQuery();
@@ -116,9 +117,15 @@ const BlogPreview = () => {
           />
         </>
       ) : (
-        <div className="flex h-64 w-full items-center justify-center text-primary-40">
-          No articles found matching your criteria
-        </div>
+        <AdminEmptyState
+          hideTitle
+          img="/images/blogImage.svg"
+          description={
+            blogPosts.length === 0
+              ? "No blog posts to preview yet. Published articles will appear here."
+              : "No articles match your search or category. Try different keywords or select “All Categories.”"
+          }
+        />
       )}
     </div>
   );

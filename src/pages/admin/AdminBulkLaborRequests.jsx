@@ -12,6 +12,7 @@ import {
   useGetAdminBulkLabourListQuery,
   useGetAdminBulkLabourPaymentSummaryQuery,
 } from "../../redux/adminSlice";
+import { AdminEmptyState } from "../../components/admin-empty-state";
 
 const ADMIN_STATUS_STYLES = {
   pending_review: "text-error-30",
@@ -378,68 +379,71 @@ const AdminBulkLaborRequests = () => {
                   </div>
                 ) : (
                   <>
-                <table className="w-full min-w-0 border-collapse sm:min-w-[640px]">
-                  <thead>
-                    <tr className="bg-primary-98 ">
-                      <th className="whitespace-nowrap px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
-                        Request ID
-                      </th>
-                      <th className="hidden whitespace-nowrap px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
-                        Employer
-                      </th>
-                      <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
-                        Roles Requested
-                      </th>
-                      <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-8 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium md:px-10">
-                        Status
-                      </th>
-                      <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
-                        Action
-                      </th>
-                    </tr>
-                  </thead>
-                <tbody>
-                  {rows.length === 0 ? (
-                    <tr>
-                      <td
-                        colSpan={5}
-                        className="px-0 py-12 text-center font-inter text-Regular-Body-Medium text-neutral-40 sm:px-4"
+                    {rows.length === 0 ? (
+                      <div className="px-2 py-6 sm:px-4">
+                        <AdminEmptyState
+                          hideTitle
+                          img="/images/UsersThree.svg"
+                          description={
+                            searchQuery.trim() || statusFilter
+                              ? "No bulk labour requests match your search or status filter. Try adjusting filters."
+                              : "No bulk labour requests yet. New employer submissions will show up here."
+                          }
+                        />
+                      </div>
+                    ) : (
+                      <table className="w-full min-w-0 border-collapse sm:min-w-[640px]">
+                        <thead>
+                          <tr className="bg-primary-98 ">
+                            <th className="whitespace-nowrap px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                              Request ID
+                            </th>
+                            <th className="hidden whitespace-nowrap px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                              Employer
+                            </th>
+                            <th className="hidden px-4 py-4 text-left font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40 sm:table-cell">
+                              Roles Requested
+                            </th>
+                            <th className="px-0 py-2 text-center font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-8 sm:py-4 sm:text-left sm:text-Semi-bold-Title-Medium md:px-10">
+                              Status
+                            </th>
+                            <th className="px-0 py-2 text-left font-inter text-Semi-bold-Title-Small tracking-[0.15px] text-neutral-40 sm:px-4 sm:py-4 sm:text-Semi-bold-Title-Medium">
+                              Action
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rows.map((row) => (
+                            <AdminBulkLabourRequestRow
+                              key={row.id}
+                              row={row}
+                              onView={handleView}
+                            />
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
+                      <Button
+                        type="button"
+                        disabled={page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        variant="outline"
                       >
-                        No bulk labour requests yet.
-                      </td>
-                    </tr>
-                  ) : (
-                    rows.map((row) => (
-                      <AdminBulkLabourRequestRow
-                        key={row.id}
-                        row={row}
-                        onView={handleView}
-                      />
-                    ))
-                  )}
-                </tbody>
-              </table>
-              <div className="mt-4 flex items-center justify-end gap-2 border-t border-neutral-90 pt-4">
-                <Button
-                  type="button"
-                  disabled={page === 0}
-                  onClick={() => setPage((p) => Math.max(0, p - 1))}
-                  variant="outline"
-                >
-                  Previous
-                </Button>
-                <span className="font-inter text-Regular-Body-Small text-neutral-40">
-                  Page {page + 1}
-                </span>
-                <Button
-                  type="button"
-                  disabled={rows.length === 0}
-                  onClick={() => setPage((p) => p + 1)}
-                  variant="outline"
-                >
-                  Next
-                </Button>
-              </div>
+                        Previous
+                      </Button>
+                      <span className="font-inter text-Regular-Body-Small text-neutral-40">
+                        Page {page + 1}
+                      </span>
+                      <Button
+                        type="button"
+                        disabled={rows.length === 0}
+                        onClick={() => setPage((p) => p + 1)}
+                        variant="outline"
+                      >
+                        Next
+                      </Button>
+                    </div>
                   </>
                 )}
               </div>

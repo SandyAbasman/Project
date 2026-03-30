@@ -11,6 +11,7 @@ import {
 import { useGetDashboardGraphQuery } from "../../redux/adminSlice";
 import { ArrowUp } from "lucide-react";
 import Loading from "../../components/Loading";
+import { AdminEmptyState } from "../../components/admin-empty-state";
 
 const DashboardBarChart = ({ percent }) => {
   const { data: dashboardGraphData, isLoading } = useGetDashboardGraphQuery();
@@ -22,6 +23,9 @@ const DashboardBarChart = ({ percent }) => {
       </div>
     );
   // if (error) return <p>Error loading chart data.</p>;
+
+  const chartData = Array.isArray(dashboardGraphData) ? dashboardGraphData : [];
+  const chartEmpty = chartData.length === 0;
 
   return (
     <div className="mb-20 w-full p-4">
@@ -36,47 +40,57 @@ const DashboardBarChart = ({ percent }) => {
           vs last week
         </p>
       </div>
-      <div className="h-[250px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            margin={{
-              left: -30,
-            }}
-            data={dashboardGraphData}
+      {chartEmpty ? (
+        <AdminEmptyState
+          hideTitle
+          img="/images/emptyJob.svg"
+          description="There isn’t enough activity yet to show jobs and applications over time."
+        />
+      ) : (
+        <>
+          <div className="h-[250px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                margin={{
+                  left: -30,
+                }}
+                data={chartData}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="jobs" fill="#466804" name="Posted Jobs" />
+                <Bar dataKey="applications" fill="#9BB665" name="Applications" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <div
+            className="mt-4 flex flex-wrap items-center gap-x-[38px] gap-y-2"
+            role="group"
+            aria-label="Chart legend"
           >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" />
-            <YAxis />
-            <Tooltip />
-            <Bar dataKey="jobs" fill="#466804" name="Posted Jobs" />
-            <Bar dataKey="applications" fill="#9BB665" name="Applications" />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-      <div
-        className="mt-4 flex flex-wrap items-center gap-x-[38px] gap-y-2"
-        role="group"
-        aria-label="Chart legend"
-      >
-        <div className="flex items-center gap-2.5">
-          <span
-            className="inline-block h-[9px] w-[14px] shrink-0 rounded-full bg-[#466804]"
-            aria-hidden
-          />
-          <span className="text-Regular-Body-Small tracking-[0.5px] text-primary-10 opacity-70">
-            Posted Jobs
-          </span>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <span
-            className="inline-block h-[9px] w-[14px] shrink-0 rounded-full bg-[#9BB665]"
-            aria-hidden
-          />
-          <span className="text-Regular-Body-Small tracking-[0.5px] text-primary-10 opacity-70">
-            Applications
-          </span>
-        </div>
-      </div>
+            <div className="flex items-center gap-2.5">
+              <span
+                className="inline-block h-[9px] w-[14px] shrink-0 rounded-full bg-[#466804]"
+                aria-hidden
+              />
+              <span className="text-Regular-Body-Small tracking-[0.5px] text-primary-10 opacity-70">
+                Posted Jobs
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span
+                className="inline-block h-[9px] w-[14px] shrink-0 rounded-full bg-[#9BB665]"
+                aria-hidden
+              />
+              <span className="text-Regular-Body-Small tracking-[0.5px] text-primary-10 opacity-70">
+                Applications
+              </span>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };

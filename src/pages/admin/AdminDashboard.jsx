@@ -11,6 +11,7 @@ import Loading from "../../components/Loading";
 import { Link } from "react-router";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
+import { AdminEmptyState } from "../../components/admin-empty-state";
 
 const RECENT_APPLICATIONS_PAGE_SIZE = 10;
 
@@ -179,7 +180,13 @@ const RecentApplications = ({ jobsList, handleReject, pagination }) => {
         </h3>
       </div>
 
-      {jobsList.length > 0 && (
+      {jobsList.length === 0 ? (
+        <AdminEmptyState
+          hideTitle
+          img="/images/emptyJob.svg"
+          description="No job applications awaiting review right now. New submissions will appear here."
+        />
+      ) : (
         <div className="flex flex-col gap-4 rounded-lg bg-white p-3 py-2 shadow-md sm:p-4 md:p-5 md:py-4">
           {jobsList.map((application) => (
             <ApplicationItem
