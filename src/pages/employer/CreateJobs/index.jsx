@@ -109,16 +109,7 @@ const CreateJobs = () => {
   };
 
   const handleSubmitForApproval = async (values, formikHelpers) => {
-    const result = await refetchProfile();
-    if (result.error) {
-      console.error("Profile refetch error:", result.error);
-      return;
-    }
-    const verificationStatus = result.data?.id_verification_status;
-    if (verificationStatus !== "success") {
-      setShowVerifyModal(true);
-      return;
-    }
+    // ID verification gate temporarily disabled — restore per ./do-after.md
     if (person.id) {
       await handleEditSubmit(values, formikHelpers);
     } else {
