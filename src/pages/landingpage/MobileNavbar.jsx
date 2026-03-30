@@ -10,6 +10,7 @@ const navbarData = [
   { title: "About", href: "#about", cname: "" },
   { title: "Testimonials", href: "#testimonials", cname: "" },
   { title: "Contact Us", href: "#contact", cname: "" },
+  { title: "FAQ", href: "#faq", cname: "" },
 ];
 
 export default function MobileNavbar() {

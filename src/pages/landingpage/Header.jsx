@@ -39,7 +39,7 @@ export default function Header() {
 
         <div className="h-auto w-1/3 flex justify-center min-[2560px]:absolute min-[2560px]:inset-y-0 min-[2560px]:left-0 min-[2560px]:right-0 min-[2560px]:w-full min-[2560px]:items-center min-[2560px]:justify-center">
           <ul className="flex h-auto w-full flex-row items-center justify-between text-[1rem] font-medium text-primary-40 min-[2560px]:mx-auto min-[2560px]:w-full min-[2560px]:max-w-[1040px]">
-            {["home", "about", "testimonial", "contact"].map((section) => (
+            {["home", "about", "testimonial", "contact", "faq"].map((section) => (
               <li key={section}>
                 <a
                   className={
@@ -50,7 +50,9 @@ export default function Header() {
                   onClick={(e) => handleClick(section, e)}
                   href={`#${section}`}
                 >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
+                  {section === "faq"
+                    ? "FAQ"
+                    : section.charAt(0).toUpperCase() + section.slice(1)}
                 </a>
               </li>
             ))}
