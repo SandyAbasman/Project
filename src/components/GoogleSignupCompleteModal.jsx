@@ -7,7 +7,10 @@ import { toast } from "react-toastify";
 import { getApiErrorToastMessage } from "../utils/authApiToast";
 import { TextInput } from "./InputField";
 import Button from "./Button";
-import { useGoogleLoginMutation } from "../redux/authSlice";
+import {
+  useFacebookLoginMutation,
+  useGoogleLoginMutation,
+} from "../redux/authSlice";
 import RoleTypeahead from "../pages/employer/BulkLaborRequestsCreate/RoleTypeahead";
 import { JOB_ROLE_SUGGESTIONS } from "../pages/employer/BulkLaborRequestsCreate/constants";
 
@@ -31,7 +34,7 @@ const modalSchema = Yup.object().shape({
 });
 
 /**
- * Collects signup fields not provided by Google OAuth, then completes registration via google-basic.
+ * Collects signup fields not provided by Google/Facebook OAuth, then completes registration via google-basic or facebook.
  */
 export default function GoogleSignupCompleteModal({
   open,
@@ -39,29 +42,41 @@ export default function GoogleSignupCompleteModal({
   accessToken,
   googleEmail = "",
   googleName = "",
+  /** @type {"google" | "facebook"} */
+  oauthProvider = "google",
 }) {
   const navigate = useNavigate();
-  const [googleLogin, { isLoading }] = useGoogleLoginMutation();
+  const [googleLogin, { isLoading: googleLoading }] = useGoogleLoginMutation();
+  const [facebookLogin, { isLoading: facebookLoading }] =
+    useFacebookLoginMutation();
+  const isLoading = oauthProvider === "facebook" ? facebookLoading : googleLoading;
   const [showPassword, setShowPassword] = useState(false);
 
   if (!open || !accessToken) return null;
 
   const handleSubmit = async (values) => {
+    const payload = {
+      token: accessToken,
+      phone: String(values.phone),
+      password: values.password,
+      user_class: values.user_class,
+      employee_skill_category: values.employee_skill_category,
+      job: values.job,
+    };
     try {
-      const response = await googleLogin({
-        token: accessToken,
-        phone: String(values.phone),
-        password: values.password,
-        user_class: values.user_class,
-        employee_skill_category: values.employee_skill_category,
-        job: values.job,
-      }).unwrap();
+      const response =
+        oauthProvider === "facebook"
+          ? await facebookLogin(payload).unwrap()
+          : await googleLogin(payload).unwrap();
 
       onClose();
 
       const phone = String(values.phone);
       const emailForVerify =
-        googleEmail || response?.user?.email || response?.user?.username || "";
+        googleEmail ||
+        response?.user?.email ||
+        response?.user?.username ||
+        "";
 
       if (
         values.user_class === "employee" &&
@@ -118,7 +133,9 @@ export default function GoogleSignupCompleteModal({
           Complete your account
         </h2>
         <p className="mt-1.5 text-pretty text-Regular-Body-Medium text-neutral-40 max-sm:text-Regular-Body-Small max-sm:leading-relaxed">
-          We pulled your details from Google. Add the rest to finish signing up.
+          {oauthProvider === "facebook"
+            ? "We pulled your details from Facebook. Add the rest to finish signing up."
+            : "We pulled your details from Google. Add the rest to finish signing up."}
         </p>
 
         {(googleName || googleEmail) && (

@@ -43,6 +43,8 @@ export default function Signup() {
   const [googleSignupModalOpen, setGoogleSignupModalOpen] = useState(false);
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
   const [googleProfile, setGoogleProfile] = useState(null);
+  /** Which OAuth flow opened the completion modal (`GoogleSignupCompleteModal`). */
+  const [signupOauthProvider, setSignupOauthProvider] = useState("google");
 
   const handleSignupGoogleSuccess = async (accessToken) => {
     try {
@@ -58,6 +60,26 @@ export default function Signup() {
     } catch {
       setGoogleProfile({ email: "", name: "" });
     }
+    setSignupOauthProvider("google");
+    setGoogleAccessToken(accessToken);
+    setGoogleSignupModalOpen(true);
+  };
+
+  const handleSignupFacebookSuccess = async (accessToken) => {
+    try {
+      const res = await fetch(
+        `https://graph.facebook.com/me?fields=name,email&access_token=${encodeURIComponent(accessToken)}`,
+      );
+      if (!res.ok) throw new Error("Failed userinfo");
+      const data = await res.json();
+      setGoogleProfile({
+        email: data.email ?? "",
+        name: data.name ?? "",
+      });
+    } catch {
+      setGoogleProfile({ email: "", name: "" });
+    }
+    setSignupOauthProvider("facebook");
     setGoogleAccessToken(accessToken);
     setGoogleSignupModalOpen(true);
   };
@@ -66,6 +88,7 @@ export default function Signup() {
     setGoogleSignupModalOpen(false);
     setGoogleAccessToken(null);
     setGoogleProfile(null);
+    setSignupOauthProvider("google");
   };
 
   const signupSchema = Yup.object().shape({
@@ -377,7 +400,10 @@ export default function Signup() {
                   <Divider label="Or Register With" />
                   <div className="flex h-auto w-full flex-col items-center justify-between gap-[1rem] md:flex-row">
                     {/* <FacebookLoginButton /> */}
-                    <FacebookLogin />
+                    <FacebookLogin
+                      variant="signup"
+                      onSignupFacebookSuccess={handleSignupFacebookSuccess}
+                    />
                     <GoogleLogin
                       variant="signup"
                       onSignupGoogleSuccess={handleSignupGoogleSuccess}
@@ -406,6 +432,7 @@ export default function Signup() {
         accessToken={googleAccessToken}
         googleEmail={googleProfile?.email ?? ""}
         googleName={googleProfile?.name ?? ""}
+        oauthProvider={signupOauthProvider}
       />
     </div>
   );
@@ -413,7 +440,6 @@ export default function Signup() {
 
 
   // todo 
-  // fix facebook login, 
   // fix search role category 
   // fix select job (add search functionality)
   
