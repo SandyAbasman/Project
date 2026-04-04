@@ -2,6 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  // Explicit SPA so the production bundle matches Vercel’s static + rewrite setup (deep links / refresh).
+  appType: 'spa',
+  base: '/',
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 1600,
