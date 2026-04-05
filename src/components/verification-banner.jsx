@@ -25,15 +25,17 @@ export const VerificationBanner = ({ status }) => {
             )}
           </div>
           {status === "success" ? (
-            <p className="text-[#008000]">
+            <p className="text-sm text-[#008000] md:text-base">
               Your account has been verified successfully!
             </p>
           ) : status === "failed" ? (
-            <p className="text-error-50">
+            <p className="text-sm text-error-50 md:text-base">
               We couldn’t verify your account. Please try again!
             </p>
           ) : (
-            <p className="text-error-50">You are yet to verify your account!</p>
+            <p className="text-sm text-error-50 md:text-base">
+              You are yet to verify your account!
+            </p>
           )}
         </div>
         {!isVerified && (
@@ -43,7 +45,7 @@ export const VerificationBanner = ({ status }) => {
 
               // navigate("/employee/verifyId")
             }
-            className="rounded-[6.25rem] bg-primary-40 px-[2rem] py-[0.7rem] text-center text-white"
+            className="whitespace-nowrap rounded-[6.25rem] bg-primary-40 px-3 py-1.5 text-center text-xs text-white md:px-[2rem] md:py-[0.7rem] md:text-base"
           >
             Verify Now
           </button>
