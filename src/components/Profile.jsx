@@ -8,6 +8,16 @@ function isExternalPhotoUrl(url) {
   return typeof url === "string" && /^https?:\/\//i.test(url.trim());
 }
 
+function toTitleCase(value) {
+  if (value == null || value === "") return "";
+  return String(value)
+    .trim()
+    .split(/[\s_]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
 export default function Profile() {
   const { data: profileData } = useGetProfileQuery(undefined, {
     refetchOnMountOrArgChange: true,
@@ -42,7 +52,7 @@ export default function Profile() {
       </div>
       <div className="flex flex-1 flex-col">
         <p className="text-Regular-Body-Medium text-[#B3B3B3]">
-          {profileData?.user_class}
+          {toTitleCase(profileData?.user_class)}
         </p>
         <p className="text-Regular-Title-Medium">
           {profileData?.name} {profileData?.last_name}
