@@ -21,7 +21,7 @@
 }
 
 /* Mobile: full usable width, truly centered, no horizontal shift */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .UwaToastifyHost.Toastify__toast-container {
     width: calc(100% - 1.25rem);
     max-width: calc(100% - 1.25rem);
@@ -168,7 +168,7 @@
   color: #ffffff;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .UwaToastifyHost .Toastify__toast.uwa-toast--success .Toastify__toast-icon,
   .UwaToastifyHost .Toastify__toast.uwa-toast--error .Toastify__toast-icon {
     margin-inline-end: 6px;

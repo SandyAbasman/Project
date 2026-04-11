@@ -1,6 +1,7 @@
 import AuthTitle from "./AuthTitle";
 import emailImage from "../../assets/emailImage.svg";
-import { useState, useRef } from "react";
+import { useState } from "react";
+import OtpFourInputs from "./OtpFourInputs";
 import { useVerifyEmailMutation } from "../../redux/authSlice";
 import { useResendOtpMutation } from "../../redux/authSlice";
 import Button from "../../components/Button";
@@ -12,38 +13,11 @@ const VerifyEmail = () => {
   const [code, setCode] = useState(["", "", "", ""]);
   const [verifyCode, { isLoading }] = useVerifyEmailMutation();
   const [resendCode] = useResendOtpMutation();
-  const inputsRef = useRef([]);
 
   const location = useLocation();
   const navigate = useNavigate();
 
   let { email } = location.state;
-
-  // Handles change in each input field.
-  const handleChange = (index, value) => {
-    // Only allow digits and max one character
-    if (/^\d*$/.test(value) && value.length <= 1) {
-      const newCode = [...code];
-      newCode[index] = value;
-      setCode(newCode);
-
-      // If a digit was entered and it's not the last input, focus the next input
-      if (value && index < code.length - 1) {
-        inputsRef.current[index + 1]?.focus();
-      }
-    }
-  };
-
-  // Allows pasting a 4-digit code into the first input field.
-  const handlePaste = (e) => {
-    e.preventDefault();
-    const pastedData = e.clipboardData.getData("text").slice(0, 4);
-    if (/^\d{4}$/.test(pastedData)) {
-      const newCode = pastedData.split("");
-      setCode(newCode);
-      inputsRef.current[3]?.focus();
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,23 +71,12 @@ const VerifyEmail = () => {
               Enter the code sent to <b>{email}</b>
             </p>
 
-            <div className="flex gap-[1rem]">
-              {code.map((digit, index) => (
-                <input
-                  key={index}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={1}
-                  value={digit}
-                  onChange={(e) => handleChange(index, e.target.value)}
-                  onPaste={index === 0 ? handlePaste : undefined}
-                  ref={(el) => (inputsRef.current[index] = el)}
-                  disabled={isLoading}
-                  className="h-[3.75rem] w-[3.75rem] rounded-[0.5rem] border border-neutral-50 text-center text-Regular-Headline-Small focus:border-primary-40 focus:outline-none"
-                  autoFocus={index === 0}
-                />
-              ))}
-            </div>
+            <OtpFourInputs
+              value={code}
+              onChange={setCode}
+              disabled={isLoading}
+              idPrefix="verify-email-otp"
+            />
 
             <p className="text-center text-Regular-Body-Medium text-neutral-50">
               Messaging rates may apply. We use this for verification purposes
