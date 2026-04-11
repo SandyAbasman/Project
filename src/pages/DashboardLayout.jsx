@@ -5,8 +5,17 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Profile from "../components/Profile";
 
+const SIDEBAR_COLLAPSED_KEY = "dashboard-sidebar-collapsed";
+
 export default function Index() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   let location = useLocation();
   let currentroute = location.pathname.split("/")[1];
 
@@ -34,6 +43,14 @@ export default function Index() {
       // invalid userData – don’t block navigation
     }
   }, [userRole, currentroute, navigate]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed ? "1" : "0");
+    } catch {
+      // ignore quota / private mode
+    }
+  }, [sidebarCollapsed]);
 
   const employerNav = [
     {
@@ -212,7 +229,7 @@ export default function Index() {
         : adminNav;
 
   return (
-    <div className="flex min-h-0 h-dvh max-h-dvh w-full overflow-hidden bg-[#FAFAFA]">
+    <div className="flex min-h-0 h-dvh max-h-dvh w-full bg-[#FAFAFA] md:overflow-x-visible">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-black bg-opacity-40 md:hidden"
@@ -221,14 +238,25 @@ export default function Index() {
       )}
 
       <div
-        className={`fixed z-40 h-full min-h-0 w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed z-40 h-full min-h-0 w-72 shrink-0 overflow-hidden transition-[width,transform] duration-300 ease-in-out md:relative md:translate-x-0 md:overflow-x-visible md:overflow-y-clip ${
+          sidebarCollapsed ? "md:z-50" : "md:z-30"
+        } ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } md:block`}
+        } md:block ${
+          sidebarCollapsed
+            ? "md:w-[4.5rem] md:min-w-[4.5rem] md:max-w-[4.5rem]"
+            : "md:w-72 md:min-w-[18rem] md:max-w-[18rem]"
+        }`}
       >
-        <Sidebar closeSidebar={toggleSidebar} Navcontent={navItems} />
+        <Sidebar
+          closeSidebar={toggleSidebar}
+          Navcontent={navItems}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        />
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="relative z-0 flex min-h-0 flex-1 flex-col overflow-hidden md:z-10">
         <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between bg-primary-10 px-2 py-3 shadow-md md:hidden">
           <Profile />
 

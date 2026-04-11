@@ -375,8 +375,8 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             />
 
             {/* Field for converting the boolean to a select with "Yes" or "No" */}
-            <div className="flex w-full min-w-0 flex-row items-center gap-3">
-              <label className="min-w-0 flex-1 text-sm font-medium leading-snug text-gray-700 sm:shrink-0 sm:text-nowrap">
+            <div className="flex w-full min-w-0 flex-row items-center justify-start gap-3">
+              <label className="shrink-0 text-sm font-medium leading-snug text-gray-700 whitespace-nowrap">
                 Available to start immediately
               </label>
               <Field
