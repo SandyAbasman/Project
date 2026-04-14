@@ -5,6 +5,8 @@ import bottomLeftCircleIcon from "../../assets/bottomLeftCircleIcon.svg";
 import topRightCircleIcon from "../../assets/top-right-circleIcon.svg";
 import thunderstormicon from "../../assets/thunderstormicon.svg";
 import UserAvatar from "../../assets/UserAvatar.png";
+import testimonialAvatar2 from "/images/candidatephoto.svg";
+import testimonialAvatar3 from "/images/avatar.svg";
 import threeStarsIcon from "../../assets/three-starsIcon.svg";
 import towerIcon from "../../assets/towerIcon.svg";
 
@@ -89,7 +91,7 @@ const WhatOurUsersSay = () => {
           className="border border-primary-40 bg-white"
           icon={threeStarsIcon}
           text={`I’ve always struggled to find steady work, but this platform connected me with multiple jobs in my area. It’s easy to use and has changed my life`}
-          avatar={UserAvatar}
+          avatar={testimonialAvatar2}
           name="Emeka Nnamdi"
           occupation="Carpenter"
           textColor="text-[#1C1C1C]"
@@ -99,7 +101,7 @@ const WhatOurUsersSay = () => {
         <WhatOurUsersSayCard
           icon={towerIcon}
           text={`We needed a reliable platform to find skilled workers for our construction sites. This app delivered exceptional candidates every time. Highly recommended!`}
-          avatar={UserAvatar}
+          avatar={testimonialAvatar3}
           name="Ahmed Musa"
           occupation="HR, Superior Structures Ltd"
           textColor="text-[#fff]"

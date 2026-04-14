@@ -53,7 +53,7 @@ export default function Sidebar({ Navcontent, closeSidebar }) {
         : "text-[0.625rem]";
 
   return (
-    <div className="fixed bottom-0 left-0 top-16 z-40 flex h-[calc(100dvh-4rem)] min-h-0 w-full max-w-[18rem] flex-col overflow-hidden bg-primary-10 px-[1.5rem] py-[2rem] max-md:py-4 md:static md:top-auto md:z-auto md:h-full md:max-h-none md:w-full md:max-w-none">
+    <div className="fixed bottom-0 left-0 top-16 z-30 flex h-[calc(100dvh-4rem)] min-h-0 w-full max-w-[18rem] flex-col overflow-hidden bg-primary-10 px-[1.5rem] py-[2rem] max-md:py-4 md:static md:top-auto md:z-auto md:h-full md:max-h-none md:w-full md:max-w-none">
       <div className="no-scrollbar flex min-h-0 w-full min-w-0 flex-1 flex-col items-start gap-[1rem] self-stretch overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]">
         <span className="hidden md:block">
           <Profile />

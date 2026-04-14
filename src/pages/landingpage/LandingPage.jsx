@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import About from "./About";
 import ContactUs from "./ContactUs";
-import DiscoverJobs from "./DiscoverJobs";
 import DiscoverNewJobs from "./DiscoverNewJobs";
 import Footer from "./Footer";
 import Header from "./Header";
@@ -33,7 +32,6 @@ function LandingPage() {
       <DiscoverNewJobs jobs={landingJobs} />
       <About overlapAfterDiscoverCarousel={discoverCarouselVisible} />
       <HowItWorks />
-      <DiscoverJobs />
       <WhatOurUsersSay />
       <Insights />
       <ContactUs />

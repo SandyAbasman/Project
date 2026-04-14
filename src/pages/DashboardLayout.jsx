@@ -215,13 +215,13 @@ export default function Index() {
     <div className="flex min-h-0 h-dvh max-h-dvh w-full overflow-hidden bg-[#FAFAFA]">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black bg-opacity-40 md:hidden"
+          className="fixed inset-0 z-20 bg-black bg-opacity-40 md:hidden"
           onClick={toggleSidebar}
         ></div>
       )}
 
       <div
-        className={`fixed z-40 h-full min-h-0 w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed z-30 h-full min-h-0 w-72 transform transition-transform duration-300 ease-in-out md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:block`}
       >
