@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Loading from "./Loading";
 import { TriangleAlert } from "lucide-react";
 
-export default function Logout() {
+export default function Logout({ compact = false }) {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -73,10 +73,19 @@ export default function Logout() {
     <>
       <div
         onClick={() => setShowModal(true)}
-        className="flex cursor-pointer gap-[0.625rem] self-stretch rounded-[0.5rem] px-[1rem] py-[0.75rem] text-white hover:bg-primary-40/50"
+        className={`flex cursor-pointer gap-[0.625rem] self-stretch rounded-[0.5rem] px-[1rem] py-[0.75rem] text-white hover:bg-primary-40/50 ${
+          compact ? "md:justify-center md:px-2" : ""
+        }`}
+        title="Log out"
       >
-        <img src="/images/logout.svg" alt="logout icon" />
-        <p className="text-Medium-Body-Large text-white">Log Out</p>
+        <img src="/images/logout.svg" alt="" className="shrink-0" />
+        <p
+          className={`text-Medium-Body-Large text-white ${
+            compact ? "md:sr-only" : ""
+          }`}
+        >
+          Log Out
+        </p>
       </div>
 
       {showModal &&

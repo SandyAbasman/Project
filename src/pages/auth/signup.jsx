@@ -2,7 +2,7 @@ import { useCreateUserMutation } from "../../redux/authSlice"; // Import mutatio
 import { Formik, Form } from "formik"; // Import form handling components
 import * as Yup from "yup"; // Import validation library
 import { TextInput } from "../../components/InputField"; // Import custom input component
-import { EyeOff, Eye } from "lucide-react"; // Import icons for password visibility
+import { EyeOff, Eye, Check } from "lucide-react"; // Import icons for password visibility
 import arrowLeftIcon from "../../assets/arrowLeftIcon.svg"; // Import back arrow icon
 import Button from "../../components/Button"; // Import custom button component
 import DefaultButton from "../../components/DefaultButton"; // Import secondary button component
@@ -20,7 +20,62 @@ import { getApiErrorToastMessage } from "../../utils/authApiToast";
 import RoleTypeahead from "../employer/BulkLaborRequestsCreate/RoleTypeahead";
 import { JOB_ROLE_SUGGESTIONS } from "../employer/BulkLaborRequestsCreate/constants";
 
+/** Matches Yup `phone` in `signupSchema` (11 digits, leading 0). */
+function isSignupPhoneValid(phone) {
+  return /^0\d{10}$/.test(String(phone ?? ""));
+}
 
+const PASSWORD_REQUIREMENTS = [
+  {
+    id: "length",
+    label: "At least 8 characters",
+    met: (p) => (p ?? "").length >= 8,
+  },
+  {
+    id: "uppercase",
+    label: "One uppercase letter",
+    met: (p) => /[A-Z]/.test(p ?? ""),
+  },
+  {
+    id: "number",
+    label: "One number",
+    met: (p) => /[0-9]/.test(p ?? ""),
+  },
+];
+
+function PasswordRequirementChips({ password }) {
+  const value = password ?? "";
+  return (
+    <ul
+      className="mt-2 flex w-full flex-wrap gap-2"
+      aria-label="Password requirements"
+    >
+      {PASSWORD_REQUIREMENTS.map((req) => {
+        const satisfied = req.met(value);
+        return (
+          <li key={req.id}>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-Regular-Body-Small transition-colors ${
+                satisfied
+                  ? "border-success-70 bg-success-90 text-success-30"
+                  : "border-neutral-80 bg-neutral-95 text-neutral-50"
+              }`}
+            >
+              {satisfied ? (
+                <Check
+                  className="h-3.5 w-3.5 shrink-0 text-success-40"
+                  strokeWidth={2.5}
+                  aria-hidden
+                />
+              ) : null}
+              {req.label}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export default function Signup() {
 
@@ -271,6 +326,15 @@ export default function Signup() {
                       pattern="[0-9]*"
                       maxLength={11}
                       placeholder="0800 000 0000"
+                      trailingIcon={
+                        isSignupPhoneValid(values.phone) ? (
+                          <Check
+                            className="h-5 w-5 text-success-40"
+                            strokeWidth={2.5}
+                            aria-hidden
+                          />
+                        ) : null
+                      }
                       onInput={(e) => {
                         // Enforce numeric input and max length
                         e.target.value = e.target.value
@@ -306,6 +370,7 @@ export default function Signup() {
                       }
                       toggleShowpassword={() => setShowpassword(!showpassword)}
                     />
+                    <PasswordRequirementChips password={values.password} />
                   </div>
                 ) : (
                   // Step 2: Role and skill information
@@ -365,10 +430,12 @@ export default function Signup() {
                       className="flex w-full flex-row items-center justify-center px-[1.5rem] py-[0.7rem] disabled:opacity-10"
                       disabled={
                         values.email === "" ||
-                        values.password.length < 8 ||
                         values.name.trim() === "" ||
                         values.last_name.trim() === "" ||
-                        values.phone.length < 10
+                        values.phone.length < 10 ||
+                        !PASSWORD_REQUIREMENTS.every((req) =>
+                          req.met(values.password),
+                        )
                       }
                     >
                       Next <ArrowRight className="h-[1.25rem] w-[1.25rem]" />

@@ -11,7 +11,7 @@ import { useMediaQuery } from "./useMediaQuery";
 const ViewProject = ({ projectId, onClose, onUpdateProject }) => {
   const { data: project, isLoading } = useGetProjectByIdQuery(projectId);
   const [isClockinModalActive, setIsClockinModalActive] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 1023px)");
 
   if (isLoading)
     return (
