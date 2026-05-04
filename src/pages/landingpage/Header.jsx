@@ -29,7 +29,7 @@ export default function Header() {
 
   return (
     <Layout
-      shellClassName="fixed top-0 left-0 right-0 z-[100] hidden bg-white/20 py-[0.5rem] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg md:hidden lg:block"
+      shellClassName="fixed top-0 left-0 right-0 z-[100] hidden bg-white/20 py-[0.5rem] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg md:block"
       constrainContent={false}
     >
       <header className="relative flex h-auto w-full flex-row items-center justify-between py-[1rem]">

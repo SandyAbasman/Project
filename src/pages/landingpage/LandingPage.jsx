@@ -25,7 +25,7 @@ function LandingPage() {
     Array.isArray(landingJobs) && landingJobs.length >= 2;
 
   return (
-    <div className="flex min-h-0 w-full min-w-0 flex-col overflow-x-hidden pt-20 lg:gap-0 lg:pt-24">
+    <div className="flex min-h-0 w-full min-w-0 flex-col overflow-x-hidden pt-20 md:gap-0 md:pt-24">
       <Header />
       <MobileNavbar/>
       <Hero />

@@ -45,7 +45,7 @@ const Insights = () => {
         ))}
       </div>
 
-      <div className="flex w-full justify-center lg:hidden">
+      <div className="flex w-full justify-center md:hidden">
         <Link to={"/login"} className="w-full max-w-md sm:w-auto">
           <Button
             variant="outline"
@@ -55,7 +55,7 @@ const Insights = () => {
           </Button>
         </Link>
       </div>
-      <div className="hidden w-full flex-col items-center gap-4 lg:flex">
+      <div className="hidden w-full flex-col items-center gap-4 md:flex">
         <Link to={"/login"}>
           <Button className="h-auto w-full max-w-xs px-[1.5rem] py-[0.75rem] sm:w-[22.25rem] sm:max-w-none">
             Explore All Blog Posts
