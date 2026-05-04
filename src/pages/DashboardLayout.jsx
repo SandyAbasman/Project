@@ -238,7 +238,7 @@ export default function Index() {
       )}
 
       <div
-        className={`fixed z-30 h-full min-h-0 w-72 shrink-0 overflow-hidden transition-[width,transform] duration-300 ease-in-out md:relative md:z-0 md:translate-x-0 md:overflow-x-visible md:overflow-y-clip ${
+        className={`fixed z-30 h-full min-h-0 w-72 shrink-0 overflow-hidden transition-[width,transform] duration-300 ease-in-out md:relative md:z-40 md:translate-x-0 md:overflow-x-visible md:overflow-y-clip ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:block ${
           sidebarCollapsed

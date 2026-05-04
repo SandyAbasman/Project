@@ -67,7 +67,7 @@ export default function Sidebar({
 
   return (
     <div
-      className={`fixed bottom-0 left-0 top-16 z-30 flex h-[calc(100dvh-4rem)] min-h-0 w-full max-w-[18rem] flex-col overflow-hidden bg-primary-10 py-[2rem] max-md:overflow-x-hidden max-md:px-[1.5rem] max-md:py-4 md:static md:top-auto md:z-auto md:h-full md:max-h-none md:w-full md:max-w-none md:overflow-x-visible md:overflow-y-clip ${
+      className={`fixed bottom-0 left-0 top-16 z-30 flex h-[calc(100dvh-4rem)] min-h-0 w-full max-w-[18rem] flex-col overflow-hidden bg-primary-10 py-[2rem] max-md:overflow-x-hidden max-md:px-[1.5rem] max-md:py-4 md:relative md:top-auto md:z-40 md:h-full md:max-h-none md:w-full md:max-w-none md:overflow-visible ${
         collapsed
           ? "md:px-2 md:py-4"
           : "px-[1.5rem]"
@@ -76,7 +76,7 @@ export default function Sidebar({
       <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
         <div
           className={`relative mb-3 hidden w-full shrink-0 overflow-visible md:mb-4 md:block ${
-            collapsed ? "z-50" : "z-10"
+            collapsed ? "z-50" : "z-40"
           }`}
         >
           <div className="relative z-[1] min-w-0 pr-1">
@@ -86,7 +86,7 @@ export default function Sidebar({
             <button
               type="button"
               onClick={onToggleCollapse}
-              className={`absolute top-1/2 z-[100] flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-primary-10 text-white shadow-md shadow-black/20 ring-1 ring-black/10 transition hover:border-white/30 hover:bg-primary-20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-10 ${
+              className={`absolute top-1/2 z-[120] flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-primary-10 text-white shadow-md shadow-black/20 ring-1 ring-black/10 transition hover:border-white/30 hover:bg-primary-20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-10 ${
                 collapsed
                   ? "right-[-0.5rem]"
                   : "right-[-1.5rem]"
