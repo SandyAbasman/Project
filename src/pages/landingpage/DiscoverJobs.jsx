@@ -166,7 +166,7 @@ const JobCard = ({ job }) => {
               <p className="">₦{job.salary.toLocaleString() || "---"}</p>
             </div>
             <img
-              className="hidden lg:block"
+              className="hidden md:block"
               src={dotIcon}
               alt="separator dot"
             />

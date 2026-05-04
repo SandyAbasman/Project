@@ -31,7 +31,7 @@ export default function MobileNavbar() {
   };
 
   return (
-    <nav className="fixed top-0 z-[100] w-full min-w-0 bg-white/20 px-4 py-3 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg sm:py-4 lg:hidden">
+    <nav className="fixed top-0 z-[100] w-full min-w-0 bg-white/20 px-4 py-3 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.2)] backdrop-blur-lg sm:py-4 md:hidden">
       <div className="flex items-center justify-between gap-2">
         <img
           src={Logo}

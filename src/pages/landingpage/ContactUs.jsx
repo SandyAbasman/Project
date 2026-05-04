@@ -126,7 +126,7 @@ const LeftContactUs = () => {
 };
 
 const RightContactUS = () => (
-  <div className="relative hidden min-h-[16rem] h-64 w-full overflow-hidden rounded-2xl sm:h-80 lg:flex lg:h-[30rem] lg:flex-1 lg:rounded-[2rem]">
+  <div className="relative hidden min-h-[16rem] h-64 w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:flex-1 md:rounded-[2rem]">
     <img
       src={footerImage}
       className="h-full w-full object-cover object-center"

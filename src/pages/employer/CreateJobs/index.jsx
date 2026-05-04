@@ -109,16 +109,18 @@ const CreateJobs = () => {
   };
 
   const handleSubmitForApproval = async (values, formikHelpers) => {
-    const result = await refetchProfile();
-    if (result.error) {
-      console.error("Profile refetch error:", result.error);
-      return;
-    }
-    const verificationStatus = result.data?.id_verification_status;
-    if (verificationStatus !== "success") {
-      setShowVerifyModal(true);
-      return;
-    }
+    // Verification gate temporarily disabled so employers can submit jobs
+    // without ID verification.
+    // const result = await refetchProfile();
+    // if (result.error) {
+    //   console.error("Profile refetch error:", result.error);
+    //   return;
+    // }
+    // const verificationStatus = result.data?.id_verification_status;
+    // if (verificationStatus !== "success") {
+    //   setShowVerifyModal(true);
+    //   return;
+    // }
     if (person.id) {
       await handleEditSubmit(values, formikHelpers);
     } else {

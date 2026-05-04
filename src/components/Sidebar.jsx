@@ -103,7 +103,7 @@ export default function Sidebar({
           ) : null}
         </div>
 
-        <div className="no-scrollbar relative z-0 flex min-h-0 w-full flex-1 flex-col items-start gap-[0.5rem] self-stretch overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]">
+        <div className="relative z-0 flex min-h-0 w-full flex-1 flex-col items-start gap-[0.5rem] self-stretch overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [scrollbar-color:#7D8494_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#7D8494] [&::-webkit-scrollbar-track]:bg-transparent">
           {Navcontent.map((item, index) => {
             const showUnreadBadge =
               isNotificationsNavItem(item) && sidebarUnreadCount > 0;

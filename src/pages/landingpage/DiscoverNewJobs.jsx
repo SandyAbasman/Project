@@ -30,9 +30,9 @@ function DiscoverNewJobs({ jobs: userJobs }) {
   return (
     userJobs?.length >= 2 && (
       <Layout
-        shellClassName="relative z-10 hidden h-auto w-full border-[0.5px] border-primary-40 bg-primary-40 lg:block"
+        shellClassName="relative z-10 hidden h-auto w-full border-[0.5px] border-primary-40 bg-primary-40 md:block"
         constrainContent={false}
-        className="!px-0 items-center justify-center gap-[3rem] pb-[1.5rem] pt-[0.1rem] lg:gap-[0rem]"
+        className="!px-0 items-center justify-center gap-[3rem] pb-[1.5rem] pt-[0.1rem] md:gap-[0rem]"
       >
         <div className="flex h-auto w-full flex-row justify-center py-[1rem]">
           <h1 className="text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100">
