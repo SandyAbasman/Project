@@ -65,16 +65,20 @@ const TopFooter = () => (
     </div>
   </div>
 );
-const BottomFooter = () => (
+const BottomFooter = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
   <div className="flex h-auto w-full flex-col justify-center border-t border-primary-60/50">
     <div className="flex flex-row items-center justify-center gap-[0.88rem] pt-[2rem]">
       <img src={CopyrightIcon} alt="copyright" />
       <p className="text-Regular-Body-Large text-primary-80">
-        2024 Uwa. All Rights Reserved
+        {currentYear} Uwa. All Rights Reserved
       </p>
     </div>
   </div>
-);
+  );
+};
 
 const Footer = () => {
   return (
