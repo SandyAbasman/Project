@@ -7,8 +7,8 @@ function CheckEmail() {
 
   return (
     <div className="flex h-screen w-full flex-row items-center justify-center bg-[#f3f3f3]">
-      <div className="flex h-auto w-full flex-col items-center justify-center lg:w-[60%]">
-        <div className="h-auto w-full rounded-3xl bg-white px-[1rem] py-[1.5rem] lg:w-[29.5625rem] lg:p-[1.5rem]">
+      <div className="flex h-auto w-full flex-col items-center justify-center md:w-[70%]">
+        <div className="h-auto w-full rounded-3xl bg-white px-[1rem] py-[1.5rem] md:w-[34rem] md:p-[1.5rem]">
           <div className="flex flex-col justify-center gap-1 bg-white align-middle">
             <h2 className="bg-white pb-2 text-center text-Semi-bold-Title-Large font-semibold text-primary-10">
               Check your email

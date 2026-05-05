@@ -116,7 +116,7 @@ export default function Login() {
         }}
       >
         {() => (
-          <div className="flex h-auto w-full flex-col items-center justify-center md:w-1/2 md:justify-start md:px-[4rem] md:py-[0.1rem]">
+          <div className="flex h-auto w-full flex-col items-center justify-center md:w-[62%] md:justify-start md:px-[4rem] md:py-[0.1rem]">
             <div className="flex h-full w-full shrink-0 flex-col items-center gap-[1.5rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.5rem] md:h-auto md:gap-[0.5rem] md:px-[3rem] md:py-[1rem]">
               <AuthTitle
                 title="Welcome back"

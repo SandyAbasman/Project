@@ -272,7 +272,7 @@ export default function Signup() {
       >
         {({ values }) => (
           // Form container
-          <div className="h-auto w-full flex-row items-center justify-center md:w-[45%]">
+          <div className="h-auto w-full flex-row items-center justify-center md:w-[58%]">
             <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.1rem] rounded-[1.5rem] bg-white px-[1rem] py-[0.4rem] md:w-full md:px-[3rem]">
               {/* Form title */}
               <AuthTitle

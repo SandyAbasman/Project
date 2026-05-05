@@ -54,8 +54,8 @@ const VerifyPhone = () => {
   };
 
   const LeftVerify = () => (
-    <div className="flex h-screen w-full flex-col justify-center rounded-[2rem] bg-white lg:w-[45%] lg:justify-start">
-      <div className="flex h-auto w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.5rem] lg:gap-[0.5rem] lg:px-[2rem] lg:py-[2rem]">
+    <div className="flex h-screen w-full flex-col justify-center rounded-[2rem] bg-white md:w-[58%] md:justify-start">
+      <div className="flex h-auto w-full shrink-0 flex-col items-start gap-[1.5rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.5rem] md:gap-[0.5rem] md:px-[2rem] md:py-[2rem]">
         <AuthTitle
           title="You're Almost There!"
           subTitle="For your security, we need to verify your contact information. Enter the code sent to your phone number to get started."
@@ -111,7 +111,7 @@ const VerifyPhone = () => {
   );
 
   return (
-    <div className="flex h-full w-full flex-row items-center justify-center bg-[#F3F3F3] lg:px-0">
+    <div className="flex h-full w-full flex-row items-center justify-center bg-[#F3F3F3] md:px-0">
       <LeftVerify />
       {/* Uncomment and update this section if you want a right-side component */}
       {/* <RightVerify /> */}

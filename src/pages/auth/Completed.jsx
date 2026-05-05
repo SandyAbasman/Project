@@ -6,8 +6,8 @@ import { NavLink } from "react-router";
 
 const Completed = () => {
   const Center = () => (
-    <div className="flex h-auto w-full flex-col justify-start rounded-[2rem] bg-white py-[1.5rem] lg:w-[50%] lg:px-[4rem] lg:py-[1rem]">
-      <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.5rem] rounded-[1.5rem] bg-white lg:px-[3rem] lg:py-[2rem]">
+    <div className="flex h-auto w-full flex-col justify-start rounded-[2rem] bg-white py-[1.5rem] md:w-[58%] md:px-[4rem] md:py-[1rem]">
+      <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.5rem] rounded-[1.5rem] bg-white md:px-[3rem] md:py-[2rem]">
         <AuthTitle title="Account Setup Completed" />
 
         <div className="flex h-auto w-full flex-col items-center gap-[0.4rem]">
@@ -32,7 +32,7 @@ const Completed = () => {
   );
 
   return (
-    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] px-[1rem] lg:px-0">
+    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] px-[1rem] md:px-0">
       <Center />
     </div>
   );

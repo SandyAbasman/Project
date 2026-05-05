@@ -6,8 +6,8 @@ import { useNavigate } from "react-router";
 const PasswordCompleted = () => {
   const navigate = useNavigate();
   const Center = () => (
-    <div className="flex h-auto w-full flex-col justify-center rounded-[2rem] bg-white px-[1rem] py-[1.5rem] lg:w-[50%] lg:justify-start lg:px-[4rem] lg:py-[1rem]">
-      <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[1.5rem] rounded-[1.5rem] bg-white lg:gap-[0.5rem] lg:px-[3rem] lg:py-[2rem]">
+    <div className="flex h-auto w-full flex-col justify-center rounded-[2rem] bg-white px-[1rem] py-[1.5rem] md:w-[58%] md:justify-start md:px-[4rem] md:py-[1rem]">
+      <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[1.5rem] rounded-[1.5rem] bg-white md:gap-[0.5rem] md:px-[3rem] md:py-[2rem]">
         {/* <AuthTitle title="Password changed successfully" /> */}
 
         <div className="flex h-auto w-full flex-col items-center gap-[0.4rem]">
@@ -41,7 +41,7 @@ const PasswordCompleted = () => {
   //   );
 
   return (
-    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] px-[1rem] lg:px-0">
+    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] px-[1rem] md:px-0">
       <Center />
     </div>
   );

@@ -45,14 +45,14 @@ function ForgotPassword() {
     >
       {({ isSubmitting }) => (
         <div className="flex h-screen w-full flex-row items-center justify-center bg-[#f3f3f3]">
-          <div className="flex h-auto w-full flex-col items-center justify-center px-[1rem] lg:w-1/2 lg:p-6">
-            <div className="h-auto w-full rounded-3xl bg-white lg:w-[29.5625rem] lg:p-[1.5rem]">
-              <div className="flex flex-col justify-center gap-[2rem] rounded-3xl bg-white px-[1rem] py-[1.5rem] align-middle lg:gap-1">
+          <div className="flex h-auto w-full flex-col items-center justify-center px-[1rem] md:w-[60%] md:p-6">
+            <div className="h-auto w-full rounded-3xl bg-white md:w-[34rem] md:p-[1.5rem]">
+              <div className="flex flex-col justify-center gap-[2rem] rounded-3xl bg-white px-[1rem] py-[1.5rem] align-middle md:gap-1">
                 <AuthTitle
                   title="Forgot Password?"
                   subTitle="Enter your email address and we’ll send you a link to reset your password."
                 />
-                <Form className="flex h-auto w-full flex-col items-center justify-start gap-[2rem] lg:py-[2rem]">
+                <Form className="flex h-auto w-full flex-col items-center justify-start gap-[2rem] md:py-[2rem]">
                   <TextInput
                     label="Email"
                     name="identifier"

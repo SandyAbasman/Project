@@ -76,8 +76,8 @@ function ChangePassword() {
     >
       {({ isSubmitting }) => (
         <div className="flex h-screen w-full flex-row items-center justify-center bg-[#f3f3f3]">
-          <div className="flex h-auto w-full flex-col items-center justify-center p-6 lg:w-1/2">
-            <div className="h-auto w-full rounded-3xl bg-white p-[1.5rem] px-[1rem] py-[1.5rem] lg:w-[29.5625rem]">
+          <div className="flex h-auto w-full flex-col items-center justify-center p-6 md:w-[60%]">
+            <div className="h-auto w-full rounded-3xl bg-white p-[1.5rem] px-[1rem] py-[1.5rem] md:w-[34rem]">
               <div className="flex flex-col justify-center gap-1 bg-white align-middle">
                 <AuthTitle
                   title="Change your password"
