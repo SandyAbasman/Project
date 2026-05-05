@@ -13,11 +13,19 @@ const findJobsSidebarSel = tourSelector(employeeTourDataAttrs.sidebarFindJobs);
 const notificationsBellSel = tourSelector(employeeTourDataAttrs.notificationsBell);
 const notificationsSidebarSel = tourSelector(employeeTourDataAttrs.sidebarNotification);
 
-/** Routes aligned with DashboardLayout employee nav links for these spotlight steps */
+/** Routes aligned with DashboardLayout employee nav links for sidebar spotlight steps */
 const EMPLOYEE_TOUR_SIDEBAR_NAV_ROUTES = new Map([
+  [tourSelector(employeeTourDataAttrs.sidebarDashboard), "/employee/dashboard"],
+  [tourSelector(employeeTourDataAttrs.sidebarFindJobs), "/employee/searchjobs"],
+  [tourSelector(employeeTourDataAttrs.sidebarResume), "/employee/resume"],
+  [tourSelector(employeeTourDataAttrs.sidebarNotification), "/employee/notification"],
+  [tourSelector(employeeTourDataAttrs.sidebarBlog), "/employee/blog"],
   [tourSelector(employeeTourDataAttrs.sidebarManageJobs), "/employee/managejobs"],
   [tourSelector(employeeTourDataAttrs.sidebarPortfolio), "/employee/portfolio"],
+  [tourSelector(employeeTourDataAttrs.sidebarProfile), "/employee/profile"],
   [tourSelector(employeeTourDataAttrs.sidebarPayment), "/employee/payment"],
+  [tourSelector(employeeTourDataAttrs.sidebarSupport), "/employee/support"],
+  [tourSelector(employeeTourDataAttrs.sidebarSettings), "/employee/settings"],
 ]);
 
 function prependRouteNavigateToSteps(steps, navigate) {
@@ -96,12 +104,21 @@ export async function runEmployeeDriverTour({
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
 
+  let completedByDone = false;
   const resolved = prependRouteNavigateToSteps(resolveActiveSteps(), navigate);
   const steps = resolved.map((step, index) => ({
     ...step,
     popover: {
       ...step.popover,
       disableButtons: [],
+      ...(index === resolved.length - 1
+        ? {
+            onNextClick: (_element, _step, { driver }) => {
+              completedByDone = true;
+              driver.destroy();
+            },
+          }
+        : {}),
       ...(index === resolved.length - 1 ? { showButtons: ["next"] } : {}),
     },
   }));
@@ -138,7 +155,7 @@ export async function runEmployeeDriverTour({
     },
     steps: safeSteps,
     onDestroyed: () => {
-      onComplete?.();
+      onComplete?.({ completedByDone });
     },
   });
 

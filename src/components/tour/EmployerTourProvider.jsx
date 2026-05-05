@@ -42,8 +42,12 @@ export function EmployerTourProvider({ children }) {
     }
     await new Promise((r) => requestAnimationFrame(() => r()));
     await runEmployerDriverTour({
-      onComplete: () => {
+      navigate,
+      onComplete: ({ completedByDone } = {}) => {
         markEmployerTourDone();
+        if (completedByDone) {
+          navigate("/employer/dashboard", { replace: true });
+        }
       },
     });
   }, [location.pathname, navigate]);
