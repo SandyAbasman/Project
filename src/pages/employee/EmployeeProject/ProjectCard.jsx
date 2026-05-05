@@ -3,7 +3,7 @@ import { Calendar, Briefcase, MapPin, Plus } from "lucide-react";
 
 const ProjectCard = ({ project, onView, onUpdate }) => {
   const imageUrl =
-    project.updates?.[0]?.media?.[0]?.url || "/images/projectImage.svg";
+    project.updates?.[0]?.media?.[0]?.url || "/images/DJI_0404.JPG";
   const startDate = new Date(project.created_at).toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",

@@ -1,16 +1,15 @@
 /* eslint-disable react/prop-types */
 import Layout from "./Layout";
-import aboutimage from "../../assets/aboutImage.svg";
 import usericon from "../../assets/Usersicon.svg";
 import shieldicon from "../../assets/Shieldicon.svg";
 import clockicon from "../../assets/Clockicon.svg";
 
 const TopAbout = () => (
   <div className="flex h-auto w-full flex-col-reverse items-center justify-start gap-[4rem] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
-    <div className="h-auto w-full lg:w-1/2">
+    <div className="h-auto w-full lg:w-1/2 lg:flex-shrink-0 lg:basis-1/2">
       <img
-        src={aboutimage}
-        className="mx-auto h-auto max-h-[min(55vh,21rem)] w-full max-w-full object-contain sm:max-h-none sm:h-[20.9375rem] lg:h-[39.8125rem]"
+        src="/images/This is to be used for the main picture.png"
+        className="mx-auto h-auto max-h-[min(55vh,21rem)] w-full object-cover sm:max-h-none sm:h-[20.9375rem] lg:h-[39.8125rem]"
         alt=""
       />
     </div>

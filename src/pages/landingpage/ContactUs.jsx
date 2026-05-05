@@ -1,5 +1,4 @@
 import Layout from "./Layout";
-import footerImage from "../../assets/footerImage.svg";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Button from "../../components/Button";
@@ -128,7 +127,7 @@ const LeftContactUs = () => {
 const RightContactUS = () => (
   <div className="relative hidden min-h-[16rem] h-64 w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:flex-1 md:rounded-[2rem]">
     <img
-      src={footerImage}
+      src="/images/DJI_0404.JPG"
       className="h-full w-full object-cover object-center"
       alt="Construction professional at work"
     />

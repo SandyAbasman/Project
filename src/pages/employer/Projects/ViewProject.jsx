@@ -82,7 +82,7 @@ const ViewProject = ({ projectId, onClose }) => {
                     {update.media?.map((m) => (
                       <img
                         key={m.id}
-                        src={m.url || "images/projectImage.svg"}
+                        src={m.url || "/images/DJI_0404.JPG"}
                         alt="Project update"
                         className="h-48 min-w-full w-full flex-shrink-0 object-cover"
                       />
@@ -119,7 +119,7 @@ const ViewProject = ({ projectId, onClose }) => {
 
                     {count === 1 && (
                       <img
-                        src={update.media?.[0]?.url || "images/projectImage.svg"}
+                        src={update.media?.[0]?.url || "/images/DJI_0404.JPG"}
                         alt="Project update"
                         className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                       />
@@ -129,7 +129,7 @@ const ViewProject = ({ projectId, onClose }) => {
                         {update.media?.map((m) => (
                           <img
                             key={m.id}
-                            src={m.url || "images/projectImage.svg"}
+                            src={m.url || "/images/DJI_0404.JPG"}
                             alt="Project update"
                             className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                           />
@@ -139,21 +139,21 @@ const ViewProject = ({ projectId, onClose }) => {
                     {count >= 3 && (
                       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <img
-                          src={update.media?.[0]?.url || "images/projectImage.svg"}
+                          src={update.media?.[0]?.url || "/images/DJI_0404.JPG"}
                           alt="Project update main"
                           className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                         />
                         <div className="flex flex-col gap-4">
                           <img
                             src={
-                              update.media?.[1]?.url || "images/projectImage.svg"
+                              update.media?.[1]?.url || "/images/DJI_0404.JPG"
                             }
                             alt="Project update"
                             className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
                           />
                           <img
                             src={
-                              update.media?.[2]?.url || "images/projectImage.svg"
+                              update.media?.[2]?.url || "/images/DJI_0404.JPG"
                             }
                             alt="Project update"
                             className="h-[9.6875rem] w-full rounded-[1rem] object-cover"

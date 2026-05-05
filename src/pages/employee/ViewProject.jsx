@@ -90,19 +90,19 @@ const ViewProject = ({ setIsView }) => {
               <div className="flex items-end gap-[2.3125rem]">
                 <div className="w-full">
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
                 </div>
                 <div className="flex w-full flex-col items-start justify-between gap-[1.3125rem]">
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[9.6875rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
@@ -143,14 +143,14 @@ const ViewProject = ({ setIsView }) => {
               <div className="flex items-end gap-[2.3125rem]">
                 <div className="w-full">
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
                 </div>
                 <div className="flex w-full flex-col items-start justify-between gap-[1.3125rem]">
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
@@ -191,7 +191,7 @@ const ViewProject = ({ setIsView }) => {
               <div className="flex items-end gap-[2.3125rem]">
                 <div className="w-full">
                   <img
-                    src="/images/projectImage.svg"
+                    src="/images/DJI_0404.JPG"
                     className="h-[20.375rem] w-full rounded-[1rem] object-cover"
                     alt=""
                   />
