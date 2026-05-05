@@ -1,7 +1,8 @@
 import { toast } from "react-toastify";
 
-export const ACT_ON_JOB_OFFER_ID_VERIFY_MESSAGE =
-  "Congratulations on getting hired. To move forward with this job, please click on your profile to verify your identity.";
+// Identity (ID) verification copy — disabled
+// export const ACT_ON_JOB_OFFER_ID_VERIFY_MESSAGE =
+//   "Congratulations on getting hired. To move forward with this job, please click on your profile to verify your identity.";
 
 /** Success JSON from API: prefer explicit message fields. */
 export function getApiSuccessMessage(data) {
@@ -61,27 +62,16 @@ export function normalizeApiErrorText(error) {
   return getApiErrorMessage(error);
 }
 
-export function isNotHiredVerifyIdMessage(text) {
-  const t = text.toLowerCase();
-  return (
-    t.includes("not been hired") &&
-    (t.includes("verify") || t.includes("profile") || t.includes("dashboard"))
-  );
-}
+// export function isNotHiredVerifyIdMessage(text) {
+//   const t = text.toLowerCase();
+//   return (
+//     t.includes("not been hired") &&
+//     (t.includes("verify") || t.includes("profile") || t.includes("dashboard"))
+//   );
+// }
 
+/** Kept for callers; ID-specific branching removed. */
 export function showActOnJobOfferErrorToast(error) {
   const apiText = getApiErrorMessage(error);
-  const legacyCombined =
-    `${apiText} Check your profile or dashboard to verify your ID`.trim();
-  if (
-    isNotHiredVerifyIdMessage(apiText) ||
-    isNotHiredVerifyIdMessage(legacyCombined)
-  ) {
-    toast.success(ACT_ON_JOB_OFFER_ID_VERIFY_MESSAGE);
-  } else {
-    toast.error(
-      apiText ||
-        "Something went wrong. Check your profile or dashboard to verify your ID.",
-    );
-  }
+  toast.error(apiText || "Something went wrong. Please try again.");
 }

@@ -10,8 +10,8 @@ import {
   useCreateJobMutation,
   useEditJobMutation,
 } from "../../../redux/employerSlice";
-import { useGetProfileQuery } from "../../../redux/profileSlice";
-import { VerifyIdentityModal } from "../../../components/verification-modal";
+// import { useGetProfileQuery } from "../../../redux/profileSlice";
+// import { VerifyIdentityModal } from "../../../components/verification-modal";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
 import ChipInput from "./ChipInput";
@@ -21,16 +21,15 @@ import SubmitForApprovalOverlay from "./SubmitForApprovalOverlay";
 const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
-  const [showVerifyModal, setShowVerifyModal] = useState(false);
+  // const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [EditJob] = useEditJobMutation();
   const location = useLocation();
   const person = location.state || {};
-  const { refetch: refetchProfile } = useGetProfileQuery();
-
-  useEffect(() => {
-    refetchProfile();
-  }, [refetchProfile]);
+  // const { refetch: refetchProfile } = useGetProfileQuery();
+  // useEffect(() => {
+  //   refetchProfile();
+  // }, [refetchProfile]);
 
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", isOverlay);
@@ -111,7 +110,7 @@ const CreateJobs = () => {
   const handleSubmitForApproval = async (values, formikHelpers) => {
     // Verification gate temporarily disabled so employers can submit jobs
     // without ID verification.
-    // const result = await refetchProfile();
+    // const result = await refetchProfile(); // ID verification gate
     // if (result.error) {
     //   console.error("Profile refetch error:", result.error);
     //   return;
@@ -120,7 +119,7 @@ const CreateJobs = () => {
     // if (verificationStatus !== "success") {
     //   setShowVerifyModal(true);
     //   return;
-    // }
+    // } // ID verification gate
     if (person.id) {
       await handleEditSubmit(values, formikHelpers);
     } else {
@@ -247,12 +246,14 @@ const CreateJobs = () => {
       {isOverlay && (
         <SubmitForApprovalOverlay onClose={handleSuccessModalClose} />
       )}
+      {/* ID verification modal — disabled
       {showVerifyModal && (
         <VerifyIdentityModal
           setShowVerificationModal={setShowVerifyModal}
           setIsVerified={() => {}}
         />
       )}
+      */}
     </div>
   );
 };

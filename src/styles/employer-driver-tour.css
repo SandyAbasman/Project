@@ -1,0 +1,165 @@
+/* Employer driver.js: stack above shell + match custom guided-tour modals (Welcome / Posting / …). */
+body.driver-active svg.driver-overlay {
+  z-index: 2147483000 !important;
+}
+
+body.driver-active .driver-popover.employer-guided-driver-popover {
+  z-index: 2147483646 !important;
+}
+
+/* ---- Guided popover (matches tour modals: rounded card, primary border, UWA buttons) ---- */
+body.driver-active .employer-guided-driver-popover.driver-popover {
+  all: unset;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: auto;
+  display: block;
+  width: min(30rem, calc(100vw - 2rem));
+  min-width: min(18rem, calc(100vw - 2rem));
+  max-width: 30rem;
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid #9bb665;
+  background-color: #fff;
+  color: #1c1c1c;
+  box-shadow: 0 4px 4px rgba(147, 147, 147, 0.4);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-arrow {
+  border-width: 5px;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-title {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  margin: 0 2.25rem 0 0;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: normal;
+  color: #1c1c1c;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-description {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: #5f5f5f;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-close-btn {
+  all: unset;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  box-sizing: border-box;
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #5f5f5f;
+  transition: color 0.15s ease;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-close-btn:hover {
+  color: #1c1c1c;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-close-btn:focus-visible {
+  color: #1c1c1c;
+  outline: 2px solid #9bb665;
+  outline-offset: 2px;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-footer {
+  all: unset;
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-navigation-btns {
+  all: unset;
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-footer button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 3rem;
+  min-width: 10rem;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  body.driver-active .employer-guided-driver-popover .driver-popover-footer button {
+    flex: 0 1 auto;
+  }
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-prev-btn {
+  border: 1px solid #1d2939 !important;
+  background-color: #fff !important;
+  color: #1d2939 !important;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-prev-btn:hover,
+body.driver-active .employer-guided-driver-popover .driver-popover-prev-btn:focus {
+  background-color: #fafafa !important;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-next-btn {
+  border: 1px solid transparent !important;
+  background-color: #466804 !important;
+  color: #fff !important;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-next-btn:hover,
+body.driver-active .employer-guided-driver-popover .driver-popover-next-btn:focus {
+  background-color: #5e821d !important;
+}
+
+body.driver-active .employer-guided-driver-popover .driver-popover-btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

@@ -4,6 +4,8 @@ import { useLocation } from "react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Profile from "../components/Profile";
+import { EmployerTourProvider } from "../components/tour/useEmployerTour";
+import { EmployeeTourProvider } from "../components/tour/useEmployeeTour";
 
 const SIDEBAR_COLLAPSED_KEY = "dashboard-sidebar-collapsed";
 
@@ -57,21 +59,25 @@ export default function Index() {
       name: "Dashboard",
       link: "/employer/dashboard",
       icon: "/images/dashboard.svg",
+      dataTour: "sidebar-dashboard",
     },
     {
       name: "Create Jobs",
       link: "/employer/createjobs",
       icon: "/images/dashboardplus.svg",
+      dataTour: "sidebar-create-jobs",
     },
     {
       name: "My Jobs",
       link: "/employer/jobs",
       icon: "/images/suitcase.svg",
+      dataTour: "sidebar-my-jobs",
     },
     {
       name: "Bulk Labor Requests",
       link: "/employer/bulk-labor-requests",
       icon: "/images/UsersThree.svg",
+      dataTour: "sidebar-bulk-labor-requests",
     },
     {
       name: "Notifications",
@@ -87,26 +93,31 @@ export default function Index() {
       name: "Projects",
       link: "/employer/projects",
       icon: "/images/projects.svg",
+      dataTour: "sidebar-projects",
     },
     {
       name: "Payments",
       link: "/employer/payments",
       icon: "/images/payments.svg",
+      dataTour: "sidebar-payments",
     },
     {
       name: "Profile",
       link: "/employer/profile",
       icon: "/images/profile.svg",
+      dataTour: "sidebar-profile",
     },
     {
       name: "Support",
       link: "/employer/support",
       icon: "/images/support.svg",
+      dataTour: "sidebar-support",
     },
     {
       name: "Settings",
       link: "/employer/settings",
       icon: "/images/settings.svg",
+      dataTour: "sidebar-settings",
     },
    
   ];
@@ -116,56 +127,67 @@ export default function Index() {
       name: "Dashboard",
       link: "/employee/dashboard",
       icon: "/images/dashboard.svg",
+      dataTour: "employee-sidebar-dashboard",
     },
     {
       name: "Find Jobs",
       link: "/employee/searchjobs",
       icon: "/images/MagnifyingGlass.svg",
+      dataTour: "employee-sidebar-find-jobs",
     },
     {
       name: "Resume",
       link: "/employee/resume",
       icon: "/images/fileText.svg",
+      dataTour: "employee-sidebar-resume",
     },
     {
       name: "Notification",
-      link: "employee/notification",
+      link: "/employee/notification",
       icon: "/images/notifications.svg",
+      dataTour: "employee-sidebar-notification",
     },
     {
       name: "Blog",
       link: "/employee/blog",
       icon: "/images/newspaper.svg",
+      dataTour: "employee-sidebar-blog",
     },
     {
       name: "Manage Jobs",
       link: "/employee/managejobs",
       icon: "/images/targetIcon.svg",
+      dataTour: "employee-sidebar-manage-jobs",
     },
     {
       name: "UWA Portfolio",
       link: "/employee/portfolio",
       icon: "/images/briefcase.svg",
+      dataTour: "employee-sidebar-portfolio",
     },
     {
       name: "Profile",
       link: "/employee/profile",
       icon: "/images/profile.svg",
+      dataTour: "employee-sidebar-profile",
     },
     {
       name: "Payment",
       link: "/employee/payment",
       icon: "/images/payments.svg",
+      dataTour: "employee-sidebar-payment",
     },
     {
       name: "Support",
       link: "/employee/support",
       icon: "/images/support.svg",
+      dataTour: "employee-sidebar-support",
     },
     {
       name: "Settings",
       link: "/employee/settings",
       icon: "/images/settings.svg",
+      dataTour: "employee-sidebar-settings",
     },
   ];
 
@@ -267,7 +289,17 @@ export default function Index() {
         </div>
 
         <div className="mx-auto min-h-0 min-w-0 flex-1 w-full overflow-y-auto overflow-x-hidden overscroll-y-contain bg-[#fafafa] px-1 pt-[6rem] md:px-[4rem] md:pt-[1.31rem]">
-          <Outlet />
+          {currentroute === "employer" ? (
+            <EmployerTourProvider>
+              <Outlet />
+            </EmployerTourProvider>
+          ) : currentroute === "employee" ? (
+            <EmployeeTourProvider>
+              <Outlet />
+            </EmployeeTourProvider>
+          ) : (
+            <Outlet />
+          )}
         </div>
       </div>
     </div>

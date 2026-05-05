@@ -15,13 +15,14 @@ const JobRow = ({ job, isOpen, onClick, candidates, isLoadingCandidates }) => {
     job?.experience_years ??
     job?.experience ??
     null;
-  const idVerificationSuccess =
-    String(job?.user?.id_verification_status ?? "")
-      .trim()
-      .toLowerCase() === "success";
+  // ID verification badge — disabled (employer “verified” tick no longer uses id_verification_status)
+  // const idVerificationSuccess =
+  //   String(job?.user?.id_verification_status ?? "")
+  //     .trim()
+  //     .toLowerCase() === "success";
   const isPaid = job?.payment_complete === true;
   const isVerified =
-    idVerificationSuccess ||
+    // idVerificationSuccess ||
     Boolean(job?.user?.is_verified) ||
     Boolean(job?.user?.verified) ||
     Boolean(job?.user?.company_verified);

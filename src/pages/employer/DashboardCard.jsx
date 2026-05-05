@@ -9,9 +9,11 @@ export const DashboardCard = ({
   iconColor,
   titleColor,
   iconImageClassName,
+  dataTour,
 }) => {
   return (
     <div
+      data-tour={dataTour}
       className={`flex w-full min-h-[150px] flex-row items-center justify-between rounded-[0.5rem] p-4 md:min-h-0 md:h-[9.25rem] md:w-auto md:p-[1.25rem] ${bg}`}
     >
       <div className="flex min-w-0 flex-shrink-0 flex-col gap-1.5 md:gap-2">

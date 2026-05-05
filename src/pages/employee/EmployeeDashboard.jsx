@@ -13,9 +13,12 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 
-import { VerificationBanner } from "../../components/verification-banner";
-import { useGetProfileQuery } from "../../redux/profileSlice";
+// Identity verification (ID) — disabled
+// import { VerificationBanner } from "../../components/verification-banner";
+// import { useGetProfileQuery } from "../../redux/profileSlice";
 import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
+import { useEmployeeTour } from "../../components/tour/useEmployeeTour";
+import { employeeTourDataAttrs } from "../../components/tour/tour-targets";
 
 /** Normalize upcoming-interviews API payload to an array of interview objects. */
 function normalizeUpcomingInterviews(data) {
@@ -28,6 +31,7 @@ function normalizeUpcomingInterviews(data) {
 }
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
+  const { requestInitialWelcomeIfNeeded } = useEmployeeTour();
   const [isOverlay, setIsOverlay] = useState(false);
   const [getUserJobsData, { data: userJobs, isLoading: isUserJobsLoading }] =
     useGetEmployeeUserJobsMutation();
@@ -40,7 +44,7 @@ export default function EmployeeDashboard() {
   const { data: interview } = useGetUpcomingInterviewQuery(0);
   const { data: appliedJobs } = useGetAppliedJobsQuery();
 
-  const { data: profileData } = useGetProfileQuery();
+  // const { data: profileData } = useGetProfileQuery();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -54,6 +58,12 @@ export default function EmployeeDashboard() {
     };
     getUserJobs();
   }, [getUserJobsData, page]);
+
+  useEffect(() => {
+    if (!isLoading && !isOverlay) {
+      requestInitialWelcomeIfNeeded();
+    }
+  }, [isLoading, isOverlay, requestInitialWelcomeIfNeeded]);
 
   const transformedJobs =
     userJobs
@@ -73,17 +83,14 @@ export default function EmployeeDashboard() {
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
+      {/* Identity verification banner — disabled
       <div className="flex items-center gap-16">
         {(profileData?.id_verification_status === "pending" ||
           profileData?.id_verification_status === "failed") && (
           <VerificationBanner status={profileData?.id_verification_status} />
         )}
-
-        {/* {profileData?.id_verification_status === "pending" ||
-          (profileData?.id_verification_status === "failed" && (
-            <AcceptJobToast />
-          ))} */}
       </div>
+      */}
       {!isOverlay ? (
         <div>
           {isLoading || isUserJobsLoading ? (
@@ -93,7 +100,10 @@ export default function EmployeeDashboard() {
           ) : (
             <div className="flex w-full flex-col gap-[1.5rem]">
               {/* Dashboard Cards */}
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div
+                className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+                data-tour={employeeTourDataAttrs.dashboardCards}
+              >
                 <DashboardCard
                   bg="bg-[#DDE7C7]"
                   title="Applied Jobs"
@@ -150,7 +160,10 @@ export default function EmployeeDashboard() {
               </div>
 
               {/* Job Matches */}
-              <div className="flex flex-col gap-[0.5rem]">
+              <div
+                className="flex flex-col gap-[0.5rem]"
+                data-tour={employeeTourDataAttrs.topJobMatches}
+              >
                 <div className="flex justify-between">
                   <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
                     Top Job Matches
@@ -175,7 +188,10 @@ export default function EmployeeDashboard() {
               </div>
 
               {/* Upcoming Interviews */}
-              <div className="flex flex-col gap-[0.5rem]">
+              <div
+                className="flex flex-col gap-[0.5rem]"
+                data-tour={employeeTourDataAttrs.upcomingInterviews}
+              >
                 <h2 className="text-Semi-bold-Title-Medium text-secondary-10">
                   Upcoming Interviews
                 </h2>

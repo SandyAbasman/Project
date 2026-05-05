@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import Button from "../../components/Button";
-import {
-  useGetDashboardDataQuery,
-  useGetProfileQuery,
-} from "../../redux/profileSlice";
+import { useGetDashboardDataQuery } from "../../redux/profileSlice";
+// import { useGetProfileQuery } from "../../redux/profileSlice";
 import { EmptyState } from "./EmptyState";
 import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
@@ -11,7 +9,9 @@ import { Link, NavLink } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 import { useGetUserJobsMutation } from "../../redux/employerSlice";
 import { DashboardCard } from "./DashboardCard";
-import { VerificationBanner } from "../../components/verification-banner";
+import { useEmployerTour } from "../../components/tour/useEmployerTour";
+import { employerTourDataAttrs } from "../../components/tour/tour-targets";
+// import { VerificationBanner } from "../../components/verification-banner";
 
 const DASHBOARD_JOBS_PAGE_SIZE = 10;
 
@@ -19,8 +19,9 @@ export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
   const [page, setPage] = useState(0);
   const [getUserJobsData, { data: userJobsResponse }] = useGetUserJobsMutation();
+  const { requestInitialWelcomeIfNeeded } = useEmployerTour();
 
-  const { data: profileData } = useGetProfileQuery();
+  // const { data: profileData } = useGetProfileQuery();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -32,6 +33,12 @@ export default function EmployerDashboard() {
     };
     getUserJobs();
   }, [getUserJobsData, page]);
+
+  useEffect(() => {
+    if (!isLoading) {
+      requestInitialWelcomeIfNeeded();
+    }
+  }, [isLoading, requestInitialWelcomeIfNeeded]);
 
   const userJobs = Array.isArray(userJobsResponse)
     ? userJobsResponse
@@ -67,14 +74,19 @@ export default function EmployerDashboard() {
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
+      {/* Identity verification banner — disabled
       {(profileData?.id_verification_status === "pending" ||
         profileData?.id_verification_status === "failed") && (
         <VerificationBanner status={profileData?.id_verification_status} />
       )}
+      */}
 
       {/* <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0"> */}
       {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
-      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div
+        className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+        data-tour="employer-dashboard-cards"
+      >
         <DashboardCard
           bg="bg-[#DDE7C7]"
           title="Total Applicants"
@@ -130,6 +142,10 @@ export default function EmployerDashboard() {
           }
         />
       </div>
+      <div
+        data-tour={employerTourDataAttrs.recentJobPosts}
+        className="w-full scroll-mt-24"
+      >
       {userJobs?.length > 0 && (
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch rounded-lg bg-white px-[1rem] py-[1rem] shadow-md">
           <div className="flex h-auto w-full flex-row items-center justify-between self-stretch md:px-[1rem]">
@@ -262,6 +278,7 @@ Click on the ‘Create New Job’ button below to create your first job
           </Link>
         </EmptyState>
       )}
+      </div>
     </div>
   );
 }

@@ -113,6 +113,7 @@ export default function Sidebar({
                 key={index}
                 to={item.link}
                 title={item.name}
+                data-tour={item.dataTour}
                 className={({ isActive, isPending }) => {
                   if (isPending) return "pending";
                   const base = isActive ? navActive : navIdle;

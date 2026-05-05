@@ -8,7 +8,7 @@ import Loading from "../../components/Loading";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import PageTitle from "../../components/PageTitle";
 
-import { VerificationButton } from "../../components/VerificationButton";
+// import { VerificationButton } from "../../components/VerificationButton";
 
 const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
@@ -26,7 +26,7 @@ const EmployeeProfile = () => {
         className="max-md:px-4"
       >
         <div className="flex min-w-0 flex-shrink-0 flex-wrap items-start gap-3 sm:gap-[0.5rem] md:justify-end">
-          <VerificationButton status={profileData?.id_verification_status} />
+          {/* <VerificationButton status={profileData?.id_verification_status} /> */}
           <Link to={"#"} className="inline-flex shrink-0">
             <button
               onClick={() => setEditprofile(!editProfile)}
@@ -82,9 +82,11 @@ export const ProfileData = ({ profileData }) => {
             <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
               {profileData?.name} {profileData?.last_name}
             </h2>
+            {/* ID verified badge — disabled
             {profileData?.id_verification_status === "success" && (
               <img src="/images/blueTick.svg" alt="" />
             )}
+            */}
           </div>
 
           <p className="text-Regular-Body-Small text-neutral-60">

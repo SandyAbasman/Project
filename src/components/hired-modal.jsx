@@ -30,8 +30,11 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
       closeModal(true);
     } catch (error) {
       console.error("Failed to update job status:", error);
+      // Identity (ID) verification hint removed from error copy
       toast.error(
-        `${error.detail} Check your profile or dashboard to verify your ID `,
+        typeof error?.detail === "string" && error.detail.trim()
+          ? error.detail
+          : "Something went wrong. Please try again.",
       );
     }
   };

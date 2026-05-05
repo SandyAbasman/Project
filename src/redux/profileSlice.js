@@ -256,14 +256,15 @@ export const profileSlice = createApi({
       providesTags: ["project"],
       refetchOnMountOrArgChange: 30,
     }),
-    verifyUser: builder.mutation({
-      query: (payload) => ({
-        url: `/profile/verify-user-id/`,
-        method: "POST",
-        data: payload,
-      }),
-      invalidatesTags: ["profile"],
-    }),
+    // Identity (ID) verification — disabled
+    // verifyUser: builder.mutation({
+    //   query: (payload) => ({
+    //     url: `/profile/verify-user-id/`,
+    //     method: "POST",
+    //     data: payload,
+    //   }),
+    //   invalidatesTags: ["profile"],
+    // }),
   }),
 });
 
@@ -296,5 +297,5 @@ export const {
   useGetProjectMutation,
   useUpdateProjectMutation,
   useGetProjectByIdQuery,
-  useVerifyUserMutation
+  // useVerifyUserMutation,
 } = profileSlice;

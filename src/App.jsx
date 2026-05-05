@@ -33,7 +33,7 @@ function DashboardRouteSuspenseFallback() {
 
 // Redirect middleware
 import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
-import { VerifyId } from "./pages/employee/VerifyId.jsx";
+// import { VerifyId } from "./pages/employee/VerifyId.jsx";
 
 // Lazy-loaded dashboard and other pages
 const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
@@ -261,7 +261,7 @@ function App() {
           <Route path="employee/blog" element={<EmployeeBlog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
           <Route path="employee/singleblog/:id" element={<EmployeeBlogID />} />
-          <Route path="employee/verifyId" element={<VerifyId />} />
+          {/* <Route path="employee/verifyId" element={<VerifyId />} /> */}
         </Route>
 
         {/* Employer Routes */}
