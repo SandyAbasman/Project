@@ -60,27 +60,35 @@ export default function Header() {
         </div>
 
         <div className="flex h-auto w-1/3 flex-row items-center justify-end">
-          <div className="text-1rem items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[0.094rem] py-[0.125rem] font-medium text-OnPrimaryColor">
-            {!isAuthenticated ? (
-              <>
-                <NavLink to="/signup">
-                  <Button className="transition-[filter,transform] duration-200 ease-out hover:brightness-110 active:scale-[0.98] active:brightness-[0.96]">
-                    Sign Up
-                  </Button>
-                </NavLink>
-                <NavLink to="/login">
-                  <Button className="bg-white text-primary-40">Log In</Button>
-                </NavLink>
-              </>
-            ) : (
+          {!isAuthenticated ? (
+            <div className="relative isolate inline-flex items-stretch rounded-[6.25rem] bg-primary-40 px-[0.094rem] py-[0.125rem] font-medium">
+              <NavLink
+                to="/signup"
+                className="peer/signup relative z-10 inline-flex items-center justify-center rounded-[6.25rem] px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-white transition-colors duration-300 hover:text-primary-40 md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]"
+              >
+                Sign Up
+              </NavLink>
+              <NavLink
+                to="/login"
+                className="peer/login relative z-10 inline-flex items-center justify-center rounded-[6.25rem] px-[1rem] py-[0.375rem] text-Medium-Body-Small font-medium text-primary-40 transition-colors duration-300 peer-hover/signup:text-white md:py-[0.75rem] md:text-Medium-Body-Large lg:py-[0.625rem]"
+              >
+                Log In
+              </NavLink>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-[2px] right-[2px] z-[1] w-[calc(50%-2px)] rounded-[6.25rem] bg-white shadow-sm transition-transform duration-300 ease-out peer-hover/signup:-translate-x-full motion-reduce:transition-none"
+              />
+            </div>
+          ) : (
+            <div className="text-1rem items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 px-[0.094rem] py-[0.125rem] font-medium text-OnPrimaryColor">
               <Button
                 onClick={handleLogout}
                 className="bg-white text-primary-40"
               >
                 Logout
               </Button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </header>
     </Layout>
