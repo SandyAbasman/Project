@@ -207,7 +207,14 @@ function App() {
           }
           errorElement={<ErrorPage />}
         >
-          <Route index element={<LandingPage />} />
+          <Route
+            index
+            element={
+              <RedirectIfAuthenticated>
+                <LandingPage />
+              </RedirectIfAuthenticated>
+            }
+          />
           <Route
             path="signup"
             element={
