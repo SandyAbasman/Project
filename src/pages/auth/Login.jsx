@@ -104,7 +104,7 @@ export default function Login() {
   };
 
   return (
-    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[1rem]">
+    <div className="flex h-screen w-full flex-row items-center justify-center bg-[#F3F3F3] md:items-start md:py-[1rem]">
       <Formik
         initialValues={{
           email_or_phone: "",
@@ -116,8 +116,8 @@ export default function Login() {
         }}
       >
         {() => (
-          <div className="flex h-auto w-full flex-col items-center justify-center lg:w-1/2 lg:justify-start lg:px-[4rem] lg:py-[0.1rem]">
-            <div className="flex h-full w-full shrink-0 flex-col items-center gap-[1.5rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.5rem] lg:h-auto lg:gap-[0.5rem] lg:px-[3rem] lg:py-[1rem]">
+          <div className="flex h-auto w-full flex-col items-center justify-center md:w-1/2 md:justify-start md:px-[4rem] md:py-[0.1rem]">
+            <div className="flex h-full w-full shrink-0 flex-col items-center gap-[1.5rem] rounded-[1.5rem] bg-white px-[1rem] py-[1.5rem] md:h-auto md:gap-[0.5rem] md:px-[3rem] md:py-[1rem]">
               <AuthTitle
                 title="Welcome back"
                 subTitle="Please enter your details to log in"

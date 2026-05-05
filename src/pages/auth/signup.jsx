@@ -244,7 +244,7 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex min-h-dvh w-full flex-row items-center justify-center bg-[#F3F3F3] lg:items-start lg:py-[0.5rem]">
+    <div className="flex min-h-dvh w-full flex-row items-center justify-center bg-[#F3F3F3] md:items-start md:py-[0.5rem]">
       {/* // Formik form wrapper with initial values and validation */}
       <Formik
         initialValues={{
@@ -272,8 +272,8 @@ export default function Signup() {
       >
         {({ values }) => (
           // Form container
-          <div className="h-auto w-full flex-row items-center justify-center lg:w-[45%]">
-            <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.1rem] rounded-[1.5rem] bg-white px-[1rem] py-[0.4rem] lg:w-full lg:px-[3rem]">
+          <div className="h-auto w-full flex-row items-center justify-center md:w-[45%]">
+            <div className="flex h-auto w-full shrink-0 flex-col items-center gap-[0.1rem] rounded-[1.5rem] bg-white px-[1rem] py-[0.4rem] md:w-full md:px-[3rem]">
               {/* Form title */}
               <AuthTitle
                 title="Create Account"
