@@ -30,7 +30,7 @@ function DiscoverNewJobs({ jobs: userJobs }) {
   return (
     userJobs?.length >= 2 && (
       <Layout
-        shellClassName="relative z-20 -mt-32 h-auto w-full border-[0.5px] border-primary-40 bg-primary-40 sm:-mt-36 md:-mt-52 lg:-mt-64"
+        shellClassName="relative z-20 -mt-48 h-auto w-full border-[0.5px] border-primary-40 bg-primary-40 sm:-mt-56 md:-mt-72 lg:-mt-[22rem]"
         constrainContent={false}
         className="!px-0 items-center justify-center gap-[3rem] pb-[1.5rem] pt-[0.1rem] md:gap-[0rem]"
       >
