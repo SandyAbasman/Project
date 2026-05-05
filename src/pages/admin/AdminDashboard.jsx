@@ -12,6 +12,8 @@ import { Link } from "react-router";
 import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import { AdminEmptyState } from "../../components/admin-empty-state";
+import { useAdminTour } from "../../components/tour/useAdminTour";
+import { adminTourDataAttrs } from "../../components/tour/tour-targets";
 
 const RECENT_APPLICATIONS_PAGE_SIZE = 10;
 
@@ -28,6 +30,7 @@ function normalizeJobsListResponse(raw) {
 const AdminDashboard = () => {
   const [page, setPage] = useState(0);
   const [updateJobs] = useUpdateJobsMutation();
+  const { requestInitialWelcomeIfNeeded } = useAdminTour();
 
   // Fetch dashboard statistics (like active jobs, applicants, etc.)
   const { data: dashboardData, isLoading } = useGetDashboardStatsQuery();
@@ -77,6 +80,12 @@ const AdminDashboard = () => {
     ? totalPages > 1
     : hasNextPage || hasPrevPage;
 
+  useEffect(() => {
+    if (!isLoading) {
+      requestInitialWelcomeIfNeeded();
+    }
+  }, [isLoading, requestInitialWelcomeIfNeeded]);
+
   if (isLoading) {
     return (
       <div className="grid min-h-screen w-full place-items-center">
@@ -114,7 +123,10 @@ const AdminDashboard = () => {
 
 const DashboardStatsCards = ({ dashboardData }) => {
   return (
-    <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div
+      className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+      data-tour={adminTourDataAttrs.dashboardCards}
+    >
       <DashboardCard
         bg="bg-[#DDE7C7]"
         title="Active Jobs"
@@ -173,7 +185,10 @@ const DashboardStatsCards = ({ dashboardData }) => {
 
 const RecentApplications = ({ jobsList, handleReject, pagination }) => {
   return (
-    <div className="flex w-full max-w-full flex-col gap-4 px-3 sm:px-[1rem]">
+    <div
+      className="flex w-full max-w-full flex-col gap-4 px-3 sm:px-[1rem]"
+      data-tour={adminTourDataAttrs.recentApplications}
+    >
       <div className="flex items-center justify-between">
         <h3 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
           Recent Applications

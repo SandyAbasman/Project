@@ -77,3 +77,40 @@ export const employeeTourDataAttrs = {
   sidebarSupport: "employee-sidebar-support",
   sidebarSettings: "employee-sidebar-settings",
 };
+
+/** Admin guided tour persistence */
+export const ADMIN_TOUR_STORAGE_KEY = "admin_tour_v1";
+
+export function markAdminTourDone() {
+  try {
+    localStorage.setItem(ADMIN_TOUR_STORAGE_KEY, "done");
+  } catch {
+    /* ignore */
+  }
+}
+
+export function isAdminTourDone() {
+  try {
+    return localStorage.getItem(ADMIN_TOUR_STORAGE_KEY) === "done";
+  } catch {
+    return false;
+  }
+}
+
+/** `data-tour` values for admin dashboard, header, and sidebar */
+export const adminTourDataAttrs = {
+  dashboardCards: "admin-dashboard-cards",
+  recentApplications: "admin-recent-applications",
+  blogPreviewCta: "admin-blog-preview-cta",
+  notificationsBell: "admin-notifications-bell",
+  sidebarDashboard: "admin-sidebar-dashboard",
+  sidebarJobManagement: "admin-sidebar-jobmanagement",
+  sidebarBulkLaborRequests: "admin-sidebar-bulk-labor-requests",
+  sidebarNotification: "admin-sidebar-notification",
+  sidebarEmployers: "admin-sidebar-employers",
+  sidebarEmployees: "admin-sidebar-employees",
+  sidebarBlog: "admin-sidebar-blog",
+  sidebarProject: "admin-sidebar-project-management",
+  sidebarPayment: "admin-sidebar-payment",
+  sidebarSupport: "admin-sidebar-support",
+};

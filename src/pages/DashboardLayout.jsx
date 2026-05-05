@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import Profile from "../components/Profile";
 import { EmployerTourProvider } from "../components/tour/useEmployerTour";
 import { EmployeeTourProvider } from "../components/tour/useEmployeeTour";
+import { AdminTourProvider } from "../components/tour/useAdminTour";
 
 const SIDEBAR_COLLAPSED_KEY = "dashboard-sidebar-collapsed";
 
@@ -196,51 +197,61 @@ export default function Index() {
       name: "Dashboard",
       link: "/admin/dashboard",
       icon: "/images/dashboard.svg",
+      dataTour: "admin-sidebar-dashboard",
     },
     {
       name: "Job Management",
       link: "/admin/jobmanagement",
       icon: "/images/briefcase.svg",
+      dataTour: "admin-sidebar-jobmanagement",
     },
     {
       name: "Bulk Labor Requests",
       link: "/admin/bulk-labor-requests",
       icon: "/images/UsersThree.svg",
+      dataTour: "admin-sidebar-bulk-labor-requests",
     },
     {
       name: "Notification",
       link: "/admin/notification",
       icon: "/images/notifications.svg",
+      dataTour: "admin-sidebar-notification",
     },
     {
       name: "Employers",
       link: "/admin/employers",
       icon: "/images/employerStar.svg",
+      dataTour: "admin-sidebar-employers",
     },
     {
       name: "Employees",
       link: "/admin/employees",
       icon: "/images/usersdash.svg",
+      dataTour: "admin-sidebar-employees",
     },
     {
       name: "Blog",
       link: "/admin/blog",
       icon: "/images/newspaper.svg",
+      dataTour: "admin-sidebar-blog",
     },
     {
       name: "Project",
-      link: "admin/project-management",
+      link: "/admin/project-management",
       icon: "/images/projects.svg",
+      dataTour: "admin-sidebar-project-management",
     },
     {
       name: "Payment",
       link: "/admin/payment",
       icon: "/images/payments.svg",
+      dataTour: "admin-sidebar-payment",
     },
     {
       name: "Support",
       link: "/admin/support",
       icon: "/images/support.svg",
+      dataTour: "admin-sidebar-support",
     },
   ];
   const navItems =
@@ -297,6 +308,10 @@ export default function Index() {
             <EmployeeTourProvider>
               <Outlet />
             </EmployeeTourProvider>
+          ) : currentroute === "admin" ? (
+            <AdminTourProvider>
+              <Outlet />
+            </AdminTourProvider>
           ) : (
             <Outlet />
           )}
