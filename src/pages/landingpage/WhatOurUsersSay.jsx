@@ -22,12 +22,12 @@ const WhatOurUsersSayCard = ({
   nameColor,
 }) => (
   <div
-    className={` ${className} || flex w-full min-w-0 flex-col items-start gap-[1rem] rounded-[1.5rem] bg-primary-40 px-4 py-5 sm:px-6 sm:py-6 lg:h-auto lg:w-1/3 lg:px-[2rem] lg:py-[2rem]`}
+    className={` ${className} || flex w-full min-w-0 flex-col items-start gap-[1rem] rounded-[1.5rem] bg-primary-40 px-4 py-5 sm:px-6 sm:py-6 md:h-auto md:w-1/3 md:px-[2rem] md:py-[2rem]`}
   >
     <img src={icon} alt="icon" />
 
     <p
-      className={`text-Regular-Body-Medium lg:text-Regular-Body-Large ${textColor}`}
+      className={`text-Regular-Body-Medium md:text-Regular-Body-Large ${textColor}`}
     >
       {text}
     </p>
@@ -44,7 +44,7 @@ const WhatOurUsersSayCard = ({
       <div>
         <h3 className={`text-Medium-Title-Medium ${nameColor}`}>{name}</h3>
         <p
-          className={`text-Regular-Body-Medium lg:text-Regular-Body-Large ${occupationColor} `}
+          className={`text-Regular-Body-Medium md:text-Regular-Body-Large ${occupationColor} `}
         >
           {occupation}
         </p>
@@ -57,7 +57,7 @@ const WhatOurUsersSay = () => {
   return (
     <div
       id="testimonial"
-      className="relative my-[3rem] w-full min-w-0 lg:mb-0 lg:mt-16"
+      className="relative my-[3rem] w-full min-w-0 md:mb-0 md:mt-16"
     >
       <img
         className="absolute bottom-0 left-0 z-0"
@@ -65,16 +65,16 @@ const WhatOurUsersSay = () => {
         alt="bottom-left-icon"
       />
       <img
-        className="absolute right-0 top-0 z-0 h-[4.75rem] w-[4.25rem] lg:h-[12.9375rem] lg:w-[11.9375rem]"
+        className="absolute right-0 top-0 z-0 h-[4.75rem] w-[4.25rem] md:h-[12.9375rem] md:w-[11.9375rem]"
         src={topRightCircleIcon}
         alt="top-right-circle icon"
       />
-      <Layout className="relative z-10 flex flex-col gap-[3rem] pb-[2rem] pt-[4rem] lg:gap-16 lg:py-16">
+      <Layout className="relative z-10 flex flex-col gap-[3rem] pb-[2rem] pt-[4rem] md:gap-16 md:py-16">
       <div className="flex h-auto w-full flex-row items-center justify-center">
         <Title title1="What Our" title2="Users" title3="Say" />
       </div>
 
-      <div className="z-10 flex h-auto w-full flex-col items-start justify-center gap-[1.5rem] self-stretch lg:z-0 lg:flex-row lg:items-center lg:justify-start lg:gap-[2.38rem]">
+      <div className="z-10 flex h-auto w-full flex-col items-start justify-center gap-[1.5rem] self-stretch md:z-0 md:flex-row md:items-center md:justify-start md:gap-[2.38rem]">
         <WhatOurUsersSayCard
           icon={thunderstormicon}
           text={`Joining this platform was the best career decision I've made. Within a

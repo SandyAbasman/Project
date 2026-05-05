@@ -115,7 +115,7 @@ function LandingFaq() {
     <Layout
       id="faq"
       shellClassName="relative overflow-hidden bg-gradient-to-b from-[#f0f4fb] via-white to-primary-100/30"
-      className="relative py-12 sm:py-14 md:py-16 lg:py-20"
+      className="relative py-12 sm:py-14 md:py-16 md:py-20"
     >
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -126,14 +126,14 @@ function LandingFaq() {
         <div className="absolute bottom-0 left-1/3 h-[14rem] w-[14rem] -translate-x-1/2 rounded-full bg-primary-50/40 blur-3xl" />
       </div>
 
-      <div className="relative z-[1] flex flex-col gap-10 lg:gap-14">
+      <div className="relative z-[1] flex flex-col gap-10 md:gap-14">
         <Title
           title1="Frequently"
           title2="asked questions"
           subTitle="Everything job seekers and employers need to know—clear answers in one place."
         />
 
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 lg:gap-10 xl:max-w-6xl">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 md:gap-10 xl:max-w-6xl">
           <FaqColumn
             icon={UserRound}
             headingId="landing-faq-job-seekers-heading"

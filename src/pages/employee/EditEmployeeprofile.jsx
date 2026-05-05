@@ -275,11 +275,13 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           // Prepare the data to match the expected request body.
           // For fields that are not updated via the form (like employee_skill_category, job, etc.),
           // we use the values from the profileData.
+          const normalizedPhone = String(values.phone ?? "").trim();
           const formattedData = {
             name: values.name,
             last_name: values.last_name,
             email: values.email,
-            phone: values.phone,
+            phone: normalizedPhone || null,
+            phone_number: normalizedPhone || null,
             employee_skill_category: profileData.employee_skill_category || "",
             job: profileData.job || "",
             industry: profileData.industry || "",
@@ -328,7 +330,16 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           }
         }}
       >
-        {({ values, setFieldValue, errors, touched }) => (
+        {({
+          values,
+          setFieldValue,
+          errors,
+          touched,
+          validateForm,
+          setTouched,
+          submitForm,
+          isSubmitting,
+        }) => (
           <Form className="flex w-full flex-col gap-6">
             <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
               <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10">
@@ -336,28 +347,28 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               </h2>
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
               <TextInput
-                label="First Name"
+                label="First Name *"
                 name="name"
                 error={touched.name && errors.name}
               />
               <TextInput
-                label="Last Name"
+                label="Last Name *"
                 name="last_name"
                 error={touched.last_name && errors.last_name}
               />
               <TextInput
-                label="Email"
+                label="Email *"
                 name="email"
                 type="email"
                 error={touched.email && errors.email}
               />
               <TextInput
-                label="Phone Number"
+                label="Phone Number *"
                 name="phone"
                 error={touched.phone && errors.phone}
               />
               <TextInput
-                label="Current Role"
+                label="Current Role *"
                 name="current_role"
                 error={touched.current_role && errors.current_role}
               />
@@ -369,7 +380,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               />
             </div>
             <TextInput
-              label="Years of experience"
+              label="Years of experience *"
               name="years_of_experience"
               error={touched.years_of_experience && errors.years_of_experience}
             />
@@ -377,7 +388,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             {/* Field for converting the boolean to a select with "Yes" or "No" */}
             <div className="flex w-full min-w-0 flex-row items-center justify-start gap-3">
               <label className="shrink-0 text-sm font-medium leading-snug text-gray-700 whitespace-nowrap">
-                Available to start immediately
+                Available to start immediately *
               </label>
               <Field
                 as="select"
@@ -393,7 +404,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
             {/* Chip input for skills */}
             <ChipInput
-              label="Skills"
+              label="Skills *"
               name="skill_items"
               values={values.skill_items}
               setFieldValue={setFieldValue}
@@ -402,7 +413,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
 
             {/* Chip input for certifications */}
             <ChipInput
-              label="Certifications"
+              label="Certifications *"
               name="certification_items"
               values={values.certification_items}
               setFieldValue={setFieldValue}
@@ -420,7 +431,21 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 Cancel
               </Button>
               <Button
-                type="submit"
+                type="button"
+                onClick={async () => {
+                  const formErrors = await validateForm();
+                  if (Object.keys(formErrors).length > 0) {
+                    const touchedFields = Object.keys(formErrors).reduce(
+                      (acc, key) => ({ ...acc, [key]: true }),
+                      {},
+                    );
+                    setTouched(touchedFields, true);
+                    toast.error("Please fill all required fields.");
+                    return;
+                  }
+                  await submitForm();
+                }}
+                disabled={isSubmitting}
                 className="box-border flex w-full min-h-[3rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-transparent !bg-primary-40 px-6 py-3 text-Medium-Body-Small text-OnPrimaryColor transition-colors duration-200 hover:!border-transparent hover:!bg-primary-30 md:w-[17.875rem] md:max-w-none"
               >
                 Save Changes

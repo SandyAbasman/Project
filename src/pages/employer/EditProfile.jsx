@@ -36,13 +36,15 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
   const handleSubmit = async (values) => {
     try {
+      const normalizedPhone = String(values.phoneNumber ?? "").trim();
       const formattedData = {
         company_name: values.companyName,
         name: values.name || "",
         last_name: values.last_name || "",
         industry: values.industry,
         email: values.email,
-        phone: values.phoneNumber,
+        phone: normalizedPhone || null,
+        phone_number: normalizedPhone || null,
         company_description: values.description,
         website: values.website,
         company_size: values.size,
@@ -154,30 +156,30 @@ const EditProfile = ({ setEditprofile, profileData }) => {
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
-          {() => (
+          {({ validateForm, setTouched, submitForm, isSubmitting }) => (
             <Form className="flex w-full flex-col gap-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
                   className={fieldClass}
-                  label="First Name"
+                  label="First Name *"
                   name="name"
                 />
                 <TextInput
                   className={fieldClass}
-                  label="Last Name"
+                  label="Last Name *"
                   name="last_name"
                 />
               </div>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
                   className={fieldClass}
-                  label="Company Name"
+                  label="Company Name *"
                   name="companyName"
                   type="text"
                 />
                 <TextInput
                   className={fieldClass}
-                  label="Industry"
+                  label="Industry *"
                   name="industry"
                   as="select"
                   type="text"
@@ -193,13 +195,13 @@ const EditProfile = ({ setEditprofile, profileData }) => {
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-8">
                 <TextInput
                   className={fieldClass}
-                  label="Email"
+                  label="Email *"
                   name="email"
                   type="email"
                 />
                 <TextInput
                   className={fieldClass}
-                  label="Phone Number"
+                  label="Phone Number *"
                   name="phoneNumber"
                   type="tel"
                 />
@@ -207,7 +209,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
 
               <TextArea
                 className="min-h-[116px]"
-                label="Company Description"
+                label="Company Description *"
                 name="description"
                 type="text-area"
               />
@@ -220,7 +222,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                 />
                 <TextInput
                   className={fieldClass}
-                  label="company Size"
+                  label="company Size *"
                   name="size"
                   as="select"
                   type="text"
@@ -237,7 +239,7 @@ const EditProfile = ({ setEditprofile, profileData }) => {
               </div>
               <TextInput
                 className={fieldClass}
-                label="Location"
+                label="Location *"
                 as="select"
                 name="location"
                 type="text"
@@ -309,7 +311,21 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   Cancel
                 </Button>
                 <Button
-                  type="submit"
+                  type="button"
+                  onClick={async () => {
+                    const errors = await validateForm();
+                    if (Object.keys(errors).length > 0) {
+                      const touchedFields = Object.keys(errors).reduce(
+                        (acc, key) => ({ ...acc, [key]: true }),
+                        {},
+                      );
+                      setTouched(touchedFields, true);
+                      toast.error("Please fill all required fields.");
+                      return;
+                    }
+                    await submitForm();
+                  }}
+                  disabled={isSubmitting}
                   className="box-border flex w-full min-h-[3rem] shrink-0 items-center justify-center gap-2.5 rounded-[6.25rem] border border-transparent !bg-primary-40 px-6 py-3 text-Medium-Body-Small tracking-[0.5px] text-OnPrimaryColor transition-colors duration-200 hover:!border-transparent hover:!bg-primary-30 md:w-[17.875rem] md:max-w-none"
                 >
                   Save changes

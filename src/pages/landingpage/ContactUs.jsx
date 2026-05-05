@@ -44,7 +44,7 @@ const LeftContactUs = () => {
       onSubmit={handleSubmit}
     >
       {({ isSubmitting }) => (
-        <Form className="flex h-[30rem] flex-col gap-6 overflow-hidden rounded-[2rem] border border-primary-40 bg-white p-5 lg:gap-7 lg:p-7">
+        <Form className="flex h-[30rem] flex-col gap-6 overflow-hidden rounded-[2rem] border border-primary-40 bg-white p-5 md:gap-7 md:p-7">
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1 [scrollbar-gutter:stable]">
             {/* Name Field */}
             <div className="h-auto w-full space-y-4">
@@ -125,7 +125,7 @@ const LeftContactUs = () => {
 };
 
 const RightContactUS = () => (
-  <div className="relative hidden h-64 min-h-[16rem] w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:rounded-[2rem] lg:w-1/2 lg:basis-1/2 lg:flex-shrink-0">
+  <div className="relative hidden h-64 min-h-[16rem] w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:rounded-[2rem] md:w-1/2 md:basis-1/2 md:flex-shrink-0">
     <img
       src="/images/IMG_1800.jpg"
       className="h-full w-full object-cover object-center"
@@ -138,10 +138,10 @@ const ContactUs = () => {
   return (
     <Layout
       id="contact"
-      shellClassName="mt-[3rem] bg-[#F3F3F3] lg:mt-0"
-      className="w-full pb-[3rem] pt-[0.1rem] lg:pt-16 lg:pb-[10rem]"
+      shellClassName="mt-[3rem] bg-[#F3F3F3] md:mt-0"
+      className="w-full pb-[3rem] pt-[0.1rem] md:pt-16 md:pb-[10rem]"
     >
-      <div className="flex w-full flex-col items-center gap-8 lg:gap-10">
+      <div className="flex w-full flex-col items-center gap-8 md:gap-10">
         <Title
           className="mx-auto w-full max-w-[42rem] items-center text-center"
           title1="Contact"
@@ -154,8 +154,8 @@ const ContactUs = () => {
           </span>
         </Title>
 
-        <div className="flex w-full flex-col gap-[2rem] lg:flex-row lg:items-start lg:gap-[2rem]">
-          <div className="flex w-full flex-1 flex-col lg:w-1/2 lg:basis-1/2 lg:flex-shrink-0">
+        <div className="flex w-full flex-col gap-[2rem] md:flex-row md:items-start md:gap-[2rem]">
+          <div className="flex w-full flex-1 flex-col md:w-1/2 md:basis-1/2 md:flex-shrink-0">
             <LeftContactUs />
           </div>
           <RightContactUS />

@@ -10,13 +10,14 @@ import {
   useCreateJobMutation,
   useEditJobMutation,
 } from "../../../redux/employerSlice";
-// import { useGetProfileQuery } from "../../../redux/profileSlice";
+import { useGetProfileQuery } from "../../../redux/profileSlice";
 // import { VerifyIdentityModal } from "../../../components/verification-modal";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
 import ChipInput from "./ChipInput";
 import RoleTypeahead from "../BulkLaborRequestsCreate/RoleTypeahead";
 import SubmitForApprovalOverlay from "./SubmitForApprovalOverlay";
+import { toast } from "react-toastify";
 
 const CreateJobs = () => {
   const navigate = useNavigate();
@@ -26,10 +27,7 @@ const CreateJobs = () => {
   const [EditJob] = useEditJobMutation();
   const location = useLocation();
   const person = location.state || {};
-  // const { refetch: refetchProfile } = useGetProfileQuery();
-  // useEffect(() => {
-  //   refetchProfile();
-  // }, [refetchProfile]);
+  const { refetch: refetchProfile } = useGetProfileQuery();
 
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", isOverlay);
@@ -108,6 +106,35 @@ const CreateJobs = () => {
   };
 
   const handleSubmitForApproval = async (values, formikHelpers) => {
+    const profileResult = await refetchProfile();
+    if (profileResult.error || !profileResult.data) {
+      toast.error(
+        "Unable to verify your profile right now. Please try again shortly.",
+      );
+      return;
+    }
+
+    const profile = profileResult.data;
+    const hasValue = (v) => String(v ?? "").trim() !== "";
+    const requiredProfileFields = [
+      profile.name,
+      profile.last_name,
+      profile.email,
+      profile.phone ?? profile.phone_number,
+      profile.company_name,
+      profile.company_description,
+      profile.company_size,
+      profile.location,
+      profile.industry,
+    ];
+    const isProfileComplete = requiredProfileFields.every(hasValue);
+    if (!isProfileComplete) {
+      toast.error(
+        "Please complete your profile before submitting a job for approval.",
+      );
+      return;
+    }
+
     // Verification gate temporarily disabled so employers can submit jobs
     // without ID verification.
     // const result = await refetchProfile(); // ID verification gate
