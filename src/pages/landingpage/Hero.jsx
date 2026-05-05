@@ -85,9 +85,15 @@ const LeftHero = () => {
 const RightHero = () => {
   return (
     <div
-      className="hidden shrink-0 flex-col justify-end bg-[url('/heroimage.png')] bg-cover bg-center md:-mt-3 md:flex w-[717px] h-[920px] max-w-full max-h-full"
+      className="hidden h-[920px] w-full shrink-0 overflow-hidden md:-mt-3 md:flex md:w-1/2 md:basis-1/2"
       aria-hidden
-    ></div>
+    >
+      <img
+        src="/images/This is to be used for the main picture.png"
+        alt=""
+        className="h-full w-full object-cover object-center"
+      />
+    </div>
   );
 };
 

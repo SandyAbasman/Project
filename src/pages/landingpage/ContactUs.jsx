@@ -125,9 +125,9 @@ const LeftContactUs = () => {
 };
 
 const RightContactUS = () => (
-  <div className="relative hidden min-h-[16rem] h-64 w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:flex-1 md:rounded-[2rem]">
+  <div className="relative hidden h-64 min-h-[16rem] w-full overflow-hidden rounded-2xl sm:h-80 md:flex md:h-[30rem] md:rounded-[2rem] lg:w-1/2 lg:basis-1/2 lg:flex-shrink-0">
     <img
-      src="/images/DJI_0404.JPG"
+      src="/images/IMG_1800.jpg"
       className="h-full w-full object-cover object-center"
       alt="Construction professional at work"
     />
@@ -155,7 +155,7 @@ const ContactUs = () => {
         </Title>
 
         <div className="flex w-full flex-col gap-[2rem] lg:flex-row lg:items-start lg:gap-[2rem]">
-          <div className="flex w-full flex-1 flex-col">
+          <div className="flex w-full flex-1 flex-col lg:w-1/2 lg:basis-1/2 lg:flex-shrink-0">
             <LeftContactUs />
           </div>
           <RightContactUS />

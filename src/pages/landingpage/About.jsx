@@ -5,10 +5,10 @@ import shieldicon from "../../assets/Shieldicon.svg";
 import clockicon from "../../assets/Clockicon.svg";
 
 const TopAbout = () => (
-  <div className="flex h-auto w-full flex-col-reverse items-center justify-start gap-[4rem] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+  <div className="flex h-auto w-full flex-col items-center justify-start gap-[4rem] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
     <div className="h-auto w-full lg:w-1/2 lg:flex-shrink-0 lg:basis-1/2">
       <img
-        src="/images/This is to be used for the main picture.png"
+        src="/images/DJI_0404.JPG"
         className="mx-auto h-auto max-h-[min(55vh,21rem)] w-full object-cover sm:max-h-none sm:h-[20.9375rem] lg:h-[39.8125rem]"
         alt=""
       />
