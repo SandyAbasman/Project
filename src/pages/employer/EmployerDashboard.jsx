@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Button from "../../components/Button";
-import { useGetDashboardDataQuery } from "../../redux/profileSlice";
+import { useGetDashboardDataQuery, useGetProfileQuery } from "../../redux/profileSlice";
 // import { useGetProfileQuery } from "../../redux/profileSlice";
 import { EmptyState } from "./EmptyState";
 import { Plus } from "lucide-react";
@@ -14,9 +14,34 @@ import { employerTourDataAttrs } from "../../components/tour/tour-targets";
 // import { VerificationBanner } from "../../components/verification-banner";
 
 const DASHBOARD_JOBS_PAGE_SIZE = 10;
+const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => String(profile?.company_name ?? "").trim() !== "",
+  (profile) => String(profile?.company_description ?? "").trim() !== "",
+  (profile) => String(profile?.company_size ?? "").trim() !== "",
+  (profile) => String(profile?.location ?? "").trim() !== "",
+  (profile) => String(profile?.industry ?? "").trim() !== "",
+  (profile) => String(profile?.linkedin ?? "").trim() !== "",
+  (profile) => String(profile?.twitter ?? "").trim() !== "",
+  (profile) => String(profile?.facebook ?? "").trim() !== "",
+  (profile) => String(profile?.photo ?? "").trim() !== "",
+];
+
+function getEmployerProfileCompletionPercent(profile) {
+  const total = EMPLOYER_PROFILE_COMPLETION_CHECKS.length;
+  const completed = EMPLOYER_PROFILE_COMPLETION_CHECKS.filter((check) =>
+    check(profile),
+  ).length;
+  return Math.round((completed / total) * 100);
+}
 
 export default function EmployerDashboard() {
   const { data: dashboardData, isLoading } = useGetDashboardDataQuery();
+  const { data: profileData } = useGetProfileQuery();
   const [page, setPage] = useState(0);
   const [getUserJobsData, { data: userJobsResponse }] = useGetUserJobsMutation();
   const { requestInitialWelcomeIfNeeded } = useEmployerTour();
@@ -57,6 +82,7 @@ export default function EmployerDashboard() {
     totalPages != null ? page < totalPages - 1 : (userJobs?.length ?? 0) >= DASHBOARD_JOBS_PAGE_SIZE;
   const hasPrev = page > 0;
   const showPagination = (userJobs?.length ?? 0) > 0 && (hasNext || hasPrev);
+  const profileCompletion = getEmployerProfileCompletionPercent(profileData);
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
@@ -141,6 +167,28 @@ export default function EmployerDashboard() {
               : "text-[#E52A25]"
           }
         />
+      </div>
+      <div className="w-full rounded-xl border border-neutral-80 bg-white p-4 md:p-5">
+        <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+          Profile completion
+        </h3>
+        <div className="mt-3 flex flex-col gap-1.5">
+          <div className="flex items-center justify-between">
+            <p className="text-Regular-Body-Medium text-neutral-60">
+              Complete your profile
+            </p>
+            <p className="text-Medium-Body-Medium text-primary-20">
+              {profileCompletion}%
+            </p>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-90">
+            <div
+              className="h-full rounded-full bg-primary-40 transition-[width] duration-500"
+              style={{ width: `${profileCompletion}%` }}
+              aria-hidden
+            />
+          </div>
+        </div>
       </div>
       <div
         data-tour={employerTourDataAttrs.recentJobPosts}

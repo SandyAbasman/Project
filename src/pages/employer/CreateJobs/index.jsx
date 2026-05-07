@@ -116,10 +116,12 @@ const CreateJobs = () => {
 
     const profile = profileResult.data;
     const hasValue = (v) => String(v ?? "").trim() !== "";
+    // Required employer profile fields before allowing "Submit For Approval"
+    // on Create Job: first/last name, company, industry, phone, description,
+    // company size, and location.
     const requiredProfileFields = [
       profile.name,
       profile.last_name,
-      profile.email,
       profile.phone ?? profile.phone_number,
       profile.company_name,
       profile.company_description,

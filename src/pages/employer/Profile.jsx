@@ -59,6 +59,31 @@ const Profile = () => {
 
 export default Profile;
 
+const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => String(profile?.company_name ?? "").trim() !== "",
+  (profile) => String(profile?.company_description ?? "").trim() !== "",
+  (profile) => String(profile?.company_size ?? "").trim() !== "",
+  (profile) => String(profile?.location ?? "").trim() !== "",
+  (profile) => String(profile?.industry ?? "").trim() !== "",
+  (profile) => String(profile?.linkedin ?? "").trim() !== "",
+  (profile) => String(profile?.twitter ?? "").trim() !== "",
+  (profile) => String(profile?.facebook ?? "").trim() !== "",
+  (profile) => String(profile?.photo ?? "").trim() !== "",
+];
+
+function getEmployerProfileCompletionPercent(profile) {
+  const total = EMPLOYER_PROFILE_COMPLETION_CHECKS.length;
+  const completed = EMPLOYER_PROFILE_COMPLETION_CHECKS.filter((check) =>
+    check(profile),
+  ).length;
+  return Math.round((completed / total) * 100);
+}
+
 const PLACEHOLDER_COMPANY_NAME = "No company name added yet";
 const PLACEHOLDER_COMPANY_DESCRIPTION =
   "No company description yet. Edit your profile to share what your organization does, your mission, and the kind of talent you’re looking for.";
@@ -81,20 +106,59 @@ const ProfileData = ({ profileData }) => {
   const hasCompanyDescription = Boolean(
     profileData?.company_description?.trim(),
   );
+  const completionPercent = getEmployerProfileCompletionPercent(profileData);
+  const ringSize = 120;
+  const strokeWidth = 8;
+  const radius = (ringSize - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (completionPercent / 100) * circumference;
 
   return (
     <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-neutral-80 bg-[#F8FAF3] p-4 md:gap-6 md:rounded-2xl md:p-6">
       {/* Company Info Section */}
       <div className="flex w-full flex-col items-start gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
-        <div className="flex-shrink-0">
-          <img
-            src={
-              profileData?.photo ||
-              "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
-            }
-            className="h-16 w-16 rounded-full object-cover md:h-28 md:w-28"
-            alt="Company logo"
-          />
+        <div className="flex shrink-0 flex-col items-center gap-2">
+          <div className="relative h-20 w-20 md:h-[9rem] md:w-[9rem]">
+            <svg
+              viewBox={`0 0 ${ringSize} ${ringSize}`}
+              className="absolute inset-0 h-full w-full -rotate-90"
+              aria-hidden
+            >
+              <circle
+                cx={ringSize / 2}
+                cy={ringSize / 2}
+                r={radius}
+                fill="none"
+                stroke="#E5E7EB"
+                strokeWidth={strokeWidth}
+              />
+              <circle
+                cx={ringSize / 2}
+                cy={ringSize / 2}
+                r={radius}
+                fill="none"
+                stroke="#90AF52"
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                className="transition-[stroke-dashoffset] duration-500"
+              />
+            </svg>
+            <div className="absolute inset-[0.45rem] overflow-hidden rounded-full md:inset-[0.75rem]">
+              <img
+                src={
+                  profileData?.photo ||
+                  "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
+                }
+                className="h-full w-full object-cover"
+                alt="Company logo"
+              />
+            </div>
+          </div>
+          <p className="text-[0.7rem] font-medium text-primary-20 md:text-xs">
+            Profile {completionPercent}% complete
+          </p>
         </div>
 
         <div className="flex min-w-0 flex-col gap-1 md:gap-2">

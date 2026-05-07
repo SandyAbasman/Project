@@ -16,6 +16,29 @@ import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
+const RESUME_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
+  (profile) => String(profile?.bio ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
+  (profile) => String(profile?.cv ?? "").trim() !== "",
+  (_profile, experience) => Array.isArray(experience) && experience.length > 0,
+  (_profile, _experience, education) =>
+    Array.isArray(education) && education.length > 0,
+];
+
+function getResumeCompletionPercent(profile, experience, education) {
+  const total = RESUME_COMPLETION_CHECKS.length;
+  const completed = RESUME_COMPLETION_CHECKS.filter((check) =>
+    check(profile, experience, education),
+  ).length;
+  return Math.round((completed / total) * 100);
+}
+
 const Resume = () => {
   const { data: profileData } = useGetProfileQuery();
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -96,6 +119,11 @@ const ResumeDetails = () => {
         });
     return `${start} – ${end}`;
   };
+  const completionPercent = getResumeCompletionPercent(
+    profileData,
+    experienceData,
+    educationData,
+  );
 
   return (
     <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:px-2 md:py-8">
@@ -103,6 +131,18 @@ const ResumeDetails = () => {
         {/* Left: white column with mint section cards (Figma 938:25047) */}
         <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-2 pt-0">
           <section className="flex flex-col gap-2 rounded-b-lg rounded-t-2xl bg-secondary-95 p-6">
+            <div className="mb-2 flex w-full flex-col gap-1">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-90">
+                <div
+                  className="h-full rounded-full bg-primary-40 transition-[width] duration-500"
+                  style={{ width: `${completionPercent}%` }}
+                  aria-hidden
+                />
+              </div>
+              <p className="text-Regular-Body-Small text-neutral-60">
+                Resume completion: {completionPercent}%
+              </p>
+            </div>
             <ResumeSectionHeader>Personal Details</ResumeSectionHeader>
             <div className="flex flex-col items-start">
               <p className="text-Semi-bold-Title-Medium text-primary-10">

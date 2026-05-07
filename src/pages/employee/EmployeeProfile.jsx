@@ -54,6 +54,30 @@ const EmployeeProfile = () => {
 
 export default EmployeeProfile;
 
+const PROFILE_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
+  (profile) =>
+    profile?.years_of_experience !== null &&
+    profile?.years_of_experience !== undefined &&
+    String(profile?.years_of_experience ?? "").trim() !== "",
+  (profile) => typeof profile?.can_start_immediately === "boolean",
+  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
+  (profile) =>
+    Array.isArray(profile?.certifications) && profile.certifications.length > 0,
+  (profile) => String(profile?.photo ?? "").trim() !== "",
+];
+
+function getProfileCompletionPercent(profile) {
+  const total = PROFILE_COMPLETION_CHECKS.length;
+  const completed = PROFILE_COMPLETION_CHECKS.filter((check) => check(profile)).length;
+  return Math.round((completed / total) * 100);
+}
+
 export const ProfileData = ({ profileData }) => {
   if (!profileData) {
     return (
@@ -63,18 +87,58 @@ export const ProfileData = ({ profileData }) => {
     );
   }
 
+  const completionPercent = getProfileCompletionPercent(profileData);
+  const ringSize = 120;
+  const strokeWidth = 8;
+  const radius = (ringSize - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (completionPercent / 100) * circumference;
+
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       <div className="flex w-full flex-row items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
-        <div className="flex-shrink-0">
-          <img
-            src={
-              profileData?.photo ||
-              "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
-            }
-            className="h-16 w-16 rounded-full object-cover md:h-28 md:w-28"
-            alt="User photo"
-          />
+        <div className="flex shrink-0 flex-col items-center gap-2">
+          <div className="relative h-20 w-20 md:h-[9rem] md:w-[9rem]">
+            <svg
+              viewBox={`0 0 ${ringSize} ${ringSize}`}
+              className="absolute inset-0 h-full w-full -rotate-90"
+              aria-hidden
+            >
+              <circle
+                cx={ringSize / 2}
+                cy={ringSize / 2}
+                r={radius}
+                fill="none"
+                stroke="#E5E7EB"
+                strokeWidth={strokeWidth}
+              />
+              <circle
+                cx={ringSize / 2}
+                cy={ringSize / 2}
+                r={radius}
+                fill="none"
+                stroke="#90AF52"
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                className="transition-[stroke-dashoffset] duration-500"
+              />
+            </svg>
+            <div className="absolute inset-[0.45rem] overflow-hidden rounded-full md:inset-[0.75rem]">
+              <img
+                src={
+                  profileData?.photo ||
+                  "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png"
+                }
+                className="h-full w-full object-cover"
+                alt="User photo"
+              />
+            </div>
+          </div>
+          <p className="text-[0.7rem] font-medium text-primary-20 md:text-xs">
+            Profile {completionPercent}% complete
+          </p>
         </div>
 
         <div className="flex flex-col items-start justify-center gap-[0.25rem]">

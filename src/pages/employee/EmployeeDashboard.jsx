@@ -9,6 +9,11 @@ import {
   useGetEmployeeUserJobsMutation,
   useGetUpcomingInterviewQuery,
 } from "../../redux/employeeSlice";
+import {
+  useGetEducationQuery,
+  useGetJobExperienceQuery,
+  useGetProfileQuery,
+} from "../../redux/profileSlice";
 import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
@@ -29,8 +34,52 @@ function normalizeUpcomingInterviews(data) {
   if (typeof data === "object" && data.job) return [data];
   return [];
 }
+
+const PROFILE_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
+  (profile) =>
+    profile?.years_of_experience !== null &&
+    profile?.years_of_experience !== undefined &&
+    String(profile?.years_of_experience ?? "").trim() !== "",
+  (profile) => typeof profile?.can_start_immediately === "boolean",
+  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
+  (profile) =>
+    Array.isArray(profile?.certifications) && profile.certifications.length > 0,
+  (profile) => String(profile?.photo ?? "").trim() !== "",
+];
+
+const RESUME_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
+  (profile) => String(profile?.bio ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
+  (profile) => String(profile?.cv ?? "").trim() !== "",
+  (_profile, experience) => Array.isArray(experience) && experience.length > 0,
+  (_profile, _experience, education) =>
+    Array.isArray(education) && education.length > 0,
+];
+
+function computeCompletionPercent(checks, profile, experience, education) {
+  const total = checks.length;
+  const completed = checks.filter((check) =>
+    check(profile, experience, education),
+  ).length;
+  return Math.round((completed / total) * 100);
+}
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
+  const { data: profileData } = useGetProfileQuery();
+  const { data: experienceData } = useGetJobExperienceQuery();
+  const { data: educationData } = useGetEducationQuery();
   const { requestInitialWelcomeIfNeeded } = useEmployeeTour();
   const [isOverlay, setIsOverlay] = useState(false);
   const [getUserJobsData, { data: userJobs, isLoading: isUserJobsLoading }] =
@@ -79,6 +128,18 @@ export default function EmployeeDashboard() {
       })) || [];
 
   const upcomingInterviewsList = normalizeUpcomingInterviews(interview);
+  const profileCompletion = computeCompletionPercent(
+    PROFILE_COMPLETION_CHECKS,
+    profileData,
+    experienceData,
+    educationData,
+  );
+  const resumeCompletion = computeCompletionPercent(
+    RESUME_COMPLETION_CHECKS,
+    profileData,
+    experienceData,
+    educationData,
+  );
 
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
@@ -158,6 +219,10 @@ export default function EmployeeDashboard() {
                   }
                 />
               </div>
+              <CompletionProgressCard
+                profileCompletion={profileCompletion}
+                resumeCompletion={resumeCompletion}
+              />
 
               {/* Job Matches */}
               <div
@@ -215,6 +280,42 @@ export default function EmployeeDashboard() {
       ) : (
         <JobDetails setIsOverlay={setIsOverlay} />
       )}
+    </div>
+  );
+}
+
+function CompletionProgressCard({ profileCompletion, resumeCompletion }) {
+  if (profileCompletion >= 100 && resumeCompletion >= 100) {
+    return null;
+  }
+
+  return (
+    <div className="w-full rounded-xl border border-neutral-80 bg-white p-4 md:p-5">
+      <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+        Completion Progress
+      </h3>
+      <div className="mt-4 flex flex-col gap-4">
+        <ProgressRow label="Profile completion" value={profileCompletion} />
+        <ProgressRow label="Resume completion" value={resumeCompletion} />
+      </div>
+    </div>
+  );
+}
+
+function ProgressRow({ label, value }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between">
+        <p className="text-Regular-Body-Medium text-neutral-60">{label}</p>
+        <p className="text-Medium-Body-Medium text-primary-20">{value}%</p>
+      </div>
+      <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-90">
+        <div
+          className="h-full rounded-full bg-primary-40 transition-[width] duration-500"
+          style={{ width: `${value}%` }}
+          aria-hidden
+        />
+      </div>
     </div>
   );
 }

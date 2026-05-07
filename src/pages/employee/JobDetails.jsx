@@ -18,8 +18,42 @@ import {
   useGetEmployeeJobByIdQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
+import {
+  useGetEducationQuery,
+  useGetJobExperienceQuery,
+  useGetProfileQuery,
+} from "../../redux/profileSlice";
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
+
+const APPLY_GUARD_REQUIRED_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
+  (profile) =>
+    profile?.years_of_experience !== null &&
+    profile?.years_of_experience !== undefined &&
+    String(profile?.years_of_experience ?? "").trim() !== "",
+  (profile) => typeof profile?.can_start_immediately === "boolean",
+  // "Personal details section" — treat as Bio filled.
+  (profile) => String(profile?.bio ?? "").trim() !== "",
+  (_profile, experience) => Array.isArray(experience) && experience.length > 0,
+  (profile, _experience, education) =>
+    (Array.isArray(education) && education.length > 0) ||
+    String(profile?.cv ?? "").trim() !== "",
+];
+
+function computeApplyReadiness({ profile, experience, education }) {
+  const total = APPLY_GUARD_REQUIRED_CHECKS.length;
+  const completed = APPLY_GUARD_REQUIRED_CHECKS.filter((check) =>
+    check(profile, experience, education),
+  ).length;
+  const percent = Math.round((completed / total) * 100);
+  return { percent, completed, total };
+}
 
 const JobDetails = ({ setIsOverlay }) => {
   const { id } = useParams();
@@ -28,9 +62,53 @@ const JobDetails = ({ setIsOverlay }) => {
   const { data: job, isLoading, error } = useGetEmployeeJobByIdQuery(id);
   const [triggerSaveJob, { data: savedData, isLoading: isSaving }] =
     useLazySaveEmployeeJobsQuery();
+  const { data: profileData, refetch: refetchProfile, isFetching: profileBusy } =
+    useGetProfileQuery();
+  const {
+    data: experienceData,
+    refetch: refetchExperience,
+    isFetching: experienceBusy,
+  } = useGetJobExperienceQuery();
+  const {
+    data: educationData,
+    refetch: refetchEducation,
+    isFetching: educationBusy,
+  } = useGetEducationQuery();
 
   const [isApplyForJob, setIsApplyForJob] = useState(false);
   const isSaved = savedData?.saved ?? job?.saved ?? false;
+
+  const handleStartApply = async () => {
+    if (profileBusy || experienceBusy || educationBusy) return;
+    try {
+      const [p, e, ed] = await Promise.all([
+        refetchProfile(),
+        refetchExperience(),
+        refetchEducation(),
+      ]);
+      const profile = p.data ?? profileData;
+      const experience = e.data ?? experienceData;
+      const education = ed.data ?? educationData;
+
+      if (!profile) {
+        toast.error("Unable to verify your profile right now. Please try again.");
+        return;
+      }
+
+      const { percent } = computeApplyReadiness({ profile, experience, education });
+      if (percent < 75) {
+        toast.error(
+          "Complete at least 75 percent of your profile before you can apply for a job",
+        );
+        return;
+      }
+
+      setIsApplyForJob(true);
+    } catch (err) {
+      console.error("Failed to verify apply readiness:", err);
+      toast.error("Unable to verify your profile right now. Please try again.");
+    }
+  };
 
   const handleSaveJob = async (jobId) => {
     if (!jobId || isSaving) return;
@@ -167,7 +245,7 @@ const JobDetails = ({ setIsOverlay }) => {
           <div className="flex w-full flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
             <Button
               variant="outline"
-              onClick={() => setIsApplyForJob(true)}
+              onClick={handleStartApply}
               className="w-full gap-2 py-2.5 sm:w-auto sm:text-base md:py-[0.75rem] hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white active:!border-primary-30 active:!bg-primary-30 active:!text-white"
             >
               <Send className="h-5 w-5 shrink-0 text-inherit" aria-hidden />

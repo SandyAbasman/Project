@@ -8,8 +8,9 @@ function profileHrefForPathname(pathname) {
   return null;
 }
 
-/** Exists in `public/` — `/no_photo.jpg` is not shipped, so avoid broken fallback. */
-const AVATAR_FALLBACK = "/images/profileImage.svg";
+/** Match app-wide placeholder used in profile screens. */
+const AVATAR_FALLBACK =
+  "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png";
 
 function isExternalPhotoUrl(url) {
   return typeof url === "string" && /^https?:\/\//i.test(url.trim());
