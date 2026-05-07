@@ -16,6 +16,19 @@ import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 
+function normalizeListResponse(raw) {
+  if (Array.isArray(raw)) return raw.filter(Boolean);
+  if (Array.isArray(raw?.results)) return raw.results.filter(Boolean);
+  if (Array.isArray(raw?.data)) return raw.data.filter(Boolean);
+  return [];
+}
+
+function getProfileSkills(profile) {
+  if (Array.isArray(profile?.skills)) return profile.skills;
+  if (Array.isArray(profile?.skill_items)) return profile.skill_items;
+  return [];
+}
+
 const RESUME_COMPLETION_CHECKS = [
   (profile) => String(profile?.name ?? "").trim() !== "",
   (profile) => String(profile?.last_name ?? "").trim() !== "",
@@ -24,11 +37,11 @@ const RESUME_COMPLETION_CHECKS = [
   (profile) => String(profile?.email ?? "").trim() !== "",
   (profile) =>
     String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
+  (profile) => getProfileSkills(profile).length > 0,
   (profile) => String(profile?.cv ?? "").trim() !== "",
-  (_profile, experience) => Array.isArray(experience) && experience.length > 0,
+  (_profile, experience) => normalizeListResponse(experience).length > 0,
   (_profile, _experience, education) =>
-    Array.isArray(education) && education.length > 0,
+    normalizeListResponse(education).length > 0,
 ];
 
 function getResumeCompletionPercent(profile, experience, education) {
@@ -119,6 +132,9 @@ const ResumeDetails = () => {
         });
     return `${start} – ${end}`;
   };
+  const experienceList = normalizeListResponse(experienceData);
+  const educationList = normalizeListResponse(educationData);
+  const skillList = getProfileSkills(profileData);
   const completionPercent = getResumeCompletionPercent(
     profileData,
     experienceData,
@@ -163,7 +179,7 @@ const ResumeDetails = () => {
           <section className="flex flex-col gap-4 rounded-lg bg-secondary-95 p-6">
             <ResumeSectionHeader>Job Experience</ResumeSectionHeader>
             <div className="flex flex-col gap-6">
-              {experienceData?.map((exp) => (
+              {experienceList.map((exp) => (
                 <div key={exp.id} className="flex flex-col gap-4">
                   <div>
                     <p className="text-Medium-Title-Medium text-neutral-20">
@@ -194,7 +210,7 @@ const ResumeDetails = () => {
               Education and Certifications
             </ResumeSectionHeader>
             <div className="flex flex-col gap-4">
-              {educationData?.map((edu) => (
+              {educationList.map((edu) => (
                 <div key={edu.id}>
                   <p className="text-base font-semibold leading-8 text-primary-10">
                     {edu.degree} in {edu.field_of_study}
@@ -238,13 +254,15 @@ const ResumeDetails = () => {
           <div className="flex flex-col gap-[0.2rem] rounded-lg bg-white p-6 md:gap-4">
             <ResumeSectionHeader>Skills</ResumeSectionHeader>
             <div className="flex max-md:mt-2 flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:mt-0 md:min-h-[155px] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-3">
-              {profileData?.skills?.length > 0 ? (
-                profileData.skills.map((skill) => (
+              {skillList.length > 0 ? (
+                skillList.map((skill, index) => (
                   <div
-                    key={skill.id}
+                    key={skill?.id ?? `${String(skill)}-${index}`}
                     className="flex h-9 w-fit items-center justify-center rounded-full bg-secondary-60 px-3 py-2 text-Regular-Body-Medium text-white"
                   >
-                    <span className="whitespace-nowrap">{skill.name}</span>
+                    <span className="whitespace-nowrap">
+                      {typeof skill === "string" ? skill : skill?.name}
+                    </span>
                   </div>
                 ))
               ) : (

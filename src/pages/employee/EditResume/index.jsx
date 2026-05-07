@@ -48,6 +48,17 @@ const formatSkillsForApi = (skills) => {
   return "";
 };
 
+const buildEducationPayload = (edu) => {
+  const payload = { ...edu };
+  if (!String(payload.start_date ?? "").trim()) {
+    delete payload.start_date;
+  }
+  if (payload.currently_in_school || !String(payload.end_date ?? "").trim()) {
+    delete payload.end_date;
+  }
+  return payload;
+};
+
 /** Profile API expects both `skill_items` (array) and `skills` (comma string). */
 const MAX_PROFILE_SKILLS = 5;
 const aggregateSkillItemsFromExperience = (jobExperience) => {
@@ -111,6 +122,7 @@ const EditResume = ({ profileData, setSelectedTab }) => {
             : [{ ...defaultExperienceItem }],
           education: educationData?.length
             ? educationData.map((edu) => ({
+                id: edu.id,
                 university: edu.university,
                 degree: edu.degree,
                 field_of_study: edu.field_of_study,
@@ -171,10 +183,11 @@ const EditResume = ({ profileData, setSelectedTab }) => {
               await deleteEducation(id).unwrap();
             }
             for (const edu of values.education) {
+              const payload = buildEducationPayload(edu);
               if (edu.id) {
-                await updateEducation({ id: edu.id, ...edu }).unwrap();
+                await updateEducation({ id: edu.id, ...payload }).unwrap();
               } else {
-                await createEducation(edu).unwrap();
+                await createEducation(payload).unwrap();
               }
             }
             toast.success("Profile updated successfully!");

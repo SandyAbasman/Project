@@ -26,7 +26,20 @@ import {
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
 
-const APPLY_GUARD_REQUIRED_CHECKS = [
+function normalizeListResponse(raw) {
+  if (Array.isArray(raw)) return raw.filter(Boolean);
+  if (Array.isArray(raw?.results)) return raw.results.filter(Boolean);
+  if (Array.isArray(raw?.data)) return raw.data.filter(Boolean);
+  return [];
+}
+
+function getProfileSkills(profile) {
+  if (Array.isArray(profile?.skills)) return profile.skills;
+  if (Array.isArray(profile?.skill_items)) return profile.skill_items;
+  return [];
+}
+
+const PROFILE_COMPLETION_CHECKS = [
   (profile) => String(profile?.name ?? "").trim() !== "",
   (profile) => String(profile?.last_name ?? "").trim() !== "",
   (profile) => String(profile?.email ?? "").trim() !== "",
@@ -38,19 +51,32 @@ const APPLY_GUARD_REQUIRED_CHECKS = [
     profile?.years_of_experience !== undefined &&
     String(profile?.years_of_experience ?? "").trim() !== "",
   (profile) => typeof profile?.can_start_immediately === "boolean",
-  // "Personal details section" — treat as Bio filled.
+  (profile) => getProfileSkills(profile).length > 0,
+  (profile) =>
+    Array.isArray(profile?.certifications) && profile.certifications.length > 0,
+  (profile) => String(profile?.photo ?? "").trim() !== "",
+];
+
+const RESUME_COMPLETION_CHECKS = [
+  (profile) => String(profile?.name ?? "").trim() !== "",
+  (profile) => String(profile?.last_name ?? "").trim() !== "",
+  (profile) => String(profile?.current_role ?? "").trim() !== "",
   (profile) => String(profile?.bio ?? "").trim() !== "",
-  (_profile, experience) => Array.isArray(experience) && experience.length > 0,
-  (profile, _experience, education) =>
-    (Array.isArray(education) && education.length > 0) ||
-    String(profile?.cv ?? "").trim() !== "",
+  (profile) => String(profile?.email ?? "").trim() !== "",
+  (profile) =>
+    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
+  (profile) => getProfileSkills(profile).length > 0,
+  (profile) => String(profile?.cv ?? "").trim() !== "",
+  (_profile, experience) => normalizeListResponse(experience).length > 0,
+  (_profile, _experience, education) =>
+    normalizeListResponse(education).length > 0,
 ];
 
 const APPLY_MINIMUM_COMPLETION_PERCENT = 75;
 
-function computeApplyReadiness({ profile, experience, education }) {
-  const total = APPLY_GUARD_REQUIRED_CHECKS.length;
-  const completed = APPLY_GUARD_REQUIRED_CHECKS.filter((check) =>
+function computeCompletionPercent(checks, { profile, experience, education }) {
+  const total = checks.length;
+  const completed = checks.filter((check) =>
     check(profile, experience, education),
   ).length;
   const rawPercent = (completed / total) * 100;
@@ -98,12 +124,19 @@ const JobDetails = ({ setIsOverlay }) => {
         return;
       }
 
-      const { rawPercent } = computeApplyReadiness({
+      const profileCompletion = computeCompletionPercent(
+        PROFILE_COMPLETION_CHECKS,
+        { profile, experience, education },
+      );
+      const resumeCompletion = computeCompletionPercent(RESUME_COMPLETION_CHECKS, {
         profile,
         experience,
         education,
       });
-      if (rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT) {
+      if (
+        profileCompletion.rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT ||
+        resumeCompletion.rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT
+      ) {
         toast.error(
           "Complete at least 75 percent of your resume and profile to apply for a job",
         );
