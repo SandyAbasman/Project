@@ -46,13 +46,16 @@ const APPLY_GUARD_REQUIRED_CHECKS = [
     String(profile?.cv ?? "").trim() !== "",
 ];
 
+const APPLY_MINIMUM_COMPLETION_PERCENT = 75;
+
 function computeApplyReadiness({ profile, experience, education }) {
   const total = APPLY_GUARD_REQUIRED_CHECKS.length;
   const completed = APPLY_GUARD_REQUIRED_CHECKS.filter((check) =>
     check(profile, experience, education),
   ).length;
-  const percent = Math.round((completed / total) * 100);
-  return { percent, completed, total };
+  const rawPercent = (completed / total) * 100;
+  const percent = Math.round(rawPercent);
+  return { percent, rawPercent, completed, total };
 }
 
 const JobDetails = ({ setIsOverlay }) => {
@@ -95,10 +98,14 @@ const JobDetails = ({ setIsOverlay }) => {
         return;
       }
 
-      const { percent } = computeApplyReadiness({ profile, experience, education });
-      if (percent < 75) {
+      const { rawPercent } = computeApplyReadiness({
+        profile,
+        experience,
+        education,
+      });
+      if (rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT) {
         toast.error(
-          "Complete at least 75 percent of your profile before you can apply for a job",
+          "Complete at least 75 percent of your resume and profile to apply for a job",
         );
         return;
       }
