@@ -1,13 +1,18 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import {
   createBrowserRouter,
   createRoutesFromElements,
   Route,
   RouterProvider,
+  Link,
   useRouteError,
 } from "react-router";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import Loading from "./components/Loading";
+import {
+  errorPageIllustration,
+  offlinePageIllustration,
+} from "./assets/error-pages/illustrations";
 
 // Layout and regular pages
 import RootLayout from "./pages/RootLayout";
@@ -129,57 +134,107 @@ const BlogPreview = React.lazy(() => import("./pages/admin/BlogPreview.jsx"));
    Error, NotFound, and Offline Page Components
 -------------------------------------------------------------------------- */
 
+const getIsOnline = () => typeof navigator === "undefined" || navigator.onLine;
+
+const pageStateButtonClass =
+  "inline-flex w-full items-center justify-center rounded-[6.25rem] bg-primary-40 px-6 py-3 text-Medium-Body-Large tracking-[0.03125rem] text-primary-100 transition-colors duration-200 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-40 focus-visible:ring-offset-2";
+
+const PageState = ({
+  title,
+  subtitle,
+  description,
+  imageSrc = errorPageIllustration,
+  imageClassName = "max-w-[20rem] sm:max-w-[26rem] md:max-w-[35rem]",
+  actionLabel = "Go Back Home",
+  actionTo = "/",
+  onAction,
+  actionClassName = "max-w-[18.5rem]",
+}) => {
+  const actionClasses = `${pageStateButtonClass} ${actionClassName}`;
+
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-[#FAFAFA] px-4 py-10 font-inter text-center sm:px-6 sm:py-12 md:px-8 md:py-16">
+      <section className="flex w-full max-w-[75rem] flex-col items-center gap-5 sm:gap-6">
+        <h1 className="max-w-full text-[2rem] font-semibold leading-tight tracking-[-0.015625rem] text-primary-10 sm:text-[2.75rem] md:text-[3.5625rem] md:leading-[4rem]">
+          {title}
+        </h1>
+
+        <img
+          src={imageSrc}
+          alt=""
+          aria-hidden="true"
+          className={`h-auto w-full ${imageClassName}`}
+        />
+
+        <div className="flex w-full max-w-[55.125rem] flex-col gap-2 px-1">
+          {subtitle ? (
+            <p className="text-lg font-medium leading-7 text-neutral-20 md:text-Medium-Title-Large">
+              {subtitle}
+            </p>
+          ) : null}
+          <p className="text-sm leading-6 tracking-[0.03125rem] text-neutral-40 sm:text-Regular-Body-Large">
+            {description}
+          </p>
+        </div>
+
+        {actionTo ? (
+          <Link to={actionTo} className={actionClasses}>
+            {actionLabel}
+          </Link>
+        ) : (
+          <button type="button" onClick={onAction} className={actionClasses}>
+            {actionLabel}
+          </button>
+        )}
+      </section>
+    </main>
+  );
+};
+
 // ErrorPage: Displays error information when a route error occurs.
 const ErrorPage = () => {
   const error = useRouteError();
   console.error(error);
+
   return (
-    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
-      <h1 className="mb-4 text-3xl font-bold">Oops! Something went wrong.</h1>
-      {/* <p className="mb-4">
-        {error.statusText || error.message || "An unexpected error occurred."}
-      </p> */}
-      <a href="/" className="text-primary-40 underline">
-        Go back Home
-      </a>
-    </div>
+    <PageState
+      title="Oops! Something Went Wrong"
+      subtitle="Looks like something went off the path"
+      description="An unexpected error occurred. Please return home and try again."
+    />
   );
 };
 
 // NotFoundPage: Displays when no matching route is found (404).
 const NotFoundPage = () => {
   return (
-    <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
-      <h1 className="mb-4 text-4xl font-bold">404 - Page Not Found</h1>
-      <p className="mb-4">The page you are looking for does not exist.</p>
-      <a href="/" className="text-primary-40 underline">
-        Go back Home
-      </a>
-    </div>
+    <PageState
+      title="Oops! Page Not Found"
+      subtitle="Looks like you’ve wandered off the path"
+      description="The page you’re looking for might have been removed, renamed, or never existed."
+    />
   );
 };
 
 // OfflinePage: Displays when the user is offline.
-// const OfflinePage = () => {
-//   const handleRetry = () => {
-//     window.location.reload();
-//   };
+const OfflinePage = () => {
+  const handleRetry = () => {
+    window.location.reload();
+  };
 
-//   return (
-//     <div className="flex h-screen flex-col items-center justify-center bg-[#FAFAFA] p-4 text-center">
-//       <h1 className="mb-4 text-3xl font-bold">{`You're Offline`}</h1>
-//       <p className="mb-4">
-//         Please check your internet connection and try again.
-//       </p>
-//       <button
-//         onClick={handleRetry}
-//         className="rounded-[6.25rem] border border-primary-40 bg-none px-4 py-2 text-primary-40 hover:bg-primary-40 hover:text-white"
-//       >
-//         Try Again
-//       </button>
-//     </div>
-//   );
-// };
+  return (
+    <PageState
+      title="You’re Offline!"
+      description="Please check your internet connection and try again."
+      imageSrc={offlinePageIllustration}
+      imageClassName="max-w-[18rem] sm:max-w-[24rem] md:max-w-[31.5rem]"
+      actionLabel="Try Again"
+      actionTo={null}
+      onAction={handleRetry}
+      actionClassName="max-w-[13rem]"
+    />
+  );
+};
 
 /* --------------------------------------------------------------------------
    Main App Component and Routing Setup
@@ -187,11 +242,30 @@ const NotFoundPage = () => {
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const [isOnline, setIsOnline] = useState(getIsOnline);
 
-  // If there's no internet connection, show the OfflinePage.
-  // if (!navigator.onLine) {
-  //   return <OfflinePage />;
-  // }
+  useEffect(() => {
+    const updateOnlineStatus = () => {
+      setIsOnline(getIsOnline());
+    };
+
+    [errorPageIllustration, offlinePageIllustration].forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    return () => {
+      window.removeEventListener("online", updateOnlineStatus);
+      window.removeEventListener("offline", updateOnlineStatus);
+    };
+  }, []);
+
+  if (!isOnline) {
+    return <OfflinePage />;
+  }
 
   // Create the router with our routes including error boundaries and a 404 route.
   const router = createBrowserRouter(
