@@ -302,18 +302,10 @@ const NotificationCard = ({ notification, onClick, onMakePayment }) => {
               </div>
             </div>
             <div className="flex w-full items-start justify-between gap-2">
-              {showMakePaymentCta ? (
-                <p className="max-w-full flex-1 text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
-                  Your job post for{" "}
-                  {notification?.job?.title?.trim() || "this role"} is active.
-                  Payment is required before a talent is assigned to you. Make
-                  payment now.
-                </p>
-              ) : (
-                <p className="max-w-full flex-1 text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
-                  {notification.description}
-                </p>
-              )}
+              <p className="max-w-full flex-1 text-Regular-Body-Small text-neutral-40 md:w-[80%] md:text-Regular-Body-Large">
+                {String(notification?.description ?? "").trim() ||
+                  "No additional details."}
+              </p>
               {showPaidBadge && (
                 <div className="ml-2 flex shrink-0 items-start">
                   <img

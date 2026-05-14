@@ -263,6 +263,9 @@ export default function EmployerDashboard() {
                   }
 
                   const jobTitle = { name: person.title };
+                  const actionDisabled =
+                    person.status !== "draft" &&
+                    person.payment_complete === false;
 
                   return (
                     <tr
@@ -287,17 +290,34 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {formattedDate}
                       </td>
-                      <td className="w-1/3 py-4 pl-2 text-center text-success-40 hover:underline sm:w-1/4 sm:pl-4 md:w-1/4">
-                        <NavLink
-                          state={person.status === "draft" ? person : jobTitle}
-                          to={
-                            person.status === "draft"
-                              ? `/employer/createjobs`
-                              : `/employer/job_candidates/${person.id}`
-                          }
-                        >
-                          {person.status === "draft" ? "Edit" : "View"}
-                        </NavLink>
+                      <td
+                        className={`w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4 ${
+                          actionDisabled
+                            ? "text-neutral-50"
+                            : "text-success-40 hover:underline"
+                        }`}
+                      >
+                        {actionDisabled ? (
+                          <span
+                            className="cursor-not-allowed select-none text-neutral-50"
+                            aria-disabled="true"
+                          >
+                            View
+                          </span>
+                        ) : (
+                          <NavLink
+                            state={
+                              person.status === "draft" ? person : jobTitle
+                            }
+                            to={
+                              person.status === "draft"
+                                ? `/employer/createjobs`
+                                : `/employer/job_candidates/${person.id}`
+                            }
+                          >
+                            {person.status === "draft" ? "Edit" : "View"}
+                          </NavLink>
+                        )}
                       </td>
                     </tr>
                   );

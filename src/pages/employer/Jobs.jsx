@@ -127,6 +127,20 @@ export default function Jobs() {
       className: "text-start",
       render: (_, record) => {
         const jobTitle = { name: record.title };
+        const actionDisabled =
+          record.status !== "draft" && record.payment_complete === false;
+
+        if (actionDisabled) {
+          return (
+            <span
+              className="cursor-not-allowed select-none text-nowrap text-start text-xs text-neutral-50 md:text-left md:text-Medium-Body-Large"
+              aria-disabled="true"
+            >
+              View <span className="hidden md:inline"> Candidates</span>
+            </span>
+          );
+        }
+
         return (
           <NavLink
             state={record.status === "draft" ? record : jobTitle}
