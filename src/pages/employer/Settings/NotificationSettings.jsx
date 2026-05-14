@@ -1,12 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
-import {
-  Bell,
-  Mail,
-  MessageSquare,
-  ToggleLeftIcon,
-  ToggleRightIcon,
-} from "lucide-react";
+import { Bell, Mail, ToggleLeftIcon, ToggleRightIcon } from "lucide-react";
 import PageTitle from "../../../components/PageTitle";
 import {
   SETTINGS_PANEL_CARD,
@@ -25,7 +19,6 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
   const [settings, setSettings] = useState({
     get_application_updates: false,
     get_job_alerts: false,
-    get_interview_reminders: false,
   });
 
   useEffect(() => {
@@ -33,7 +26,6 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
       setSettings({
         get_application_updates: profileData.get_application_updates,
         get_job_alerts: profileData.get_job_alerts,
-        get_interview_reminders: profileData.get_interview_reminders,
       });
   }, [profileData]);
 
@@ -88,9 +80,7 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
           </button>
         </div>
 
-        <div
-          className={`${SETTINGS_TOGGLE_ROW_SHELL} border-b border-[#CECECE]`}
-        >
+        <div className={SETTINGS_TOGGLE_ROW_SHELL}>
           <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
             <div className={SETTINGS_ROW_ICON_CIRCLE}>
               <Bell className={SETTINGS_ROW_ICON_GLYPH} />
@@ -110,36 +100,6 @@ const NotificationSettings = ({ profileData, updateProfile }) => {
             onClick={() => handleToggle("get_job_alerts")}
           >
             {settings.get_job_alerts ? (
-              <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
-            ) : (
-              <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />
-            )}
-          </button>
-        </div>
-
-        <div className={SETTINGS_TOGGLE_ROW_SHELL}>
-          <div className="flex min-w-0 flex-1 items-center gap-[1rem]">
-            <div className={SETTINGS_ROW_ICON_CIRCLE}>
-              <MessageSquare className={SETTINGS_ROW_ICON_GLYPH} />
-            </div>
-
-            <div className={NOTIFICATION_ROW_TEXT_COL}>
-              <h3 className={NOTIFICATION_ROW_TITLE}>
-                Interview Reminders
-              </h3>
-              <p className={NOTIFICATION_ROW_DESCRIPTION}>
-                Get SMS reminders for interviews
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            aria-pressed={settings.get_interview_reminders}
-            aria-label="Interview reminder notifications"
-            className="flex shrink-0 items-center justify-center border-0 bg-transparent p-0"
-            onClick={() => handleToggle("get_interview_reminders")}
-          >
-            {settings.get_interview_reminders ? (
               <ToggleRightIcon className={SETTINGS_SWITCH_ON_CLASS} />
             ) : (
               <ToggleLeftIcon className={SETTINGS_SWITCH_OFF_CLASS} />

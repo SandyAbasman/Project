@@ -3,7 +3,6 @@ export const TAB_LABELS = {
   TALENT_PAYMENT_REQUESTS: "Talent Payment Requests",
   TRANSACTION_HISTORY: "Transaction History",
   BULK_LABOUR: "Bulk Labour Requests & Invoices",
-  WITHDRAWAL_ACCOUNT: "Withdrawal Account",
 };
 
 export const SECTION_TITLES = {
