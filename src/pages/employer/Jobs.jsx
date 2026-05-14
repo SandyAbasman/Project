@@ -34,15 +34,34 @@ export default function Jobs() {
       ? userJobsRaw.results
       : userJobsRaw?.data ?? [];
   const totalCount = userJobsRaw?.count ?? userJobsRaw?.total ?? userJobs.length;
-  const totalPages = Math.max(1, Math.ceil(totalCount / JOBS_PAGE_SIZE));
 
   const statusStyles = {
-    active: " text-[#00571B] ",
-    review: " text-[#842900]",
-    draft: " text-[#484848]",
-    closed: "text-[#484848]",
-    completed: "text-[#484848]",
+    active: "bg-[#F5FCF7] text-[#00571B] ",
+    review: "bg-[#FFF8F3] text-[#842900]",
+    draft: "bg-[#FBFBFB] text-[#484848]",
+    closed: "bg-[#FBFBFB] text-[#484848]",
+    completed: "bg-[#FBFBFB] text-[#484848]",
   };
+
+  const pendingPaymentStatusClass =
+    "bg-yellow-50 text-yellow-800 ring-1 ring-inset ring-yellow-200/80 ";
+
+  function getEmployerJobStatusBadge(job) {
+    const statusKey = job?.status;
+    if (statusKey === "draft") {
+      return { label: "draft", className: statusStyles.draft };
+    }
+    if (statusKey === "review") {
+      return { label: "under-review", className: statusStyles.review };
+    }
+    if (job?.payment_complete === false) {
+      return { label: "Pending payment", className: pendingPaymentStatusClass };
+    }
+    return {
+      label: statusKey === "review" ? "under-review" : statusKey,
+      className: statusStyles[statusKey] ?? statusStyles.active,
+    };
+  }
 
   // const validJobs = (userJobs || []).filter(
   //   (n) => n?.payment_complete === true,
@@ -78,12 +97,13 @@ export default function Jobs() {
       dataIndex: "status",
       className: "text-sm md:text-Medium-Body-Large text-left  text-[#777]",
       render: (_, record) => {
-        const colorStatus = statusStyles[record.status];
+        const { label: statusLabel, className: statusBadgeClass } =
+          getEmployerJobStatusBadge(record);
         return (
           <span
-            className={`rounded-full ${colorStatus} whitespace-nowrap text-start text-xs font-semibold capitalize md:text-sm`}
+            className={`inline-block rounded-full px-2 py-0.5 ${statusBadgeClass} whitespace-nowrap text-start text-xs font-semibold capitalize md:px-2.5 md:py-1 md:text-sm`}
           >
-            {record.status === "review" ? "under-review" : record.status}
+            {statusLabel}
           </span>
         );
       },

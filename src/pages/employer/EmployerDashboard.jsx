@@ -83,6 +83,7 @@ export default function EmployerDashboard() {
   const hasPrev = page > 0;
   const showPagination = (userJobs?.length ?? 0) > 0 && (hasNext || hasPrev);
   const profileCompletion = getEmployerProfileCompletionPercent(profileData);
+  const showProfileCompletionCard = profileCompletion < 100;
 
   const statusStyles = {
     active: "bg-[#F5FCF7] text-[#00571B] ",
@@ -91,6 +92,26 @@ export default function EmployerDashboard() {
     closed: "bg-[#FBFBFB] text-[#484848]",
     completed: "bg-[#FBFBFB] text-[#484848]",
   };
+
+  const pendingPaymentStatusClass =
+    "bg-yellow-50 text-yellow-800 ring-1 ring-inset ring-yellow-200/80 ";
+
+  function getEmployerJobStatusBadge(job) {
+    const statusKey = job?.status;
+    if (statusKey === "draft") {
+      return { label: "draft", className: statusStyles.draft };
+    }
+    if (statusKey === "review") {
+      return { label: "under-review", className: statusStyles.review };
+    }
+    if (job?.payment_complete === false) {
+      return { label: "Pending payment", className: pendingPaymentStatusClass };
+    }
+    return {
+      label: statusKey === "review" ? "under-review" : statusKey,
+      className: statusStyles[statusKey] ?? statusStyles.active,
+    };
+  }
 
   return isLoading ? (
     <div className="my-[5rem] flex h-screen w-full flex-row items-start justify-center overflow-y-hidden">
@@ -168,28 +189,30 @@ export default function EmployerDashboard() {
           }
         />
       </div>
-      <div className="w-full rounded-xl border border-neutral-80 bg-white p-4 md:p-5">
-        <h3 className="text-Semi-bold-Title-Medium text-primary-10">
-          Profile completion
-        </h3>
-        <div className="mt-3 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <p className="text-Regular-Body-Medium text-neutral-60">
-              Complete your profile
-            </p>
-            <p className="text-Medium-Body-Medium text-primary-20">
-              {profileCompletion}%
-            </p>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-90">
-            <div
-              className="h-full rounded-full bg-primary-40 transition-[width] duration-500"
-              style={{ width: `${profileCompletion}%` }}
-              aria-hidden
-            />
+      {showProfileCompletionCard && (
+        <div className="w-full rounded-xl border border-neutral-80 bg-white p-4 md:p-5">
+          <h3 className="text-Semi-bold-Title-Medium text-primary-10">
+            Profile completion
+          </h3>
+          <div className="mt-3 flex flex-col gap-1.5">
+            <div className="flex items-center justify-between">
+              <p className="text-Regular-Body-Medium text-neutral-60">
+                Complete your profile
+              </p>
+              <p className="text-Medium-Body-Medium text-primary-20">
+                {profileCompletion}%
+              </p>
+            </div>
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-90">
+              <div
+                className="h-full rounded-full bg-primary-40 transition-[width] duration-500"
+                style={{ width: `${profileCompletion}%` }}
+                aria-hidden
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <div
         data-tour={employerTourDataAttrs.recentJobPosts}
         className="w-full scroll-mt-24"
@@ -227,7 +250,8 @@ export default function EmployerDashboard() {
                   </th>
                 </tr>
                 {userJobs.map((person, index) => {
-                  const colorStatus = statusStyles[person.status];
+                  const { label: statusLabel, className: statusBadgeClass } =
+                    getEmployerJobStatusBadge(person);
                   const date = new Date(person?.created_at);
                   const formattedDate = date.toISOString().split("T")[0];
 
@@ -255,11 +279,9 @@ export default function EmployerDashboard() {
                         className={`w-1/3 py-[1.5rem] pl-[1rem] text-center sm:w-1/4`}
                       >
                         <span
-                          className={` ${colorStatus} rounded-[6.25rem] text-[0.65rem] font-semibold capitalize md:p-[0.4rem] md:text-Semi-bold-Body-Medium`}
+                          className={` ${statusBadgeClass} inline-block rounded-[6.25rem] text-[0.65rem] font-semibold capitalize md:p-[0.4rem] md:text-Semi-bold-Body-Medium`}
                         >
-                          {person.status === "review"
-                            ? "under-review"
-                            : person.status}
+                          {statusLabel}
                         </span>
                       </td>
                       <td className="hidden w-1/4 text-center sm:table-cell">
