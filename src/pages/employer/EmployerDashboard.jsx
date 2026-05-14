@@ -25,9 +25,6 @@ const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
   (profile) => String(profile?.company_size ?? "").trim() !== "",
   (profile) => String(profile?.location ?? "").trim() !== "",
   (profile) => String(profile?.industry ?? "").trim() !== "",
-  (profile) => String(profile?.linkedin ?? "").trim() !== "",
-  (profile) => String(profile?.twitter ?? "").trim() !== "",
-  (profile) => String(profile?.facebook ?? "").trim() !== "",
   (profile) => String(profile?.photo ?? "").trim() !== "",
 ];
 
