@@ -6,7 +6,7 @@ import AdminUpperLayout from "../../components/AdminUpperLayout";
 import Button from "../../components/Button";
 import { Modal } from "../../components/employer/payment-history/modal";
 import { ViewInvoiceModal } from "../../components/employer/ViewInvoiceModal";
-import { formatDate, formatLocation, formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
+import { formatDate, formatDuration, formatLocation, formatRoleLabel } from "../employer/BulkLaborRequestsCreate/formatters";
 import {
   useGetBulkLabourRequestDetailsQuery,
   useGetBulkLabourPaymentSummaryQuery,
@@ -216,7 +216,7 @@ export function AdminBulkRequestAwaitingPayment() {
       return {
         role: formatRoleLabel(tr?.job_role ?? tr?.job_title ?? "") || "—",
         talents: Number(tr?.number_of_workers) ?? 0,
-        duration: tr?.duration_days ? `${tr.duration_days} days` : "—",
+        duration: tr?.duration_days != null ? formatDuration(tr.duration_days) : "—",
         amount: Number(inv.amount) ?? 0,
         invoiceId: inv.id,
         invoiceReference: inv.reference,
@@ -249,7 +249,7 @@ export function AdminBulkRequestAwaitingPayment() {
     services: invoiceServices.length > 0 ? invoiceServices : talentRequests.map((tr) => ({
       role: formatRoleLabel(tr.job_role ?? tr.job_title ?? "") || "—",
       talents: Number(tr.number_of_workers) || 0,
-      duration: tr.duration_days ? `${tr.duration_days} days` : "—",
+      duration: tr.duration_days != null ? formatDuration(tr.duration_days) : "—",
       amount: Number(tr.budget) || 0,
     })),
     adminResponse: adminResponseText,

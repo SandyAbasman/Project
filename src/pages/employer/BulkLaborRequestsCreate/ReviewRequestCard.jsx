@@ -59,7 +59,11 @@ const ReviewRequestCard = ({
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
             <span className="text-Regular-Body-Large text-neutral-40">Duration</span>
-            <span className="truncate text-Medium-Body-Small text-primary-10">{formatDuration(request.duration)}</span>
+            <span className="truncate text-Medium-Body-Small text-primary-10">
+              {formatDuration(request.duration, {
+                startDate: request.preferred_start_date,
+              })}
+            </span>
           </div>
         </div>
         <div className="flex min-w-0 items-center gap-2 sm:col-span-2 md:col-span-1">

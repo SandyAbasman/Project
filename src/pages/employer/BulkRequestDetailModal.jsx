@@ -37,7 +37,7 @@ const STATUS_KEY_TO_LABEL = {
  * Bulk request detail modal. All data can come from backend:
  * - request: { id, rolesRequested, dateCreated/dateCompleted, status }
  * - adminResponse, availableCount, requestedCount: from backend when status is Under Review
- * - roleDetails: array of { title?, job_role, budget, duration, start_date, location, notes } for View Details section
+ * - roleDetails: array of { title?, job_role, invoice_amount/budget, duration, start_date, location, notes } for View Details section
  * - invoice: passed to parent for ViewInvoiceModal when opened via onViewInvoice
  */
 export function BulkRequestDetailModal({
@@ -79,22 +79,34 @@ export function BulkRequestDetailModal({
 
   const roleList = useMemo(() => {
     if (apiTalentRequests?.length > 0) {
-      return apiTalentRequests.map((tr) => ({
-        id: tr.id,
-        title:
-          formatRoleLabel(tr.job_title ?? tr.job_role ?? "") ||
-          (tr.job_title ?? tr.job_role ?? ""),
-        job_title: tr.job_title,
-        job_role: tr.job_role,
-        budget: tr.budget,
-        duration: tr.duration_days,
-        start_date: tr.preferred_start_date,
-        location: tr.location,
-        notes: tr.notes,
-      }));
+      const invoicesRaw = requestDetails?.invoices;
+      const invoicesList = Array.isArray(invoicesRaw)
+        ? invoicesRaw
+        : invoicesRaw?.results ?? invoicesRaw?.data ?? [];
+
+      return apiTalentRequests.map((tr) => {
+        const invoiceForTr = invoicesList.find((inv) => inv.talent_request_id === tr.id);
+        const invoiceAmount =
+          invoiceForTr && invoiceForTr.amount != null ? invoiceForTr.amount : undefined;
+
+        return {
+          id: tr.id,
+          title:
+            formatRoleLabel(tr.job_title ?? tr.job_role ?? "") ||
+            (tr.job_title ?? tr.job_role ?? ""),
+          job_title: tr.job_title,
+          job_role: tr.job_role,
+          invoice_amount: invoiceAmount,
+          budget: tr.budget,
+          duration: tr.duration_days,
+          start_date: tr.preferred_start_date,
+          location: tr.location,
+          notes: tr.notes,
+        };
+      });
     }
     return [];
-  }, [apiTalentRequests]);
+  }, [apiTalentRequests, requestDetails?.invoices]);
 
   if (!request) return null;
 

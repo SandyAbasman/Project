@@ -4,11 +4,30 @@ import { Modal } from "../../components/employer/payment-history/modal";
 import Button from "../../components/Button";
 import { formatRoleLabel, formatDate, formatDuration, formatLocation } from "./BulkLaborRequestsCreate/formatters";
 
-/** Single role card – Job Role, Budget, Duration, Start Date, Location, Special Requirements. Exported for use in BulkRequestDetailModal. */
+/** Format naira for role cards (invoice amount or legacy budget strings). */
+function formatRoleAmountDisplay(value) {
+  if (value == null || value === "") return "—";
+  const n =
+    typeof value === "number"
+      ? value
+      : Number(String(value).replace(/,/g, ""));
+  if (!Number.isNaN(n)) {
+    return `₦${n.toLocaleString(undefined, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    })}`;
+  }
+  return String(value);
+}
+
+/** Single role card – Job Role, Amount, Duration, Start Date, Location, Special Requirements. Exported for use in BulkRequestDetailModal. */
 export function RoleDetailCard({ role, index }) {
   const title = role.title ?? formatRoleLabel(role.job_title) ?? formatRoleLabel(role.job_role) ?? "Role";
   const jobRole = formatRoleLabel(role.job_role) ?? role.job_role ?? "—";
-  const budget = role.budget ?? "—";
+  const amountDisplay =
+    role.invoice_amount !== undefined && role.invoice_amount !== null
+      ? formatRoleAmountDisplay(role.invoice_amount)
+      : formatRoleAmountDisplay(role.budget);
   const duration = role.duration != null ? formatDuration(role.duration) : (role.duration_text ?? "—");
   const startDate = role.start_date ? formatDate(role.start_date) : (role.start_date_text ?? "—");
   const location = formatLocation(role.location) || role.location || "—";
@@ -38,8 +57,8 @@ export function RoleDetailCard({ role, index }) {
             <span className="text-sm font-medium text-neutral-60" aria-hidden>₦</span>
           </span>
           <div className="min-w-0 flex flex-col gap-0.5">
-            <span className="text-Regular-Body-Large text-neutral-40">Budget (N)</span>
-            <span className="truncate text-Medium-Body-Small text-neutral-20">{budget}</span>
+            <span className="text-Regular-Body-Large text-neutral-40">Amount</span>
+            <span className="truncate text-Medium-Body-Small text-neutral-20">{amountDisplay}</span>
           </div>
         </div>
         <div className="flex min-w-0 items-center gap-2">

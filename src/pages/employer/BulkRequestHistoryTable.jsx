@@ -17,7 +17,7 @@ import {
   useGetBulkLabourMessagesQuery,
   useMakeBulkLabourPaymentMutation,
 } from "../../redux/employerSlice";
-import { formatDate, formatRoleLabel } from "./BulkLaborRequestsCreate/formatters";
+import { formatDate, formatDuration, formatRoleLabel } from "./BulkLaborRequestsCreate/formatters";
 
 const STATUS_STYLES = {
   "Pending Review": "text-[#990009]",
@@ -315,7 +315,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
       return {
         role: formatRoleLabel(tr?.job_role ?? tr?.job_title ?? "") || "—",
         talents: Number(tr?.number_of_workers) ?? 0,
-        duration: tr?.duration_days ? `${tr.duration_days} days` : "—",
+        duration: tr?.duration_days != null ? formatDuration(tr.duration_days) : "—",
         amount: Number(inv.amount) ?? 0,
         invoiceId: inv.id,
         invoiceReference: inv.reference,
@@ -336,7 +336,7 @@ export function BulkRequestHistoryTable({ statusFilter, invoice: invoiceProp }) 
     const services = invoiceServices.length > 0 ? invoiceServices : talentRequests.map((tr) => ({
       role: formatRoleLabel(tr.job_role ?? tr.job_title ?? "") || "—",
       talents: Number(tr.number_of_workers) || 0,
-      duration: tr.duration_days ? `${tr.duration_days} days` : "—",
+      duration: tr.duration_days != null ? formatDuration(tr.duration_days) : "—",
       amount: Number(tr.budget) || 0,
     }));
     const total = invoiceServices.length > 0 ? invoiceTotalFromApi : services.reduce((s, r) => s + (Number(r.amount) || 0), 0);
