@@ -487,7 +487,7 @@ export function AdminBulkRequestAwaitingPayment() {
                           <span className="font-medium text-neutral-20">
                             ₦{item.amount.toLocaleString()}
                           </span>{" "}
-                          Paid via {item.method}
+                          Paid via  PayStack
                         </span>
                       </div>
                       <span className="text-Regular-Body-Large text-neutral-40">{item.date}</span>
