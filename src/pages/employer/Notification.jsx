@@ -6,6 +6,7 @@ import PageTitle from "../../components/PageTitle";
 import { EmptyState } from "./EmptyState";
 
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
 import mapPinicon from "../../assets/MapPinicon.svg";
@@ -24,6 +25,7 @@ import Upperlayout from "../../components/Upperlayout";
 const NOTIFICATIONS_PAGE_SIZE = 10;
 
 const Notification = () => {
+  const navigate = useNavigate();
   const [page, setPage] = useState(0);
   const [isOverlay, setIsOverlay] = useState(false);
   const [selectedNotification, setSelectedNotification] = useState(null);
@@ -54,22 +56,46 @@ const Notification = () => {
     }
   };
 
-  const handleNotificationClick = (notification) => {
-    if (notification?.id) {
-      viewNotifications({ notification_ids: [notification.id] });
+  const markNotificationRead = (notificationId) => {
+    if (notificationId) {
+      viewNotifications({ notification_ids: [notificationId] });
     }
+  };
+
+  const handleNotificationClick = (notification) => {
+    markNotificationRead(notification?.id);
     setSelectedNotification(notification);
     setIsOverlay(true);
   };
 
   const handleNotificationCardClick = (notification) => {
+    const key = notification?.key;
     const needsPayment =
-      notification?.key === "make_payment" &&
-      notification?.job?.payment_complete !== true;
+      key === "make_payment" && notification?.job?.payment_complete !== true;
+
     if (needsPayment) {
       handleMakePaymentFromNotification(notification?.job?.id);
       return;
     }
+
+    if (key === "employee_hired" || key === "job_application") {
+      const jobId = notification?.job?.id;
+      if (!jobId) {
+        toast.error("No job is linked to this notification.");
+        handleNotificationClick(notification);
+        return;
+      }
+      markNotificationRead(notification?.id);
+      navigate(`/employer/job_candidates/${jobId}`);
+      return;
+    }
+
+    if (key === "projects") {
+      markNotificationRead(notification?.id);
+      navigate("/employer/projects");
+      return;
+    }
+
     handleNotificationClick(notification);
   };
 

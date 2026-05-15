@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { Bell, ChevronRight, CircleAlert, Clock } from "lucide-react";
 import PageTitle from "../../components/PageTitle";
 import suitCase2icon from "../../assets/Suitcase2icon.svg";
@@ -48,6 +49,7 @@ const NOTIFICATION_TAB_SELECTED_CLASS =
   "!border-primary-40 !bg-primary-40 !text-white outline-none ring-0 transition-colors duration-200 hover:!bg-primary-30 hover:!text-white focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0";
 
 const AdminNotification = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(0);
   const [isOverlay, setIsOverlay] = useState(false);
@@ -60,12 +62,34 @@ const AdminNotification = () => {
   const [viewNotifications, { isLoading: isMarkingAllRead }] =
     useViewNotificationsMutation();
 
-  const handleNotificationClick = (notification) => {
-    if (notification?.id) {
-      viewNotifications({ notification_ids: [notification.id] });
+  const markNotificationRead = (notificationId) => {
+    if (notificationId) {
+      viewNotifications({ notification_ids: [notificationId] });
     }
+  };
+
+  const handleNotificationClick = (notification) => {
+    markNotificationRead(notification?.id);
     setSelectedNotification(notification);
     setIsOverlay(true);
+  };
+
+  const handleNotificationCardClick = (notification) => {
+    const key = notification?.key;
+
+    if (key === "job_accepted" || key === "job_application") {
+      markNotificationRead(notification?.id);
+      navigate("/admin/jobmanagement");
+      return;
+    }
+
+    if (key === "projects") {
+      markNotificationRead(notification?.id);
+      navigate("/admin/project-management");
+      return;
+    }
+
+    handleNotificationClick(notification);
   };
 
   const notificationsList = Array.isArray(notificationData?.notifications)
@@ -206,7 +230,7 @@ const AdminNotification = () => {
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
-                      onClick={() => handleNotificationClick(notification)}
+                      onClick={() => handleNotificationCardClick(notification)}
                     />
                   ))}
                   {allPaginated.totalPages > 1 && (
@@ -248,7 +272,7 @@ const AdminNotification = () => {
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
-                      onClick={() => handleNotificationClick(notification)}
+                      onClick={() => handleNotificationCardClick(notification)}
                     />
                   ))}
                   {jobsPaginated.totalPages > 1 && (
@@ -290,6 +314,7 @@ const AdminNotification = () => {
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
+                      onClick={() => handleNotificationCardClick(notification)}
                     />
                   ))}
                   {projectsPaginated.totalPages > 1 && (
@@ -331,7 +356,7 @@ const AdminNotification = () => {
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
-                      onClick={() => handleNotificationClick(notification)}
+                      onClick={() => handleNotificationCardClick(notification)}
                     />
                   ))}
                   {accountPaginated.totalPages > 1 && (

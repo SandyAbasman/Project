@@ -62,6 +62,7 @@ function applicationForHiredModal(notification) {
 }
 
 const Notification = () => {
+  const navigate = useNavigate();
   const [page, setPage] = useState(0);
   const [isOverlay, setIsOverlay] = useState(false);
   const [takeAction, setTakeAction] = useState(false);
@@ -76,12 +77,34 @@ const Notification = () => {
     : [];
   const allNotifications = notificationsList.filter(Boolean);
 
-  const handleNotificationClick = (notification) => {
-    if (notification?.id) {
-      viewNotifications({ notification_ids: [notification.id] });
+  const markNotificationRead = (notificationId) => {
+    if (notificationId) {
+      viewNotifications({ notification_ids: [notificationId] });
     }
+  };
+
+  const handleNotificationClick = (notification) => {
+    markNotificationRead(notification?.id);
     setSelectedNotification(notification);
     setIsOverlay(true);
+  };
+
+  const handleNotificationCardClick = (notification) => {
+    const key = notification?.key;
+
+    if (key === "projects") {
+      markNotificationRead(notification?.id);
+      navigate("/employee/portfolio");
+      return;
+    }
+
+    if (key === "application_status") {
+      markNotificationRead(notification?.id);
+      navigate("/employee/managejobs");
+      return;
+    }
+
+    handleHiredNotificationClick(notification);
   };
 
   const handleTakeAction = (notification) => {
@@ -214,7 +237,7 @@ const Notification = () => {
             <NotificationCard
               key={notification.id}
               notification={notification}
-              onClick={() => handleHiredNotificationClick(notification)}
+              onClick={() => handleNotificationCardClick(notification)}
             />
           ))}
         </div>

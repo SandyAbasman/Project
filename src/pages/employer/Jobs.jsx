@@ -6,7 +6,11 @@ import { useState, useEffect } from "react";
 import Loading from "../../components/Loading";
 import { Table } from "antd";
 import { NavLink } from "react-router";
-import { useGetUserJobsMutation } from "../../redux/employerSlice";
+import {
+  useGetUserJobsMutation,
+  useLazyMakePaymentForJobQuery,
+} from "../../redux/employerSlice";
+import { startJobPayment } from "./startJobPayment";
 import Upperlayout from "../../components/Upperlayout";
 import PageTitle, { mobileActionFirstLayout } from "../../components/PageTitle";
 
@@ -16,6 +20,7 @@ export default function Jobs() {
   const [page, setPage] = useState(0);
   const [getUserJobsData, { data: userJobsRaw, isLoading }] =
     useGetUserJobsMutation();
+  const [triggerJobPayment] = useLazyMakePaymentForJobQuery();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -127,37 +132,42 @@ export default function Jobs() {
       className: "text-start",
       render: (_, record) => {
         const jobTitle = { name: record.title };
-        const actionDisabled =
+        const needsPayment =
           record.status !== "draft" && record.payment_complete === false;
 
-        if (actionDisabled) {
+        if (record.status === "draft") {
           return (
-            <span
-              className="cursor-not-allowed select-none text-nowrap text-start text-xs text-neutral-50 md:text-left md:text-Medium-Body-Large"
-              aria-disabled="true"
+            <NavLink
+              state={record}
+              to="/employer/createjobs"
+              className="text-nowrap text-start text-xs hover:text-primary-40 md:text-left md:text-Medium-Body-Large"
             >
-              View <span className="hidden md:inline"> Candidates</span>
-            </span>
+              Edit Job
+            </NavLink>
+          );
+        }
+
+        if (needsPayment) {
+          return (
+            <button
+              type="button"
+              className="cursor-pointer text-nowrap text-start text-xs text-accent-50 transition-colors hover:text-accent-40 md:text-left md:text-Medium-Body-Large"
+              onClick={() => startJobPayment(triggerJobPayment, record.id)}
+            >
+              Pay
+            </button>
           );
         }
 
         return (
           <NavLink
-            state={record.status === "draft" ? record : jobTitle}
-            to={
-              record.status === "draft"
-                ? `/employer/createjobs`
-                : `/employer/job_candidates/${record.id}`
-            }
+            state={jobTitle}
+            to={`/employer/job_candidates/${record.id}`}
             className="text-nowrap text-start text-xs hover:text-primary-40 md:text-left md:text-Medium-Body-Large"
           >
-            {record.status === "draft" ? (
-              "Edit Job"
-            ) : (
-              <span>
-                View <span className="hidden md:inline"> Candidates</span>
-              </span>
-            )}
+            <span>
+              View <span className="hidden md:inline"> Candidates</span>
+            </span>
           </NavLink>
         );
       },

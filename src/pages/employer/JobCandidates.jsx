@@ -1,16 +1,9 @@
 import { Link, useLocation, useParams } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
 
-import {
-  ArrowLeft,
-  Calendar,
-  ChevronDown,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { ArrowLeft, Calendar, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useGetJobApplicationQuery } from "../../redux/employerSlice";
-import CandidateProfileModal from "../../components/employer/CandidateProfileModal";
 import Loading from "../../components/Loading";
 import PageTitle, { mobileActionFirstLayout } from "../../components/PageTitle";
 
@@ -18,10 +11,17 @@ import PageTitle, { mobileActionFirstLayout } from "../../components/PageTitle";
 const BACK_TO_JOBS_PILL_CLASS =
   "inline-flex items-center justify-center gap-1.5 self-start border border-solid font-medium !rounded-[6.25rem] !border-primary-40 !bg-primary-100 !px-3 !py-1.5 !text-xs !text-primary-40 transition-colors duration-200 hover:!cursor-pointer hover:!border-primary-40 hover:!bg-primary-40 hover:!text-white md:self-center md:!gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base";
 
-/** UI label: backend still uses `hired`; we show "Completed" on cards. */
+const ELIGIBLE_CANDIDATE_STATUSES = new Set(["hired", "completed"]);
+
+function isEligibleCandidateApplication(application) {
+  const status = String(application?.status ?? "").toLowerCase();
+  return ELIGIBLE_CANDIDATE_STATUSES.has(status);
+}
+
+/** UI label: backend may use `hired` or `completed`; we show "Completed" on cards. */
 function applicationStatusLabel(status) {
   const key = String(status ?? "").toLowerCase();
-  if (key === "hired") return "Completed";
+  if (key === "hired" || key === "completed") return "Completed";
   const s = String(status ?? "");
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 }
@@ -33,7 +33,7 @@ function JobCandidatesHeader({ jobName }) {
       titleClassName="max-md:text-Semi-bold-Title-Medium max-md:leading-snug"
       subTitleClassName="max-md:!flex-nowrap max-md:!whitespace-nowrap max-md:overflow-x-auto max-md:w-full max-md:max-w-full max-md:[scrollbar-width:thin]"
       tittle={`Candidates for ${jobName} Job`}
-      subTitle="Manage candidates and track their application status"
+      subTitle="Track candidate application status"
     >
       <Link className={BACK_TO_JOBS_PILL_CLASS} to="/employer/jobs">
         <ArrowLeft
@@ -60,13 +60,9 @@ export default function JobCandidates() {
   const [selectedSort, setSelectedSort] = useState("Sort By Date");
   const [filteredData, setFilteredData] = useState([]);
 
-  // Modal state: which application to view
-  const [selectedApp, setSelectedApp] = useState(null);
-  const [viewProfile, setViewProfile] = useState(false);
-
   useEffect(() => {
     if (applications) {
-      let filtered = applications;
+      let filtered = applications.filter(isEligibleCandidateApplication);
 
       // Apply status filter
       if (selectedStatus !== "All Status") {
@@ -114,25 +110,7 @@ export default function JobCandidates() {
             setSelectedSort={setSelectedSort}
           /> */}
 
-          <CandidatesList
-            data={filteredData}
-            onSelect={(app) => {
-              setSelectedApp(app);
-              setViewProfile(true);
-            }}
-          />
-
-          {viewProfile && selectedApp && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 p-2">
-              <CandidateProfileModal
-                onClose={() => {
-                  setViewProfile(false);
-                  setSelectedApp(null);
-                }}
-                application={selectedApp}
-              />
-            </div>
-          )}
+          <CandidatesList data={filteredData} />
         </div>
       ) : (
         <div className="h-auto w-full md:p-[2rem]">
@@ -250,9 +228,10 @@ const Filter = ({
   );
 };
 
-const CandidatesList = ({ data, onSelect }) => {
+const CandidatesList = ({ data }) => {
   const statusStyles = {
     hired: "text-[#008C3C]",
+    completed: "text-[#008C3C]",
     rejected: "text-[#FF5341]",
     pending: "text-[#484848]",
     shortlisted: "text-[#466804]",
@@ -261,19 +240,14 @@ const CandidatesList = ({ data, onSelect }) => {
   return (
     <div className="flex w-full flex-col gap-2 rounded-lg bg-white p-2 shadow-md md:gap-4 md:p-6">
       {data.map((application) => (
-        <div
+        <CandidateCard
           key={application.id}
-          className="cursor-pointer"
-          onClick={() => onSelect(application)}
-        >
-          <CandidateCard
-            statusColor={
-              statusStyles[String(application.status ?? "").toLowerCase()] ??
-              statusStyles.pending
-            }
-            application={application}
-          />
-        </div>
+          statusColor={
+            statusStyles[String(application.status ?? "").toLowerCase()] ??
+            statusStyles.pending
+          }
+          application={application}
+        />
       ))}
     </div>
   );
@@ -309,27 +283,11 @@ const CandidateCard = ({ statusColor, application }) => {
             </span>
           </div>
 
-          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-            <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
-              <span className="text-Regular-Title-Small text-neutral-40">
-                {application.user.email}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
-              <span className="text-Regular-Title-Small text-neutral-40">
-                {application.user.phone}
-              </span>
-            </div>
-
-            <div className="hidden items-center gap-2 md:flex">
-              <Calendar className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
-              <span className="text-Regular-Title-Small text-neutral-40">
-                Applied on {formattedDate}
-              </span>
-            </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4 text-neutral-40 md:h-5 md:w-5" />
+            <span className="text-Regular-Title-Small text-neutral-40">
+              Applied on {formattedDate}
+            </span>
           </div>
         </div>
       </div>

@@ -7,7 +7,11 @@ import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
 import { Link, NavLink } from "react-router";
 import Upperlayout from "../../components/Upperlayout";
-import { useGetUserJobsMutation } from "../../redux/employerSlice";
+import {
+  useGetUserJobsMutation,
+  useLazyMakePaymentForJobQuery,
+} from "../../redux/employerSlice";
+import { startJobPayment } from "./startJobPayment";
 import { DashboardCard } from "./DashboardCard";
 import { useEmployerTour } from "../../components/tour/useEmployerTour";
 import { employerTourDataAttrs } from "../../components/tour/tour-targets";
@@ -41,6 +45,7 @@ export default function EmployerDashboard() {
   const { data: profileData } = useGetProfileQuery();
   const [page, setPage] = useState(0);
   const [getUserJobsData, { data: userJobsResponse }] = useGetUserJobsMutation();
+  const [triggerJobPayment] = useLazyMakePaymentForJobQuery();
   const { requestInitialWelcomeIfNeeded } = useEmployerTour();
 
   // const { data: profileData } = useGetProfileQuery();
@@ -260,7 +265,7 @@ export default function EmployerDashboard() {
                   }
 
                   const jobTitle = { name: person.title };
-                  const actionDisabled =
+                  const needsPayment =
                     person.status !== "draft" &&
                     person.payment_complete === false;
 
@@ -287,32 +292,32 @@ export default function EmployerDashboard() {
                       <td className="hidden w-1/4 text-center sm:table-cell">
                         {formattedDate}
                       </td>
-                      <td
-                        className={`w-1/3 py-4 pl-2 text-center sm:w-1/4 sm:pl-4 md:w-1/4 ${
-                          actionDisabled
-                            ? "text-neutral-50"
-                            : "text-success-40 hover:underline"
-                        }`}
-                      >
-                        {actionDisabled ? (
-                          <span
-                            className="cursor-not-allowed select-none text-neutral-50"
-                            aria-disabled="true"
+                      <td className="w-1/3 py-4 pl-2 text-center text-success-40 sm:w-1/4 sm:pl-4 md:w-1/4">
+                        {person.status === "draft" ? (
+                          <NavLink
+                            state={person}
+                            to="/employer/createjobs"
+                            className="hover:underline"
                           >
-                            View
-                          </span>
+                            Edit
+                          </NavLink>
+                        ) : needsPayment ? (
+                          <button
+                            type="button"
+                            className="cursor-pointer text-accent-50 transition-colors hover:text-accent-40"
+                            onClick={() =>
+                              startJobPayment(triggerJobPayment, person.id)
+                            }
+                          >
+                            Pay
+                          </button>
                         ) : (
                           <NavLink
-                            state={
-                              person.status === "draft" ? person : jobTitle
-                            }
-                            to={
-                              person.status === "draft"
-                                ? `/employer/createjobs`
-                                : `/employer/job_candidates/${person.id}`
-                            }
+                            state={jobTitle}
+                            to={`/employer/job_candidates/${person.id}`}
+                            className="hover:underline"
                           >
-                            {person.status === "draft" ? "Edit" : "View"}
+                            View
                           </NavLink>
                         )}
                       </td>
