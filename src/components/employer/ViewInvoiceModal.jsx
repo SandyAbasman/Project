@@ -179,7 +179,13 @@ export function ViewInvoiceModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="5xl" panelClassName="w-full bg-white">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      size="5xl"
+      panelClassName="w-full bg-white"
+      zIndexClass="z-[200]"
+    >
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
         {/* Header – Figma 5481-14582 mobile: p-24, INVOICE 32px, subtitle 16px, X 20px; desktop unchanged */}
         <div className="bg-secondary-40 px-4 py-6 sm:px-8 sm:py-6">

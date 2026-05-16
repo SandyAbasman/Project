@@ -1,8 +1,9 @@
+import { createPortal } from "react-dom";
 import { TriangleAlert } from "lucide-react";
 
 const BulkRequestDeleteOverlay = ({ onConfirm, onCancel, isDeleting }) => {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 p-4">
+  const overlay = (
+    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[#93939380]/80 p-4">
       <div className="mx-[1rem] w-full max-w-[27rem] rounded-[1rem] bg-white p-[1rem] md:p-[1.5rem]">
         <div className="flex gap-[1rem]">
           <TriangleAlert className="h-[1.5rem] w-[1.5rem] text-error-50 md:h-[2rem] md:w-[2rem]" />
@@ -35,6 +36,12 @@ const BulkRequestDeleteOverlay = ({ onConfirm, onCancel, isDeleting }) => {
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") {
+    return overlay;
+  }
+
+  return createPortal(overlay, document.body);
 };
 
 export default BulkRequestDeleteOverlay;

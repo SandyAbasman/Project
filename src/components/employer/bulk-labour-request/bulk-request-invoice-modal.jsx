@@ -32,6 +32,7 @@ export function InvoiceModal({ isOpen, onClose, payment, onPayNow, isPaying = fa
       title="Invoice Details"
       size="2xl"
       centerOnMobile
+      zIndexClass="z-[200]"
       headerClassName="mb-8 items-center justify-between border-b border-[#b3b3b3] pb-6"
       panelClassName="w-full !rounded-3xl bg-white sm:max-w-[629px]"
       contentClassName="bg-white px-6 pb-6 pt-6"

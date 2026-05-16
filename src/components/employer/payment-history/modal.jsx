@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { createPortal } from "react-dom"
 
 const sizeClasses = {
   sm: "sm:max-w-sm",
@@ -24,6 +25,8 @@ export function Modal({
     headerClassName,
     /** When true, panel is vertically centered on small screens (default: bottom sheet). */
     centerOnMobile = false,
+    /** Portal root z-index; above sidebar (z-40) / collapse (z-[120]). Invoice uses higher stacking. */
+    zIndexClass = "z-[130]",
 }) {
     useEffect(() => {
         if (isOpen) {
@@ -53,8 +56,9 @@ export function Modal({
 
     if (!isOpen) return null
 
-    return (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+    /** Portal — escapes main column stacking context (DashboardLayout md:z-10). */
+    const modal = (
+        <div className={`fixed inset-0 ${zIndexClass} overflow-y-auto`}>
             <div
                 className={
                     centerOnMobile
@@ -136,4 +140,10 @@ export function Modal({
             </div>
         </div>
     )
+
+    if (typeof document === "undefined") {
+        return modal
+    }
+
+    return createPortal(modal, document.body)
 }
