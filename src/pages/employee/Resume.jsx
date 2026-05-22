@@ -37,7 +37,6 @@ const RESUME_COMPLETION_CHECKS = [
   (profile) => String(profile?.email ?? "").trim() !== "",
   (profile) =>
     String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => getProfileSkills(profile).length > 0,
   (profile) => String(profile?.cv ?? "").trim() !== "",
   (_profile, experience) => normalizeListResponse(experience).length > 0,
   (_profile, _experience, education) =>

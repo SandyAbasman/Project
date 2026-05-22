@@ -10,6 +10,11 @@ import { useMemo, useState } from "react";
 import { STANDARD_INDUSTRIES } from "../../constants/standardIndustries";
 import { Upload } from "lucide-react";
 import { toast } from "react-toastify";
+import {
+  EDIT_EMPLOYER_PROFILE_FIELD_LABELS,
+  formatValidationToastMessage,
+  touchAllErrorFields,
+} from "../../utils/formValidationToast";
 
 const EDIT_PROFILE_PLACEHOLDER_IMAGE = "/images/editProfile_avater.svg";
 
@@ -315,12 +320,13 @@ const EditProfile = ({ setEditprofile, profileData }) => {
                   onClick={async () => {
                     const errors = await validateForm();
                     if (Object.keys(errors).length > 0) {
-                      const touchedFields = Object.keys(errors).reduce(
-                        (acc, key) => ({ ...acc, [key]: true }),
-                        {},
+                      touchAllErrorFields(errors, setTouched);
+                      toast.error(
+                        formatValidationToastMessage(
+                          errors,
+                          EDIT_EMPLOYER_PROFILE_FIELD_LABELS,
+                        ),
                       );
-                      setTouched(touchedFields, true);
-                      toast.error("Please fill all required fields.");
                       return;
                     }
                     await submitForm();

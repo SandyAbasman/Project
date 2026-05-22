@@ -42,12 +42,6 @@ function normalizeListResponse(raw) {
   return [];
 }
 
-function getProfileSkills(profile) {
-  if (Array.isArray(profile?.skills)) return profile.skills;
-  if (Array.isArray(profile?.skill_items)) return profile.skill_items;
-  return [];
-}
-
 const PROFILE_COMPLETION_CHECKS = [
   (profile) => String(profile?.name ?? "").trim() !== "",
   (profile) => String(profile?.last_name ?? "").trim() !== "",
@@ -60,9 +54,6 @@ const PROFILE_COMPLETION_CHECKS = [
     profile?.years_of_experience !== undefined &&
     String(profile?.years_of_experience ?? "").trim() !== "",
   (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => getProfileSkills(profile).length > 0,
-  (profile) =>
-    Array.isArray(profile?.certifications) && profile.certifications.length > 0,
   (profile) => String(profile?.photo ?? "").trim() !== "",
 ];
 
@@ -74,7 +65,6 @@ const RESUME_COMPLETION_CHECKS = [
   (profile) => String(profile?.email ?? "").trim() !== "",
   (profile) =>
     String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => getProfileSkills(profile).length > 0,
   (profile) => String(profile?.cv ?? "").trim() !== "",
   (_profile, experience) => normalizeListResponse(experience).length > 0,
   (_profile, _experience, education) =>

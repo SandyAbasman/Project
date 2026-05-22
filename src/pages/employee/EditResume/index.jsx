@@ -27,6 +27,11 @@ import { ChipInput } from "../EditEmployeeprofile";
 import { toast } from "react-toastify";
 import { validationSchema } from "./validation";
 import {
+  EDIT_RESUME_FIELD_LABELS,
+  formatValidationToastMessage,
+  touchAllErrorFields,
+} from "../../../utils/formValidationToast";
+import {
   defaultExperienceItem,
   defaultEducationItem,
   DEGREE_OPTIONS,
@@ -204,7 +209,16 @@ const EditResume = ({ profileData, setSelectedTab }) => {
           }
         }}
       >
-        {({ values, errors, touched, setFieldValue }) => (
+        {({
+          values,
+          errors,
+          touched,
+          setFieldValue,
+          validateForm,
+          setTouched,
+          submitForm,
+          isSubmitting,
+        }) => (
           <Form className="flex w-full flex-col gap-12">
             {/* Figma 6086:33679 — white panel: header + sections */}
             <div className="flex flex-col gap-8 rounded-lg bg-white p-4 md:p-6">
@@ -591,7 +605,22 @@ const EditResume = ({ profileData, setSelectedTab }) => {
 
             {/* Figma 938:25292 — full-width primary pill below white panel */}
             <Button
-              type="submit"
+              type="button"
+              disabled={isSubmitting}
+              onClick={async () => {
+                const formErrors = await validateForm();
+                if (Object.keys(formErrors).length > 0) {
+                  touchAllErrorFields(formErrors, setTouched);
+                  toast.error(
+                    formatValidationToastMessage(
+                      formErrors,
+                      EDIT_RESUME_FIELD_LABELS,
+                    ),
+                  );
+                  return;
+                }
+                await submitForm();
+              }}
               className="!w-full rounded-full !border-primary-40 !bg-primary-40 !py-3 !text-Medium-Body-Large !text-white hover:!bg-primary-30 hover:!text-white"
             >
               Save Changes

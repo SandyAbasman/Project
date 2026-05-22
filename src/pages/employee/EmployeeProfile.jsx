@@ -66,9 +66,6 @@ const PROFILE_COMPLETION_CHECKS = [
     profile?.years_of_experience !== undefined &&
     String(profile?.years_of_experience ?? "").trim() !== "",
   (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => Array.isArray(profile?.skills) && profile.skills.length > 0,
-  (profile) =>
-    Array.isArray(profile?.certifications) && profile.certifications.length > 0,
   (profile) => String(profile?.photo ?? "").trim() !== "",
 ];
 

@@ -10,6 +10,11 @@ import {
   useUpdateProfileMutation,
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
+import {
+  EDIT_PROFILE_FIELD_LABELS,
+  formatValidationToastMessage,
+  touchAllErrorFields,
+} from "../../utils/formValidationToast";
 
 const EDIT_PROFILE_PLACEHOLDER_IMAGE = "/images/editProfile_avater.svg";
 
@@ -175,12 +180,8 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
     current_role: Yup.string().required("Current role is required"),
     can_start_immediately: Yup.string().required("This field is required"),
     years_of_experience: Yup.number().required("This field is required"),
-    skill_items: Yup.array()
-      .max(5, "Max 5 skills allowed")
-      .min(1, "Add at least 1 skill"),
-    certification_items: Yup.array()
-      .max(3, "Max 3 certifications allowed")
-      .min(1, "Add at least 1 certification"),
+    skill_items: Yup.array().max(5, "Max 5 skills allowed"),
+    certification_items: Yup.array().max(3, "Max 3 certifications allowed"),
   });
 
   return (
@@ -404,7 +405,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
             {/* Chip input for skills */}
             <ChipInput
-              label="Skills *"
+              label="Skills"
               name="skill_items"
               values={values.skill_items}
               setFieldValue={setFieldValue}
@@ -413,7 +414,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
 
             {/* Chip input for certifications */}
             <ChipInput
-              label="Certifications *"
+              label="Certifications"
               name="certification_items"
               values={values.certification_items}
               setFieldValue={setFieldValue}
@@ -435,12 +436,13 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 onClick={async () => {
                   const formErrors = await validateForm();
                   if (Object.keys(formErrors).length > 0) {
-                    const touchedFields = Object.keys(formErrors).reduce(
-                      (acc, key) => ({ ...acc, [key]: true }),
-                      {},
+                    touchAllErrorFields(formErrors, setTouched);
+                    toast.error(
+                      formatValidationToastMessage(
+                        formErrors,
+                        EDIT_PROFILE_FIELD_LABELS,
+                      ),
                     );
-                    setTouched(touchedFields, true);
-                    toast.error("Please fill all required fields.");
                     return;
                   }
                   await submitForm();
