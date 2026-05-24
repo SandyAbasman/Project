@@ -6,7 +6,6 @@ import Button from "../../../components/Button";
 import { EmptyState } from "../EmptyState";
 import PageTitle from "../../../components/PageTitle";
 import { SECTION_TITLES } from "./constants";
-import { employeeNameFromPayment } from "../../../utils/employee-display-name";
 import { useLazyMakePaymentForJobQuery } from "../../../redux/employerSlice";
 
 function capitalizeWord(s) {
@@ -159,13 +158,6 @@ const JobPaymentRequestsTab = ({ paymentRequests, pagination }) => {
                     {payment?.title || "Job"}
                   </h3>
                 </div>
-                <p className="text-Regular-Body-Large font-normal text-neutral-20">
-                  <span>Employee:</span>
-                  <span className="text-Medium-Body-Large text-neutral-20">
-                    {" "}
-                    {employeeNameFromPayment(payment)}
-                  </span>
-                </p>
                 {hasRequiredSkills(payment) && (
                   <p className="text-Regular-Body-Large font-normal text-neutral-40">
                     <span>Required skill:</span>

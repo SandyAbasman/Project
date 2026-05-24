@@ -4,8 +4,6 @@ import Button from "../../../components/Button";
 import { EmptyState } from "../EmptyState";
 import PageTitle from "../../../components/PageTitle";
 import { SECTION_TITLES } from "./constants";
-import { employeeNameFromPayment } from "../../../utils/employee-display-name";
-
 /** Figma 4954-26306 — Review Payment (unchanged layout). */
 const TALENT_REVIEW_BTN_BASE =
   "!box-border !inline-flex !w-auto !shrink-0 !items-center !justify-center !gap-2.5 !rounded-[6.25rem] !border-transparent !px-6 !py-1.5 !text-Medium-Body-Small !leading-4 !tracking-[0.4px] text-OnPrimaryColor";
@@ -64,13 +62,6 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
                       {payment?.title || "Job"}
                     </h3>
                   </div>
-                  <p className="text-Regular-Body-Large font-normal text-neutral-20">
-                    <span>Employee:</span>
-                    <span className="text-Medium-Body-Large text-neutral-20">
-                      {" "}
-                      {employeeNameFromPayment(payment)}
-                    </span>
-                  </p>
                   <p className="text-Regular-Body-Large font-normal text-neutral-20">
                     <span>Status:</span>{" "}
                     <span

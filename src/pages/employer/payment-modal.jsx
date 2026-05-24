@@ -3,7 +3,6 @@ import { X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useActOnRequestPaymentMutation } from "../../redux/employerSlice";
 import { formatToNaira } from "../../utils/date-formatter";
-import { employeeNameFromPayment } from "../../utils/employee-display-name";
 import SuccessModal from "./SuccessModal";
 
 const SUCCESS_COPY = {
@@ -80,10 +79,6 @@ const PaymentModal = ({ payment, onClose }) => {
           </div>
 
           <div className="mb-6">
-            <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
-              <span className="text-neutral-98">Employee:</span>
-              {employeeNameFromPayment(payment)}
-            </p>
             <p className="mb-1 text-Regular-Body-Small text-neutral-90 md:text-Regular-Body-Large">
               <span className="text-neutral-98">Job Title:</span>{" "}
               {payment?.title}
