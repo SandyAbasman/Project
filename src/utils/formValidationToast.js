@@ -8,6 +8,7 @@ export const EDIT_PROFILE_FIELD_LABELS = {
   current_role: "Current role",
   can_start_immediately: "Available to start immediately",
   years_of_experience: "Years of experience",
+  photo: "Profile photo",
   skill_items: "Skills",
   certification_items: "Certifications",
 };

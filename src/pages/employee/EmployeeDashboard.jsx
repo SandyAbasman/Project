@@ -24,6 +24,10 @@ import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
 import { useEmployeeTour } from "../../components/tour/useEmployeeTour";
 import { employeeTourDataAttrs } from "../../components/tour/tour-targets";
+import {
+  computeEmployeeProfileCompletion,
+  computeEmployeeResumeCompletion,
+} from "../../utils/profileCompletion";
 
 /** Normalize upcoming-interviews API payload to an array of interview objects. */
 function normalizeUpcomingInterviews(data) {
@@ -35,49 +39,6 @@ function normalizeUpcomingInterviews(data) {
   return [];
 }
 
-function normalizeListResponse(raw) {
-  if (Array.isArray(raw)) return raw.filter(Boolean);
-  if (Array.isArray(raw?.results)) return raw.results.filter(Boolean);
-  if (Array.isArray(raw?.data)) return raw.data.filter(Boolean);
-  return [];
-}
-
-const PROFILE_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) =>
-    profile?.years_of_experience !== null &&
-    profile?.years_of_experience !== undefined &&
-    String(profile?.years_of_experience ?? "").trim() !== "",
-  (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
-];
-
-const RESUME_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) => String(profile?.bio ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.cv ?? "").trim() !== "",
-  (_profile, experience) => normalizeListResponse(experience).length > 0,
-  (_profile, _experience, education) =>
-    normalizeListResponse(education).length > 0,
-];
-
-function computeCompletionPercent(checks, profile, experience, education) {
-  const total = checks.length;
-  const completed = checks.filter((check) =>
-    check(profile, experience, education),
-  ).length;
-  return Math.round((completed / total) * 100);
-}
 export default function EmployeeDashboard() {
   const { data: dashboardData, isLoading } = useGetEmployeeDashboardQuery();
   const { data: profileData } = useGetProfileQuery();
@@ -131,18 +92,17 @@ export default function EmployeeDashboard() {
       })) || [];
 
   const upcomingInterviewsList = normalizeUpcomingInterviews(interview);
-  const profileCompletion = computeCompletionPercent(
-    PROFILE_COMPLETION_CHECKS,
-    profileData,
-    experienceData,
-    educationData,
-  );
-  const resumeCompletion = computeCompletionPercent(
-    RESUME_COMPLETION_CHECKS,
-    profileData,
-    experienceData,
-    educationData,
-  );
+  const profileCompletion = profileData
+    ? computeEmployeeProfileCompletion(profileData).percent
+    : 0;
+  const resumeCompletion =
+    profileData != null
+      ? computeEmployeeResumeCompletion(
+          profileData,
+          experienceData,
+          educationData,
+        ).percent
+      : 0;
 
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">

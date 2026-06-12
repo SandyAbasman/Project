@@ -18,6 +18,11 @@ import {
 
 const EDIT_PROFILE_PLACEHOLDER_IMAGE = "/images/editProfile_avater.svg";
 
+function hasProfilePhoto(selectedFile, profilePhoto) {
+  if (selectedFile) return true;
+  return String(profilePhoto ?? "").trim() !== "";
+}
+
 /** Same pill height for skills & certifications (edit + resume). */
 const CHIP_BADGE_CLASS =
   "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full bg-primary-40 px-3.5 text-sm font-medium leading-tight text-white transition-colors duration-200 hover:bg-primary-30";
@@ -171,6 +176,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
   // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
+  const [photoError, setPhotoError] = useState(false);
 
   const validationSchema = Yup.object().shape({
     name: Yup.string().required("First name is required"),
@@ -180,14 +186,17 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
     current_role: Yup.string().required("Current role is required"),
     can_start_immediately: Yup.string().required("This field is required"),
     years_of_experience: Yup.number().required("This field is required"),
-    skill_items: Yup.array().max(5, "Max 5 skills allowed"),
     certification_items: Yup.array().max(3, "Max 3 certifications allowed"),
   });
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
       {/* Profile photo section — same shell as profile preview header card */}
-      <div className="flex w-full flex-col items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
+      <div
+        className={`flex w-full flex-col items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6 ${
+          photoError ? "ring-2 ring-red-400" : ""
+        }`}
+      >
         <div className="relative flex-shrink-0 md:self-start">
           <img
             src={
@@ -209,6 +218,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                     toast.error("Image too large");
                   } else {
                     setSelectedFile(e.target.files[0]);
+                    setPhotoError(false);
                   }
                 }
               }}
@@ -227,6 +237,9 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             <p className="max-w-[200px] truncate text-xs text-primary-40 sm:text-sm md:max-w-none">
               Selected: {selectedFile.name}
             </p>
+          )}
+          {photoError && (
+            <p className="text-sm text-red-500">Profile photo is required</p>
           )}
         </div>
       </div>
@@ -262,10 +275,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           can_start_immediately: profileData.can_start_immediately
             ? "Yes"
             : "No",
-          // Map the initial skills array (stored as objects) to an array of string names.
-          skill_items: profileData.skills
-            ? profileData.skills.map((skill) => skill.name)
-            : [],
           // Likewise, map certification objects to strings if provided.
           certification_items: profileData.certifications
             ? profileData.certifications.map((cert) => cert.name)
@@ -303,11 +312,13 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             current_role: values.current_role,
             // Convert the select value to a boolean.
             can_start_immediately: values.can_start_immediately === "Yes",
-            // Use the chip input values for skills and certifications.
             certification_items: values.certification_items,
-            skill_items: values.skill_items,
-            skills: Array.isArray(values.skill_items)
-              ? values.skill_items.filter(Boolean).join(", ")
+            // Preserve existing skills — no longer edited on this screen.
+            skill_items: profileData.skills
+              ? profileData.skills.map((skill) => skill.name)
+              : [],
+            skills: profileData.skills
+              ? profileData.skills.map((skill) => skill.name).join(", ")
               : "",
             years_of_experience: values.years_of_experience,
           };
@@ -387,31 +398,29 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             />
 
             {/* Field for converting the boolean to a select with "Yes" or "No" */}
-            <div className="flex w-full min-w-0 flex-row items-center justify-start gap-3">
-              <label className="shrink-0 text-sm font-medium leading-snug text-gray-700 whitespace-nowrap">
-                Available to start immediately *
-              </label>
-              <Field
-                as="select"
-                name="can_start_immediately"
-                className="select-arrow w-fit min-w-[5rem] shrink-0 rounded-lg border py-1.5 pl-2 text-sm leading-tight"
-              >
-                <option value="Yes">Yes</option>
-                <option value="No">No</option>
-              </Field>
+            <div className="flex w-full min-w-0 flex-col gap-1">
+              <div className="flex w-full min-w-0 flex-row items-center justify-start gap-3">
+                <label className="shrink-0 text-sm font-medium leading-snug text-gray-700 whitespace-nowrap">
+                  Available to start immediately *
+                </label>
+                <Field
+                  as="select"
+                  name="can_start_immediately"
+                  className="select-arrow w-fit min-w-[5rem] shrink-0 rounded-lg border py-1.5 pl-2 text-sm leading-tight"
+                >
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </Field>
+              </div>
+              {touched.can_start_immediately && errors.can_start_immediately && (
+                <p className="text-sm text-red-500">
+                  {errors.can_start_immediately}
+                </p>
+              )}
             </div>
             </div>
 
             <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
-            {/* Chip input for skills */}
-            <ChipInput
-              label="Skills"
-              name="skill_items"
-              values={values.skill_items}
-              setFieldValue={setFieldValue}
-              maxItems={5}
-            />
-
             {/* Chip input for certifications */}
             <ChipInput
               label="Certifications"
@@ -435,16 +444,27 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 type="button"
                 onClick={async () => {
                   const formErrors = await validateForm();
-                  if (Object.keys(formErrors).length > 0) {
+                  const missingPhoto = !hasProfilePhoto(
+                    selectedFile,
+                    profileData?.photo,
+                  );
+                  const allErrors = missingPhoto
+                    ? { ...formErrors, photo: "Profile photo is required" }
+                    : formErrors;
+
+                  if (Object.keys(allErrors).length > 0) {
                     touchAllErrorFields(formErrors, setTouched);
+                    setPhotoError(missingPhoto);
                     toast.error(
                       formatValidationToastMessage(
-                        formErrors,
+                        allErrors,
                         EDIT_PROFILE_FIELD_LABELS,
                       ),
                     );
                     return;
                   }
+
+                  setPhotoError(false);
                   await submitForm();
                 }}
                 disabled={isSubmitting}

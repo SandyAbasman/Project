@@ -18,61 +18,13 @@ import {
   useGetEmployeeJobByIdQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
-import {
-  useGetEducationQuery,
-  useGetJobExperienceQuery,
-  useGetProfileQuery,
-} from "../../redux/profileSlice";
+import { useGetProfileQuery } from "../../redux/profileSlice";
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
-
-function normalizeListResponse(raw) {
-  if (Array.isArray(raw)) return raw.filter(Boolean);
-  if (Array.isArray(raw?.results)) return raw.results.filter(Boolean);
-  if (Array.isArray(raw?.data)) return raw.data.filter(Boolean);
-  return [];
-}
-
-const PROFILE_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) =>
-    profile?.years_of_experience !== null &&
-    profile?.years_of_experience !== undefined &&
-    String(profile?.years_of_experience ?? "").trim() !== "",
-  (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
-];
-
-const RESUME_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) => String(profile?.bio ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.cv ?? "").trim() !== "",
-  (_profile, experience) => normalizeListResponse(experience).length > 0,
-  (_profile, _experience, education) =>
-    normalizeListResponse(education).length > 0,
-];
-
-const APPLY_MINIMUM_COMPLETION_PERCENT = 75;
-
-function computeCompletionPercent(checks, { profile, experience, education }) {
-  const total = checks.length;
-  const completed = checks.filter((check) =>
-    check(profile, experience, education),
-  ).length;
-  const rawPercent = (completed / total) * 100;
-  const percent = Math.round(rawPercent);
-  return { percent, rawPercent, completed, total };
-}
+import {
+  computeEmployeeProfileCompletion,
+  EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT,
+} from "../../utils/profileCompletion";
 
 const JobDetails = ({ setIsOverlay }) => {
   const { id } = useParams();
@@ -83,52 +35,27 @@ const JobDetails = ({ setIsOverlay }) => {
     useLazySaveEmployeeJobsQuery();
   const { data: profileData, refetch: refetchProfile, isFetching: profileBusy } =
     useGetProfileQuery();
-  const {
-    data: experienceData,
-    refetch: refetchExperience,
-    isFetching: experienceBusy,
-  } = useGetJobExperienceQuery();
-  const {
-    data: educationData,
-    refetch: refetchEducation,
-    isFetching: educationBusy,
-  } = useGetEducationQuery();
 
   const [isApplyForJob, setIsApplyForJob] = useState(false);
   const isSaved = savedData?.saved ?? job?.saved ?? false;
 
   const handleStartApply = async () => {
-    if (profileBusy || experienceBusy || educationBusy) return;
+    if (profileBusy) return;
     try {
-      const [p, e, ed] = await Promise.all([
-        refetchProfile(),
-        refetchExperience(),
-        refetchEducation(),
-      ]);
-      const profile = p.data ?? profileData;
-      const experience = e.data ?? experienceData;
-      const education = ed.data ?? educationData;
+      const { data: profile } = await refetchProfile();
+      const profileSnapshot = profile ?? profileData;
 
-      if (!profile) {
+      if (!profileSnapshot) {
         toast.error("Unable to verify your profile right now. Please try again.");
         return;
       }
 
-      const profileCompletion = computeCompletionPercent(
-        PROFILE_COMPLETION_CHECKS,
-        { profile, experience, education },
-      );
-      const resumeCompletion = computeCompletionPercent(RESUME_COMPLETION_CHECKS, {
-        profile,
-        experience,
-        education,
-      });
+      const profileCompletion = computeEmployeeProfileCompletion(profileSnapshot);
       if (
-        profileCompletion.rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT ||
-        resumeCompletion.rawPercent < APPLY_MINIMUM_COMPLETION_PERCENT
+        profileCompletion.rawPercent < EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT
       ) {
         toast.error(
-          "Complete at least 75 percent of your resume and profile to apply for a job",
+          `Complete at least ${EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT} percent of your profile to apply for a job`,
         );
         return;
       }

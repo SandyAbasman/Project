@@ -15,40 +15,12 @@ import Loading from "../../components/Loading";
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-
-function normalizeListResponse(raw) {
-  if (Array.isArray(raw)) return raw.filter(Boolean);
-  if (Array.isArray(raw?.results)) return raw.results.filter(Boolean);
-  if (Array.isArray(raw?.data)) return raw.data.filter(Boolean);
-  return [];
-}
+import { computeEmployeeResumeCompletion } from "../../utils/profileCompletion";
 
 function getProfileSkills(profile) {
   if (Array.isArray(profile?.skills)) return profile.skills;
   if (Array.isArray(profile?.skill_items)) return profile.skill_items;
   return [];
-}
-
-const RESUME_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) => String(profile?.bio ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.cv ?? "").trim() !== "",
-  (_profile, experience) => normalizeListResponse(experience).length > 0,
-  (_profile, _experience, education) =>
-    normalizeListResponse(education).length > 0,
-];
-
-function getResumeCompletionPercent(profile, experience, education) {
-  const total = RESUME_COMPLETION_CHECKS.length;
-  const completed = RESUME_COMPLETION_CHECKS.filter((check) =>
-    check(profile, experience, education),
-  ).length;
-  return Math.round((completed / total) * 100);
 }
 
 const Resume = () => {
@@ -134,11 +106,11 @@ const ResumeDetails = () => {
   const experienceList = normalizeListResponse(experienceData);
   const educationList = normalizeListResponse(educationData);
   const skillList = getProfileSkills(profileData);
-  const completionPercent = getResumeCompletionPercent(
+  const completionPercent = computeEmployeeResumeCompletion(
     profileData,
     experienceData,
     educationData,
-  );
+  ).percent;
 
   return (
     <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:px-2 md:py-8">

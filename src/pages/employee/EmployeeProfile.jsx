@@ -7,6 +7,7 @@ import EditEmployerprofile from "./EditEmployeeprofile";
 import Loading from "../../components/Loading";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import PageTitle from "../../components/PageTitle";
+import { computeEmployeeProfileCompletion } from "../../utils/profileCompletion";
 
 // import { VerificationButton } from "../../components/VerificationButton";
 
@@ -54,27 +55,6 @@ const EmployeeProfile = () => {
 
 export default EmployeeProfile;
 
-const PROFILE_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.current_role ?? "").trim() !== "",
-  (profile) =>
-    profile?.years_of_experience !== null &&
-    profile?.years_of_experience !== undefined &&
-    String(profile?.years_of_experience ?? "").trim() !== "",
-  (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
-];
-
-function getProfileCompletionPercent(profile) {
-  const total = PROFILE_COMPLETION_CHECKS.length;
-  const completed = PROFILE_COMPLETION_CHECKS.filter((check) => check(profile)).length;
-  return Math.round((completed / total) * 100);
-}
-
 export const ProfileData = ({ profileData }) => {
   if (!profileData) {
     return (
@@ -84,7 +64,7 @@ export const ProfileData = ({ profileData }) => {
     );
   }
 
-  const completionPercent = getProfileCompletionPercent(profileData);
+  const completionPercent = computeEmployeeProfileCompletion(profileData).percent;
   const ringSize = 120;
   const strokeWidth = 8;
   const radius = (ringSize - strokeWidth) / 2;
@@ -231,28 +211,9 @@ export const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Skills & Certifications */}
+      {/* Certifications */}
       <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
-          {/* Skills */}
-          <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
-            <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
-            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
-              {profileData?.skills?.length > 0 ? (
-                profileData.skills.map((skill) => (
-                  <Button
-                    key={skill.id}
-                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-primary-40 text-white hover:!bg-primary-30 md:!py-0 lg:!py-0"
-                  >
-                    {skill.name}
-                  </Button>
-                ))
-              ) : (
-                <p className="text-sm text-neutral-60">No skills added yet.</p>
-              )}
-            </div>
-          </div>
-
           {/* Certifications */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">

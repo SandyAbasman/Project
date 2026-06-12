@@ -5,6 +5,7 @@ import EditProfile from "./EditProfile";
 import { useState } from "react";
 import { useGetProfileQuery } from "../../redux/profileSlice";
 import Upperlayout from "../../components/Upperlayout";
+import { computeEmployerProfileCompletion } from "../../utils/profileCompletion";
 
 const Profile = () => {
   const [editProfile, setEditprofile] = useState(false);
@@ -59,31 +60,6 @@ const Profile = () => {
 
 export default Profile;
 
-const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
-  (profile) => String(profile?.name ?? "").trim() !== "",
-  (profile) => String(profile?.last_name ?? "").trim() !== "",
-  (profile) => String(profile?.email ?? "").trim() !== "",
-  (profile) =>
-    String(profile?.phone ?? profile?.phone_number ?? "").trim() !== "",
-  (profile) => String(profile?.company_name ?? "").trim() !== "",
-  (profile) => String(profile?.company_description ?? "").trim() !== "",
-  (profile) => String(profile?.company_size ?? "").trim() !== "",
-  (profile) => String(profile?.location ?? "").trim() !== "",
-  (profile) => String(profile?.industry ?? "").trim() !== "",
-  (profile) => String(profile?.linkedin ?? "").trim() !== "",
-  (profile) => String(profile?.twitter ?? "").trim() !== "",
-  (profile) => String(profile?.facebook ?? "").trim() !== "",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
-];
-
-function getEmployerProfileCompletionPercent(profile) {
-  const total = EMPLOYER_PROFILE_COMPLETION_CHECKS.length;
-  const completed = EMPLOYER_PROFILE_COMPLETION_CHECKS.filter((check) =>
-    check(profile),
-  ).length;
-  return Math.round((completed / total) * 100);
-}
-
 const PLACEHOLDER_COMPANY_NAME = "No company name added yet";
 const PLACEHOLDER_COMPANY_DESCRIPTION =
   "No company description yet. Edit your profile to share what your organization does, your mission, and the kind of talent you’re looking for.";
@@ -106,7 +82,7 @@ const ProfileData = ({ profileData }) => {
   const hasCompanyDescription = Boolean(
     profileData?.company_description?.trim(),
   );
-  const completionPercent = getEmployerProfileCompletionPercent(profileData);
+  const completionPercent = computeEmployerProfileCompletion(profileData).percent;
   const ringSize = 120;
   const strokeWidth = 8;
   const radius = (ringSize - strokeWidth) / 2;

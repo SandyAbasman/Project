@@ -11,6 +11,7 @@ import {
   useEditJobMutation,
 } from "../../../redux/employerSlice";
 import { useGetProfileQuery } from "../../../redux/profileSlice";
+import { isEmployerProfileCompleteForJobSubmit } from "../../../utils/profileCompletion";
 // import { VerifyIdentityModal } from "../../../components/verification-modal";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
@@ -115,22 +116,7 @@ const CreateJobs = () => {
     }
 
     const profile = profileResult.data;
-    const hasValue = (v) => String(v ?? "").trim() !== "";
-    // Required employer profile fields before allowing "Submit For Approval"
-    // on Create Job: first/last name, company, industry, phone, description,
-    // company size, and location.
-    const requiredProfileFields = [
-      profile.name,
-      profile.last_name,
-      profile.phone ?? profile.phone_number,
-      profile.company_name,
-      profile.company_description,
-      profile.company_size,
-      profile.location,
-      profile.industry,
-    ];
-    const isProfileComplete = requiredProfileFields.every(hasValue);
-    if (!isProfileComplete) {
+    if (!isEmployerProfileCompleteForJobSubmit(profile)) {
       toast.error(
         "Please complete your profile before submitting a job for approval.",
       );
