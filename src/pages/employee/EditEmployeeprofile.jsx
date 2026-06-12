@@ -186,6 +186,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
     current_role: Yup.string().required("Current role is required"),
     can_start_immediately: Yup.string().required("This field is required"),
     years_of_experience: Yup.number().required("This field is required"),
+    skill_items: Yup.array().max(5, "Max 5 skills allowed"),
     certification_items: Yup.array().max(3, "Max 3 certifications allowed"),
   });
 
@@ -275,7 +276,9 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           can_start_immediately: profileData.can_start_immediately
             ? "Yes"
             : "No",
-          // Likewise, map certification objects to strings if provided.
+          skill_items: profileData.skills
+            ? profileData.skills.map((skill) => skill.name)
+            : [],
           certification_items: profileData.certifications
             ? profileData.certifications.map((cert) => cert.name)
             : [],
@@ -313,12 +316,9 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             // Convert the select value to a boolean.
             can_start_immediately: values.can_start_immediately === "Yes",
             certification_items: values.certification_items,
-            // Preserve existing skills — no longer edited on this screen.
-            skill_items: profileData.skills
-              ? profileData.skills.map((skill) => skill.name)
-              : [],
-            skills: profileData.skills
-              ? profileData.skills.map((skill) => skill.name).join(", ")
+            skill_items: values.skill_items,
+            skills: Array.isArray(values.skill_items)
+              ? values.skill_items.filter(Boolean).join(", ")
               : "",
             years_of_experience: values.years_of_experience,
           };
@@ -421,7 +421,14 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             </div>
 
             <div className="flex w-full flex-col gap-8 rounded-[1rem] bg-white p-[1.5rem]">
-            {/* Chip input for certifications */}
+            <ChipInput
+              label="Skills"
+              name="skill_items"
+              values={values.skill_items}
+              setFieldValue={setFieldValue}
+              maxItems={5}
+            />
+
             <ChipInput
               label="Certifications"
               name="certification_items"

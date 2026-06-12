@@ -211,9 +211,28 @@ export const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Certifications */}
+      {/* Skills & Certifications */}
       <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
+          {/* Skills */}
+          <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
+            <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
+              {profileData?.skills?.length > 0 ? (
+                profileData.skills.map((skill) => (
+                  <Button
+                    key={skill.id}
+                    className="flex h-9 !min-h-0 whitespace-nowrap !px-3.5 !py-0 !text-sm !font-medium !leading-tight bg-primary-40 text-white hover:!bg-primary-30 md:!py-0 lg:!py-0"
+                  >
+                    {skill.name}
+                  </Button>
+                ))
+              ) : (
+                <p className="text-sm text-neutral-60">No skills added yet.</p>
+              )}
+            </div>
+          </div>
+
           {/* Certifications */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">
