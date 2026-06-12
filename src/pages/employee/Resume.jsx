@@ -15,7 +15,10 @@ import Loading from "../../components/Loading";
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
-import { computeEmployeeResumeCompletion } from "../../utils/profileCompletion";
+import {
+  computeEmployeeResumeCompletion,
+  normalizeListResponse,
+} from "../../utils/profileCompletion";
 
 function getProfileSkills(profile) {
   if (Array.isArray(profile?.skills)) return profile.skills;

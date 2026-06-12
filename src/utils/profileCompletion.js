@@ -48,7 +48,10 @@ export const EMPLOYEE_RESUME_COMPLETION_CHECKS = [
     normalizeListResponse(education).length > 0,
 ];
 
-/** Minimum profile % before an employee can open the job application form. */
+/**
+ * Minimum profile % before an employee can open the job application form.
+ * Resume completion is tracked separately and does not gate job applications.
+ */
 export const EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT = 75;
 
 export function computeEmployeeProfileCompletion(profile) {
