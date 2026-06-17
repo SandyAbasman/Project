@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canEmployeeApplyForJob,
   computeEmployeeProfileCompletion,
   computeEmployeeResumeCompletion,
   computeEmployerProfileCompletion,
@@ -16,37 +17,37 @@ describe("profileCompletion", () => {
     current_role: "",
     years_of_experience: "",
     can_start_immediately: undefined,
-    photo: "",
   };
 
-  it("employee profile: 0 of 8 is 0%", () => {
+  it("employee profile: 0 of 7 is 0%", () => {
     expect(computeEmployeeProfileCompletion(emptyEmployeeProfile)).toEqual({
       percent: 0,
       rawPercent: 0,
       completed: 0,
-      total: 8,
+      total: 7,
     });
   });
 
-  it("employee profile: 6 of 8 is 75% (apply threshold)", () => {
+  it("employee profile: 6 of 7 rounds to 86% (apply threshold)", () => {
     const result = computeEmployeeProfileCompletion({
       ...emptyEmployeeProfile,
       name: "Ada",
       last_name: "Lovelace",
       email: "ada@example.com",
-      phone: "+234",
+      // leave phone empty so it's 6/7
       current_role: "Engineer",
       years_of_experience: 3,
+      can_start_immediately: false,
     });
     expect(result.completed).toBe(6);
-    expect(result.percent).toBe(75);
-    expect(result.rawPercent).toBe(75);
+    expect(result.percent).toBe(86);
+    expect(result.rawPercent).toBeCloseTo(85.714, 2);
     expect(result.rawPercent).toBeGreaterThanOrEqual(
       EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT,
     );
   });
 
-  it("employee profile: 5 of 8 is below apply threshold", () => {
+  it("employee profile: 5 of 7 is below apply threshold", () => {
     const result = computeEmployeeProfileCompletion({
       ...emptyEmployeeProfile,
       name: "Ada",
@@ -55,8 +56,8 @@ describe("profileCompletion", () => {
       phone: "+234",
       current_role: "Engineer",
     });
-    expect(result.percent).toBe(63);
-    expect(result.rawPercent).toBe(62.5);
+    expect(result.percent).toBe(71);
+    expect(result.rawPercent).toBeCloseTo(71.428, 2);
     expect(result.rawPercent).toBeLessThan(EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT);
   });
 
@@ -87,7 +88,68 @@ describe("profileCompletion", () => {
     expect(result.percent).toBe(89);
   });
 
-  it("employer profile: 10 checks, social links not required", () => {
+  it("employee apply gate: true when profile meets minimum and CV is uploaded", () => {
+    const result = canEmployeeApplyForJob(
+      {
+        ...emptyEmployeeProfile,
+        name: "Ada",
+        last_name: "Lovelace",
+        email: "ada@example.com",
+        phone: "+234",
+        current_role: "Engineer",
+        years_of_experience: 3,
+        cv: "resume.pdf",
+      },
+      [],
+      [],
+    );
+    expect(result).toBe(true);
+  });
+
+  it("employee apply gate: true when profile and resume meet minimums", () => {
+    const result = canEmployeeApplyForJob(
+      {
+        ...emptyEmployeeProfile,
+        name: "Ada",
+        last_name: "Lovelace",
+        email: "ada@example.com",
+        phone: "+234",
+        current_role: "Engineer",
+        years_of_experience: 3,
+      },
+      [{ id: 1 }],
+      [{ id: 1 }],
+    );
+    expect(result).toBe(true);
+  });
+
+  it("employee apply gate: false when no CV and thresholds not met", () => {
+    const result = canEmployeeApplyForJob(
+      {
+        ...emptyEmployeeProfile,
+        name: "Ada",
+        email: "ada@example.com",
+      },
+      [],
+      [],
+    );
+    expect(result).toBe(false);
+  });
+
+  it("employee apply gate: false when CV exists but profile minimum is not met", () => {
+    const result = canEmployeeApplyForJob(
+      {
+        ...emptyEmployeeProfile,
+        name: "Ada",
+        cv: "resume.pdf",
+      },
+      [],
+      [],
+    );
+    expect(result).toBe(false);
+  });
+
+  it("employer profile: 9 checks, social links and photo not required", () => {
     const result = computeEmployerProfileCompletion({
       name: "Jane",
       last_name: "Doe",
@@ -103,7 +165,7 @@ describe("profileCompletion", () => {
       twitter: "",
       facebook: "",
     });
-    expect(result.completed).toBe(10);
+    expect(result.completed).toBe(9);
     expect(result.percent).toBe(100);
   });
 

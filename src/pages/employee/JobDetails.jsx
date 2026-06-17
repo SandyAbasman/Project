@@ -18,12 +18,17 @@ import {
   useGetEmployeeJobByIdQuery,
   useLazySaveEmployeeJobsQuery,
 } from "../../redux/employeeSlice";
-import { useGetProfileQuery } from "../../redux/profileSlice";
+import {
+  useGetEducationQuery,
+  useGetJobExperienceQuery,
+  useGetProfileQuery,
+} from "../../redux/profileSlice";
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { toast } from "react-toastify";
 import {
-  computeEmployeeProfileCompletion,
+  canEmployeeApplyForJob,
   EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT,
+  EMPLOYEE_APPLY_MINIMUM_RESUME_PERCENT,
 } from "../../utils/profileCompletion";
 
 const JobDetails = ({ setIsOverlay }) => {
@@ -35,27 +40,45 @@ const JobDetails = ({ setIsOverlay }) => {
     useLazySaveEmployeeJobsQuery();
   const { data: profileData, refetch: refetchProfile, isFetching: profileBusy } =
     useGetProfileQuery();
+  const {
+    data: experienceData,
+    refetch: refetchExperience,
+    isFetching: experienceBusy,
+  } = useGetJobExperienceQuery();
+  const {
+    data: educationData,
+    refetch: refetchEducation,
+    isFetching: educationBusy,
+  } = useGetEducationQuery();
 
   const [isApplyForJob, setIsApplyForJob] = useState(false);
   const isSaved = savedData?.saved ?? job?.saved ?? false;
 
   const handleStartApply = async () => {
-    if (profileBusy) return;
+    if (profileBusy || experienceBusy || educationBusy) return;
     try {
-      const { data: profile } = await refetchProfile();
-      const profileSnapshot = profile ?? profileData;
+      const [profileResult, experienceResult, educationResult] = await Promise.all([
+        refetchProfile(),
+        refetchExperience(),
+        refetchEducation(),
+      ]);
+      const profileSnapshot = profileResult.data ?? profileData;
+      const experienceSnapshot = experienceResult.data ?? experienceData;
+      const educationSnapshot = educationResult.data ?? educationData;
 
       if (!profileSnapshot) {
         toast.error("Unable to verify your profile right now. Please try again.");
         return;
       }
 
-      const profileCompletion = computeEmployeeProfileCompletion(profileSnapshot);
-      if (
-        profileCompletion.rawPercent < EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT
-      ) {
+      const canApply = canEmployeeApplyForJob(
+        profileSnapshot,
+        experienceSnapshot,
+        educationSnapshot,
+      );
+      if (!canApply) {
         toast.error(
-          `Complete at least ${EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT} percent of your profile to apply for a job`,
+          `Complete at least ${EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT} percent of profile, and either ${EMPLOYEE_APPLY_MINIMUM_RESUME_PERCENT} percent of resume or upload a CV, to apply for a job`,
         );
         return;
       }

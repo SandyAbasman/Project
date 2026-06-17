@@ -31,7 +31,6 @@ export const EMPLOYEE_PROFILE_COMPLETION_CHECKS = [
     profile?.years_of_experience !== undefined &&
     String(profile?.years_of_experience ?? "").trim() !== "",
   (profile) => typeof profile?.can_start_immediately === "boolean",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
 ];
 
 export const EMPLOYEE_RESUME_COMPLETION_CHECKS = [
@@ -53,6 +52,7 @@ export const EMPLOYEE_RESUME_COMPLETION_CHECKS = [
  * Resume completion is tracked separately and does not gate job applications.
  */
 export const EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT = 75;
+export const EMPLOYEE_APPLY_MINIMUM_RESUME_PERCENT = 75;
 
 export function computeEmployeeProfileCompletion(profile) {
   return computePercent(EMPLOYEE_PROFILE_COMPLETION_CHECKS, profile);
@@ -67,9 +67,27 @@ export function computeEmployeeResumeCompletion(profile, experience, education) 
   );
 }
 
+export function canEmployeeApplyForJob(profile, experience, education) {
+  const profileCompletion = computeEmployeeProfileCompletion(profile);
+  if (profileCompletion.rawPercent < EMPLOYEE_APPLY_MINIMUM_PROFILE_PERCENT) {
+    return false;
+  }
+
+  const hasUploadedCv = String(profile?.cv ?? "").trim() !== "";
+  if (hasUploadedCv) return true;
+
+  const resumeCompletion = computeEmployeeResumeCompletion(
+    profile,
+    experience,
+    education,
+  );
+
+  return resumeCompletion.rawPercent >= EMPLOYEE_APPLY_MINIMUM_RESUME_PERCENT;
+}
+
 /**
- * Employer profile % — matches required Edit Profile fields plus photo.
- * Social links are optional and are not counted toward completion.
+ * Employer profile % — matches required Edit Profile fields.
+ * Social links and profile photo are optional and are not counted.
  */
 export const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
   (profile) => String(profile?.name ?? "").trim() !== "",
@@ -82,7 +100,6 @@ export const EMPLOYER_PROFILE_COMPLETION_CHECKS = [
   (profile) => String(profile?.company_size ?? "").trim() !== "",
   (profile) => String(profile?.location ?? "").trim() !== "",
   (profile) => String(profile?.industry ?? "").trim() !== "",
-  (profile) => String(profile?.photo ?? "").trim() !== "",
 ];
 
 export function computeEmployerProfileCompletion(profile) {
