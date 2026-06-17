@@ -11,6 +11,10 @@ import {
   useUploadProfilePhotoMutation,
 } from "../../redux/profileSlice";
 import {
+  getApiErrorToastMessage,
+  getApiSuccessToastMessage,
+} from "../../utils/authApiToast";
+import {
   EDIT_PROFILE_FIELD_LABELS,
   formatValidationToastMessage,
   touchAllErrorFields,
@@ -327,18 +331,29 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             // Call the updateProfile mutation with the correctly formatted data.
             await updateProfile(formattedData).unwrap();
 
-            // If a new profile photo was selected, upload it.
             if (selectedFile) {
               const formData = new FormData();
               formData.append("photo", selectedFile);
-              await uploadProfilePhoto(formData).unwrap();
+              const uploadResult = await uploadProfilePhoto(formData).unwrap();
+              toast.success(
+                getApiSuccessToastMessage(
+                  uploadResult,
+                  "Profile updated successfully!",
+                ),
+              );
+            } else {
+              toast.success("Profile updated successfully!");
             }
 
-            toast.success("Profile updated successfully!");
             setEditprofile(false);
           } catch (error) {
             console.error("Update failed:", error);
-            toast.error("Failed to update profile. Please try again.");
+            toast.error(
+              getApiErrorToastMessage(
+                error,
+                "Failed to update profile. Please try again.",
+              ),
+            );
           }
         }}
       >

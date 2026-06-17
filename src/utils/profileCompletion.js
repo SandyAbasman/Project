@@ -59,6 +59,16 @@ export function computeEmployeeProfileCompletion(profile) {
 }
 
 export function computeEmployeeResumeCompletion(profile, experience, education) {
+  const hasUploadedCv = String(profile?.cv ?? "").trim() !== "";
+  if (hasUploadedCv) {
+    return {
+      percent: 100,
+      rawPercent: 100,
+      completed: EMPLOYEE_RESUME_COMPLETION_CHECKS.length,
+      total: EMPLOYEE_RESUME_COMPLETION_CHECKS.length,
+    };
+  }
+
   return computePercent(
     EMPLOYEE_RESUME_COMPLETION_CHECKS,
     profile,

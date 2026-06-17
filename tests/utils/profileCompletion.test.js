@@ -70,7 +70,7 @@ describe("profileCompletion", () => {
     expect(result.completed).toBe(2);
   });
 
-  it("employee resume: 7 of 9 rounds to 78%", () => {
+  it("employee resume: 100% when CV is uploaded", () => {
     const result = computeEmployeeResumeCompletion(
       {
         name: "A",
@@ -84,8 +84,27 @@ describe("profileCompletion", () => {
       [],
       [{ id: 1 }],
     );
-    expect(result.completed).toBe(8);
-    expect(result.percent).toBe(89);
+    expect(result.completed).toBe(9);
+    expect(result.percent).toBe(100);
+    expect(result.rawPercent).toBe(100);
+  });
+
+  it("employee resume: computed from fields when CV is not uploaded", () => {
+    const result = computeEmployeeResumeCompletion(
+      {
+        name: "A",
+        last_name: "B",
+        current_role: "C",
+        bio: "Bio",
+        email: "e@x.com",
+        phone: "1",
+        cv: "",
+      },
+      [],
+      [{ id: 1 }],
+    );
+    expect(result.completed).toBe(7);
+    expect(result.percent).toBe(78);
   });
 
   it("employee apply gate: true when profile meets minimum and CV is uploaded", () => {

@@ -16,6 +16,10 @@ import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import {
+  getApiErrorToastMessage,
+  getApiSuccessToastMessage,
+} from "../../utils/authApiToast";
+import {
   computeEmployeeResumeCompletion,
   normalizeListResponse,
 } from "../../utils/profileCompletion";
@@ -337,14 +341,18 @@ const UploadCV = ({setSelectedTab}) => {
     try {
       const formData = new FormData();
       formData.append("cv", file);
-      await uploadProfilePhoto(formData).unwrap();
-      toast.success("CV uploaded successfully!");
+      const uploadResult = await uploadProfilePhoto(formData).unwrap();
+      toast.success(
+        getApiSuccessToastMessage(uploadResult, "CV uploaded successfully!"),
+      );
       setTimeout(() => {
         setSelectedTab(0); 
       }, 2000);
     } catch (error) {
       console.error("Upload failed:", error);
-      toast.error("Failed to upload CV. Please try again.");
+      toast.error(
+        getApiErrorToastMessage(error, "Failed to upload CV. Please try again."),
+      );
     }
   };
 
