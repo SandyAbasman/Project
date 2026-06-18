@@ -4,9 +4,6 @@ import Title from "./Title";
 import bottomLeftCircleIcon from "../../assets/bottomLeftCircleIcon.svg";
 import topRightCircleIcon from "../../assets/top-right-circleIcon.svg";
 import thunderstormicon from "../../assets/thunderstormicon.svg";
-import UserAvatar from "../../assets/UserAvatar.png";
-import testimonialAvatar2 from "/images/candidatephoto.svg";
-import testimonialAvatar3 from "/images/avatar.svg";
 import threeStarsIcon from "../../assets/three-starsIcon.svg";
 import towerIcon from "../../assets/towerIcon.svg";
 
@@ -15,7 +12,6 @@ const WhatOurUsersSayCard = ({
   textColor,
   icon,
   text,
-  avatar,
   name,
   occupation,
   occupationColor,
@@ -32,23 +28,13 @@ const WhatOurUsersSayCard = ({
       {text}
     </p>
 
-    <div className="flex h-auto w-full flex-row items-center justify-start gap-[1rem]">
-      <div className="shrink-0">
-        <img
-          src={avatar}
-          alt={name ? `Photo of ${name}` : ""}
-          className="h-10 w-10 rounded-full object-cover sm:h-12 sm:w-12"
-        />
-      </div>
-
-      <div>
-        <h3 className={`text-Medium-Title-Medium ${nameColor}`}>{name}</h3>
-        <p
-          className={`text-Regular-Body-Medium md:text-Regular-Body-Large ${occupationColor} `}
-        >
-          {occupation}
-        </p>
-      </div>
+    <div className="flex w-full flex-col items-start gap-0.5">
+      <h3 className={`text-Medium-Title-Medium ${nameColor}`}>{name}</h3>
+      <p
+        className={`text-Regular-Body-Medium md:text-Regular-Body-Large ${occupationColor} `}
+      >
+        {occupation}
+      </p>
     </div>
   </div>
 );
@@ -80,7 +66,6 @@ const WhatOurUsersSay = () => {
           text={`Joining this platform was the best career decision I've made. Within a
       week, I secured a project that perfectly matched my expertise. It's
       seamless and reliable!`}
-          avatar={UserAvatar}
           name=" Abigail Okoro"
           occupation="Civil Engineer"
           textColor="text-[#fff]"
@@ -91,7 +76,6 @@ const WhatOurUsersSay = () => {
           className="border border-primary-40 bg-white"
           icon={threeStarsIcon}
           text={`I’ve always struggled to find steady work, but this platform connected me with multiple jobs in my area. It’s easy to use and has changed my life`}
-          avatar={testimonialAvatar2}
           name="Emeka Nnamdi"
           occupation="Carpenter"
           textColor="text-[#1C1C1C]"
@@ -101,7 +85,6 @@ const WhatOurUsersSay = () => {
         <WhatOurUsersSayCard
           icon={towerIcon}
           text={`We needed a reliable platform to find skilled workers for our construction sites. This app delivered exceptional candidates every time. Highly recommended!`}
-          avatar={testimonialAvatar3}
           name="Ahmed Musa"
           occupation="HR, Superior Structures Ltd"
           textColor="text-[#fff]"
