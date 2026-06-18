@@ -39,9 +39,6 @@ const TopFooter = () => (
           <a href="/login" className="hover:text-[#B3B4B5]">
             Support
           </a>
-          <a href="/privacy-policy" className="hover:text-[#B3B4B5]">
-            Privacy Policy
-          </a>
           <a href="#contact" className="hover:text-[#B3B4B5]">
             Contact
           </a>
