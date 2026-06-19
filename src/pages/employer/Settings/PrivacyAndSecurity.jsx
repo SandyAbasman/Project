@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import { Eye, Mail, ToggleLeftIcon, ToggleRightIcon } from "lucide-react";
 import PassWordForm from "./PassWordForm";
 import DeleteAccount from "./DeleteAccount";
@@ -110,6 +111,20 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
             </button>
           </div>
         </div>
+      </div>
+
+      <div className={SETTINGS_PANEL_CARD}>
+        <PageTitle
+          className="md:!px-0"
+          tittle="Privacy Policy"
+          subTitle="How we collect, use, and protect your personal data"
+        />
+        <Link
+          to="/privacy-policy"
+          className="font-inter text-Medium-Body-Medium text-primary-40 underline hover:text-primary-30"
+        >
+          Read the full UWA Privacy Policy
+        </Link>
       </div>
 
       <PassWordForm />
