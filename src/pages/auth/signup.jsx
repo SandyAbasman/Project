@@ -19,6 +19,7 @@ import { toast } from "react-toastify";
 import { getApiErrorToastMessage } from "../../utils/authApiToast";
 import RoleTypeahead from "../employer/BulkLaborRequestsCreate/RoleTypeahead";
 import { JOB_ROLE_SUGGESTIONS } from "../employer/BulkLaborRequestsCreate/constants";
+import TermsAcceptanceField from "../../components/TermsAcceptanceField";
 
 /** Matches Yup `phone` in `signupSchema` (11 digits, leading 0). */
 function isSignupPhoneValid(phone) {
@@ -176,6 +177,11 @@ export default function Signup() {
       .label("select skill"),
 
     job: Yup.string().required().trim().label("select job"),
+
+    agree_terms: Yup.boolean().oneOf(
+      [true],
+      "You must accept the Terms and Conditions",
+    ),
   });
 
   const Stepper = ({ currentStep, totalSteps }) => {
@@ -256,6 +262,7 @@ export default function Signup() {
           phone: "",
           employee_skill_category: "",
           job: "",
+          agree_terms: false,
         }}
         // Add this to Formik's validate function if needed
         validate={(values) => {
@@ -417,6 +424,8 @@ export default function Signup() {
                       suggestions={JOB_ROLE_SUGGESTIONS}
                       placeholder="What is this job called? Start typing..."
                     />
+
+                    <TermsAcceptanceField />
                   </div>
                 )}
 
@@ -446,6 +455,7 @@ export default function Signup() {
                       <Button
                         className="flex w-full flex-row items-center justify-center px-[1.5rem] py-[0.55rem] disabled:opacity-10"
                         type="submit"
+                        disabled={isLoading || !values.agree_terms}
                       >
                         {isLoading ? "Please wait..." : "Create Account"}
                       </Button>

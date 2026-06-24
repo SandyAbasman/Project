@@ -13,6 +13,7 @@ import {
 } from "../redux/authSlice";
 import RoleTypeahead from "../pages/employer/BulkLaborRequestsCreate/RoleTypeahead";
 import { JOB_ROLE_SUGGESTIONS } from "../pages/employer/BulkLaborRequestsCreate/constants";
+import TermsAcceptanceField from "./TermsAcceptanceField";
 
 const modalSchema = Yup.object().shape({
   phone: Yup.string()
@@ -31,6 +32,10 @@ const modalSchema = Yup.object().shape({
     .trim()
     .label("select skill"),
   job: Yup.string().required().trim().label("select job"),
+  agree_terms: Yup.boolean().oneOf(
+    [true],
+    "You must accept the Terms and Conditions",
+  ),
 });
 
 /**
@@ -162,6 +167,7 @@ export default function GoogleSignupCompleteModal({
             user_class: "",
             employee_skill_category: "",
             job: "",
+            agree_terms: false,
           }}
           validationSchema={modalSchema}
           onSubmit={handleSubmit}
@@ -248,6 +254,8 @@ export default function GoogleSignupCompleteModal({
                 />
               </div>
 
+              <TermsAcceptanceField className="md:col-span-2" />
+
               <div className="mt-2 flex flex-col gap-3 max-sm:pt-1 md:col-span-2 md:mt-0 md:flex-row md:justify-end md:gap-3">
                 <Button
                   type="button"
@@ -260,7 +268,7 @@ export default function GoogleSignupCompleteModal({
                 <Button
                   type="submit"
                   className="w-full min-h-11 touch-manipulation sm:min-h-0 sm:w-auto"
-                  disabled={isLoading}
+                  disabled={isLoading || !values.agree_terms}
                 >
                   {isLoading ? "Please wait..." : "Create account"}
                 </Button>
