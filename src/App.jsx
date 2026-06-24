@@ -27,6 +27,7 @@ import VerifyEmail from "./pages/auth/VerifyEmail.jsx";
 import PasswordCompleted from "./pages/auth/PasswordCompleted";
 import VerifyPhone from "./pages/auth/VerifyPhone";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
 
 /** Same border spinner as `components/Loading.jsx` — full-screen Suspense fallback */
 function DashboardRouteSuspenseFallback() {
@@ -314,6 +315,7 @@ function App() {
           <Route path="passwordcompleted" element={<PasswordCompleted />} />
           <Route path="verifyPhone" element={<VerifyPhone />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="terms-and-conditions" element={<TermsAndConditions />} />
           {/* Catch-all route for 404 */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>

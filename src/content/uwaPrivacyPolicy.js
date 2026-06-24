@@ -134,13 +134,13 @@ export const UWA_PRIVACY_POLICY = {
     {
       title: "What Are The Remedies Available To You In Case Of A Breach?",
       paragraphs: [
-        "In case of a breach or complaints about the handling of your personal data, you may lodge a complaint with us via email at support@cloretogroup.com and we will ensure to resolve your complaints in the shortest possible time. If you are dissatisfied with our resolution, you have the right to lodge a complaint with the Nigeria Data Protection Commission.",
+        "In case of a breach or complaints about the handling of your personal data, you may lodge a complaint with us via email at info@uwa.ng and we will ensure to resolve your complaints in the shortest possible time. If you are dissatisfied with our resolution, you have the right to lodge a complaint with the Nigeria Data Protection Commission.",
       ],
     },
     {
       title: "Your Feedback",
       paragraphs: [
-        "To help us improve our privacy policy and practice, please give us your feedback. You may email us at support@cloretogroup.com.",
+        "To help us improve our privacy policy and practice, please give us your feedback. You may email us at info@uwa.ng.",
       ],
     },
     {
@@ -150,5 +150,5 @@ export const UWA_PRIVACY_POLICY = {
       ],
     },
   ],
-  contactEmail: "support@cloretogroup.com",
+  contactEmail: "info@uwa.ng",
 };

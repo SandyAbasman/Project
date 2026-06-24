@@ -136,7 +136,7 @@ const BulkLaborRequestForm = ({
                 </span>
                 <span className="font-inter text-xs font-normal leading-[20px] tracking-[0.25px] text-neutral-20">
                   I agree to the{" "}
-                  <Link to="#" className="text-primary-40 underline hover:text-primary-50">Terms and Conditions</Link>{" "}
+                  <Link to="/terms-and-conditions" className="text-primary-40 underline hover:text-primary-50">Terms and Conditions</Link>{" "}
                   for bulk labor recruitment services
                 </span>
               </label>

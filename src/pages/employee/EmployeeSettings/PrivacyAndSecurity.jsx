@@ -127,6 +127,20 @@ const PrivacyAndSecurity = ({ profileData, updateProfile }) => {
         </Link>
       </div>
 
+      <div className={SETTINGS_PANEL_CARD}>
+        <PageTitle
+          className="md:!px-0"
+          tittle="Terms and Conditions"
+          subTitle="Rules for using the UWA platform"
+        />
+        <Link
+          to="/terms-and-conditions"
+          className="font-inter text-Medium-Body-Medium text-primary-40 underline hover:text-primary-30"
+        >
+          Read the full UWA Terms and Conditions
+        </Link>
+      </div>
+
       <PassWordForm />
       <DeleteAccount
         setIsOverlay={setIsOverlay}

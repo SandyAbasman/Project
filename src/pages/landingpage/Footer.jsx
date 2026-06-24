@@ -42,6 +42,9 @@ const TopFooter = () => (
           <a href="/privacy-policy" className="hover:text-[#B3B4B5]">
             Privacy Policy
           </a>
+          <a href="/terms-and-conditions" className="hover:text-[#B3B4B5]">
+            Terms and Conditions
+          </a>
           <a href="#contact" className="hover:text-[#B3B4B5]">
             Contact
           </a>
