@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, X } from "lucide-react";
+import { Eye, X } from "lucide-react";
 import { MobileModalStackedCloseHeader } from "../MobileModalStackedCloseHeader";
 import { useGetUserProfileQuery } from "../../redux/employerSlice";
 import Loading from "../Loading";
@@ -227,13 +227,12 @@ const CandidateResumeModalBody = ({ user }) => {
               href={user.cv || undefined}
               target="_blank"
               rel="noopener noreferrer"
-              download
               className={`group flex w-full items-center justify-center gap-[0.62rem] rounded-full border border-primary-40 bg-transparent px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white md:justify-start ${
                 !user.cv ? "pointer-events-none opacity-50" : ""
               }`}
             >
-              Download Resume
-              <Download
+              Preview CV
+              <Eye
                 className="size-5 shrink-0 transition-colors duration-200 group-hover:text-white"
                 aria-hidden
               />

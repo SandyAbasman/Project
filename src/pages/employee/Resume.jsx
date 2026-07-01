@@ -274,7 +274,7 @@ const ResumeDetails = () => {
                 !profileData.cv ? "pointer-events-none opacity-50" : ""
               }`}
             >
-              Preview resume
+              Preview CV
               <Eye
                 className="size-5 shrink-0 transition-colors duration-200 group-hover:text-white"
                 aria-hidden
