@@ -1,7 +1,7 @@
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 
-import { Download, Edit, FileText, Upload } from "lucide-react";
+import { Edit, Eye, FileText, Upload } from "lucide-react";
 import Button from "../../components/Button";
 import EditResume from "./EditResume";
 
@@ -157,29 +157,35 @@ const ResumeDetails = () => {
           <section className="flex flex-col gap-4 rounded-lg bg-secondary-95 p-6">
             <ResumeSectionHeader>Job Experience</ResumeSectionHeader>
             <div className="flex flex-col gap-6">
-              {experienceList.map((exp) => (
-                <div key={exp.id} className="flex flex-col gap-4">
-                  <div>
-                    <p className="text-Medium-Title-Medium text-neutral-20">
-                      {exp.job_title}
-                    </p>
-                    <p className="text-Regular-Body-Large tracking-wide text-neutral-40">
-                      {exp.company} | {formatExpRange(exp)}
-                    </p>
+              {experienceList.length > 0 ? (
+                experienceList.map((exp) => (
+                  <div key={exp.id} className="flex flex-col gap-4">
+                    <div>
+                      <p className="text-Medium-Title-Medium text-neutral-20">
+                        {exp.job_title}
+                      </p>
+                      <p className="text-Regular-Body-Large tracking-wide text-neutral-40">
+                        {exp.company} | {formatExpRange(exp)}
+                      </p>
+                    </div>
+                    {exp?.job_description?.trim() ? (
+                      <ul className="list-disc space-y-2 pl-6 text-Regular-Body-Large leading-6 tracking-wide text-neutral-40">
+                        {exp.job_description
+                          .split("\n")
+                          .map((line) => line.trim())
+                          .filter(Boolean)
+                          .map((line, i) => (
+                            <li key={i}>{line}</li>
+                          ))}
+                      </ul>
+                    ) : null}
                   </div>
-                  {exp?.job_description?.trim() ? (
-                    <ul className="list-disc space-y-2 pl-6 text-Regular-Body-Large leading-6 tracking-wide text-neutral-40">
-                      {exp.job_description
-                        .split("\n")
-                        .map((line) => line.trim())
-                        .filter(Boolean)
-                        .map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  No job experience added yet.
+                </p>
+              )}
             </div>
           </section>
 
@@ -188,19 +194,25 @@ const ResumeDetails = () => {
               Education and Certifications
             </ResumeSectionHeader>
             <div className="flex flex-col gap-4">
-              {educationList.map((edu) => (
-                <div key={edu.id}>
-                  <p className="text-base font-semibold leading-8 text-primary-10">
-                    {edu.degree} in {edu.field_of_study}
-                  </p>
-                  <p className="text-Regular-Body-Large text-neutral-40">
-                    {edu.university},{" "}
-                    {edu.currently_in_school
-                      ? "Present"
-                      : new Date(edu.end_date).getFullYear()}
-                  </p>
-                </div>
-              ))}
+              {educationList.length > 0 ? (
+                educationList.map((edu) => (
+                  <div key={edu.id}>
+                    <p className="text-base font-semibold leading-8 text-primary-10">
+                      {edu.degree} in {edu.field_of_study}
+                    </p>
+                    <p className="text-Regular-Body-Large text-neutral-40">
+                      {edu.university},{" "}
+                      {edu.currently_in_school
+                        ? "Present"
+                        : new Date(edu.end_date).getFullYear()}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-Regular-Body-Medium text-neutral-60">
+                  No education and certification added yet.
+                </p>
+              )}
             </div>
           </section>
         </div>
@@ -208,9 +220,9 @@ const ResumeDetails = () => {
         {/* Right: mint column with nested white cards (Figma 938:25070) */}
         <aside className="flex w-full max-w-full shrink-0 flex-col justify-between gap-6 self-stretch rounded-2xl bg-secondary-95 p-4 sm:p-6 lg:min-h-0 lg:w-[min(100%,20.75rem)]">
           {/* Figma 938:25071 — Contact */}
-          <div className="flex flex-col items-start justify-center gap-4 rounded-lg bg-white p-6">
+          <div className="flex min-w-0 w-full flex-col items-start justify-center gap-4 rounded-lg bg-white p-6">
             <ResumeSectionHeader>Contact</ResumeSectionHeader>
-            <div className="flex w-full flex-col gap-4">
+            <div className="flex min-w-0 w-full flex-col gap-4">
               <ContactItem
                 label="Email address"
                 value={profileData.email || "N/A"}
@@ -258,13 +270,12 @@ const ResumeDetails = () => {
               href={profileData.cv || undefined}
               target="_blank"
               rel="noopener noreferrer"
-              download
               className={`group flex w-full items-center justify-center gap-[0.62rem] rounded-full border border-primary-40 bg-transparent px-6 py-3 text-Medium-Body-Large tracking-wide text-primary-40 transition-colors duration-200 hover:!bg-primary-40 hover:text-white md:justify-start ${
                 !profileData.cv ? "pointer-events-none opacity-50" : ""
               }`}
             >
-              Download Resume
-              <Download
+              Preview resume
+              <Eye
                 className="size-5 shrink-0 transition-colors duration-200 group-hover:text-white"
                 aria-hidden
               />
@@ -301,8 +312,8 @@ const ContactItem = ({ label, value, truncate: doTruncate, link }) => {
   const raw =
     value != null && String(value).trim() !== "" ? String(value) : "N/A";
   const href = link && raw !== "N/A" ? normalizeWebHref(raw) : null;
-  const valueClass = `block w-full text-Medium-Body-Large font-medium tracking-wide text-primary-10 ${
-    doTruncate ? "truncate" : ""
+  const valueClass = `block w-full min-w-0 text-Medium-Body-Large font-medium tracking-wide text-primary-10 ${
+    doTruncate ? "truncate" : "break-all"
   }`;
 
   return (
