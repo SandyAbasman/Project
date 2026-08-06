@@ -37,6 +37,8 @@ export default function MobileNavbar() {
           src={Logo}
           className="h-8 w-auto max-w-[5.5rem] object-contain sm:h-[2.125rem] sm:max-w-[6rem]"
           alt="logo"
+          loading="eager"
+          decoding="async"
         />
         <button
           type="button"

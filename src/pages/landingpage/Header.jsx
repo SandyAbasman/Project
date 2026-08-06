@@ -34,7 +34,13 @@ export default function Header() {
     >
       <header className="relative flex h-auto w-full flex-row items-center justify-between py-[1rem]">
         <div className="h-auto min-w-0 w-1/3 max-w-[10rem] sm:max-w-none">
-          <img src={Logo} alt="logo" className="h-8 w-auto sm:h-9 md:h-10" />
+          <img
+            src={Logo}
+            alt="logo"
+            className="h-8 w-auto sm:h-9 md:h-10"
+            loading="eager"
+            decoding="async"
+          />
         </div>
 
         <div className="h-auto w-1/3 flex justify-center min-[2560px]:absolute min-[2560px]:inset-y-0 min-[2560px]:left-0 min-[2560px]:right-0 min-[2560px]:w-full min-[2560px]:items-center min-[2560px]:justify-center">

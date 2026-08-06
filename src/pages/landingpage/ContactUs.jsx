@@ -130,6 +130,8 @@ const RightContactUS = () => (
       src="/images/IMG_1800.jpg"
       className="h-full w-full object-cover object-center"
       alt="Construction professional at work"
+      loading="lazy"
+      decoding="async"
     />
   </div>
 );

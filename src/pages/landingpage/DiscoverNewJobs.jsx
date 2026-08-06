@@ -52,7 +52,12 @@ function DiscoverNewJobs({ jobs: userJobs }) {
             <p className="flex cursor-pointer items-center justify-center gap-[0.5rem] text-center text-Semi-bold-Headline-Small font-semibold leading-[2rem] text-neutral-100 hover:underline">
               View More Jobs
               <span>
-                <img src={ArrowRight} alt="arrow forward" />
+                <img
+                  src={ArrowRight}
+                  alt="arrow forward"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
             </p>
           </Link>

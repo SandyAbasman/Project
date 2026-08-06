@@ -35,6 +35,8 @@ const LeftHero = () => {
               src={suitcaseIcon}
               className="hidden md:block"
               alt="SuitcaseIcon"
+              loading="eager"
+              decoding="async"
             />
             <Briefcase className="block h-[1.25rem] w-[1.25rem] px-[0.1rem] md:hidden" />
           </Button>
@@ -88,11 +90,18 @@ const RightHero = () => {
       className="hidden h-[920px] w-full shrink-0 overflow-hidden md:-mt-3 md:flex md:w-1/2 md:basis-1/2"
       aria-hidden
     >
-      <img
-        src="/images/This is to be used for the main picture.png"
-        alt=""
-        className="h-full w-full object-cover object-center"
-      />
+      <picture className="h-full w-full">
+        <source srcSet="/images/hero-main.webp" type="image/webp" />
+        <img
+          src="/images/hero-main.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+          width={1600}
+          height={2134}
+        />
+      </picture>
     </div>
   );
 };

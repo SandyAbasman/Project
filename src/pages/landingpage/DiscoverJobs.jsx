@@ -121,21 +121,41 @@ const JobCard = ({ job }) => {
           <div className="flex flex-row items-center justify-start gap-[0.5rem]">
             {job?.user?.company_name && (
               <div className="flex flex-row gap-[0.1rem] text-Regular-Body-Medium lg:text-Regular-Body-Large">
-                <img src={suitCase2icon} alt="company icon" />
+                <img
+                  src={suitCase2icon}
+                  alt="company icon"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <p className="text-neutral-40">{job?.user?.company_name}</p>
               </div>
             )}
           </div>
           <div className="flex flex-row items-center justify-start gap-[0.5rem]">
             <div className="flex flex-row text-[1rem] font-normal leading-[1.75rem]">
-              <img src={mapPinicon} alt="location icon" />
+              <img
+                src={mapPinicon}
+                alt="location icon"
+                loading="lazy"
+                decoding="async"
+              />
               <p className="capitalize text-neutral-30">
                 {job?.location || "Location not specified"}
               </p>
             </div>
-            <img src={dotIcon} alt="separator dot" />
+            <img
+              src={dotIcon}
+              alt="separator dot"
+              loading="lazy"
+              decoding="async"
+            />
             <span className="flex flex-row items-center justify-start gap-[0.1rem]">
-              <img src={cock2icon} alt="job type icon" />
+              <img
+                src={cock2icon}
+                alt="job type icon"
+                loading="lazy"
+                decoding="async"
+              />
               <p className="text-neutral-30">
                 {formatJobType(job?.type) || "Employment Type"}
               </p>
@@ -169,6 +189,8 @@ const JobCard = ({ job }) => {
               className="hidden md:block"
               src={dotIcon}
               alt="separator dot"
+              loading="lazy"
+              decoding="async"
             />
             <span className="flex flex-row items-center justify-start gap-[0.1rem]">
               <p className="text-Regular-Body-Medium lg:text-Regular-Body-Large">

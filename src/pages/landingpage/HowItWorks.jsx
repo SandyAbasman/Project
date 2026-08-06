@@ -8,7 +8,13 @@ import users2icon from "../../assets/Users2icon.svg";
 const HowItWorksCard = ({ icon, title, subTitle }) => (
   <div className="flex h-auto w-full cursor-pointer flex-col items-start gap-4 rounded-[1rem] border border-primary-30 bg-white p-5 transition-all sm:gap-[1.5rem] sm:p-6 md:p-8 md:h-[20.1875rem] md:w-1/3 md:gap-[2.6875rem] md:p-[3rem] md:duration-700 md:hover:shadow-2xl md:hover:shadow-primary-0/20">
     <div className="flex h-[4.25rem] w-[4.25rem] items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-50 p-[0.625rem]">
-      <img className="h-fit w-fit" src={icon} alt="icon" />
+      <img
+        className="h-fit w-fit"
+        src={icon}
+        alt="icon"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
 
     <div className="flex flex-col items-start gap-[0.5rem] self-stretch text-left">

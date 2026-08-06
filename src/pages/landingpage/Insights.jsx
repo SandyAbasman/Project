@@ -81,6 +81,8 @@ const InsightsCard = ({ post }) => {
           className="h-[12.5rem] w-full object-cover sm:h-[14rem] md:h-[15rem] lg:h-[17.75rem]"
           src={post.image || insightCardPhoto}
           alt="insight visual"
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             e.target.src = insightCardPhoto;
           }}
@@ -103,7 +105,12 @@ const InsightsCard = ({ post }) => {
           <Link to={"/login"}>
             <p className="text-Medium-Body-Large text-primary-40">Read More</p>
           </Link>
-          <img src={ArrowRightIcon} alt="arrow icon" />
+          <img
+            src={ArrowRightIcon}
+            alt="arrow icon"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </div>

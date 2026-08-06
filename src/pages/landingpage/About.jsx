@@ -11,6 +11,8 @@ const TopAbout = () => (
         src="/images/DJI_0404.JPG"
         className="mx-auto h-auto max-h-[min(55vh,21rem)] w-full object-cover sm:max-h-none sm:h-[20.9375rem] lg:h-[39.8125rem]"
         alt=""
+        loading="lazy"
+        decoding="async"
       />
     </div>
 
@@ -32,7 +34,7 @@ const AboutCard = ({ icon, title, className, subTitle }) => (
   <div
     className={`${className} || flex min-h-[13.375rem] w-full cursor-pointer flex-col items-start justify-center gap-[1rem] rounded-[1rem] p-4 transition-all duration-700 sm:p-[1.5rem] md:h-[13.375rem] md:w-1/3 md:hover:shadow-2xl md:hover:shadow-primary-0/20`}
   >
-    <img src={icon} alt="icon" />
+    <img src={icon} alt="icon" loading="lazy" decoding="async" />
     <h3 className="text-[1.375rem] font-semibold leading-[1.75rem] text-black">
       {title}
     </h3>

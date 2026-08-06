@@ -20,7 +20,7 @@ const WhatOurUsersSayCard = ({
   <div
     className={` ${className} || flex w-full min-w-0 flex-col items-start gap-[1rem] rounded-[1.5rem] bg-primary-40 px-4 py-5 sm:px-6 sm:py-6 md:h-auto md:w-1/3 md:px-[2rem] md:py-[2rem]`}
   >
-    <img src={icon} alt="icon" />
+    <img src={icon} alt="icon" loading="lazy" decoding="async" />
 
     <p
       className={`text-Regular-Body-Medium md:text-Regular-Body-Large ${textColor}`}
@@ -49,11 +49,15 @@ const WhatOurUsersSay = () => {
         className="absolute bottom-0 left-0 z-0"
         src={bottomLeftCircleIcon}
         alt="bottom-left-icon"
+        loading="lazy"
+        decoding="async"
       />
       <img
         className="absolute right-0 top-0 z-0 h-[4.75rem] w-[4.25rem] md:h-[12.9375rem] md:w-[11.9375rem]"
         src={topRightCircleIcon}
         alt="top-right-circle icon"
+        loading="lazy"
+        decoding="async"
       />
       <Layout className="relative z-10 flex flex-col gap-[3rem] pb-[2rem] pt-[4rem] md:gap-16 md:py-16">
       <div className="flex h-auto w-full flex-row items-center justify-center">

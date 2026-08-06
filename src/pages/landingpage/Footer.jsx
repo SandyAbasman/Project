@@ -56,16 +56,36 @@ const TopFooter = () => (
       <h2 className="text-Semi-bold-Headline-Small">Follow Us</h2>
       <ul className="flex w-[7.0625rem] cursor-pointer flex-col items-start gap-[1.25rem] text-Regular-Title-Medium">
         <li>
-          <img src={linkedinIcon} alt="linkedIn" />
+          <img
+            src={linkedinIcon}
+            alt="linkedIn"
+            loading="lazy"
+            decoding="async"
+          />
         </li>
         <li>
-          <img src={twitterIcon} alt="twitter" />
+          <img
+            src={twitterIcon}
+            alt="twitter"
+            loading="lazy"
+            decoding="async"
+          />
         </li>
         <li>
-          <img src={facebookIcon} alt="facebook" />
+          <img
+            src={facebookIcon}
+            alt="facebook"
+            loading="lazy"
+            decoding="async"
+          />
         </li>
         <li>
-          <img src={instagramIcon} alt="instagram" />
+          <img
+            src={instagramIcon}
+            alt="instagram"
+            loading="lazy"
+            decoding="async"
+          />
         </li>
       </ul>
     </div>
@@ -77,7 +97,12 @@ const BottomFooter = () => {
   return (
   <div className="flex h-auto w-full flex-col justify-center border-t border-primary-60/50">
     <div className="flex flex-row items-center justify-center gap-[0.88rem] pt-[2rem]">
-      <img src={CopyrightIcon} alt="copyright" />
+      <img
+        src={CopyrightIcon}
+        alt="copyright"
+        loading="lazy"
+        decoding="async"
+      />
       <p className="text-Regular-Body-Large text-primary-80">
         {currentYear} Uwa. All Rights Reserved
       </p>
