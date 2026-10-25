@@ -1,6 +1,5 @@
 import { Plus } from "lucide-react";
 import Button from "./Button";
-// import Search from "./Search";
 import { Link } from "react-router";
 import { useGetNotificationQuery } from "../redux/employerSlice";
 import { useEmployerTour } from "./tour/useEmployerTour";
@@ -50,8 +49,6 @@ const Upperlayout = () => {
               {notificationData?.unread_count}
             </span>
           </Link>
-
-          {/* notification count */}
         </div>
       </div>
     </div>

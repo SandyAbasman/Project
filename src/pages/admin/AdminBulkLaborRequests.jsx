@@ -253,7 +253,6 @@ const AdminBulkLaborRequests = () => {
       <AdminUpperLayout />
 
       <div className="flex w-full flex-col gap-4">
-        {/* Summary cards row – data from GET /admin/bulk-labour/dashboard/ */}
         <section className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <DashboardCard
             bg="bg-[#DDE7C7]"
@@ -304,7 +303,6 @@ const AdminBulkLaborRequests = () => {
           subTitle="Track, review, and manage all bulk labor requests. Approve requests, send invoices, and update payment status directly from this dashboard."
         />
 
-        {/* Search & filter card */}
         <section className="flex w-full flex-col gap-4 rounded-2xl bg-white px-4 py-4 md:px-4">
           <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full md:max-w-[730px]">
@@ -347,7 +345,6 @@ const AdminBulkLaborRequests = () => {
           </div>
         </section>
 
-        {/* Bulk Labor Requests table – same layout and style as employer BulkRequestHistoryTable */}
         {isListError ? (
           <section className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-neutral-90 bg-white px-4 py-16 md:py-20">
             <p className="text-center text-Regular-Body-Large text-accent-60">

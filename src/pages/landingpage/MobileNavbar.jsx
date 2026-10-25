@@ -51,7 +51,6 @@ export default function MobileNavbar() {
         </button>
       </div>
 
-      {/* Collapsible Menu */}
       <div className={`${toggle ? "block" : "hidden"} mt-4`}>
         <ul className="flex flex-col items-center gap-6">
           {navbarData.map((link, index) => (

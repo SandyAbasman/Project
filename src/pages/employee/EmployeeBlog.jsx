@@ -88,7 +88,6 @@ const EmployeeBlog = () => {
     const mainPost = blogPosts[0];
     const otherPosts = blogPosts.slice(1);
 
-    // Filter other posts based on selected tag
     let filteredOther = otherPosts;
     if (selectedTag && selectedTag.id !== "all") {
       filteredOther = otherPosts.filter((post) =>
@@ -98,7 +97,6 @@ const EmployeeBlog = () => {
       );
     }
 
-    // Handle search query for main post
     let filteredMain = mainPost;
     if (searchQuery.trim() !== "") {
       const lowerCaseQuery = searchQuery.toLowerCase();
@@ -110,7 +108,6 @@ const EmployeeBlog = () => {
       }
     }
 
-    // Combine results
     const combined = [];
     if (filteredMain) combined.push(filteredMain);
     combined.push(...filteredOther);
@@ -127,7 +124,6 @@ const EmployeeBlog = () => {
     });
   };
 
-  // const handleLoadMore = () => setPage((prev) => prev + 1);
   const handleShowMore = () => setLowerBlogVisiblePosts((prev) => prev + 3);
 
   if (loading || isTagsLoading) {

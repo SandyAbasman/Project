@@ -116,8 +116,8 @@ export function AdminBulkRequestSendResponse() {
         await createInvoices({ bulk_labour_request_id: id, items: invoices }).unwrap();
       }
       setShowInvoiceSuccessModal(true);
-    } catch (e) {
-      // Optionally add toast/error handling
+    } catch {
+      /* ignore */
     }
   };
 
@@ -130,7 +130,6 @@ export function AdminBulkRequestSendResponse() {
       <AdminUpperLayout />
 
       <div className="w-full rounded-2xl border border-neutral-90 bg-white p-4 md:p-8">
-        {/* Header */}
         <div className="flex w-full flex-col gap-1">
           <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h1 className="text-Semi-bold-Headline-Small leading-tight text-primary-10 md:text-Semi-bold-Headline-Medium md:leading-9">
@@ -154,7 +153,6 @@ export function AdminBulkRequestSendResponse() {
           </div>
         </div>
 
-        {/* Request Overview & Talent Summary */}
         <div className="mt-10 flex flex-col gap-6">
           <div className="overflow-hidden rounded-2xl border border-neutral-90">
             <div className="bg-secondary-40 px-4 py-4">
@@ -222,7 +220,6 @@ export function AdminBulkRequestSendResponse() {
             </div>
           </div>
 
-          {/* Send Response to Employer section */}
           <div className="flex flex-col gap-6 rounded-2xl bg-secondary-95 p-4">
             <div className="bg-secondary-40 px-4 py-4">
               <h2 className="text-Semi-bold-Title-Medium text-white">
@@ -368,7 +365,6 @@ export function AdminBulkRequestSendResponse() {
             </div>
           </div>
 
-          {/* Talent Availability Breakdown (read-only) */}
           <div className="overflow-hidden rounded-2xl bg-secondary-95">
             <div className="flex flex-wrap items-center justify-between gap-4 bg-secondary-40 px-4 py-4">
               <h2 className="text-Semi-bold-Title-Medium text-white">

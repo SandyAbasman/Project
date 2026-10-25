@@ -173,7 +173,6 @@ const ManageJobs = () => {
           </div>
         ) : (
           <>
-            {/* All Applications */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
                 {userJobs?.length > 0
@@ -218,7 +217,6 @@ const ManageJobs = () => {
               )}
             </TabPanel>
 
-            {/* Pending */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
                 {userJobs?.filter((app) => app.status === "pending").length > 0
@@ -264,7 +262,6 @@ const ManageJobs = () => {
               )}
             </TabPanel>
 
-            {/* Shortlisted */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
                 {userJobs?.filter((app) => app.status === "shortlisted")
@@ -314,7 +311,6 @@ const ManageJobs = () => {
               )}
             </TabPanel>
 
-            {/* Hired */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
                 {userJobs?.filter((app) => app.status === "hired").length > 0
@@ -361,7 +357,6 @@ const ManageJobs = () => {
               )}
             </TabPanel>
 
-            {/* Rejected */}
             <TabPanel>
               <div className="mt-4 flex w-full flex-col gap-4">
                 {userJobs?.filter((app) => app.status === "rejected").length > 0
@@ -409,7 +404,6 @@ const ManageJobs = () => {
               )}
             </TabPanel>
 
-            {/* saved jobs */}
             <TabPanel className="mb-2 mt-4 flex w-full flex-col space-y-[2rem]">
               {savedJobs?.length > 0 ? (
                 <>

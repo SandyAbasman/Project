@@ -220,7 +220,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
           isSubmitting,
         }) => (
           <Form className="flex w-full flex-col gap-12">
-            {/* Figma 6086:33679 — white panel: header + sections */}
             <div className="flex flex-col gap-8 rounded-lg bg-white p-4 md:p-6">
               <header className="w-full border-b-[0.5px] border-solid border-black pb-4">
                 <h1 className="text-Semi-bold-Headline-Small text-primary-10">
@@ -233,7 +232,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
               </header>
 
               <div className="flex flex-col gap-6">
-            {/* Figma 938:25127 — Personal Information (row dividers + lead icons) */}
             <div className="overflow-hidden rounded-3xl border border-primary-60 bg-white p-6">
               <h2 className="mb-2 text-Medium-Title-Large text-neutral-20">
                 Personal Information
@@ -475,7 +473,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
                             : ""
                         }
                       >
-                        {/* University + Degree */}
                         <div className="border-b border-neutral-90 pb-4">
                           <div className="flex flex-col gap-3 md:flex-row md:items-end md:gap-8">
                           <TextInput
@@ -499,7 +496,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
                         </div>
                         </div>
 
-                        {/* Field of Study + Grade */}
                         <div className="border-b border-neutral-90 pb-4 pt-5">
                           <div className="flex flex-col gap-3 md:flex-row md:items-end md:gap-8">
                           <TextInput
@@ -523,7 +519,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
                         </div>
                         </div>
 
-                        {/* Currently in school */}
                         <div className="border-b border-neutral-90 py-4">
                           <label className="flex cursor-pointer items-center gap-4">
                             <input
@@ -544,7 +539,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
                           </label>
                         </div>
 
-                        {/* Start + End Dates */}
                         <div className="pt-5">
                           <div className="flex flex-col gap-3 md:flex-row md:items-end md:gap-8">
                           <TextInput
@@ -603,7 +597,6 @@ const EditResume = ({ profileData, setSelectedTab }) => {
               </div>
             </div>
 
-            {/* Figma 938:25292 — full-width primary pill below white panel */}
             <Button
               type="button"
               disabled={isSubmitting}

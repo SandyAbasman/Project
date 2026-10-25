@@ -75,7 +75,6 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
             )}
           </div>
 
-          {/* Application Form */}
           <div className="mt-4 w-full rounded-lg bg-white p-[1rem] shadow-md">
             <Formik
               initialValues={{
@@ -109,7 +108,6 @@ const ApplyForJob = ({ setIsApplyForJob, jobData }) => {
                         error={touched.location && errors.location}
                       >
                         <option value="">Select Location</option>
-                        {/* List of Nigerian states */}
                         {[
                           "abia",
                           "adamawa",
@@ -208,11 +206,6 @@ const SuccessModal = ({ jobData }) => {
 
       <div className="fixed left-1/2 top-1/2 z-50 w-[98%] -translate-x-1/2 -translate-y-1/2 md:w-auto lg:pl-[12rem]">
         <div className="w-full rounded-xl bg-primary-20 px-6 py-8 sm:px-8 sm:py-10 md:p-[4rem] lg:mx-auto lg:w-[55rem]">
-          {/* <div className="mb-6 flex w-full items-start justify-end border-b border-b-[#B3B3B3] pb-4"> */}
-          {/* <button onClick={onClose}>
-              <X className="text-primary-100" />
-            </button> */}
-          {/* </div> */}
           <div className="flex flex-col items-center gap-8">
             <h1 className="text-Medium-Display-Small text-primary-100">
               Congratulations!
@@ -234,33 +227,5 @@ const SuccessModal = ({ jobData }) => {
     </>
   );
 };
-
-// const ApplicationSuccess = ({ jobData }) => {
-//   return (
-//     <div className="flex h-auto w-full flex-row items-start justify-center pb-[4rem]">
-//       <div className="flex h-auto w-full flex-col gap-[2.06rem] md:w-[65%]">
-//         <div className="flex h-auto w-full flex-col items-center justify-start gap-[1.5rem] self-stretch rounded-[2rem] border border-[#ABABAB] bg-primary-40 px-[1rem] py-[2rem] md:px-[2rem]">
-//           <h2 className="text-center text-Regular-Title-Large text-white">
-//             Application Status
-//           </h2>
-
-//           <div className="flex h-auto w-full flex-shrink-0 flex-col items-center justify-center gap-[1.5rem] rounded-[1.5rem] bg-white p-[1rem] md:p-[2rem]">
-//             <p className="text-center text-Regular-Body-Large text-neutral-40">
-//               Your application for {jobData.title} been submitted successfully!
-//             </p>
-
-//             <div className="flex h-[10rem] w-[10rem] flex-col items-center justify-center gap-[0.625rem] rounded-[6.25rem] bg-primary-40 p-[4rem]">
-//               <img src="/images/check.svg" />
-//             </div>
-//             <p className="text-center text-Regular-Body-Large text-neutral-40">
-//               Our team will review your application, and you’ll be contacted via
-//               email or phone within 7 business days.
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
 
 export default ApplyForJob;

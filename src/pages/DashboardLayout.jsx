@@ -85,11 +85,6 @@ export default function Index() {
       link: "/employer/notifications",
       icon: "/images/notifications.svg",
     },
-    // {
-    //   name: "Blog",
-    //   link: "/employer/blog",
-    //   icon: "/images/newspaper.svg",
-    // },
     {
       name: "Projects",
       link: "/employer/projects",

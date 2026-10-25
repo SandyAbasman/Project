@@ -61,7 +61,6 @@ export function ReceiptModal({ isOpen, onClose, payment }) {
                     </button>
                 </div>
 
-                {/* Figma 5008:11978 — mobile details block width */}
                 <div className="flex w-full max-w-[349px] flex-col gap-6 sm:max-w-full">
                     <div className="flex items-center justify-between text-Regular-Body-Large tracking-[0.5px]">
                         <div className="flex w-[220px] max-w-[220px] flex-col items-start gap-1">

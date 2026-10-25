@@ -28,7 +28,6 @@ function ChangePassword() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Extract otp from the query parameter, e.g., /changepassword?otp=123456
   const searchParams = new URLSearchParams(location.search);
   const otp = searchParams.get("otp");
 
@@ -48,8 +47,6 @@ function ChangePassword() {
       return;
     }
     try {
-      // Update payload to match the backend's expected keys:
-      // { otp: "string", new_password: "stringst" }
       await changePassword({
         otp,
         new_password: values.password,

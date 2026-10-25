@@ -23,7 +23,6 @@ const Insights = () => {
     fetchBlogPosts();
   }, [getBlog]);
 
-  // Don't render component if there are fewer than 3 blog posts
   if (blogPosts.length < 3) return null;
 
   return (

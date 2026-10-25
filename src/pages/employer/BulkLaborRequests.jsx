@@ -37,7 +37,6 @@ const BulkLaborRequests = () => {
   return (
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
-      {/* Summary cards – Figma 5441-15146 mobile: gap-y-[22px], cards h-138px p-16; desktop unchanged */}
       <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <DashboardCard
             bg="bg-[#DDE7C7]"
@@ -81,7 +80,6 @@ const BulkLaborRequests = () => {
             percentColor="text-[#007128]"
           />
       </div>
-      {/* Content - full width */}
       <div className="flex w-full flex-col items-start gap-4 self-stretch px-4 md:px-4 2xl:px-[1.5rem]">
         <PageTitle
           className="w-full md:!px-0"
@@ -106,7 +104,6 @@ const BulkLaborRequests = () => {
           </Link>
         </PageTitle>
 
-        {/* Mobile: Full-width Create button per Figma 5431-12458 */}
         <Link
           to="/employer/bulk-labor-requests/create"
           className="flex w-full md:hidden"
@@ -124,7 +121,6 @@ const BulkLaborRequests = () => {
           </Button>
         </Link>
 
-        {/* Tabs section – tab buttons outside content; panels below per Figma 5278-22799; full width to match dashboard cards */}
         <section className="flex w-full -mt-2 flex-col justify-center rounded-2xl pt-2 pb-6 md:mt-0 md:pt-6 md:pb-8 2xl:pt-8 2xl:pb-[2rem]">
           <Tabs defaultIndex={0}>
             <div className="flex flex-row flex-nowrap items-center gap-[10px] overflow-x-auto md:gap-4">
@@ -145,12 +141,10 @@ const BulkLaborRequests = () => {
             </div>
 
             <div className="mt-4 w-full self-stretch">
-              {/* Tab 1: View My Requests – all requests */}
               <TabPanel>
                 <BulkRequestHistoryTable />
               </TabPanel>
 
-              {/* Tab 2: Completed Requests – show only Paid requests */}
               <TabPanel>
                 <BulkRequestHistoryTable statusFilter="paid" />
               </TabPanel>

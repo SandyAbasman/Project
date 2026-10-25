@@ -308,19 +308,16 @@ const BulkLaborRequestsCreate = () => {
           };
         });
 
-        // Ensure all have IDs
         if (requestsToSend.some((r) => !r.talent_request_id)) {
           toast.error("Unable to update this request. Missing talent request ID.");
           return;
         }
 
-        // Update each talent request
         for (const req of requestsToSend) {
           // eslint-disable-next-line no-await-in-loop
           await updateTalentRequest(req).unwrap();
         }
 
-        // Upload any new files for each talent request
         for (let i = 0; i < requestsToSend.length; i++) {
           const talentRequestId = requestsToSend[i].talent_request_id;
           const fileEntries = uploadedFilesByRequestIndex[i] ?? [];

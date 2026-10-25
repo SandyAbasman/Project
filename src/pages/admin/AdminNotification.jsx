@@ -209,7 +209,6 @@ const AdminNotification = () => {
               { label: "All" },
               { label: "Applications" },
               { label: "Projects" },
-              // { label: "Account" },
             ].map(({ label }) => (
               <Tab
                 key={label}
@@ -221,7 +220,6 @@ const AdminNotification = () => {
             ))}
           </TabList>
 
-          {/* All */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {allNotifications.length > 0 ? (
@@ -263,7 +261,6 @@ const AdminNotification = () => {
             </div>
           </TabPanel>
 
-          {/* Jobs */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {jobsNotifications.length > 0 ? (
@@ -305,7 +302,6 @@ const AdminNotification = () => {
             </div>
           </TabPanel>
 
-          {/* Projects (projects) */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {projectsNotifications.length > 0 ? (
@@ -347,7 +343,6 @@ const AdminNotification = () => {
             </div>
           </TabPanel>
 
-          {/* Account */}
           <TabPanel>
             <div className="flex w-full flex-col gap-[1.5rem]">
               {accountNotifications.length > 0 ? (
@@ -407,114 +402,6 @@ const AdminNotification = () => {
 
 export default AdminNotification;
 
-// const NotificationCard = ({ notification }) => {
-//   const notificationStyles = {
-//     job_application: "bg-[#ECF1DF] border border-[#466804]",
-//     job_approved: "bg-[#FFEBDB] border border-[#A83A00]",
-//     new_job: "bg-[#E0F2FE] border border-[#0284C7]",
-//     job_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-//     application_status: "bg-[#FEF9C3] border border-[#CA8A04]",
-//     application_deadline: "bg-[#FFEAE4] border border-[#C10012]",
-//     account_update: "bg-[#FFEAE4] border border-[#C10012]",
-//     default: "bg-gray-100 border border-gray-300",
-//   };
-//   const iconStyles = {
-//     job_application: "bg-[#466804]",
-//     job_approved: "bg-[#A83A00]",
-//     new_job: "bg-[#0284C7]",
-//     job_status: "bg-[#CA8A04]",
-//     application_status: "bg-[#CA8A04]",
-//     application_deadline: "bg-[#C10012]",
-//     account_update: "bg-[#C10012]",
-//     default: "bg-gray-500",
-//   };
-
-//   const colorClasses =
-//     notificationStyles[notification.key] || notificationStyles.default;
-//   const iconclasses = iconStyles[notification.key] || iconStyles.default;
-//   const isAlertIcon = ["account_update", "application_deadline"].includes(
-//     notification.key,
-//   );
-
-//   const companyName =
-//     notification.job?.user?.company_name ||
-//     notification.project?.user?.company_name ||
-//     notification.user?.company_name ||
-//     "N/A";
-
-//   const location = notification.job?.location || "N/A";
-//   const formattedDate = formatDate(notification.created_at);
-
-//   return (
-//     <div
-//       className={`flex h-auto w-full cursor-pointer flex-row items-start justify-start gap-[1rem] self-stretch rounded-[0.5rem] ${colorClasses} pb-[1.5rem] pl-[1.5rem] pr-[1.5rem] pt-[1rem] md:min-h-[9.0625rem] md:pb-[1rem]`}
-//     >
-//       <div
-//         className={`flex h-[2.5rem] w-[2.5rem] flex-shrink-0 items-center justify-center ${iconclasses} rounded-[6.25rem] p-[0.5rem]`}
-//       >
-//         {isAlertIcon ? (
-//           <CircleAlert className="h-[1.5rem] w-[1.5rem] text-white" />
-//         ) : (
-//           <Bell className="h-[1.5rem] w-[1.5rem] text-white" />
-//         )}
-//       </div>
-
-//       <div className="flex h-auto w-full flex-col gap-[0.5rem] md:gap-[1rem]">
-//         <div className="flex h-auto w-full flex-col gap-[0.25rem]">
-//           <div className="flex h-auto w-full flex-row items-start justify-between">
-//             <p className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Body-Large">
-//               {notification.title || "Notification Title"}
-//             </p>
-//             <ChevronRight className="h-5 w-5 flex-shrink-0 text-gray-500" />
-//           </div>
-
-//           <div className="w-[90%] md:w-full">
-//             <p className="text-wrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-//               {notification.description || "Notification description."}
-//             </p>
-//           </div>
-//         </div>
-
-//         <div className="flex h-auto w-full flex-col flex-wrap justify-start gap-x-[1rem] gap-y-[0.5rem] md:flex-row md:items-center">
-//           {companyName !== "N/A" && (
-//             <div className="flex w-fit flex-row items-center gap-[0.25rem] text-Regular-Body-Medium lg:text-Regular-Body-Large">
-//               <img
-//                 className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-//                 src={suitCase2icon}
-//                 alt="Company icon"
-//               />
-//               <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-//                 {companyName}
-//               </p>
-//             </div>
-//           )}
-//           {location !== "N/A" && (
-//             <div className="flex w-fit flex-row items-center gap-[0.25rem] text-[1rem] font-normal leading-[1.75rem]">
-//               <img
-//                 className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-//                 src={mapPinicon}
-//                 alt="Location icon"
-//               />
-//               <p className="text-nowrap text-Regular-Body-Medium capitalize text-neutral-40 md:text-Regular-Body-Large">
-//                 {location}
-//               </p>
-//             </div>
-//           )}
-//           <div className="flex w-fit flex-row items-center gap-[0.25rem]">
-//             <img
-//               className="h-[1rem] w-[1rem] flex-shrink-0 md:h-[1.25rem] md:w-[1.25rem]"
-//               src="/images/calender.svg"
-//               alt="Calendar icon"
-//             />
-//             <p className="text-nowrap text-Regular-Body-Medium text-neutral-40 md:text-Regular-Body-Large">
-//               {formattedDate}
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
 const NotificationCard = ({ notification, onClick }) => {
   const companyName =
     notification.job?.user?.company_name ||

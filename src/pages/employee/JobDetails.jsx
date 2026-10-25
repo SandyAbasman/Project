@@ -1,19 +1,15 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react"; // Added useEffect for potential future use
-import { useParams, useNavigate } from "react-router"; // Use react-router-dom
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router";
 import { Bookmark, Send, X } from "lucide-react";
 
-// Import Assets & Components
-import suitCase2icon from "../../assets/Suitcase2icon.svg"; // Assuming path is correct
-import mapPinicon from "../../assets/MapPinicon.svg"; // Assuming path is correct
-// Assuming custom image paths are relative to public or handled by build process
+import suitCase2icon from "../../assets/Suitcase2icon.svg";
+import mapPinicon from "../../assets/MapPinicon.svg";
 const calendarIcon = "/images/calender.svg";
-// const checkIcon = "/images/checkbox.svg";
-import Button from "../../components/Button"; // Assuming path is correct
-import Loading from "../../components/Loading"; // Assuming path is correct
-import ApplyForJob from "./ApplyForJob"; // Assuming path is correct
+import Button from "../../components/Button";
+import Loading from "../../components/Loading";
+import ApplyForJob from "./ApplyForJob";
 
-// Import RTK Query Hooks & Utils
 import {
   useGetEmployeeJobByIdQuery,
   useLazySaveEmployeeJobsQuery,
@@ -142,7 +138,6 @@ const JobDetails = ({ setIsOverlay }) => {
     <div className="h-auto w-full p-0 md:p-2 lg:p-8">
       {!isApplyForJob ? (
         <div className="flex h-full w-full flex-col gap-6 rounded-lg border border-neutral-200 bg-white p-4 shadow-md sm:gap-8 sm:rounded-xl lg:p-8">
-          {/* Header Section */}
           <div className="flex w-full flex-col gap-3 border-b border-neutral-200 pb-4 sm:gap-4 sm:pb-6">
             <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-4">
               <button
@@ -184,7 +179,6 @@ const JobDetails = ({ setIsOverlay }) => {
             </div>
           </div>
 
-          {/* Job Details Sections */}
           <div className="flex w-full flex-col gap-4 sm:gap-6">
             <JobSection title="Job Description" content={job.description} />
 
@@ -221,7 +215,6 @@ const JobDetails = ({ setIsOverlay }) => {
             )}
           </div>
 
-          {/* Action Buttons */}
           <div className="flex w-full flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
             <Button
               variant="outline"
@@ -289,25 +282,6 @@ const JobSection = ({ title, children, content }) => (
     )}
   </div>
 );
-
-// const ListSection = ({ title, items }) => (
-//   <JobSection title={title}>
-//     <ul className="flex w-full flex-col gap-2">
-//       {items.map((item, index) => (
-//         <li key={index} className="flex items-start gap-3">
-//           <img
-//             src={checkIcon}
-//             alt="check"
-//             className="mt-1 h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5"
-//           />
-//           <span className="text-sm text-neutral-600 sm:text-base">
-//             {item.trim()}
-//           </span>
-//         </li>
-//       ))}
-//     </ul>
-//   </JobSection>
-// );
 
 const CheckListSection = ({ title, items }) => {
   // Determine list items: if it's a string then split on newline,

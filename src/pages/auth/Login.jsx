@@ -17,14 +17,12 @@ import Toast from "../../components/Toast";
 import FacebookLogin from "../../components/FacebookLoginButton";
 import { toast } from "react-toastify";
 import { getApiErrorToastMessage } from "../../utils/authApiToast";
-// import FacebookLoginButton from "../../components/FacebookLoginButton";
-// import { localStorageResponse } from "../../utils/token";
 
 export default function Login() {
   const navigate = useNavigate();
   const [showpassword, setShowpassword] = useState(false);
   const [login, { isLoading }] = useLoginUserMutation();
-  const [sendVerifyOtp] = useResendOtpMutation(); // OTP mutation hook
+  const [sendVerifyOtp] = useResendOtpMutation();
   const [responseDetails, setResponseDetails] = useState({
     status: "",
     message: "",
@@ -49,7 +47,6 @@ export default function Login() {
     try {
       const response = await login(values).unwrap();
 
-      //save to  local storage
       const { user_class, id } = response.user;
       const { access_token } = response;
 
@@ -64,8 +61,6 @@ export default function Login() {
       } else {
         navigate("/admin/dashboard", { replace: true });
       }
-
-      // Handle successful login as needed
     } catch (error) {
       const rawPayload =
         error && typeof error === "object" && error.data !== undefined
@@ -155,19 +150,6 @@ export default function Login() {
                   />
                 </div>
                 <div className="flex h-auto w-full flex-row items-center justify-end">
-                  {/* <div className="flex w-1/2 cursor-pointer flex-row items-center justify-start gap-[0.5rem]"> */}
-                  {/* <input
-                      className="h-[1rem] w-[1rem] rounded-[0.25rem] border border-[#D0D5DD] bg-[#fff]"
-                      type="checkbox"
-                    /> */}
-                  {/* <label
-                      htmlFor=""
-                      className="text-[0.75rem] font-normal leading-[1.25rem] text-neutral-40"
-                    >
-                      Remember for 30 days
-                    </label> */}
-                  {/* </div> */}
-
                   <div className="flex h-auto w-1/2 flex-row justify-end">
                     <p
                       onClick={() => navigate("/forgotpassword")}
@@ -190,10 +172,6 @@ export default function Login() {
               <div className="flex h-auto w-full flex-col gap-[2rem]">
                 <Divider label="Or Login with" />
                 <div className="flex h-auto w-full flex-row items-center justify-between gap-[1rem]">
-                  {/* <Button className="flex w-full flex-row gap-[0.5rem] border border-[#21222D] bg-white px-[1.5rem] py-[0.81rem] text-Medium-Title-Medium text-primary-10">
-                    <img src={facebook} alt="facebook" /> Facebook
-                  </Button> */}
-                  {/* <FacebookLoginButton /> */}
                   <FacebookLogin />
                   <GoogleLogin />
                 </div>

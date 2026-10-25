@@ -142,7 +142,6 @@ function Employees() {
     }
   };
 
-  // Filter employees based on search text, category and status
   const filteredEmployees = (employees ?? []).filter((employee) => {
     const fullName = `${employee.name} ${employee.last_name}`.toLowerCase();
     const matchesSearch =
@@ -180,7 +179,6 @@ function Employees() {
         </Button>
       </PageTitle>
 
-      {/* Filter Section */}
       <section className="flex w-full flex-col gap-4 rounded-2xl bg-white p-4">
         <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex h-[3.875rem] w-full max-w-[31.25rem] items-center justify-between gap-2 rounded-lg border border-neutral-60 bg-white p-2.5">
@@ -212,7 +210,6 @@ function Employees() {
         </div>
       </section>
 
-      {/* Employee Cards */}
       <div className="flex w-full flex-col gap-4">
         {filteredEmpty ? (
           <AdminEmptyState
@@ -260,7 +257,6 @@ function Employees() {
         </div>
       )}
 
-      {/* Activate Confirmation Modal */}
       {activateEmployeeId && (
         <ActionOverlay
           title="Activate Employee"
@@ -271,7 +267,6 @@ function Employees() {
         />
       )}
 
-      {/* Deactivate Confirmation Modal */}
       {deactivateEmployeeId && (
         <ActionOverlay
           title="Deactivate Employee"
@@ -282,7 +277,6 @@ function Employees() {
         />
       )}
 
-      {/* Delete Confirmation Modal */}
       {deleteEmployeeId && (
         <ActionOverlay
           title="Delete Employee"
@@ -330,7 +324,6 @@ const DropDown = ({ options, selected, setSelected }) => {
 };
 
 const EmployeeCard = ({ employee, onActivate, onDeactivate, onDelete }) => {
-  // Determine status text based on employee.disabled.
   const status = employee.disabled ? "Inactive" : "Active";
   const fullName = `${employee.name} ${employee.last_name || ""}`.trim();
 

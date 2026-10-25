@@ -21,7 +21,6 @@ export function InvoiceSentSuccessModal({ isOpen, onClose }) {
       panelClassName="w-full !bg-[#274706]"
       contentClassName="!bg-[#274706]"
     >
-      {/* Figma 5481-14867 mobile: p-24, gap-48, title 22px, body 16px; desktop unchanged */}
       <div className="flex flex-col items-center gap-12 rounded-2xl bg-[#274706] px-4 pb-6 pt-6 sm:gap-6 sm:px-8 sm:pb-10 sm:pt-8">
         <div className="flex w-full items-center justify-end border-b border-white/30 pb-6 sm:border-0 sm:pb-0 sm:pt-0">
           <button

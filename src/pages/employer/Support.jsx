@@ -9,7 +9,6 @@ import {
   SendHorizonal,
 } from "lucide-react";
 import Button from "../../components/Button";
-// import Upperlayout from "../../components/Upperlayout";
 import { useState, useEffect, useCallback } from "react";
 import * as Yup from "yup";
 import { TextArea, TextInput } from "../../components/InputField";
@@ -31,16 +30,12 @@ const Support = () => {
   const [isOverlay, setIsOverlay] = useState(false);
   const [supports, setSupports] = useState([]);
   const [page, setPage] = useState(0);
-  // const [searchText, setSearchText] = useState("");
-  // const [statusFilter, setStatusFilter] = useState("All Statuses");
 
   const [getSupports, { isLoading }] = useGetSupportMutation();
 
   const fetchSupports = useCallback(async () => {
     try {
       const params = {
-        // text: searchText,
-        // status: statusFilter !== "All Statuses" ? statusFilter : undefined,
         priority: null,
         category: null,
       };
@@ -52,7 +47,6 @@ const Support = () => {
       console.error("Error fetching supports:", error);
     }
   }, [getSupports]);
-  // }, [searchText, statusFilter, getSupports]);
 
   useEffect(() => {
     fetchSupports();
@@ -71,24 +65,6 @@ const Support = () => {
         <Loading />
       </div>
     );
-
-  // if (supports?.length === 0) {
-  //   return (
-  //     <div className="h-auto w-full">
-  //       <EmptyState
-  //         title="Support"
-  //         img="/images/emptyJob.svg"
-  //         description="You have no support ticket"
-  //         subDescription={
-  //           <p>
-  //             Looks like you have not created any support yet. <br /> When you
-  //             do it will appear hear.
-  //           </p>
-  //         }
-  //       />
-  //     </div>
-  //   );
-  // }
 
   return (
     <div className="flex h-auto min-h-screen w-full flex-col items-start gap-[1.5rem] bg-[#FAFAFA] md:px-0">
@@ -117,7 +93,6 @@ const Support = () => {
           </div>
         )}
 
-        {/* Support Tickets List */}
         <div className="flex w-full flex-col items-start justify-start gap-[1rem]">
           {paginatedSupports.map((ticket) => (
             <SupportCard key={ticket.id} ticket={ticket} />
@@ -159,7 +134,6 @@ const SupportCard = ({ ticket }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const messageCount = ticket.messages?.length || 0;
 
-  // Helper function to return background color class based on ticket.status
   const getStatusBgColor = (status) => {
     switch (status.toLowerCase()) {
       case "pending":
@@ -374,37 +348,5 @@ const CreateNewSupport = ({ setIsOverlay, refetch }) => {
     </div>
   );
 };
-
-// const DropDown = ({ options, selected, setSelected }) => {
-//   const [open, setOpen] = useState(false);
-
-//   return (
-//     <div className="relative w-full">
-//       <button
-//         onClick={() => setOpen(!open)}
-//         className="flex w-full items-center justify-between rounded border border-neutral-90 bg-white p-2 text-Medium-Body-Medium text-neutral-60"
-//       >
-//         {selected}
-//         <ChevronDown className="h-5 w-5" />
-//       </button>
-//       {open && (
-//         <ul className="absolute left-0 z-10 mt-1 w-full border border-neutral-90 bg-white shadow-lg">
-//           {options.map((option) => (
-//             <li
-//               key={option}
-//               className="cursor-pointer p-2 text-Regular-Body-Medium hover:bg-neutral-50"
-//               onClick={() => {
-//                 setSelected(option);
-//                 setOpen(false);
-//               }}
-//             >
-//               {option}
-//             </li>
-//           ))}
-//         </ul>
-//       )}
-//     </div>
-//   );
-// };
 
 export default Support;

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-// import { AlertCircle, CircleCheck, Eye, EyeOff, X } from "lucide-react";
 import { AlertCircle, CircleCheck, X } from "lucide-react";
 import {
   useCreateAccountMutation,
@@ -63,7 +62,6 @@ export function BankAccountModal({ onClose }) {
       const response = await createAccount({
         bank_name: bankName,
         account_number: accountNumber,
-        // security_answer: securityAnswer,
       }).unwrap();
       const successMsg = getApiSuccessMessage(response);
       toast.success(successMsg || "Bank account added successfully!");

@@ -48,8 +48,6 @@ export const SETTINGS_SWITCH_OFF_CLASS =
 /** Off-state glyph inside a disabled control (no pointer cursor on icon) */
 export const SETTINGS_SWITCH_OFF_STATIC_CLASS = "h-9 w-9 text-neutral-60";
 
-// Figma: row 938:26575; active 938:26576; inactive 938:26577
-// Active chip: flex, w 13.6875rem, py-3 px-6, gap 2.5, rounded 0.5rem, bg primary-40
 const TAB_LAYOUT =
   "flex w-[13.6875rem] shrink-0 items-center justify-center gap-2.5 overflow-hidden text-ellipsis whitespace-nowrap rounded-[0.5rem] px-6 py-3 text-Medium-Body-Large tracking-[0.5px]";
 

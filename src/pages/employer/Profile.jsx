@@ -13,7 +13,6 @@ const Profile = () => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1.69rem] bg-inherit pb-8 md:pb-10">
-      {/* edit profile */}
       <Upperlayout />
       <PageTitle
         tittle="My Profile"
@@ -91,7 +90,6 @@ const ProfileData = ({ profileData }) => {
 
   return (
     <div className="flex w-full flex-col items-start gap-4 rounded-xl border border-neutral-80 bg-[#F8FAF3] p-4 md:gap-6 md:rounded-2xl md:p-6">
-      {/* Company Info Section */}
       <div className="flex w-full flex-col items-start gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6">
         <div className="flex shrink-0 flex-col items-center gap-2">
           <div className="relative h-20 w-20 md:h-[9rem] md:w-[9rem]">
@@ -157,7 +155,6 @@ const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Personal Information Section */}
       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
         <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
           Personal Information
@@ -224,7 +221,6 @@ const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Social Media Section */}
       <div className="flex w-full flex-col gap-4 rounded-xl bg-white p-4 md:gap-6 md:p-6">
         <h2 className="text-[1.2rem] font-semibold leading-snug text-primary-10">
           Social Media Information

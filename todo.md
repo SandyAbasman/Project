@@ -1,7 +1,0 @@
-- test payment flow 
--fix add a bank account flow
--backend signup , last_name fix 
--allow all jobs on job management 
--add google recaptha(try cloudfalre )
-- add alllow cookies 
--test end to end 

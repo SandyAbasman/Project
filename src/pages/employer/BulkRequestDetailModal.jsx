@@ -230,7 +230,6 @@ export function BulkRequestDetailModal({
           onClose={onClose}
         />
 
-        {/* Desktop/tablet header: original layout (title + description block, Edit + X on the right) */}
         <div className="hidden flex-col gap-1 md:flex">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -243,32 +242,6 @@ export function BulkRequestDetailModal({
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
-              {/* {isPendingReview && (
-                <>
-                  {onEdit && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onEdit(request);
-                      }}
-                      className="rounded-md p-1 text-neutral-60 hover:bg-neutral-95 hover:text-neutral-20 focus:outline-none focus:ring-2 focus:ring-primary-40"
-                      aria-label="Edit request"
-                    >
-                      <Pencil className="h-6 w-6" />
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleDelete}
-                    disabled={isDeleting}
-                    className="rounded-md p-1 text-error-60 hover:bg-error-95 hover:text-error-70 focus:outline-none focus:ring-2 focus:ring-error-60 disabled:opacity-50"
-                    aria-label="Delete request"
-                  >
-                    <Trash2 className="h-6 w-6" />
-                  </button>
-                </>
-              )} */}
               <button
                 type="button"
                 onClick={onClose}
@@ -282,7 +255,6 @@ export function BulkRequestDetailModal({
         </div>
 
       <div className="mx-auto flex w-full flex-col items-stretch justify-start gap-6 rounded-2xl bg-secondary-98 px-4 py-4 sm:max-w-none sm:p-6 md:p-6">
-  {/* Request ID bar – Figma 5442-15293 mobile: h-56px, px-4; desktop: rounded-2xl */}
   <div className="flex h-14 w-full items-center justify-between gap-4 bg-secondary-40 px-4 py-4 md:rounded-2xl md:py-0">
     <span className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-white shrink-0">
       Request {requestDetails?.reference ?? request?.reference ?? request?.id ?? "—"}
@@ -300,7 +272,6 @@ export function BulkRequestDetailModal({
     )}
   </div>
 
-        {/* Request details – Figma 5449-18446 mobile: stacked, gap-24; desktop unchanged */}
         <div className="flex w-full min-w-0 flex-col gap-6 px-4 sm:flex-row sm:items-start sm:gap-[5rem] sm:px-4 md:gap-[8rem] lg:gap-[12rem]">
           <div className="flex shrink-0 flex-col gap-0.5">
             <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40 md:text-Regular-Body-Medium">
@@ -334,7 +305,6 @@ export function BulkRequestDetailModal({
           </div>
         </div>
 
-        {/* Admin Response – Figma 5442-15293 mobile: p-16 rounded-8 gap-16; desktop unchanged */}
         <div className="flex min-h-[5.5625rem] w-full shrink-0 flex-col items-start justify-center gap-4 rounded-[8px] border-l-4 border-secondary-40 bg-secondary-95 p-4 md:rounded-lg md:p-4">
           <div className="flex flex-col gap-2">
             <span className="font-inter text-[14px] font-medium leading-5 text-secondary-30 tracking-[0.1px]">
@@ -356,7 +326,6 @@ export function BulkRequestDetailModal({
           )}
         </div>
 
-        {/* Pending Review: Edit and Delete – Figma 5440-15002 mobile: stacked full-width, h-11, rounded-[100px]; desktop unchanged */}
         {isPendingReview && (
           <div className="flex w-full flex-col gap-4 pt-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
             {onEdit && (
@@ -386,7 +355,6 @@ export function BulkRequestDetailModal({
           </div>
         )}
 
-        {/* Role Details – when Paid; Figma 5449-18446 mobile: secondary-90, gap-32, title 22px; desktop unchanged */}
         {effectiveStatus === "Paid" && (
           <div className="flex w-full max-w-none flex-col gap-8 rounded-2xl bg-secondary-90 px-0 py-4 max-md:-mx-4 max-md:w-[calc(100%+2rem)] md:mx-0 md:w-full md:rounded-[16px] md:p-6">
             <h3 className="px-4 font-inter text-Semi-bold-Headline-Small text-neutral-20 md:px-0 md:text-[22px] md:font-medium md:leading-7">
@@ -406,7 +374,6 @@ export function BulkRequestDetailModal({
           </div>
         )}
 
-        {/* Action buttons – when Under Review or Awaiting Payment only (View Invoice is in Request ID bar when Paid) */}
         {showOfferActions && (
           <>
             {showRoleDetails && (

@@ -37,10 +37,8 @@ const EmployeeBlogID = () => {
   }, [page, getBlog]);
 
   useEffect(() => {
-    // Simulate API call with mock data
     const timer = setTimeout(() => {
       setBlogPost(blog);
-      //   setLoading(false);
     }, 1000);
 
     return () => clearTimeout(timer);
@@ -125,14 +123,6 @@ const EmployeeBlogID = () => {
           <ArrowLeft /> Back
         </p>
       </Link>
-      {/* <div className="flex h-auto w-full flex-row items-center justify-start md:items-center md:justify-between">
-        <div className="item-start flex w-full flex-shrink-0 flex-col gap-[0.5rem] md:w-fit md:gap-[0.6875rem]">
-          <h2 className="text-Semi-bold-Title-Medium text-primary-10 md:text-Semi-bold-Title-Large">
-            {blog?.title}
-          </h2>
-        </div>
-      </div> */}
-
       {!isLoading ? (
         <div className="flex h-auto w-full flex-col items-start gap-[2rem] self-stretch bg-inherit md:flex-row">
           <div className="flex w-full flex-col items-start rounded-[0.5rem] shadow-md md:w-[70%]">

@@ -41,7 +41,6 @@ const CandidateTable = ({ candidates, job }) => {
 
   return (
     <div className="relative mt-2 w-full md:mt-6">
-      {/* Mobile expanded card — Figma 1442:30428 */}
       <div className="max-md:rounded-2xl max-md:border max-md:border-neutral-95 max-md:bg-[#FDFEFE] max-md:p-4 max-md:shadow-sm">
         <table className="h-auto w-full max-md:table-auto md:table-fixed">
           <tbody>

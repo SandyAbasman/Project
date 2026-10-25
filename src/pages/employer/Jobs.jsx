@@ -68,16 +68,10 @@ export default function Jobs() {
     };
   }
 
-  // const validJobs = (userJobs || []).filter(
-  //   (n) => n?.payment_complete === true,
-  // );
-
   const Jobtablecolumns = [
     {
       title: "Job Title",
       dataIndex: "title",
-      // className: "text-sm md:text-Medium-Body-Large text-nowrap text-[#777]",
-      // responsive: ["md"],
       render: (_, record) => {
         const words = record.title.trim().split(/\s+/);
         const truncatedTitle =

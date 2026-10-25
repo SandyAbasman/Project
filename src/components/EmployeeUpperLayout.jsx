@@ -1,6 +1,5 @@
 import { useGetEmployeeNotificationsQuery } from "../redux/employeeSlice";
 import Button from "./Button";
-// import Search from "./Search";
 import { Link } from "react-router";
 import { useEmployeeTour } from "./tour/useEmployeeTour";
 import { employeeTourDataAttrs } from "./tour/tour-targets";
@@ -10,11 +9,6 @@ const EmployeeUpperLayout = () => {
   const { replayTour } = useEmployeeTour();
   return (
     <div className="hidden h-auto w-full flex-row items-center justify-end self-stretch rounded-sm py-[1rem] md:flex">
-      {/* search bar */}
-      {/* <div className="md:w-2/3">
-        <Search />
-      </div> */}
-
       <div className="flex h-auto flex-row items-center justify-center gap-[1.5rem]">
         <button
           type="button"
@@ -60,7 +54,6 @@ const EmployeeUpperLayout = () => {
               {notificationData?.unread_count}
             </span>
           </Link>
-          {/* notification count */}
         </div>
       </div>
     </div>

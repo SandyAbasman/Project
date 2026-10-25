@@ -73,7 +73,6 @@ export function MakePartialPaymentModal({
   return (
     <Modal isOpen={isOpen} onClose={handleClose} size="5xl" panelClassName="w-full bg-white">
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
-        {/* Orange header */}
         <div className="bg-accent-50 px-4 py-4 sm:px-8">
           <MobileModalStackedCloseHeader
             variant="inverse"
@@ -99,7 +98,6 @@ export function MakePartialPaymentModal({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 bg-white px-4 py-6 sm:px-8 sm:py-8">
-          {/* Payment Summary – styled per Figma (node 5383-67909) */}
           <div
             className="flex flex-col justify-center items-center gap-2 self-stretch rounded-lg border-[0.5px] border-neutral-90 bg-neutral-98 p-4"
             style={{
@@ -129,7 +127,6 @@ export function MakePartialPaymentModal({
             </div>
           </div>
 
-          {/* Payment Amount Input */}
           <div>
             <label
               htmlFor="partial-payment-amount"
@@ -159,7 +156,6 @@ export function MakePartialPaymentModal({
             )}
           </div>
 
-          {/* Note */}
           <div
             className="flex h-[5.3125rem] flex-col justify-center items-start gap-4 self-stretch rounded-lg border-l-4 bg-secondary-98 px-4 py-4"
             style={{
@@ -175,7 +171,6 @@ export function MakePartialPaymentModal({
             </p>
           </div>
 
-          {/* Actions */}
           <div className="flex h-[2.75rem] w-full self-stretch items-center justify-between gap-4 pt-2">
             <Button
               type="button"

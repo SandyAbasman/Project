@@ -15,7 +15,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     loginUser: builder.mutation({
@@ -24,7 +23,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     forgotPassword: builder.mutation({
@@ -33,7 +31,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     changePassword: builder.mutation({
@@ -42,7 +39,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     resetPassword: builder.mutation({
@@ -51,7 +47,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     verifyEmail: builder.mutation({
@@ -60,7 +55,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     resendOtp: builder.mutation({
@@ -69,7 +63,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     facebookLogin: builder.mutation({
@@ -78,7 +71,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     googleLogin: builder.mutation({
@@ -87,7 +79,6 @@ export const authSlice = createApi({
         method: "POST",
         data: payload,
       }),
-      // invalidatesTags: ["User"],
     }),
 
     getLandingPageJobs: builder.mutation({

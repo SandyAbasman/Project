@@ -37,7 +37,6 @@ export function AdminBulkRequestDetail() {
   const requestIdDisplay = request?.reference ?? request?.id ?? requestId ?? "—";
   const employer = request?.employer ?? "ABC Ltd";
 
-  // Request-level details (status, created_at, etc.)
   const { data: requestDetails } = useGetAdminBulkLabourRequestDetailsQuery(id, {
     skip: !id,
   });
@@ -194,7 +193,6 @@ export function AdminBulkRequestDetail() {
       }
       setShowInvoiceSuccessModal(true);
     } catch (e) {
-      // Optional: toast/error handling
     }
   };
 
@@ -207,7 +205,6 @@ export function AdminBulkRequestDetail() {
       <AdminUpperLayout />
 
       <div className="w-full rounded-2xl border border-neutral-90 bg-white px-2 py-4 sm:p-4 md:p-8 lg:p-[32px]">
-        {/* Header – Figma 5356:52476: desktop = title left, Back right; mobile = stacked */}
         <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
           <div className="flex flex-col gap-1">
             <h1 className="font-inter text-Semi-bold-Headline-Medium leading-9 text-primary-10 md:text-[28px] md:leading-[36px]">
@@ -229,7 +226,6 @@ export function AdminBulkRequestDetail() {
           </Link>
         </div>
 
-        {/* Request Overview & Talent Summary – Figma 5356:52476 / 5402:70040: desktop 3-col grid rows, mobile stacked */}
         <div className="mt-6 flex flex-col gap-6 md:mt-12">
           <div className="overflow-hidden rounded-2xl bg-secondary-98">
             <div className="flex h-[76px] items-center bg-secondary-40 px-4 py-4 md:px-6">
@@ -237,9 +233,7 @@ export function AdminBulkRequestDetail() {
                 Request Overview & Talent Summary
               </h2>
             </div>
-            {/* Content block – 3-column grid so columns align across rows (avoids scattered flex justify-between) */}
             <div className="flex flex-col gap-6 bg-white p-4 md:gap-[24px] md:p-4 md:px-6">
-              {/* Row 1: Job Role | Employer | Total Roles */}
               <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Job Role</span>
@@ -254,7 +248,6 @@ export function AdminBulkRequestDetail() {
                   <span className="font-inter text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">{talentRows.length || 1}</span>
                 </div>
               </div>
-              {/* Row 2: Date Submitted | Location | Start Date */}
               <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Date Submitted</span>
@@ -271,7 +264,6 @@ export function AdminBulkRequestDetail() {
                   </span>
                 </div>
               </div>
-              {/* Row 3: Total Requested | Available | Shortfall – Figma: secondary-40, success-40, error-50 */}
               <div className="grid grid-cols-1 gap-3 md:min-h-[71px] md:grid-cols-3 md:items-center md:gap-6">
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="font-inter text-Regular-Body-Large tracking-[0.5px] text-neutral-40">Total Requested</span>
@@ -292,7 +284,6 @@ export function AdminBulkRequestDetail() {
                   </span>
                 </div>
               </div>
-              {/* Special Requirements – Figma 5417:74786: lighter border secondary-90, rounded-8, body neutral-30 */}
               <div className="rounded-lg border border-secondary-90 bg-white p-4 md:rounded-[8px] md:border-[0.5px] md:p-6">
                 <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                   Special Requirements
@@ -304,7 +295,6 @@ export function AdminBulkRequestDetail() {
             </div>
           </div>
 
-          {/* Send Response to Employer – full-width mobile CTA per Figma */}
           {!showSendResponseForm && (
             <div className="px-0 sm:px-4">
               <Button
@@ -317,7 +307,6 @@ export function AdminBulkRequestDetail() {
             </div>
           )}
 
-          {/* Talent Availability Breakdown – Figma 5356:52540: header with Edit Availability right; table Role | Requested | Available | Status */}
           {!showSendResponseForm && (
             <div className="overflow-hidden rounded-2xl bg-secondary-95 md:rounded-[16px]">
               <div className="flex flex-col gap-4 bg-secondary-40 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
@@ -346,7 +335,6 @@ export function AdminBulkRequestDetail() {
                       setIsEditingAvailability(false);
                       setShowSendResponseForm(true);
                     } catch (e) {
-                      // Optional: add toast/error handling if desired
                     }
                   }}
                   disabled={isSavingAvailability}
@@ -358,7 +346,6 @@ export function AdminBulkRequestDetail() {
               </div>
               <div className="rounded-b-2xl bg-secondary-95 p-4 md:rounded-b-[16px] md:p-6">
                 <div className="overflow-hidden rounded-2xl bg-white md:rounded-[16px]">
-                  {/* Table header – desktop 4 cols, mobile stacked/cards */}
                   <div className="hidden border-b border-neutral-90 bg-secondary-98 md:grid md:grid-cols-4 md:gap-4 md:py-3 md:px-4">
                     <div className="py-2 px-3 md:p-2.5">
                       <span className="text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-40">Role</span>
@@ -427,7 +414,6 @@ export function AdminBulkRequestDetail() {
             </div>
           )}
 
-          {/* Send Response to Employer form – mobile-first */}
           {showSendResponseForm && (
             <div className="flex flex-col gap-6 rounded-2xl bg-secondary-95 p-4">
               <div className="bg-secondary-40 px-4 py-4">

@@ -70,7 +70,6 @@ const InterviewInviteModal = ({
         role="dialog"
         aria-labelledby="interview-invite-title"
       >
-        {/* Header — desktop 1442:29143; mobile 1442:31573 */}
         <div className="flex shrink-0 items-center justify-between border-b border-[#b3b3b3] pb-4 max-md:pb-6">
           <h2
             id="interview-invite-title"
@@ -89,7 +88,6 @@ const InterviewInviteModal = ({
         </div>
 
         <div className="flex flex-col gap-6 md:gap-5">
-          {/* Candidate — desktop 1442:29148; mobile 1442:31578 */}
           <div className="flex items-center gap-4">
             <img
               src={candidate?.user?.photo || "/no_photo.jpg"}
@@ -107,7 +105,6 @@ const InterviewInviteModal = ({
           </div>
 
           <form className="flex flex-col gap-6 md:gap-4" onSubmit={handleSubmit}>
-            {/* Message — desktop 1442:29157; mobile 1442:31585–31587 */}
             <div className="flex flex-col gap-4">
               <label
                 htmlFor="interview-message"
@@ -127,7 +124,6 @@ const InterviewInviteModal = ({
               </div>
             </div>
 
-            {/* Date / Time / Interview — Figma 3924:15053, 3924:15063, 3924:15088 */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4">
               <div
                 className={`${fieldShellClass} flex min-h-[5rem] flex-col justify-center gap-1.5`}

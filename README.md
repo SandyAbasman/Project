@@ -153,7 +153,6 @@ uwaDev/
 │   │   │   ├── EmployerDashboard.jsx
 │   │   │   ├── JobCandidates.jsx
 │   │   │   ├── Jobs.jsx
-│   │   │   ├── new-payment-ui.jsx
 │   │   │   ├── Notification.jsx
 │   │   │   ├── payment-modal.jsx
 │   │   │   ├── Payment.jsx         → re-export from Payment/
@@ -182,7 +181,6 @@ uwaDev/
 │   │   │   ├── Employees.jsx
 │   │   │   ├── JobMangement.jsx    → re-export from JobMangement/
 │   │   │   ├── JobMangement/      # constants, JobRow, CandidateTable, ViewProfileModel
-│   │   │   ├── old-admin-payment.jsx
 │   │   │   ├── ProjectManagement.jsx → re-export from ProjectManagement/
 │   │   │   ├── ProjectManagement/  # constants, useMediaQuery, ProjectCard, ViewProject
 │   │   │   └── ReviewJob.jsx

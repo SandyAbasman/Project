@@ -137,7 +137,6 @@ export default function BulkRequestInvoiceTable() {
 
     return (
         <div className="mx-auto mt-6 w-full">
-            {/* Desktop only: header + table per Figma 4950:21768 */}
             <div className="hidden md:block">
                 {isLoading && (
                     <div className="flex flex-col items-center justify-center rounded-2xl border border-neutral-90 bg-white py-12">
@@ -154,7 +153,6 @@ export default function BulkRequestInvoiceTable() {
                 {!isLoading && !isError && (
                     <>
                         <div className="rounded-[16px] bg-white px-4 py-6">
-                            {/* Figma 4950:21769 */}
                             <div className="flex items-center justify-between pb-4 pt-2">
                                 <h2 className="w-[290px] font-inter text-[1rem] font-medium leading-6 tracking-[0.00938rem] text-neutral-20">
                                     Bulk Labor Requests & Invoices
@@ -172,7 +170,6 @@ export default function BulkRequestInvoiceTable() {
                                         <col className="w-[297px]" />
                                     </colgroup>
                                     <thead>
-                                        {/* Figma 4950:21784 */}
                                         <tr className="bg-primary-98">
                                             <th className="box-border w-[106px] py-4 pl-2.5 pr-1 text-left text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Invoice ID</th>
                                             <th className="box-border w-[123px] py-4 pl-1 pr-2.5 text-left text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Sent On</th>
@@ -278,7 +275,6 @@ export default function BulkRequestInvoiceTable() {
                 )}
             </div>
 
-            {/* Mobile: table per Figma 5008:11349/11357/11364/11372 */}
             <div className="md:hidden">
                 <div className="flex items-center justify-between pb-4 pt-2">
                     <h1 className="w-[179px] text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">Bulk Labor Requests & Invoices</h1>
@@ -394,7 +390,6 @@ export default function BulkRequestInvoiceTable() {
                 )}
             </div>
 
-            {/* Modals */}
             <InvoiceModal
                 isOpen={showReceiptModal}
                 onClose={() => setShowReceiptModal(false)}

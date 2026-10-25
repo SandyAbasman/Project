@@ -48,7 +48,6 @@ export function PaymentReminderDetailsModal({
       contentClassName="bg-white p-0"
     >
       <div className="flex flex-col">
-        {/* Header: mobile — X row then title/subtitle; desktop — title + subtitle with absolute close */}
         <div className="relative border-b border-neutral-90 px-4 pt-6 pb-4 sm:px-6">
           <MobileModalStackedCloseHeader
             title="Payment Reminder Details"
@@ -77,7 +76,6 @@ export function PaymentReminderDetailsModal({
           </div>
         </div>
 
-        {/* Payment summary card – header per Figma 5406-70901: secondary-40 bar, step badge secondary-95 */}
         <div className="mx-6 mt-6 overflow-hidden rounded-xl border border-neutral-90 bg-neutral-98">
           <div className="flex size-full items-center justify-between bg-secondary-40 p-4 sm:px-6">
             <p className="shrink-0 font-inter text-[16px] font-semibold leading-6 tracking-[0.15px] text-white whitespace-nowrap">
@@ -89,9 +87,7 @@ export function PaymentReminderDetailsModal({
               </p>
             </div>
           </div>
-          {/* Card body – Figma 5410-71130: gap-24px, p-16px, rounded-8px */}
           <div className="flex flex-col gap-6 px-4 py-4 sm:px-6">
-            {/* Payment summary row – Figma 5410-71131 */}
             <div className="flex w-full items-center justify-between">
               <div className="flex shrink-0 flex-col gap-[2px]">
                 <p className="font-inter text-xs font-normal leading-4 tracking-[0.4px] text-neutral-60">
@@ -118,7 +114,6 @@ export function PaymentReminderDetailsModal({
                 </p>
               </div>
             </div>
-            {/* Payment Progress – Figma 5410-71130: label row justify-between body large; bar secondary-90 track, secondary-50 fill, h-8 */}
             <div className="flex w-full flex-col gap-2">
               <div className="flex w-full items-start justify-between font-inter text-base font-normal leading-6 tracking-[0.5px] text-neutral-20">
                 <p>Payment Progress</p>
@@ -134,7 +129,6 @@ export function PaymentReminderDetailsModal({
           </div>
         </div>
 
-        {/* Reminder Message – Figma 5410-71130: title Semi Bold 16px; box border 0.5px neutral-80, bg neutral-98, p-4, rounded-lg; text body large neutral-40 */}
         <div className="mt-6 flex w-full flex-col gap-2.5 px-4 sm:px-6">
           <p className="font-inter text-base font-semibold leading-6 tracking-[0.15px] text-neutral-20">
             Reminder Message
@@ -146,7 +140,6 @@ export function PaymentReminderDetailsModal({
           </div>
         </div>
 
-        {/* CTA – Figma 5410-71201: primary-40, rounded-[100px], px-6 py-2, Medium body large white */}
         <div className="flex justify-center px-4 pb-8 pt-2 sm:px-6">
           <button
             type="button"

@@ -124,7 +124,6 @@ const JobPaymentRequestsTab = ({ paymentRequests, pagination }) => {
               key={payment.id}
               className="flex h-fit w-full min-w-0 flex-col gap-6 rounded-lg bg-white p-6 text-left shadow-sm"
             >
-              {/* Figma 4929:3613 — inner stack gap 4px; card padding & CTA gap 24px */}
               <div className="flex flex-col gap-1">
                 <div className="relative w-full">
                   <div
@@ -153,7 +152,6 @@ const JobPaymentRequestsTab = ({ paymentRequests, pagination }) => {
                       </>
                     )}
                   </div>
-                  {/* pr clears absolute chip (chip hidden below md) */}
                   <h3 className="w-full pr-0 text-left text-Medium-Title-Large text-primary-10 md:pr-[6.5rem] lg:pr-[10.5rem]">
                     {payment?.title || "Job"}
                   </h3>

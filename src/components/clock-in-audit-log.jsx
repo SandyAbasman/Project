@@ -167,7 +167,6 @@ export default function ClockInAuditLog() {
           </p>
         </div>
 
-        {/* Figma 4858-17022: mobile filters (All Projects, All Statuses, Search) */}
         <div className="flex w-full flex-col gap-4 lg:hidden">
           <div className={selectShellClass}>
             <select
@@ -323,7 +322,6 @@ export default function ClockInAuditLog() {
             </table>
           </div>
 
-          {/* Figma 4858-17022: mobile 3-column table (Employee | Project | Actions) */}
           <div className="flex flex-col gap-2 px-4 pb-4 pt-0 lg:hidden">
             <div className="flex w-full items-center justify-between bg-primary-98 py-2">
               <div className="flex min-w-0 max-w-[28%] flex-1 items-start p-2.5">

@@ -2,7 +2,6 @@ import { useGoogleLogin } from "@react-oauth/google";
 import Button from "./Button";
 import google from "../assets/googleIcon.svg";
 import { useGoogleLoginMutation } from "../redux/authSlice";
-// import { Navigate } from "react-router";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { getApiErrorToastMessage } from "../utils/authApiToast";
@@ -37,11 +36,7 @@ export default function GoogleLogin({
 
         const userData = { user_class, userId: id, access_token };
 
-        //save to  local storage
         localStorage.setItem("userData", JSON.stringify(userData));
-
-        // Retrieve the object from storage
-        // var retrievedObject = localStorage.getItem('testObject');
 
         if (response.user.user_class === "employer") {
           navigate("/employer/dashboard");

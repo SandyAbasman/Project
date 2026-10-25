@@ -1,5 +1,3 @@
-// import Button from "../../components/Button";
-// import background from "../../assets/authBackground.svg";
 import { useLocation } from "react-router";
 function CheckEmail() {
   const location = useLocation();
@@ -19,22 +17,9 @@ function CheckEmail() {
               instructions. Check your spam folder if you don’t see it in your
               inbox.
             </p>
-
-            <div className="flex justify-center bg-white">
-              {/* <Button
-                // onClick={() => navigate("/changepassword")}
-                className="w-full"
-              >
-                Back to Login
-              </Button> */}
-            </div>
           </div>
         </div>
       </div>
-
-      {/* <div className="h-auto w-1/2">
-        <img className="h-full w-full" src={background} alt="background" />
-      </div> */}
     </div>
   );
 }

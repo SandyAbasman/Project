@@ -1,14 +1,8 @@
 import { useState } from "react";
-// import { ChevronDown, Eye, EyeOff, X } from "lucide-react";
 import { X } from "lucide-react";
 
 export function FundsWithdrawalModal({ onClose }) {
-  //   const [showPassword, setShowPassword] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState("");
-
-  //   const togglePasswordVisibility = () => {
-  //     setShowPassword(!showPassword);
-  //   };
 
   return (
     <>
@@ -75,32 +69,6 @@ export function FundsWithdrawalModal({ onClose }) {
                   </select>
                 </div>
               </div>
-
-              {/* <div>
-                                <label htmlFor="security-question" className="block text-left text-sm mb-1.5 text-neutral-60">
-                                    Your Security Question: What is your favorite food?
-                                </label>
-                                <div className="relative">
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        id="security-question"
-                                        placeholder="Enter your answer here"
-                                        className="w-full p-3 rounded bg-white text-black pr-10"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={togglePasswordVisibility}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-60"
-                                    >
-                                        {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                                    </button>
-                                </div>
-                                <div className="flex justify-end mt-2">
-                                    <button className="text-sm bg-accent-80 text-Regular-Body-Small text-accent-10 px-3 py-1 rounded-full outline-none border-none">
-                                        Tap here to change your Security Question
-                                    </button>
-                                </div>
-                            </div> */}
 
               <button className="!mt-[3rem] flex w-full items-center justify-center gap-2 rounded-full bg-primary-40 py-3 text-primary-100 transition-colors hover:bg-[#5c8a10]">
                 Withdraw funds

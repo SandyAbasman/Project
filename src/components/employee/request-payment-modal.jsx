@@ -1,4 +1,3 @@
-// import { useState } from "react";
 import { X } from "lucide-react";
 import { useRequestPaymentMutation } from "../../redux/employeeSlice";
 import { toast } from "react-toastify";
@@ -6,7 +5,6 @@ import { formatToNaira } from "../../utils/date-formatter";
 
 const EmployeePaymentModal = ({ payment, onClose }) => {
   const [requestPayment] = useRequestPaymentMutation();
-  // const [proof, setProof] = useState("");
 
   const handlePaymentRequest = async (jobId) => {
     try {
@@ -72,18 +70,6 @@ const EmployeePaymentModal = ({ payment, onClose }) => {
               {formatToNaira(payment.salary)}
             </p>
           </div>
-
-          {/* <div className="mb-6">
-                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Proof of Work (URL or Description)</h3>
-                        <textarea
-                            name="proof"
-                            id="proof"
-                            rows={4}
-                            value={proof}
-                            onChange={(e) => setProof(e.target.value)}
-                            className="w-full rounded-lg bg-transparent border border-primary-70 text-primary-100 p-2 focus:outline-none focus:border-primary-40 focus:ring-1 focus:ring-primary-40"
-                        ></textarea>
-                    </div> */}
 
           <div className="flex justify-center md:justify-end">
             <button

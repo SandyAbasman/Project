@@ -24,13 +24,11 @@ export const HiredModal = ({ closeModal, setShowModal, application }) => {
         application_id: application.id,
         status: status,
       }).unwrap();
-      // toast.error(`${res}`);
       toast.success(`Job ${status} successfully`);
       setShowModal(false);
       closeModal(true);
     } catch (error) {
       console.error("Failed to update job status:", error);
-      // Identity (ID) verification hint removed from error copy
       toast.error(
         typeof error?.detail === "string" && error.detail.trim()
           ? error.detail

@@ -1,9 +1,5 @@
 import { toast } from "react-toastify";
 
-// Identity (ID) verification copy — disabled
-// export const ACT_ON_JOB_OFFER_ID_VERIFY_MESSAGE =
-//   "Congratulations on getting hired. To move forward with this job, please click on your profile to verify your identity.";
-
 /** Success JSON from API: prefer explicit message fields. */
 export function getApiSuccessMessage(data) {
   if (data == null) return "";
@@ -61,14 +57,6 @@ export function getApiErrorMessage(error) {
 export function normalizeApiErrorText(error) {
   return getApiErrorMessage(error);
 }
-
-// export function isNotHiredVerifyIdMessage(text) {
-//   const t = text.toLowerCase();
-//   return (
-//     t.includes("not been hired") &&
-//     (t.includes("verify") || t.includes("profile") || t.includes("dashboard"))
-//   );
-// }
 
 /** Kept for callers; ID-specific branching removed. */
 export function showActOnJobOfferErrorToast(error) {

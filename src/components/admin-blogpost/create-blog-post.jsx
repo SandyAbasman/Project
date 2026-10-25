@@ -231,7 +231,6 @@ export default function CreateBlogPost({
       >
         {({ setFieldValue, values }) => (
           <Form className="space-y-6">
-            {/* Title Field */}
             <div>
               <label
                 htmlFor="title"
@@ -252,7 +251,6 @@ export default function CreateBlogPost({
               />
             </div>
 
-            {/* Tags: chip input */}
             <div>
               <label
                 htmlFor="tags"
@@ -312,7 +310,6 @@ export default function CreateBlogPost({
               </p>
             </div>
 
-            {/* Content Field */}
             <div>
               <label
                 htmlFor="content"
@@ -334,7 +331,6 @@ export default function CreateBlogPost({
               />
             </div>
 
-            {/* Blog Image (Single File Upload with Drag and Drop) */}
             <div>
               <label className="mb-1 block text-Regular-Body-Medium text-neutral-40">
                 Blog Image
@@ -365,7 +361,6 @@ export default function CreateBlogPost({
                 </div>
               </div>
 
-              {/* Preview of Uploaded Image */}
               {image && (
                 <div className="relative mt-4 inline-block">
                   <img
@@ -395,7 +390,6 @@ export default function CreateBlogPost({
 
             <Field name="status" type="hidden" />
 
-            {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 pt-4">
               <button
                 onClick={() => setShowCreateForm(false)}

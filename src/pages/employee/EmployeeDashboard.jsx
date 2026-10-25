@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   useGetAppliedJobsQuery,
   useGetEmployeeDashboardQuery,
-  // useGetEmployeeNotificationsQuery,
   useGetEmployeeUserJobsMutation,
   useGetUpcomingInterviewQuery,
 } from "../../redux/employeeSlice";
@@ -18,9 +17,6 @@ import { DashboardCard } from "../employer/DashboardCard";
 import { Link } from "react-router";
 import { formatDate, formatNigeriaTime } from "../../utils/date-formatter";
 
-// Identity verification (ID) — disabled
-// import { VerificationBanner } from "../../components/verification-banner";
-// import { useGetProfileQuery } from "../../redux/profileSlice";
 import UpcomingStyleEmptyState from "../../components/employee/UpcomingStyleEmptyState";
 import { useEmployeeTour } from "../../components/tour/useEmployeeTour";
 import { employeeTourDataAttrs } from "../../components/tour/tour-targets";
@@ -50,14 +46,8 @@ export default function EmployeeDashboard() {
     useGetEmployeeUserJobsMutation();
   const [page] = useState(0);
 
-  // if(isLoading){
-
-  // }
-
   const { data: interview } = useGetUpcomingInterviewQuery(0);
   const { data: appliedJobs } = useGetAppliedJobsQuery();
-
-  // const { data: profileData } = useGetProfileQuery();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -107,14 +97,6 @@ export default function EmployeeDashboard() {
   return (
     <div className="flex h-full w-full flex-col items-stretch gap-[1.69rem] bg-inherit">
       <EmployeeUpperLayout />
-      {/* Identity verification banner — disabled
-      <div className="flex items-center gap-16">
-        {(profileData?.id_verification_status === "pending" ||
-          profileData?.id_verification_status === "failed") && (
-          <VerificationBanner status={profileData?.id_verification_status} />
-        )}
-      </div>
-      */}
       {!isOverlay ? (
         <div>
           {isLoading || isUserJobsLoading ? (
@@ -123,7 +105,6 @@ export default function EmployeeDashboard() {
             </div>
           ) : (
             <div className="flex w-full flex-col gap-[1.5rem]">
-              {/* Dashboard Cards */}
               <div
                 className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                 data-tour={employeeTourDataAttrs.dashboardCards}
@@ -187,7 +168,6 @@ export default function EmployeeDashboard() {
                 resumeCompletion={resumeCompletion}
               />
 
-              {/* Job Matches */}
               <div
                 className="flex flex-col gap-[0.5rem]"
                 data-tour={employeeTourDataAttrs.topJobMatches}
@@ -209,13 +189,12 @@ export default function EmployeeDashboard() {
                       key={index}
                       job={job}
                       setIsOverlay={setIsOverlay}
-                      appliedJobs={appliedJobs} // Pass appliedJobs as prop
+                      appliedJobs={appliedJobs}
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Upcoming Interviews */}
               <div
                 className="flex flex-col gap-[0.5rem]"
                 data-tour={employeeTourDataAttrs.upcomingInterviews}
@@ -284,7 +263,6 @@ function ProgressRow({ label, value }) {
 }
 
 export const JobCard = ({ job, appliedJobs }) => {
-  // Check if current job is in applied jobs list
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
 
   function truncateTitle(title) {
@@ -301,7 +279,6 @@ export const JobCard = ({ job, appliedJobs }) => {
           <div className="flex items-center justify-between">
             <h3 className="text-nowrap text-Medium-Title-Small capitalize text-white md:text-Medium-Title-Medium">
               {truncateTitle(job?.title)}
-              {/* show the first three words */}
             </h3>
             <p className="flex h-[1.75rem] w-[5.4375rem] items-center justify-center text-nowrap rounded-[6.25rem] bg-secondary-95 p-[0.625rem] text-Regular-Body-Small md:w-[7.5rem]">
               {job?.match}% Match
@@ -388,9 +365,7 @@ const InterviewCard = ({ interview }) => {
   );
 };
 
-// eslint-disable-next-line no-unused-vars
-function calculateMatchPercentage(job) {
-  // For now, returning a random value between 80-95
+function calculateMatchPercentage() {
   return Math.floor(Math.random() * 16) + 80;
 }
 
@@ -405,44 +380,3 @@ function formatTimeSinceCreation(createdAt) {
   }
   return `${diffInDays} day${diffInDays !== 1 ? "s" : ""} ago`;
 }
-
-// function AcceptJobToast() {
-//   const [isVerified] = useState(false);
-
-//   const navigate = useNavigate();
-
-//   return (
-//     <>
-//       <div
-//         className={`flex w-full items-center justify-between rounded-md border px-4 py-3 ${isVerified ? "border-[#008000] !bg-success-90" : "border-yellow-200 bg-yellow-100/50"}`}
-//       >
-//         <div className="flex items-center gap-2">
-//           <div
-//             className={`${isVerified ? "bg-[#008000]" : "bg-yellow-400"} grid size-12 place-items-center rounded-full p-2`}
-//           >
-//             {isVerified ? (
-//               <Check className="h-6 w-6 text-white" />
-//             ) : (
-//               <TriangleAlert className="h-6 w-6 text-white" />
-//             )}
-//           </div>
-//           {isVerified ? (
-//             <p className="text-[#008000]">
-//               Your account has been verified successfully!
-//             </p>
-//           ) : (
-//             <p className="text-yellow-600">{`You've been hired for a Job.`}</p>
-//           )}
-//         </div>
-//         {!isVerified && (
-//           <button
-//             onClick={() => navigate("/employee/managejobs")}
-//             className="rounded-md px-2 py-3 text-center text-Regular-Body-Medium text-success-50 underline"
-//           >
-//             Continue to manange jobs
-//           </button>
-//         )}
-//       </div>
-//     </>
-//   );
-// }

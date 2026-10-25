@@ -20,7 +20,6 @@ This document is structured for project handover. Day-to-day setup, feature tabl
 5. [Documentation and setup](#5-documentation-and-setup)
 6. [Security and access](#6-security-and-access)
 7. [Testing](#7-testing)
-8. [Walkthrough agenda](#8-walkthrough-agenda)
 
 ---
 
@@ -153,7 +152,7 @@ Tag conventions: [`src/redux/README_TAGS.md`](src/redux/README_TAGS.md).
 | Build | `npm run build` → `vite build && node scripts/copy-vercel-to-dist.mjs` |
 | Domains (referenced) | App: `www.uwa.ng`; API: `api.uwa.ng`; contact copy: `info@uwa.ng` |
 | Alternate static host | [`public/_redirects`](public/_redirects) (`/* /index.html 200`) for Netlify-style hosts |
-| Cloudflare | **Not configured in this repo.** [`todo.md`](todo.md) mentions trying Cloudflare for captcha; not implemented |
+| Cloudflare | **Not configured in this repo.** Captcha via Cloudflare was considered historically; not implemented |
 | CI | No project CI config at repo root beyond what the host provides |
 | Google Search Console | Verification file at repo root: `google44b1641b9a64ee80.html` |
 
@@ -177,7 +176,7 @@ As used by **this SPA**. Secrets and webhooks for payments, SMS, and KYC live on
 | **Vercel Analytics** | Active | [`src/main.jsx`](src/main.jsx) |
 | **Banks / payouts** | Via API | Employee bank resolve/create/withdraw endpoints in `employeeSlice`; admin payout tables in components. |
 | **Cookie consent** | Local UI | [`CookieConsentBanner.jsx`](src/pages/landingpage/CookieConsentBanner.jsx) → `localStorage` key `uwa_cookie_consent` |
-| **Captcha** | Not implemented | Noted in [`todo.md`](todo.md) |
+| **Captcha** | Not implemented | — |
 
 ---
 
@@ -191,7 +190,6 @@ As used by **this SPA**. Secrets and webhooks for payments, SMS, and KYC live on
 | [`frontend.md`](frontend.md) | This handover overview |
 | [`src/redux/README_TAGS.md`](src/redux/README_TAGS.md) | RTK Query tag conventions |
 | [`tests/README.md`](tests/README.md) | Test layout |
-| [`Notes`](Notes), [`todo.md`](todo.md), [`Changes-to-be-made.md`](Changes-to-be-made.md) | Historical scratchpads — not authoritative architecture |
 
 **README corrections for handover:** Verify ID is **not** live (disabled). Facebook OAuth **is** wired. Auth redirect on API failure is primarily **401** / unauthenticated body (not “403-only”).
 
@@ -295,25 +293,7 @@ Under [`tests/`](tests/):
 |------|--------|
 | Coverage gaps | Redux/API slices, Paystack open-URL flows, most employee/employer/admin pages, OAuth, bulk labour, clock-in; no Playwright/e2e suite |
 | Orphan tests | e.g. [`src/pages/employer/Blog.test.jsx`](src/pages/employer/Blog.test.jsx) sits outside Vitest `include` and is not run by `npm test` |
-| Product / backlog | ID verification disabled; captcha not done; payment and bank flows flagged for E2E in [`todo.md`](todo.md); older UI/API notes in [`Notes`](Notes) |
-
-Treat `todo.md` / `Notes` as a starting backlog for the walkthrough, not as a verified bug list.
-
----
-
-## 8. Walkthrough agenda
-
-Suggested **30–45 minute** joint session before marking handover complete:
-
-1. **Repo access** — clone, `npm install`, `.env` with the three required `VITE_*` values (no secrets shared in chat logs).
-2. **Run locally** — `npm run dev`; walk public landing → login as each role (employee / employer / admin).
-3. **Architecture** — show `App.jsx` routes, `services/api` 401 behaviour, one RTK slice calling `VITE_API_BASEURL`.
-4. **Payments** — employer “make payment” path: API returns Paystack URL → new tab (no keys in SPA).
-5. **Deploy** — Vercel project, env vars on the host, SPA rewrite behaviour (refresh on a deep link).
-6. **Known gaps** — Verify ID off, captcha, test coverage, access checklist outstanding items.
-7. **Q&A** — open questions; agree owners for backend/Paystack/DNS items outside this repo.
-
-After the session, both teams should confirm: repository access, Vercel access, working local env, and a named contact for the API/backend.
+| Product / backlog | ID verification disabled; captcha not implemented; limited automated coverage of payment/bank flows |
 
 ---
 

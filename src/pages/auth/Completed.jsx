@@ -2,7 +2,6 @@ import AuthTitle from "./AuthTitle";
 import completed from "../../assets/completed.svg";
 import Button from "../../components/Button";
 import { NavLink } from "react-router";
-// import background from "../../assets/authBackground.svg";
 
 const Completed = () => {
   const Center = () => (

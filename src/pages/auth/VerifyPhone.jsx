@@ -8,7 +8,6 @@ import Button from "../../components/Button";
 import { useNavigate, useLocation } from "react-router";
 import { toast } from "react-toastify";
 import { getApiErrorToastMessage } from "../../utils/authApiToast";
-// import background from "../../assets/authBackground.svg";
 
 const VerifyPhone = () => {
   const [code, setCode] = useState(["", "", "", ""]);
@@ -41,10 +40,8 @@ const VerifyPhone = () => {
     e.preventDefault();
     setCode(["", "", "", ""]);
     try {
-      // Here, we assume the backend requires the email as the identifier for resending the OTP.
       const payload = {
         identifier: phone,
-        // identifier: "00000000000",
       };
       await resendCode(payload).unwrap();
     } catch (err) {
@@ -113,8 +110,6 @@ const VerifyPhone = () => {
   return (
     <div className="flex h-full w-full flex-row items-center justify-center bg-[#F3F3F3] md:px-0">
       <LeftVerify />
-      {/* Uncomment and update this section if you want a right-side component */}
-      {/* <RightVerify /> */}
     </div>
   );
 };

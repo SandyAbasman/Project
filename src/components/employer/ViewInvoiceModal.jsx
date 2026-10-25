@@ -187,7 +187,6 @@ export function ViewInvoiceModal({
       zIndexClass="z-[200]"
     >
       <div className="-mx-4 -mt-5 overflow-hidden rounded-lg sm:-mx-6 sm:-mt-6">
-        {/* Header – Figma 5481-14582 mobile: p-24, INVOICE 32px, subtitle 16px, X 20px; desktop unchanged */}
         <div className="bg-secondary-40 px-4 py-6 sm:px-8 sm:py-6">
           <MobileModalStackedCloseHeader
             variant="inverse"
@@ -245,9 +244,7 @@ export function ViewInvoiceModal({
           </div>
         </div>
 
-        {/* Body – mobile: px-4; desktop unchanged */}
         <div className="flex flex-col gap-8 bg-white px-4 py-6 sm:px-8 sm:py-8 md:gap-8 md:px-6 md:py-6">
-          {/* Bill To & Payment Terms – Figma 5481-14587: icon 32px, Title large 22px, cards p-16 rounded-8 */}
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
@@ -302,7 +299,6 @@ export function ViewInvoiceModal({
             </div>
           </div>
 
-          {/* Payment Status – Figma 5383/5393: before Service Breakdown */}
           {(paymentSummary != null || paymentHistory?.length > 0) && (
             <div className="flex flex-col gap-[25px]">
               <p className="font-inter text-Regular-Body-Large text-neutral-20 tracking-[0.5px]">
@@ -369,7 +365,6 @@ export function ViewInvoiceModal({
             </div>
           )}
 
-          {/* Service Breakdown – Figma 5481-14587 / 5481-14608 mobile: icon 32px, Title 22px, table rounded-16 py-2 header/cells */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <FileText className="h-8 w-8 shrink-0 text-secondary-40" aria-hidden />
@@ -430,7 +425,6 @@ export function ViewInvoiceModal({
             </div>
           </div>
 
-          {/* Admin Response – Figma 5481-14587: border-l-4 secondary-40, rounded-8, gap-16 */}
           <div className="flex flex-col gap-4 rounded-[8px] border-l-4 border-secondary-40 bg-secondary-98 p-4 md:rounded-lg">
             <div className="flex flex-col gap-2">
               <span className="font-inter text-sm font-medium leading-5 text-secondary-30 tracking-[0.1px]">
@@ -446,7 +440,6 @@ export function ViewInvoiceModal({
             </div>
           </div>
 
-          {/* Totals – Figma 5481-14587: secondary-98 rounded-8 p-16; Subtotal + Total Amount 22px */}
           <div className="flex flex-col gap-4 rounded-[8px] bg-secondary-98 p-4 md:rounded-lg md:p-6">
             <div className="flex flex-col gap-4">
               <div className="flex justify-between font-inter text-base font-normal leading-6 text-neutral-40 tracking-[0.03125rem]">
@@ -482,7 +475,6 @@ export function ViewInvoiceModal({
             
           </div>
 
-          {/* Footer disclaimer – employer only, when payment actions are available */}
           {(showBothButtons || showOnlyPayBalance) && (
           <p className="text-center font-inter text-xs font-normal leading-4 text-neutral-60 tracking-[0.025rem]">
             Once payment is confirmed, talent assignment will begin immediately.

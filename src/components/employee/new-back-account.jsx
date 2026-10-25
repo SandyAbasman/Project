@@ -9,7 +9,6 @@ import { toast } from "react-toastify";
 import Button from "../Button";
 import Loading from "../Loading";
 import { BankAccountModal } from "./add-bank-modal";
-// import { WithdrawalModal } from "./withdrawal-modal";
 
 export default function BankAccounts() {
   const userId = getUserIdFromStorage();
@@ -107,13 +106,6 @@ export default function BankAccounts() {
                     )}
                   </button>
 
-                  {/* <button
-                    className="!w-fit rounded-full bg-primary-40 px-4 py-1 text-primary-100 transition-colors hover:bg-[#5c8a10]"
-                    onClick={() => setShowWithdrawalModal(true)}
-                  >
-                    Withdraw
-                  </button> */}
-
                   <button
                     onClick={() => setConfirmDelete(account)}
                     className="rounded-full p-2 transition-colors hover:bg-gray-100"
@@ -132,12 +124,6 @@ export default function BankAccounts() {
       {showAddBank && (
         <BankAccountModal onClose={() => setShowAddBank(false)} />
       )}
-      {/* {showWithdrawalModal && (
-        <WithdrawalModal
-          onClose={() => setShowWithdrawalModal(false)}
-          accountsData={accountsData}
-        />
-      )} */}
 
       {confirmDelete && (
         <>

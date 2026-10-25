@@ -39,7 +39,6 @@ const Payment = () => {
     useGetEmployeeJobsQuery();
 
   const [requestPayment] = useRequestPaymentMutation();
-  // const [proof, setProof] = useState("");
 
   const handlePaymentRequest = async (jobId) => {
     try {
@@ -147,15 +146,6 @@ const Payment = () => {
         />
       </div>
       <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pt-[2rem] md:pb-[4rem]">
-        {/* <div className="mb-6">
-          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-            Manage Payments
-          </h1>
-          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-            Request for payments on completed projects
-          </p>
-        </div> */}
-
         <div>
           <Tabs selectedIndex={activeTabIndex} onSelect={setActiveTabIndex}>
             <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">
@@ -402,18 +392,6 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
               {formatToNaira(payment.salary)}
             </p>
           </div>
-
-          {/* <div className="mb-6">
-                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Proof of Work (URL or Description)</h3>
-                        <textarea
-                            name="proof"
-                            id="proof"
-                            rows={4}
-                            value={proof}
-                            onChange={(e) => setProof(e.target.value)}
-                            className="w-full rounded-lg bg-transparent border border-primary-70 text-primary-100 p-2 focus:outline-none focus:border-primary-40 focus:ring-1 focus:ring-primary-40"
-                        ></textarea>
-                    </div> */}
 
           <div className="flex justify-center md:justify-end">
             <button

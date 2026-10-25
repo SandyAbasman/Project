@@ -53,7 +53,6 @@ const AdminCompletedPayoutsTable = ({ items = [] }) => {
         </div>
       </div>
 
-      {/* Mobile: Talent + Date paid only (Figma 4982:11552) */}
       <div className="md:hidden">
         <div className="flex flex-col gap-2 rounded-2xl bg-white">
           <div className="flex items-center justify-between bg-primary-98 py-2">
@@ -88,7 +87,6 @@ const AdminCompletedPayoutsTable = ({ items = [] }) => {
         </div>
       </div>
 
-      {/* Desktop: full table */}
       <div className="hidden w-full overflow-x-auto md:block">
         <table className="w-full">
           <thead className="border-b border-gray-200 bg-primary-98">

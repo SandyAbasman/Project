@@ -43,7 +43,6 @@ const TalentPaymentRequestsTab = ({ paymentRequests, onReviewPayment, pagination
                 key={payment.id}
                 className="flex h-fit w-full min-w-0 flex-col rounded-lg bg-white p-6 text-left shadow-sm"
               >
-                {/* Same stack as JobPaymentRequestsTab; circle chip unchanged (4954-26304). */}
                 <div className="flex flex-col gap-1">
                   <div className="relative w-full">
                     <div

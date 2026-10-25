@@ -10,7 +10,6 @@ const RedirectIfAuthenticated = ({ children }) => {
     if (storedUser) {
       const { user_class } = JSON.parse(storedUser);
 
-      // Redirect based on role
       if (user_class === "employee") {
         navigate("/employee/dashboard", { replace: true });
       } else if (user_class === "employer") {

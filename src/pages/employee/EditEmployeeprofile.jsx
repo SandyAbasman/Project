@@ -46,7 +46,6 @@ export const ChipInput = ({
       ? values.split(",").map((s) => s.trim()).filter(Boolean)
       : [];
 
-  // Handle adding a new chip; only add if trimmed value exists and maxItems not exceeded.
   const handleAdd = (e) => {
     e.preventDefault();
     const underMax = maxItems == null || list.length < maxItems;
@@ -56,7 +55,6 @@ export const ChipInput = ({
     }
   };
 
-  // Handle removing a chip by filtering the array.
   const handleRemove = (index) => {
     setFieldValue(
       name,
@@ -178,7 +176,6 @@ export const ChipInput = ({
 const EditEmployerprofile = ({ setEditprofile, profileData }) => {
   const [updateProfile] = useUpdateProfileMutation();
   const [uploadProfilePhoto] = useUploadProfilePhotoMutation();
-  // For handling a locally selected file for the profile image.
   const [selectedFile, setSelectedFile] = useState(null);
   const [photoError, setPhotoError] = useState(false);
 
@@ -196,7 +193,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
 
   return (
     <div className="flex h-auto w-full flex-col items-start gap-[1rem] rounded-[1rem] border border-neutral-80 bg-[#F8FAF3] p-[1rem] md:p-[1.5rem]">
-      {/* Profile photo section — same shell as profile preview header card */}
       <div
         className={`flex w-full flex-col items-center gap-4 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-6 md:p-6 ${
           photoError ? "ring-2 ring-red-400" : ""
@@ -249,9 +245,7 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
         </div>
       </div>
 
-      {/* Formik form for updating profile details */}
       <Formik
-        // Set initial values for all the fields as required by the API.
         initialValues={{
           name: profileData.name || "",
           last_name: profileData.last_name || "",
@@ -276,7 +270,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           years_of_experience: profileData.years_of_experience || "",
           cv: profileData.cv || "",
           current_role: profileData.current_role || "",
-          // Convert the boolean for can_start_immediately to a "Yes" or "No" string.
           can_start_immediately: profileData.can_start_immediately
             ? "Yes"
             : "No",
@@ -289,9 +282,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
         }}
         validationSchema={validationSchema}
         onSubmit={async (values) => {
-          // Prepare the data to match the expected request body.
-          // For fields that are not updated via the form (like employee_skill_category, job, etc.),
-          // we use the values from the profileData.
           const normalizedPhone = String(values.phone ?? "").trim();
           const formattedData = {
             name: values.name,
@@ -317,7 +307,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
             bio: profileData.bio || "",
             cv: profileData.cv || "",
             current_role: values.current_role,
-            // Convert the select value to a boolean.
             can_start_immediately: values.can_start_immediately === "Yes",
             certification_items: values.certification_items,
             skill_items: values.skill_items,
@@ -328,7 +317,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
           };
 
           try {
-            // Call the updateProfile mutation with the correctly formatted data.
             await updateProfile(formattedData).unwrap();
 
             if (selectedFile) {
@@ -399,7 +387,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
                 name="current_role"
                 error={touched.current_role && errors.current_role}
               />
-              {/* Additional fields such as website (or other company details) can be added here if desired */}
               <TextInput
                 label="Website"
                 name="website"
@@ -412,7 +399,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               error={touched.years_of_experience && errors.years_of_experience}
             />
 
-            {/* Field for converting the boolean to a select with "Yes" or "No" */}
             <div className="flex w-full min-w-0 flex-col gap-1">
               <div className="flex w-full min-w-0 flex-row items-center justify-start gap-3">
                 <label className="shrink-0 text-sm font-medium leading-snug text-gray-700 whitespace-nowrap">
@@ -452,7 +438,6 @@ const EditEmployerprofile = ({ setEditprofile, profileData }) => {
               maxItems={3}
             />
 
-            {/* Action buttons: full-width equal pills on mobile; fixed Figma widths from md */}
             <div className="mt-8 flex w-full min-w-0 flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
               <Button
                 type="button"

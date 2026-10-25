@@ -46,7 +46,6 @@ const LeftContactUs = () => {
       {({ isSubmitting }) => (
         <Form className="flex h-[30rem] flex-col gap-6 overflow-hidden rounded-[2rem] border border-primary-40 bg-white p-5 md:gap-7 md:p-7">
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1 [scrollbar-gutter:stable]">
-            {/* Name Field */}
             <div className="h-auto w-full space-y-4">
               <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
@@ -67,7 +66,6 @@ const LeftContactUs = () => {
                 />
               </div>
 
-              {/* Email Field */}
               <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
                   className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
@@ -87,7 +85,6 @@ const LeftContactUs = () => {
                 />
               </div>
 
-              {/* Message Field */}
               <div className="flex h-auto w-full flex-col items-start justify-start gap-[0.375rem]">
                 <label
                   className="text-[0.875rem] font-normal leading-[150%] text-neutral-60"
@@ -110,7 +107,6 @@ const LeftContactUs = () => {
             </div>
           </div>
 
-          {/* Submit Button */}
           <Button
             type="submit"
             className="shrink-0 px-5 py-2 md:py-[0.625rem]"

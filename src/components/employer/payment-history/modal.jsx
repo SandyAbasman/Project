@@ -77,7 +77,6 @@ export function Modal({
                     <div className={contentClassName ? contentClassName : "px-4 pb-4 pt-5 sm:p-6 sm:pb-4 bg-white"}>
                         {title && (
                             <>
-                                {/* Mobile: close row first, title below left */}
                                 <div className="mb-6 flex flex-col gap-6 border-b border-neutral-90 pb-4 md:hidden">
                                     <div className="flex w-full justify-end">
                                         <button

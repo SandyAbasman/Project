@@ -20,7 +20,6 @@ function paymentJobId(payment) {
 }
 
 export default function PaymentsTable() {
-    // Filter and sort state
     const [sortBy, setSortBy] = useState("date")
     const [sortOrder, setSortOrder] = useState("desc")
     /** 'all' | 'paid' | 'pending' — matches Figma Status filter; omit `paid` when all */
@@ -67,7 +66,6 @@ export default function PaymentsTable() {
         }
     }
 
-    // Helper to map paymentHistoryData item to modal shape
     const mapToModalPayment = (payment) => {
         return {
             id: payment.id,
@@ -112,7 +110,6 @@ export default function PaymentsTable() {
         return amount.toLocaleString()
     }
 
-    // Format ISO date to 'MMM DD, YYYY'
     const formatDate = (dateString) => {
         if (!dateString) return ''
         const date = new Date(dateString)
@@ -124,7 +121,6 @@ export default function PaymentsTable() {
         })
     }
 
-    // Sort payments client-side after fetching
     const sortedPayments = paymentHistoryData?.slice()?.sort((a, b) => {
         if (sortBy === "date") {
             const dateA = new Date(a.created_at).getTime()
@@ -180,7 +176,6 @@ export default function PaymentsTable() {
 
     return (
         <div className="mx-auto w-full">
-            {/* Mobile: All Past Payments & Fees per Figma 5008:11258 – Date, Amount (N), Action */}
             <div className="md:hidden">
                 <div className="flex items-center justify-between pb-4 pt-2">
                     <h1 className="text-Medium-Title-Medium tracking-[0.15px] text-neutral-20">All Past Payments & Fees</h1>
@@ -198,7 +193,6 @@ export default function PaymentsTable() {
                     </div>
                 ) : (
                     <div className="flex flex-col gap-2 rounded-2xl bg-white">
-                        {/* Figma 5008:11266 — mobile table header row */}
                         <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
                             <div className="box-border flex w-[84px] shrink-0 items-center p-2.5">
                                 <span className="text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">Date</span>
@@ -250,10 +244,8 @@ export default function PaymentsTable() {
                 )}
             </div>
 
-            {/* Desktop: Figma 4934:19892 — card, toolbar, table */}
             <div className="hidden md:block">
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
-                    {/* Figma 4934:19893 — toolbar row */}
                     <div className="flex items-center justify-between pt-2 pb-4">
                         <h3 className="w-[205px] shrink-0 text-Medium-Title-Medium leading-6 tracking-[0.15px] text-neutral-20">
                             All Past Payments & Fees
@@ -311,7 +303,6 @@ export default function PaymentsTable() {
                                     <col className="w-[190px]" />
                                 </colgroup>
                                 <thead>
-                                    {/* Figma 4934:19897 — header row */}
                                     <tr className="bg-primary-98">
                                         <th className="box-border w-[131px] p-2.5 text-left align-middle text-Semi-bold-Title-Medium leading-6 tracking-[0.15px] text-neutral-40">
                                             Date
@@ -345,7 +336,6 @@ export default function PaymentsTable() {
                                             const isPaid = payment.payment_complete === true
                                             return (
                                                 <tr key={payment.id} className="border-b border-neutral-90">
-                                                    {/* Figma 4934:19908 (Paid) / 4934:19919 (Pending + dual actions) */}
                                                     <td className="box-border w-[131px] p-2.5 text-left align-middle font-inter text-[1rem] font-medium leading-6 tracking-[0.03125rem] text-neutral-50 whitespace-nowrap">
                                                         {formatDate(payment.created_at)}
                                                     </td>
@@ -427,7 +417,6 @@ export default function PaymentsTable() {
                 )}
             </div>
 
-            {/* Modals */}
             <ReceiptModal isOpen={showReceiptModal} onClose={() => setShowReceiptModal(false)} payment={selectedPayment} />
         </div>
     )

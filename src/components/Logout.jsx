@@ -22,7 +22,6 @@ export default function Logout({ compact = false }) {
   const modalContent = (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8"
-      // className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
       onClick={() => !isLoggingOut && setShowModal(false)}
     >
       <div

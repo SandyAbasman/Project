@@ -65,10 +65,6 @@ const JobCard = ({ job }) => {
       .join(" ");
   };
 
-  // const formatSalary = (min, max) => {
-  //   const salary = salary?.toLocaleString() || "---";
-  // };
-
   const timeAgo = (dateString) => {
     if (!dateString) return "Date unavailable";
     try {
@@ -102,10 +98,8 @@ const JobCard = ({ job }) => {
     }
   };
 
-  // Helper function to return first 3 sentences of job.description
   const getShortDescription = (text) => {
     if (!text) return "No description provided";
-    // Split description based on period and a space to get sentences.
     const sentences = text.split(". ");
     if (sentences.length <= 3) return text;
     return sentences.slice(0, 3).join(". ") + " ........";

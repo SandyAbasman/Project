@@ -41,7 +41,6 @@ const AddFundsModal = ({ onClose, onAddFunds }) => {
                             </Tab>
                         </TabList>
                         <TabPanel>
-                            {/* Amount Input */}
                             <div className="mb-4">
                                 <label className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100 block">
                                     Amount

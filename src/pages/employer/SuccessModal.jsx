@@ -19,9 +19,7 @@ const SuccessModal = ({ onClose, description }) => {
             <h1 className="text-Medium-Display-Small text-primary-100">
               Congratulations!
             </h1>
-            {/* <div className="h-auto w-full bg-black"> */}
             <img src="/images/success.png" alt="success" />
-            {/* </div> */}
 
             <div className="flex flex-col">
               <p className="text-center text-Regular-Body-Large text-white">

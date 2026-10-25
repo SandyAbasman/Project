@@ -49,7 +49,6 @@ export function formatJobStartDate(job, locale = "en-US") {
   return formatDate(raw, locale);
 }
 
-//Move to another file
 export function formatNigeriaTime(isoString) {
   const date = new Date(isoString);
 

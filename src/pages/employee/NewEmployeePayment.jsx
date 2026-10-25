@@ -35,7 +35,6 @@ const Payment = () => {
     useGetEmployeeJobsQuery();
 
   const [requestPayment] = useRequestPaymentMutation();
-  // const [proof, setProof] = useState("");
 
   const handlePaymentRequest = async (jobId) => {
     try {
@@ -92,7 +91,6 @@ const Payment = () => {
 
   return (
     <div className="mx-auto w-[100%] md:flex md:flex-col md:gap-[1.5rem] xl:px-[1rem]">
-      {/* <div className="flex h-auto w-full flex-col items-start justify-between self-stretch bg-white p-[1rem] xl:flex-row"></div> */}
       <EmployeeUpperLayout />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
@@ -146,15 +144,6 @@ const Payment = () => {
         />
       </div>
       <section className="mt-4 flex h-auto w-full flex-col justify-center rounded-2xl bg-neutral-95 p-4 md:px-[2rem] md:pb-[4rem] md:pt-[2rem]">
-        {/* <div className="mb-6">
-          <h1 className="text-Semi-bold-Headline-Medium text-primary-10">
-            Manage Payments
-          </h1>
-          <p className="mt-1 text-Regular-Body-Large text-neutral-40">
-            Request for payments on completed projects
-          </p>
-        </div> */}
-
         <div>
           <Tabs defaultIndex={0}>
             <TabList className="mb-8 flex w-full min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto pb-2 sm:gap-1.5">
@@ -192,11 +181,9 @@ const Payment = () => {
                       const aCompleted = a.status === "completed";
                       const bCompleted = b.status === "completed";
 
-                      // Completed items come first
                       if (aCompleted && !bCompleted) return -1;
                       if (!aCompleted && bCompleted) return 1;
 
-                      // For items with same status, maintain original order
                       return 0;
                     })
                     ?.map((payment) => (
@@ -307,12 +294,6 @@ const Payment = () => {
                   <EmptyState
                     img="/images/emptyJob.svg"
                     description="No payment available"
-                    // subDescription={
-                    //   <p>
-                    //     Looks like you have not created any support yet. <br /> When
-                    //     you do it will appear hear.
-                    //   </p>
-                    // }
                   />
                 </div>
               )}
@@ -391,18 +372,6 @@ const EmployeePaymentModal = ({ payment, onClose, handlePaymentRequest }) => {
               {formatToNaira(payment.salary)}
             </p>
           </div>
-
-          {/* <div className="mb-6">
-                        <h3 className="text-Medium-Body-Small md:text-Medium-Body-Large mb-1 text-primary-100">Proof of Work (URL or Description)</h3>
-                        <textarea
-                            name="proof"
-                            id="proof"
-                            rows={4}
-                            value={proof}
-                            onChange={(e) => setProof(e.target.value)}
-                            className="w-full rounded-lg bg-transparent border border-primary-70 text-primary-100 p-2 focus:outline-none focus:border-primary-40 focus:ring-1 focus:ring-primary-40"
-                        ></textarea>
-                    </div> */}
 
           <div className="flex justify-center md:justify-end">
             <button

@@ -9,13 +9,9 @@ import EmployeeUpperLayout from "../../components/EmployeeUpperLayout";
 import PageTitle from "../../components/PageTitle";
 import { computeEmployeeProfileCompletion } from "../../utils/profileCompletion";
 
-// import { VerificationButton } from "../../components/VerificationButton";
-
 const EmployeeProfile = () => {
   const [editProfile, setEditprofile] = useState(false);
   const { data: profileData } = useGetProfileQuery();
-
-  //   console.log(profileData);
 
   return (
     <div className="flex w-full min-w-0 flex-col items-start gap-8 bg-inherit pb-8 max-md:pt-6 md:gap-[1.69rem] md:pt-0 md:pb-10">
@@ -27,14 +23,12 @@ const EmployeeProfile = () => {
         className="max-md:px-4"
       >
         <div className="flex min-w-0 flex-shrink-0 flex-wrap items-start gap-3 sm:gap-[0.5rem] md:justify-end">
-          {/* <VerificationButton status={profileData?.id_verification_status} /> */}
           <Link to={"#"} className="inline-flex shrink-0">
             <button
               onClick={() => setEditprofile(!editProfile)}
               className={`${editProfile ? "border-neutral-80 bg-neutral-80 text-white hover:cursor-not-allowed" : "border-primary-40 bg-white text-primary-40 hover:bg-primary-40 hover:text-white"} flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[6.25rem] border !px-3 !py-1.5 !text-xs font-medium md:gap-2 md:!px-[0.7rem] md:!py-[0.4rem] md:!text-base`}
               disabled={editProfile}
             >
-              {/* <span>{editProfile ? <Check /> : <Edit />}</span> */}
               {editProfile ? "Edit Mode" : "Edit Profile "}
             </button>
           </Link>
@@ -123,11 +117,6 @@ export const ProfileData = ({ profileData }) => {
             <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
               {profileData?.name} {profileData?.last_name}
             </h2>
-            {/* ID verified badge — disabled
-            {profileData?.id_verification_status === "success" && (
-              <img src="/images/blueTick.svg" alt="" />
-            )}
-            */}
           </div>
 
           <p className="text-Regular-Body-Small text-neutral-60">
@@ -138,7 +127,6 @@ export const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Personal Info */}
       <div className="flex w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
         <h2 className="self-stretch text-Semi-bold-Title-Large text-primary-10">
           Personal Information
@@ -211,10 +199,8 @@ export const ProfileData = ({ profileData }) => {
         </div>
       </div>
 
-      {/* Skills & Certifications */}
       <div className="flex h-auto w-full flex-col items-start gap-[1.5rem] self-stretch rounded-[1rem] bg-white p-[1.5rem]">
         <div className="flex h-auto w-full flex-col items-start gap-[1rem] self-stretch">
-          {/* Skills */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">Skills</h3>
             <div className="flex flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-2">
@@ -233,7 +219,6 @@ export const ProfileData = ({ profileData }) => {
             </div>
           </div>
 
-          {/* Certifications */}
           <div className="flex h-auto w-full flex-col items-start gap-[0.2rem]">
             <h3 className="text-Medium-Title-Medium text-primary-10">
               Certifications

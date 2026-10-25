@@ -12,7 +12,6 @@ import {
 } from "../../../redux/employerSlice";
 import { useGetProfileQuery } from "../../../redux/profileSlice";
 import { isEmployerProfileCompleteForJobSubmit } from "../../../utils/profileCompletion";
-// import { VerifyIdentityModal } from "../../../components/verification-modal";
 import { validationSchema } from "./validation";
 import { LOCATION_OPTIONS, JOB_ROLE_SUGGESTIONS } from "./constants";
 import ChipInput from "./ChipInput";
@@ -23,7 +22,6 @@ import { toast } from "react-toastify";
 const CreateJobs = () => {
   const navigate = useNavigate();
   const [isOverlay, setIsOverlay] = useState(false);
-  // const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [createJob, { isLoading }] = useCreateJobMutation();
   const [EditJob] = useEditJobMutation();
   const location = useLocation();
@@ -123,18 +121,6 @@ const CreateJobs = () => {
       return;
     }
 
-    // Verification gate temporarily disabled so employers can submit jobs
-    // without ID verification.
-    // const result = await refetchProfile(); // ID verification gate
-    // if (result.error) {
-    //   console.error("Profile refetch error:", result.error);
-    //   return;
-    // }
-    // const verificationStatus = result.data?.id_verification_status;
-    // if (verificationStatus !== "success") {
-    //   setShowVerifyModal(true);
-    //   return;
-    // } // ID verification gate
     if (person.id) {
       await handleEditSubmit(values, formikHelpers);
     } else {
@@ -261,14 +247,6 @@ const CreateJobs = () => {
       {isOverlay && (
         <SubmitForApprovalOverlay onClose={handleSuccessModalClose} />
       )}
-      {/* ID verification modal — disabled
-      {showVerifyModal && (
-        <VerifyIdentityModal
-          setShowVerificationModal={setShowVerifyModal}
-          setIsVerified={() => {}}
-        />
-      )}
-      */}
     </div>
   );
 };

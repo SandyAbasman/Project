@@ -26,24 +26,19 @@ function normalizeJobsListResponse(raw) {
   return { list: [], total: undefined };
 }
 
-// Main AdminDashboard component that brings everything together
 const AdminDashboard = () => {
   const [page, setPage] = useState(0);
   const [updateJobs] = useUpdateJobsMutation();
   const { requestInitialWelcomeIfNeeded } = useAdminTour();
 
-  // Fetch dashboard statistics (like active jobs, applicants, etc.)
   const { data: dashboardData, isLoading } = useGetDashboardStatsQuery();
 
-  // Mutation to fetch all jobs with the current page info
   const [getAllJobs, { data: allJobsRaw }] = useGetJobsAllMutation();
 
-  // Call the API to fetch jobs as soon as the component is mounted
   useEffect(() => {
     const getUserJobs = async () => {
       try {
         await getAllJobs({ page, status: "review" }).unwrap();
-        // await getAllJobs({ page, status: "closed" }).unwrap();
       } catch (error) {
         console.log(error);
       }
@@ -59,7 +54,6 @@ const AdminDashboard = () => {
       }).unwrap();
       toast.success("Job application rejected successfully!");
       await getAllJobs({ page, status: "review" }).unwrap();
-      // await getAllJobs({ page, status: "closed" }).unwrap();
     } catch (error) {
       console.error("Error deactivating job application:", error);
       toast.error("Error rejecting job application!");
@@ -96,11 +90,9 @@ const AdminDashboard = () => {
   return (
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <AdminUpperLayout />
-      {/* Dashboard Cards Section */}
       {dashboardData && <DashboardStatsCards dashboardData={dashboardData} />}
 
       <DashboardBarChart percent={dashboardData?.applicants_change} />
-      {/* Recent Applications Section */}
       <RecentApplications
         jobsList={jobsList}
         pagination={

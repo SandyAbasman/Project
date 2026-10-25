@@ -92,7 +92,6 @@ const AdminPendingPayoutsTable = ({ items = [] }) => {
         </button>
       </div>
 
-      {/* Mobile: Talent + Action only per Figma 4982:11356 */}
       <div className="md:hidden">
         <div className="flex flex-col gap-2 rounded-2xl bg-white">
           <div className="flex items-center justify-between rounded-t-2xl bg-primary-98 py-2">
@@ -125,7 +124,6 @@ const AdminPendingPayoutsTable = ({ items = [] }) => {
         </div>
       </div>
 
-      {/* Desktop: full table per Figma 4963:31046 */}
       <div className="hidden md:block">
         <div className="flex flex-col gap-2 rounded-2xl bg-white">
           <div className={`${desktopGridClass} rounded-t-2xl bg-primary-98 px-2 py-2`}>
@@ -211,7 +209,6 @@ const AdminPendingPayoutsTable = ({ items = [] }) => {
         </div>
       )}
 
-        {/* Modal Mount */}
         {selectedPayment && (
           <ReviewPaymentModal
             isOpen={isModalOpen}

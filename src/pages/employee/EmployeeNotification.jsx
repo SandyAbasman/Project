@@ -597,7 +597,6 @@ const NotificationOverlay = ({ notification, onClose }) => {
 
         {notification?.key === "new_job" && (
           <div className="flex flex-col-reverse gap-3 md:flex-row md:justify-between">
-            {/* Figma 938:26395 default, 6087:33812 hover — outline on primary-20 modal */}
             <button
               type="button"
               disabled={isLoading}

@@ -1,19 +1,15 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react"; // Added useEffect for potential future use
-import { useParams, useNavigate } from "react-router"; // Use react-router-dom
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router";
 import { X } from "lucide-react";
 
-// Import Assets & Components
-import suitCase2icon from "../../assets/Suitcase2icon.svg"; // Assuming path is correct
-import mapPinicon from "../../assets/MapPinicon.svg"; // Assuming path is correct
-// Assuming custom image paths are relative to public or handled by build process
+import suitCase2icon from "../../assets/Suitcase2icon.svg";
+import mapPinicon from "../../assets/MapPinicon.svg";
 const calendarIcon = "/images/calender.svg";
 
-import Button from "../../components/Button"; // Assuming path is correct
-import Loading from "../../components/Loading"; // Assuming path is correct
-// Assuming path is correct
+import Button from "../../components/Button";
+import Loading from "../../components/Loading";
 
-// Import RTK Query Hooks & Utils
 import { useGetEmployeeJobByIdQuery } from "../../redux/employeeSlice";
 import { formatDate, formatToNaira } from "../../utils/date-formatter";
 import { useUpdateJobsMutation } from "../../redux/adminSlice";
@@ -142,7 +138,6 @@ const ReviewJob = ({ setIsOverlay }) => {
             </div>
           </div>
 
-          {/* Job Details Sections */}
           <div className="flex w-full flex-col gap-4 sm:gap-6">
             <JobSection title="Job Description" content={job.description} />
 

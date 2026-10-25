@@ -74,7 +74,6 @@ const PaymentTransactionLogTable = ({ items = [] }) => {
         </div>
       </div>
 
-      {/* Mobile: Transaction ID + Date Paid only (Figma 4982:11756 etc.) */}
       <div className="block md:!hidden">
         <div className="flex items-start justify-between pb-4 pt-2">
           <div className="max-w-[13.5rem] space-y-1">

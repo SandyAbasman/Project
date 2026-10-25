@@ -30,7 +30,6 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="3xl" panelClassName="w-full bg-white">
       <div className="flex w-full max-w-none min-h-0 flex-col items-center justify-center gap-4 rounded-2xl bg-white px-2 md:gap-6 md:py-4 sm:px-6 md:px-8 md:max-w-[753px]">
-        {/* Header: close X only, top-right per Figma 5278-22707 */}
         <div className="flex justify-end items-center self-stretch pb-4 border-b-[0.5px] border-neutral-80">
           <button
             type="button"
@@ -42,10 +41,8 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
           </button>
         </div>
 
-        {/* Main content – per Figma 5278-22709: icon, title, subtitle, Request ID pill centered */}
         <div className="flex flex-col gap-4 md:gap-6">
           <div className="flex flex-col items-center gap-2 md:gap-4 text-center">
-            {/* Icon per Figma 5278-22710: Success-95 background, 100px radius, 10px padding */}
             <div className="flex shrink-0 items-center justify-center gap-2.5 rounded-[100px] bg-[#E5F7E9] p-2.5">
               <img src="/images/CheckCircle.svg" alt="" className="h-8 w-8 shrink-0 object-contain" aria-hidden />
             </div>
@@ -59,7 +56,6 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
             </div>
           </div>
 
-          {/* Request ID pill per Figma 5278-22715 */}
           <div className="flex flex-col items-center gap-3">
             <div className="flex w-[269px] flex-row items-center justify-center gap-2 rounded-[100px] border border-[#3B6768] bg-[#E8F1F1] md:px-2 md:py-3 px-1 py-2 font-inter">
               <span className="text-Regular-Body-Small text-neutral-40">Request ID: </span>
@@ -77,9 +73,7 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
             labor request dashboard.
           </p>
 
-          {/* Request Process Timeline and CTA in same section */}
           <div className="flex self-stretch flex-col items-center justify-center gap-[22px] rounded-2xl bg-[#E8F1F1] md:p-6 p-3">
-            {/* Title row per Figma 5278-22726 */}
             <div className="flex w-full items-center gap-2.5 self-stretch border-b border-neutral-90 pb-2">
               <h3 className="font-inter text-Semi-bold-Title-Medium tracking-[0.15px] text-neutral-20">
                 Request Process Timeline
@@ -135,7 +129,6 @@ const BulkRequestSubmittedModal = ({ isOpen, onClose, requestId = "", status: ap
               })}
             </ul>
 
-            {/* CTA button – same div as Request Process Timeline */}
             <div className="md:mt-6 w-full md:border-t border-neutral-90 md:pt-6">
               <Button
                 type="button"

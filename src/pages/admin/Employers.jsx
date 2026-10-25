@@ -175,7 +175,6 @@ function Employers() {
         </Button>
       </PageTitle>
 
-      {/* Filter Section */}
       <section className="flex w-full flex-col gap-4 rounded-2xl bg-white p-4">
         <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex h-[3.875rem] w-full max-w-[31.25rem] items-center justify-between gap-2 rounded-lg border border-neutral-60 bg-white p-2.5">
@@ -202,7 +201,6 @@ function Employers() {
         </div>
       </section>
 
-      {/* Employer Cards */}
       <div className="flex w-full flex-col gap-4">
         {filteredEmpty ? (
           <AdminEmptyState
@@ -250,7 +248,6 @@ function Employers() {
         </div>
       )}
 
-      {/* Activate Confirmation Modal */}
       {activateEmployerId && (
         <ActionOverlay
           title="Activate Employer"
@@ -261,7 +258,6 @@ function Employers() {
         />
       )}
 
-      {/* Deactivate Confirmation Modal */}
       {deactivateEmployerId && (
         <ActionOverlay
           title="Deactivate Employer"
@@ -272,7 +268,6 @@ function Employers() {
         />
       )}
 
-      {/* Delete Confirmation Modal */}
       {deleteEmployerId && (
         <ActionOverlay
           title="Delete Employer"

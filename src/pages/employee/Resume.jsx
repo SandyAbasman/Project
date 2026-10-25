@@ -122,7 +122,6 @@ const ResumeDetails = () => {
   return (
     <div className="mt-4 w-full max-w-full rounded-3xl bg-primary-100 px-0 py-2 sm:px-2 md:px-2 md:py-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-5">
-        {/* Left: white column with mint section cards (Figma 938:25047) */}
         <div className="flex min-h-0 min-w-0 w-full max-w-full flex-1 flex-col gap-10 overflow-hidden rounded-2xl bg-white px-2 pt-0">
           <section className="flex flex-col gap-2 rounded-b-lg rounded-t-2xl bg-secondary-95 p-6">
             <div className="mb-2 flex w-full flex-col gap-1">
@@ -217,9 +216,7 @@ const ResumeDetails = () => {
           </section>
         </div>
 
-        {/* Right: mint column with nested white cards (Figma 938:25070) */}
         <aside className="flex w-full max-w-full shrink-0 flex-col justify-between gap-6 self-stretch rounded-2xl bg-secondary-95 p-4 sm:p-6 lg:min-h-0 lg:w-[min(100%,20.75rem)]">
-          {/* Figma 938:25071 — Contact */}
           <div className="flex min-w-0 w-full flex-col items-start justify-center gap-4 rounded-lg bg-white p-6">
             <ResumeSectionHeader>Contact</ResumeSectionHeader>
             <div className="flex min-w-0 w-full flex-col gap-4">
@@ -240,7 +237,6 @@ const ResumeDetails = () => {
             </div>
           </div>
 
-          {/* Figma 938:25086 — Skills; mobile rhythm matches profile preview (keep secondary-60 chips). */}
           <div className="flex flex-col gap-[0.2rem] rounded-lg bg-white p-6 md:gap-4">
             <ResumeSectionHeader>Skills</ResumeSectionHeader>
             <div className="flex max-md:mt-2 flex-wrap items-start gap-x-2 gap-y-[0.4rem] md:mt-0 md:min-h-[155px] md:flex-col md:flex-nowrap md:gap-x-0 md:gap-y-3">
@@ -263,7 +259,6 @@ const ResumeDetails = () => {
             </div>
           </div>
 
-          {/* Figma 938:25101 — Documents */}
           <div className="flex flex-col items-stretch gap-4 rounded-lg bg-white p-6 opacity-80">
             <ResumeSectionHeader>Documents</ResumeSectionHeader>
             <a

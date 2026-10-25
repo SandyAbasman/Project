@@ -20,14 +20,8 @@ const JobCard = ({
       console.error("Failed to save/remove job", error);
     }
   };
-  // const formatSalary = (min, max) => {
-  //   return `N${min.toLocaleString()}-N${max.toLocaleString()}`
-  // }
-
   const hasApplied = appliedJobs?.some((appliedJob) => appliedJob === job.id);
 
-
- 
   return (
     <div className="flex flex-col gap-6 rounded-xl bg-white p-4 shadow-md">
       <div className="space-y-2">

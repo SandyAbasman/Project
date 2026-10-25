@@ -1,5 +1,4 @@
 import Button from "../../components/Button";
-// import heroimage from "../../assets/heroimage.png";
 import Layout from "../landingpage/Layout";
 import suitcaseIcon from "../../assets/SuitcaseIcon.svg";
 import { useNavigate } from "react-router";

@@ -1,12 +1,9 @@
 import { useState, useEffect } from "react";
 import { projectOptions, statusOptions } from "../data/sample-data";
 import { StatusBadge } from "./status-badge";
-// import { ActionButtons } from "./actions-buttons";
 import { Check, Clock3, X } from "lucide-react";
 import EmptyClockInAuditLog from "./clock-in-audit-log-empty";
 import { useGetEmployeePresenceMutation } from "../redux/employeeSlice";
-
-// Helper functions for date/time formatting
 
 const formatDate = (dateString) => {
   const date = new Date(dateString);
@@ -39,7 +36,6 @@ export default function ClockInAuditLogEmployee() {
     search: "",
   });
 
-  // Fetch data function
   const fetchData = async (page) => {
     try {
       setIsLoading(true);
@@ -80,21 +76,18 @@ export default function ClockInAuditLogEmployee() {
     }
   };
 
-  // Fetch data on component mount and filter changes
   useEffect(() => {
     fetchData(currentPage);
   }, [filters, currentPage]);
 
-  // Handle filter changes
   const handleFilterChange = (filterName, value) => {
     setFilters((prev) => ({ ...prev, [filterName]: value }));
-    setCurrentPage(0); // Reset to first page when filters change
+    setCurrentPage(0);
   };
 
-  // Handle search input
   const handleSearch = (value) => {
     setFilters((prev) => ({ ...prev, search: value }));
-    setCurrentPage(0); // Reset to first page when search changes
+    setCurrentPage(0);
   };
 
   const filteredData = data.filter((record) => {
@@ -111,40 +104,6 @@ export default function ClockInAuditLogEmployee() {
     return matchesProject && matchesStatus && matchesSearch;
   });
 
-  //   const placeholderData = [
-  //     {
-  //       id: 1,
-  //       employee: "John Doe",
-  //       project: "Project Alpha",
-  //       location: "New York",
-  //       date: formatDate(new Date()),
-  //       requestTime: formatTime(new Date()),
-  //       approvalTime: formatTime(new Date()),
-  //       status: "rejected",
-  //     },
-  //     {
-  //       id: 2,
-  //       employee: "Jane Smith",
-  //       project: "Project Beta",
-  //       location: "London",
-  //       date: formatDate(new Date()),
-  //       requestTime: formatTime(new Date()),
-  //       approvalTime: "Pending",
-  //       status: "approved",
-  //     },
-  //     {
-  //       id: 2,
-  //       employee: "Jane Smith",
-  //       project: "Project Beta",
-  //       location: "London",
-  //       date: formatDate(new Date()),
-  //       requestTime: formatTime(new Date()),
-  //       approvalTime: "Pending",
-  //       status: "pending",
-  //     },
-  //   ];
-
-  // Pagination controls
   const PaginationControls = () => (
     <div className="mt-4 flex items-center justify-between">
       <button
@@ -180,7 +139,6 @@ export default function ClockInAuditLogEmployee() {
   return filteredData.length !== 0 ? (
     <div className="mt-8 min-h-screen rounded-xl bg-secondary-95 p-4 md:p-8">
       <div className="mx-auto max-w-7xl">
-        {/* Header Section */}
         <div className="mb-6 md:mb-8">
           <div className="mb-2 flex items-center gap-2 md:mb-3 md:gap-3">
             <Clock3 className="h-4 w-4 shrink-0 text-PrimaryColor md:h-5 md:w-5" />
@@ -194,9 +152,7 @@ export default function ClockInAuditLogEmployee() {
           </p>
         </div>
 
-        {/* Filters Section */}
         <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {/* Project Filter */}
           <div className="relative">
             <select
               value={filters.project}
@@ -211,7 +167,6 @@ export default function ClockInAuditLogEmployee() {
             </select>
           </div>
 
-          {/* Status Filter */}
           <div className="relative">
             <select
               value={filters.status}
@@ -226,7 +181,6 @@ export default function ClockInAuditLogEmployee() {
             </select>
           </div>
 
-          {/* Search */}
           <div className="relative">
             <input
               type="text"
@@ -247,7 +201,6 @@ export default function ClockInAuditLogEmployee() {
           </div>
         </div>
 
-        {/* Loading and Error States */}
         {isLoading && (
           <div className="rounded-lg border border-gray-200 bg-white p-12 text-center">
             <p className="text-Medium-Body-Large text-neutral-50">
@@ -268,7 +221,6 @@ export default function ClockInAuditLogEmployee() {
           </div>
         )}
 
-        {/* Table Section */}
         {!isLoading && !error && (
           <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3 md:px-6 md:py-4">
@@ -282,7 +234,6 @@ export default function ClockInAuditLogEmployee() {
               </div>
             </div>
 
-            {/* Desktop Table */}
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full">
                 <thead className="bg-primary-98">
@@ -347,7 +298,6 @@ export default function ClockInAuditLogEmployee() {
               </table>
             </div>
 
-            {/* Mobile Cards */}
             <div className="lg:hidden">
               {filteredData.map((record) => (
                 <div
@@ -385,8 +335,6 @@ export default function ClockInAuditLogEmployee() {
                 </div>
               ))}
             </div>
-
-            {/* Pagination */}
 
             {filteredData.length !== 0 && (
               <div className="border-t border-gray-200 px-4 py-3 md:px-6 md:py-4">

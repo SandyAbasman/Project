@@ -38,7 +38,6 @@ const VerifyEmail = () => {
     e.preventDefault();
     setCode(["", "", "", ""]);
     try {
-      // const payload = { identifier: "abasifrekesandy@gmail.com" };
       const payload = { identifier: email };
 
       await resendCode(payload).unwrap();
@@ -108,8 +107,6 @@ const VerifyEmail = () => {
   return (
     <div className="flex h-full w-full flex-row items-center justify-center bg-[#F3F3F3] md:px-0">
       <LeftVerify />
-      {/* Uncomment and update this section if you want a right-side component */}
-      {/* <RightVerify /> */}
     </div>
   );
 };

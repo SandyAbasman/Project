@@ -51,7 +51,6 @@ export function WithdrawalModal({ onClose, accountsData }) {
   return (
     <>
       <div
-        // className="fixed inset-0 z-40 bg-black bg-opacity-50"
         className="fixed inset-0 z-50 flex items-center justify-center bg-[#93939380]/80 py-8"
         onClick={onClose}
       ></div>

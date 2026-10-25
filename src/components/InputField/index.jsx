@@ -123,7 +123,6 @@ export const TextInput = ({
   );
 };
 
-//fix the input format
 export const TextArea = ({
   variant = "default",
   className,
@@ -186,35 +185,3 @@ export const SelectInput = ({ label, className, children, ...props }) => {
     </div>
   );
 };
-
-// export const SubtaskInput = ({ index, arrayHelpers, ...props }) => {
-//   const [field, meta] = useField(props);
-
-//   return (
-//     <div className="relative w-full">
-//       <div className="my-2 flex items-center gap-2">
-//         <Field
-//           {...field}
-//           {...props}
-//           className={`${
-//             meta.error ? "border-error/70 border-solid" : null
-//           } w-full rounded-md border-[1px] px-4 py-3 text-sm outline-none placeholder:text-sm`}
-//         />
-//         <button type="button" onClick={() => arrayHelpers.remove(index)}>
-//           <MdClose className="hover:text-primary text-lg font-bold" />
-//         </button>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export const DisplayText = ({ label, value, style }) => {
-//   return (
-//     <div className="relative py-1">
-//       <h3 className="text-[15px] font-bold">{label}</h3>
-//       <p style={style} className="text-gray w-full rounded-md leading-loose">
-//         {value}
-//       </p>
-//     </div>
-//   );
-// };

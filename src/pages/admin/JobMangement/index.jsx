@@ -186,7 +186,6 @@ const JobManagement = () => {
               id="manage-applications-table"
               className="w-full max-md:overflow-x-visible md:overflow-x-auto"
             >
-              {/* Table header — desktop Figma 1442:27122; mobile Figma 1442:30428 */}
               <table className="h-auto w-full min-w-0 table-fixed sm:min-w-[640px] md:min-w-[834px]">
                 <thead className="w-full bg-primary-90">
                   <tr className="font-inter text-Semi-bold-Body-Large not-italic text-neutral-30">

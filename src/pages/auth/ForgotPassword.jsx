@@ -79,10 +79,6 @@ function ForgotPassword() {
               </div>
             </div>
           </div>
-          {/* Uncomment below if you want to display a right-side image */}
-          {/* <div className="h-auto w-1/2">
-            <img className="h-full w-full" src={background} alt="background" />
-          </div> */}
         </div>
       )}
     </Formik>

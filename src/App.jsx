@@ -14,7 +14,6 @@ import {
   offlinePageIllustration,
 } from "./assets/error-pages/illustrations";
 
-// Layout and regular pages
 import RootLayout from "./pages/RootLayout";
 import LandingPage from "./pages/landingpage/LandingPage";
 import Signup from "./pages/auth/signup";
@@ -38,11 +37,8 @@ function DashboardRouteSuspenseFallback() {
   );
 }
 
-// Redirect middleware
 import RedirectIfAuthenticated from "./middleware/RedirectIfAuthenticated";
-// import { VerifyId } from "./pages/employee/VerifyId.jsx";
 
-// Lazy-loaded dashboard and other pages
 const DashboardLayout = React.lazy(() => import("./pages/DashboardLayout"));
 const EmployerJobs = React.lazy(() => import("./pages/employer/Jobs"));
 const EmployeeResume = React.lazy(() => import("./pages/employee/Resume"));
@@ -132,10 +128,6 @@ const AdminBulkRequestAwaitingPayment = React.lazy(
 const ReviewJob = React.lazy(() => import("./pages/admin/ReviewJob.jsx"));
 const BlogPreview = React.lazy(() => import("./pages/admin/BlogPreview.jsx"));
 
-/* --------------------------------------------------------------------------
-   Error, NotFound, and Offline Page Components
--------------------------------------------------------------------------- */
-
 const getIsOnline = () => typeof navigator === "undefined" || navigator.onLine;
 
 const pageStateButtonClass =
@@ -193,7 +185,6 @@ const PageState = ({
   );
 };
 
-// ErrorPage: Displays error information when a route error occurs.
 const ErrorPage = () => {
   const error = useRouteError();
   console.error(error);
@@ -207,7 +198,6 @@ const ErrorPage = () => {
   );
 };
 
-// NotFoundPage: Displays when no matching route is found (404).
 const NotFoundPage = () => {
   return (
     <PageState
@@ -218,7 +208,6 @@ const NotFoundPage = () => {
   );
 };
 
-// OfflinePage: Displays when the user is offline.
 const OfflinePage = () => {
   const handleRetry = () => {
     window.location.reload();
@@ -237,10 +226,6 @@ const OfflinePage = () => {
     />
   );
 };
-
-/* --------------------------------------------------------------------------
-   Main App Component and Routing Setup
--------------------------------------------------------------------------- */
 
 function App() {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -269,11 +254,9 @@ function App() {
     return <OfflinePage />;
   }
 
-  // Create the router with our routes including error boundaries and a 404 route.
   const router = createBrowserRouter(
     createRoutesFromElements(
       <Route>
-        {/* Public / Root Routes */}
         <Route
           path="/"
           element={
@@ -316,11 +299,9 @@ function App() {
           <Route path="verifyPhone" element={<VerifyPhone />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms-and-conditions" element={<TermsAndConditions />} />
-          {/* Catch-all route for 404 */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
-        {/* Employee Routes */}
         <Route
           element={
             <Suspense fallback={<DashboardRouteSuspenseFallback />}>
@@ -346,10 +327,8 @@ function App() {
           <Route path="employee/blog" element={<EmployeeBlog />} />
           <Route path="employee/searchjobs" element={<SearchJobs />} />
           <Route path="employee/singleblog/:id" element={<EmployeeBlogID />} />
-          {/* <Route path="employee/verifyId" element={<VerifyId />} /> */}
         </Route>
 
-        {/* Employer Routes */}
         <Route
           element={
             <Suspense fallback={<DashboardRouteSuspenseFallback />}>
@@ -387,7 +366,6 @@ function App() {
           <Route path="employer/singleblog/:id" element={<BlogID />} />
         </Route>
 
-        {/* Admin Routes */}
         <Route
           element={
             <Suspense fallback={<DashboardRouteSuspenseFallback />}>

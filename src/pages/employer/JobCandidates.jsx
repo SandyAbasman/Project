@@ -55,7 +55,6 @@ export default function JobCandidates() {
   const location = useLocation();
   const { name } = location.state || {};
 
-  // Filter and sort state
   const [selectedStatus, setSelectedStatus] = useState("All Status");
   const [selectedSort, setSelectedSort] = useState("Sort By Date");
   const [filteredData, setFilteredData] = useState([]);
@@ -64,14 +63,12 @@ export default function JobCandidates() {
     if (applications) {
       let filtered = applications.filter(isEligibleCandidateApplication);
 
-      // Apply status filter
       if (selectedStatus !== "All Status") {
         filtered = filtered.filter(
           (app) => app.status.toLowerCase() === selectedStatus.toLowerCase(),
         );
       }
 
-      // Apply sorting
       if (selectedSort === "Sort By Date") {
         filtered = [...filtered].sort(
           (a, b) => new Date(b.created_at) - new Date(a.created_at),
@@ -102,13 +99,6 @@ export default function JobCandidates() {
           <Upperlayout />
 
           <JobCandidatesHeader jobName={name} />
-          {/* 
-          <Filter
-            selectedStatus={selectedStatus}
-            setSelectedStatus={setSelectedStatus}
-            selectedSort={selectedSort}
-            setSelectedSort={setSelectedSort}
-          /> */}
 
           <CandidatesList data={filteredData} />
         </div>
@@ -170,7 +160,6 @@ const Filter = ({
   return (
     <div className="w-full bg-white p-4 md:px-6 md:py-6">
       <div className="flex flex-col gap-3 text-primary-40 md:flex-row md:gap-6">
-        {/* Status Filter */}
         <div className="relative w-fit">
           <button
             onClick={() => setOpenStatus(!openStatus)}
@@ -197,7 +186,6 @@ const Filter = ({
           )}
         </div>
 
-        {/* Sort Filter */}
         <div className="relative w-fit">
           <button
             onClick={() => setOpenSort(!openSort)}
@@ -263,7 +251,6 @@ const CandidateCard = ({ statusColor, application }) => {
 
   return (
     <div className="flex flex-col items-start justify-between gap-4 border-b border-neutral-90 bg-white p-4 md:flex-row md:items-center md:gap-6 md:px-6 md:pb-8 md:pt-6">
-      {/* Candidate Info */}
       <div className="flex w-full flex-1 items-start gap-4">
         <img
           src={application.user.photo || "/images/candidatephoto.svg"}

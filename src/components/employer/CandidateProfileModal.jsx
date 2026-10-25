@@ -281,11 +281,6 @@ const CandidateProfileModalBody = ({ user }) => {
             <h2 className="text-Semi-bold-Title-Small text-primary-10 md:text-Semi-bold-Title-Large">
               {user?.name} {user?.last_name}
             </h2>
-            {/* ID verified badge — disabled
-            {user?.id_verification_status === "success" ? (
-              <img src="/images/blueTick.svg" alt="" className="size-5 md:size-6" />
-            ) : null}
-            */}
           </div>
 
           <p className="text-Regular-Body-Small text-neutral-60">

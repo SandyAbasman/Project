@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import { useGetDashboardDataQuery, useGetProfileQuery } from "../../redux/profileSlice";
-// import { useGetProfileQuery } from "../../redux/profileSlice";
 import { EmptyState } from "./EmptyState";
 import { Plus } from "lucide-react";
 import Loading from "../../components/Loading";
@@ -16,7 +15,6 @@ import { DashboardCard } from "./DashboardCard";
 import { useEmployerTour } from "../../components/tour/useEmployerTour";
 import { employerTourDataAttrs } from "../../components/tour/tour-targets";
 import { computeEmployerProfileCompletion } from "../../utils/profileCompletion";
-// import { VerificationBanner } from "../../components/verification-banner";
 
 const DASHBOARD_JOBS_PAGE_SIZE = 10;
 
@@ -27,8 +25,6 @@ export default function EmployerDashboard() {
   const [getUserJobsData, { data: userJobsResponse }] = useGetUserJobsMutation();
   const [triggerJobPayment] = useLazyMakePaymentForJobQuery();
   const { requestInitialWelcomeIfNeeded } = useEmployerTour();
-
-  // const { data: profileData } = useGetProfileQuery();
 
   useEffect(() => {
     const getUserJobs = async () => {
@@ -105,15 +101,6 @@ export default function EmployerDashboard() {
     <div className="relative mb-8 flex h-auto w-full flex-col items-center gap-[1.69rem] bg-inherit">
       <Upperlayout />
 
-      {/* Identity verification banner — disabled
-      {(profileData?.id_verification_status === "pending" ||
-        profileData?.id_verification_status === "failed") && (
-        <VerificationBanner status={profileData?.id_verification_status} />
-      )}
-      */}
-
-      {/* <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-around md:gap-0"> */}
-      {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"> */}
       <div
         className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
         data-tour="employer-dashboard-cards"

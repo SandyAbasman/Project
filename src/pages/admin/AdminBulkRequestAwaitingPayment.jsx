@@ -271,8 +271,6 @@ export function AdminBulkRequestAwaitingPayment() {
       <AdminUpperLayout />
 
       <div className="w-full space-y-6">
-        {/* Page Header – Payment Management */}
-        {/* Figma 5481-14660 mobile: gap-16 title/description, gap-24 to button; desktop unchanged */}
         <div className="flex w-full flex-col gap-6 md:gap-2">
           <div className="flex w-full flex-col gap-6 sm:flex-row sm:items-start sm:justify-between md:gap-4">
             <div className="flex flex-col gap-4 md:gap-1">
@@ -294,7 +292,6 @@ export function AdminBulkRequestAwaitingPayment() {
           </div>
         </div>
 
-        {/* Bulk Request Overview Card */}
         <div className="w-full overflow-hidden rounded-2xl border border-neutral-90 bg-white">
           <div className="flex flex-col gap-3 border-b border-neutral-90 bg-secondary-40 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <h2
@@ -402,7 +399,6 @@ export function AdminBulkRequestAwaitingPayment() {
           </div>
         </div>
 
-        {/* Payment Tracking Card */}
         <div className="overflow-hidden rounded-2xl border border-neutral-90 bg-white">
           <div className="bg-secondary-40 px-4 py-4">
             <h2 className="text-Semi-bold-Title-Medium text-white">
@@ -508,7 +504,6 @@ export function AdminBulkRequestAwaitingPayment() {
           </div>
         </div>
 
-        {/* Payment timeline – Figma 5417:74825 / 74837 / 74838; icons 5417:74815 / 5417:74817 */}
         <div className="overflow-hidden rounded-2xl bg-secondary-98">
           <div className="px-4 py-4 md:px-6">
             <h2 className="font-inter text-Semi-bold-Title-Large text-neutral-20">
@@ -574,7 +569,6 @@ export function AdminBulkRequestAwaitingPayment() {
         contentClassName="p-0 sm:p-0"
       >
         <div className="flex w-full min-w-full  flex-col">
-          {/* Dark teal header – full width, touches edges */}
           <div className="relative w-full bg-secondary-40 px-6 py-5 sm:px-8 sm:py-6">
             <div className="pr-10">
               <h2 className="text-Semi-bold-Headline-Small text-white sm:text-Semi-bold-Headline-Medium">
@@ -596,9 +590,7 @@ export function AdminBulkRequestAwaitingPayment() {
               <X size={24} aria-hidden />
             </button>
           </div>
-          {/* White body – full width, touches modal edges */}
           <div className="flex w-full flex-col gap-6 py-[1.5rem] px-[1.5rem]">
-            {/* Row 1: Employer | Bulk Request ID | Status */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Employer</span>
@@ -627,7 +619,6 @@ export function AdminBulkRequestAwaitingPayment() {
                 </span>
               </div>
             </div>
-            {/* Row 2: Invoice Total | Amount Paid | Outstanding Balance (from get-payment-summary) */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <div className="flex flex-col gap-0.5">
                 <span className="text-Regular-Body-Small text-neutral-60">Invoice Total</span>
