@@ -8,6 +8,7 @@ import {
   useRouteError,
 } from "react-router";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import { Analytics } from "@vercel/analytics/react";
 import Loading from "./components/Loading";
 import {
   errorPageIllustration,
@@ -410,7 +411,12 @@ function App() {
     ),
   );
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Analytics />
+    </>
+  );
 }
 
 export default App;
